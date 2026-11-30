@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGSO-LoRA — 大模型持续学习 Autoresearch Bootstrap 报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Deep Research · answer-first compact hero · section order: verdict/diagram -> literature gaps & FAIR chart -> hypotheses table -> Kaggle protocol & matrix -> workspace & next steps -> sources · IBM Plex Sans + Noto Sans SC + IBM Plex Mono · Crisp Gallery White (#FFFFFF) with Cobalt (#1D4ED8 / #1E3A8A) & Teal (#0F766E) · 0px image radius · emphasis moment: 71% vs 11% forgetting contrast · signature element: AGSO-LoRA directional projection schematic · charts: inline SVG conceptual diagram + horizontal bar chart */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  padding: 56px clamp(24px, 10.4vw, 112px) 84px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-8 { grid-column: 1 / span 8; }
+.span-4 { grid-column: span 4; }
+.col-1-4 { grid-column: 1 / span 4; }
+.col-5-12 { grid-column: 5 / -1; }
+
+@media (max-width: 860px) {
+  .span-8, .span-4, .col-1-4, .col-5-12 { grid-column: 1 / -1; }
+}
+
+.measure { max-width: 68ch; }
+
+h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink2);
+  max-width: 66ch;
+  margin: 0 0 28px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 20px 0;
+  margin-bottom: 56px;
+}
+
+@media (max-width: 720px) {
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.metric-item .metric-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.metric-item .metric-desc {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+section {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+section.first-sec {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+h2 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+blockquote.verdict {
+  margin: 24px 0 32px;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 500;
+  max-width: 64ch;
+}
+
+figure {
+  margin: 32px 0;
+  padding: 0;
+}
+
+figure .fig-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+  line-height: 1.35;
+}
+
+figure figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+thead th {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody td.num, thead th.num {
+  font-family: "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+tbody td.strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.accent-val {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.teal-val {
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+ul.clean-list, ol.sources-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+ul.clean-list li, ol.sources-list li {
+  margin-bottom: 10px;
+  line-height: 1.58;
+}
+
+.split-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .split-strip { grid-template-columns: 1fr; }
+}
+
+.strip-col {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.strip-col h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.strip-col p {
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.formula-line {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin: 16px 0 24px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>用对齐门控选择性正交化解大模型持续学习的正交困境</h1>
+    <p class="deck">
+      参照 <a href="https://github.com/orchestra-research/AI-research-SKILLs" target="_blank" rel="noopener noreferrer">Orchestra-Research/AI-Research-SKILLs</a> 的双循环 <code>autoresearch</code> 规范，已完成 Bootstrap 阶段的多源文献调研、四项可证伪假设构建、Git 协议预注册及 Kaggle GPU 实验代码骨架搭建（截至 2026 年 11 月 29 日）。
+    </p>
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <div class="metric-val">4 项假设</div>
+        <div class="metric-desc">H1–H4 具明确机理预测与证伪条件</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">Qwen2.5-1.5B</div>
+        <div class="metric-desc">适配 Kaggle T4×2 / P100 16GB 显存</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">15–22 min</div>
+        <div class="metric-desc">单次 4-任务顺序微调内循环耗时预算</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">2 次提交</div>
+        <div class="metric-desc">Git 已按规范分离 init 与 protocol 预注册</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="first-sec">
+    <h2>核心研究问题与 AGSO-LoRA 机理方案</h2>
+    <blockquote class="verdict">
+      在无数据回放的顺序 LoRA 持续学习中，若解耦输入表征子空间（矩阵 A）与输出风格投影（矩阵 B），并仅对与历史主方向呈负对齐的冲突梯度施加正交投影，能否在抑制灾难性遗忘的同时保留跨任务正向迁移？
+    </blockquote>
+    <p class="measure">
+      现有无回放正交方法（如 <a href="https://arxiv.org/abs/2310.14152" target="_blank" rel="noopener noreferrer">O-LoRA</a> 与 <a href="https://arxiv.org/abs/2404.00228" target="_blank" rel="noopener noreferrer">InfLoRA</a>）通过强制新任务更新与所有历史子空间正交来防止覆盖，但这种“一刀切”约束会同时抹杀相关任务间的正向迁移（Forward Transfer），并在长序列下耗尽低秩子空间容量。我们提出 <strong>Alignment-Gated Selective Orthogonality (AGSO-LoRA)</strong>：在反向传播后逐方向计算当前更新向量与历史正交基的余弦对齐度，仅消除负对齐分量，放行正对齐协同方向。
+    </p>
+
+    <figure>
+      <div class="fig-title">AGSO-LoRA 仅投影冲突梯度方向，同时保留正向跨任务迁移</div>
+      <svg viewBox="0 0 720 260" width="100%" role="img" aria-label="对比 Sequential LoRA、严格 O-LoRA 与 AGSO-LoRA 的梯度投影机制">
+        <!-- Column 1: Sequential LoRA -->
+        <line x1="20" y1="20" x2="215" y2="20" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="20" y="44" font-size="15" font-weight="700" fill="#0F172A">1. Sequential LoRA</text>
+        <text x="20" y="64" font-size="13" fill="#475569">无子空间约束，直接覆盖旧参数</text>
+        <!-- Axes -->
+        <line x1="40" y1="185" x2="200" y2="185" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="110" y1="100" x2="110" y2="205" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="150" y="202" font-size="13" fill="#475569">历史基 u₁</text>
+        <!-- Conflict update arrow pointing left -->
+        <line x1="110" y1="185" x2="48" y2="122" stroke="#B91C1C" stroke-width="3"/>
+        <polygon points="48,122 60,126 52,134" fill="#B91C1C"/>
+        <text x="32" y="112" font-size="13" font-weight="600" fill="#991B1B">冲突更新未被拦截</text>
+        <text x="20" y="236" font-size="13" fill="#334155">结果：高可塑性，严重遗忘</text>
+
+        <!-- Column 2: Strict O-LoRA -->
+        <line x1="252" y1="20" x2="468" y2="20" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="252" y="44" font-size="15" font-weight="700" fill="#0F172A">2. 严格 O-LoRA</text>
+        <text x="252" y="64" font-size="13" fill="#475569">强制投影至正交补空间</text>
+        <line x1="272" y1="185" x2="448" y2="185" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="355" y1="100" x2="355" y2="205" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="395" y="202" font-size="13" fill="#475569">历史基 u₁</text>
+        <!-- Original aligned update dashed -->
+        <line x1="355" y1="185" x2="425" y2="125" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+        <!-- Projected strictly vertical -->
+        <line x1="355" y1="185" x2="355" y2="125" stroke="#1E3A8A" stroke-width="3"/>
+        <polygon points="355,125 349,136 361,136" fill="#1E3A8A"/>
+        <text x="366" y="120" font-size="13" fill="#475569">协同分量也被截断</text>
+        <text x="252" y="236" font-size="13" fill="#334155">结果：缓解遗忘，阻断正向迁移</text>
+
+        <!-- Column 3: AGSO-LoRA -->
+        <line x1="505" y1="20" x2="700" y2="20" stroke="#1D4ED8" stroke-width="2.5"/>
+        <text x="505" y="44" font-size="15" font-weight="700" fill="#1E3A8A">3. AGSO-LoRA（本方案）</text>
+        <text x="505" y="64" font-size="13" fill="#475569">按 cos(-∇, uⱼ) &lt; τ 门控投影</text>
+        <line x1="518" y1="185" x2="695" y2="185" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="600" y1="100" x2="600" y2="205" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="642" y="202" font-size="13" fill="#475569">历史基 u₁</text>
+        <!-- Conflict branch zeroed -->
+        <line x1="600" y1="185" x2="542" y2="132" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+        <!-- Aligned branch preserved -->
+        <line x1="600" y1="185" x2="672" y2="122" stroke="#0F766E" stroke-width="3.2"/>
+        <polygon points="672,122 659,125 667,134" fill="#0F766E"/>
+        <text x="520" y="114" font-size="13" fill="#475569">负对齐：正交消除</text>
+        <text x="612" y="162" font-size="13" font-weight="600" fill="#115E59">正对齐：放行</text>
+        <text x="505" y="236" font-size="13" font-weight="600" fill="#1E3A8A">目标：防遗忘与正向迁移兼得</text>
+      </svg>
+      <figcaption>图 1：三种 LoRA 持续学习更新方向对比。AGSO-LoRA 在 <code>src/subspace_utils.py</code> 中实现为逐基向量门控投影。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="grid-12">
+      <div class="col-1-4">
+        <h2>文献综合揭示三大核心缺口</h2>
+      </div>
+      <div class="col-5-12">
+        <p>
+          从 2023 年的 <a href="https://arxiv.org/abs/2310.06762" target="_blank" rel="noopener noreferrer">TRACE 基准</a>（Llama2-chat 13B 顺序微调后 GSM8K 从 28.8% 骤降至 2%）到 2025–2026 年的机理研究，学界逐步认识到 LLM 持续学习的退化并非单一现象。<a href="https://openreview.net/forum?id=ScI7IlKGdI" target="_blank" rel="noopener noreferrer">Spurious Forgetting（ICLR 2025）</a> 与 <a href="https://arxiv.org/html/2602.20162v1" target="_blank" rel="noopener noreferrer">Sa-sft（2026）</a> 表明，大量早期指标下跌源于输出格式与风格偏移（伪遗忘），而 <a href="https://arxiv.org/html/2610.08312v1" target="_blank" rel="noopener noreferrer">Orthogonality Dilemma（2026）</a> 与 <a href="https://arxiv.org/html/2610.16664" target="_blank" rel="noopener noreferrer">Identifiable LoRA（2026）</a> 进一步指出：低秩因子 <code>A</code>（输入子空间）与 <code>B</code>（任务输出适应）承担非对称功能，均匀施加严格正交约束会在抑制干扰的同时扼杀跨任务协同。
+        </p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">标准 LoRA 在顺序学习 1K 事实后仍丢失 71% 历史问答能力，稀疏选择性更新将遗忘压至 11%</div>
+      <svg viewBox="0 0 700 230" width="100%" role="img" aria-label="1.3B 模型在 TriviaQA 1K 顺序学习后 NaturalQuestions F1 下降幅度对比">
+        <!-- Axis & grid -->
+        <line x1="210" y1="24" x2="210" y2="188" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="330" y1="24" x2="330" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="450" y1="24" x2="450" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="570" y1="24" x2="570" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- Row 1: Full FT (89%) -> scale: 100% = 400px -->
+        <text x="198" y="58" text-anchor="end" font-size="14" fill="#334155">全参数微调 (Full FT)</text>
+        <rect x="210" y="38" width="356" height="28" fill="#94A3B8"/>
+        <text x="576" y="58" font-size="14" font-weight="600" fill="#0F172A">89%</text>
+
+        <!-- Row 2: LoRA (71%) -->
+        <text x="198" y="112" text-anchor="end" font-size="14" fill="#334155">标准 LoRA 微调</text>
+        <rect x="210" y="92" width="284" height="28" fill="#1D4ED8"/>
+        <text x="504" y="112" font-size="14" font-weight="600" fill="#1E3A8A">71%</text>
+
+        <!-- Row 3: Sparse Memory FT (11%) -->
+        <text x="198" y="166" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">稀疏记忆微调 (FAIR)</text>
+        <rect x="210" y="146" width="44" height="28" fill="#0F766E"/>
+        <text x="264" y="166" font-size="14" font-weight="600" fill="#115E59">11%</text>
+
+        <!-- X-axis ticks -->
+        <text x="210" y="210" text-anchor="middle" font-size="13" fill="#475569">0%</text>
+        <text x="330" y="210" text-anchor="middle" font-size="13" fill="#475569">30%</text>
+        <text x="450" y="210" text-anchor="middle" font-size="13" fill="#475569">60%</text>
+        <text x="570" y="210" text-anchor="middle" font-size="13" fill="#475569">90%</text>
+        <text x="410" y="226" text-anchor="middle" font-size="12.5" fill="#475569">NaturalQuestions 保留集 F1 相对下降幅度（越低越好）</text>
+      </svg>
+      <figcaption>数据来源：<a href="https://arxiv.org/html/2510.15103v1" target="_blank" rel="noopener noreferrer">Lin et al. (FAIR at Meta &amp; UC Berkeley, 2025)</a>，1.3B 基础模型在顺序学习 1,000 条 TriviaQA 事实后的 held-out 遗忘对比。论文同时指出 AdamW 动量与权重衰减会放大稀疏持续更新中的遗忘。</figcaption>
+    </figure>
+
+    <div class="split-strip">
+      <div class="strip-col">
+        <h3>缺口一：正交困境</h3>
+        <p>严格正交（O-LoRA / InfLoRA）无法区分“破坏性干扰”与“建设性迁移”，在相关推理任务间牺牲正向迁移并快速耗尽低秩容量。</p>
+      </div>
+      <div class="strip-col">
+        <h3>缺口二：因子与层级非对称</h3>
+        <p>缺乏对中层输入子空间 <code>A</code> 与输出风格矩阵 <code>B</code> 的受控解耦消融，未能分离伪遗忘与真实知识覆写。</p>
+      </div>
+      <div class="strip-col">
+        <h3>缺口三：优化器动量泄露</h3>
+        <p>顺序 LoRA 中跨任务延续 AdamW 动量会导致非活跃方向隐式漂移，但与稀疏秩掩码的交互效应尚未被系统量化。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四项可证伪核心假设（H1–H4）</h2>
+    <p class="measure">
+      结合 <code>21-research-ideation</code> 中的矛盾发掘（Tension Hunting）与问题重构框架，我们形成四条具明确机理与定量证伪标准的假设，按优先级排入内循环。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>假设名称</th>
+            <th>核心机理与干预设计</th>
+            <th>可证伪定量预测</th>
+            <th>优先级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num strong">H1</td>
+            <td class="strong">A/B 因子与层级非对称性</td>
+            <td>仅对中层（第 9–20 层）输入矩阵 <code>A</code> 施加正交约束，对输出矩阵 <code>B</code> 施加轻量 L2 锚定以抑制风格漂移。</td>
+            <td>相对 Sequential LoRA，平均后向遗忘 BWT 降低 <span class="accent-val">&ge; 25%</span>，且额外计算开销低于全层 O-LoRA。</td>
+            <td class="num accent-val">High</td>
+          </tr>
+          <tr>
+            <td class="num strong">H2</td>
+            <td class="strong">AGSO-LoRA 对齐门控正交</td>
+            <td>仅当更新方向与历史主基余弦相似度 <code>&lt; &tau;</code> 时执行正交投影，正对齐分量放行共享。</td>
+            <td>OP 同时超越 Sequential LoRA 与 O-LoRA <span class="accent-val">&ge; +3.0 pts</span>，且在 <code>T2 &rarr; T3</code> 推理任务对上实现 <code>FWT &gt; 0</code>。</td>
+            <td class="num accent-val">High</td>
+          </tr>
+          <tr>
+            <td class="num strong">H3</td>
+            <td class="strong">任务边界优化器重置与稀疏秩掩码</td>
+            <td>任务切换时重置 AdamW 状态，并按激活显著性仅更新 Top-k 关键 LoRA 秩方向。</td>
+            <td>新任务准确率波动 <span class="teal-val">&le; 0.5%</span> 前提下，显著降低 MMLU-mini 通用能力退化。</td>
+            <td class="num">Medium</td>
+          </tr>
+          <tr>
+            <td class="num strong">H4</td>
+            <td class="strong">AGSO + 5% 自生成风格锚定</td>
+            <td>在无外部回放条件下，将 H2 参数子空间保护与 5% 模型自生成对话锚定（Sa-sft 思路）叠加。</td>
+            <td>在 OP 与 Held-Out Retention 二维平面上严格 Pareto 占优于任一单一机制。</td>
+            <td class="num">Medium</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>锁定评估协议与 Kaggle GPU 首轮实验矩阵</h2>
+    <p class="measure">
+      为防止事后指标操纵，评估协议已在 Git 提交 <code>ec8250f</code> 中预注册锁定。代理基准选用 <code>Qwen/Qwen2.5-1.5B-Instruct</code>（<code>fp16</code>，LoRA <code>r=16, &alpha;=32</code>），在 4 个 TRACE 风格顺序任务（<code>FOMC &rarr; ScienceQA &rarr; GSM8K-sub &rarr; Code-QA</code>，每任务 600 训练 / 150 评估样本）与 200 条 <code>MMLU-mini</code> 通用保留集上运行，单次完整 4-任务实验可在单卡 Kaggle T4 / P100 上于 15–22 分钟内完成。
+    </p>
+    <div class="formula-line">
+      CCS = 0.50 &times; OP + 0.30 &times; HeldOut_Retention + 0.20 &times; max(0, 100 + BWT)
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Run ID</th>
+            <th>方法标识</th>
+            <th>实验组别与干预</th>
+            <th>预期行为与验证目标</th>
+            <th class="num">预计耗时</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num strong">run_001</td>
+            <td class="num">seq_lora</td>
+            <td>标准顺序 LoRA 基线（无约束）</td>
+            <td>建立可塑性上限与遗忘下限（需通过 <code>BWT &lt; -5%</code> 区分度检验）</td>
+            <td class="num">~15 min</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_002</td>
+            <td class="num">o_lora</td>
+            <td>全层严格正交惩罚（<code>&lambda;=0.5</code>）</td>
+            <td>验证无回放强基线，量化其对 <code>T2 &rarr; T3</code> 正向迁移的抑制幅度</td>
+            <td class="num">~18 min</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_003</td>
+            <td class="num">asym_lora</td>
+            <td>H1：中层 <code>A</code> 正交 + <code>B</code> 轻量正则</td>
+            <td>检验因子与层级非对称假设（目标 BWT 降幅 &ge; 25%）</td>
+            <td class="num">~18 min</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_004</td>
+            <td class="num">agso_lora</td>
+            <td>H2：对齐门控选择性正交（<code>&tau;=0.0</code>）</td>
+            <td>检验核心算法是否在 OP、BWT、FWT 与 CCS 上全面胜出</td>
+            <td class="num">~20 min</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid-12">
+      <div class="col-1-4">
+        <h2>工作区就绪状态与 Kaggle 接入路径</h2>
+      </div>
+      <div class="col-5-12">
+        <p>
+          科研工作区已完全按 <code>0-autoresearch-skill</code> 目录规范初始化，包含中央状态文件 <code>research-state.yaml</code>、项目记忆 <code>findings.md</code>、只追加决策日志 <code>research-log.md</code>、文献库 <code>literature/survey.md</code>、锁定协议 <code>experiments/h1-h2-baseline-and-agso/protocol.md</code> 以及核心代码模块 <code>src/eval_metrics.py</code>、<code>src/subspace_utils.py</code> 与 <code>src/run_kaggle_experiment.py</code>。
+        </p>
+        <ul class="clean-list">
+          <li><strong>Git 预注册合规</strong>：已分离 <code>research(init)</code> 与 <code>research(protocol)</code> 两次独立提交，确保实验方案严格早于任何结果数据。</li>
+          <li><strong>收到 Kaggle API Key 后的自动化步骤</strong>：立即配置 Kaggle CLI 凭据，打包 <code>src/</code> 为 Kaggle Dataset/Kernel，顺序触发 <code>run_001</code> 至 <code>run_004</code>，自动拉取 JSON 指标日志回填 <code>findings.md</code> 与轨迹曲线，并在 4 轮内循环结束后进入首轮 Outer Loop 反思与方向决策。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://github.com/orchestra-research/AI-research-SKILLs" target="_blank" rel="noopener noreferrer">Orchestra-Research/AI-Research-SKILLs</a> — Autonomous AI research orchestration and ideation skills library.</li>
+      <li><a href="https://arxiv.org/abs/2310.06762" target="_blank" rel="noopener noreferrer">TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models</a> (Wang et al., 2023).</li>
+      <li><a href="https://arxiv.org/abs/2310.14152" target="_blank" rel="noopener noreferrer">O-LoRA: Orthogonal Subspace Learning for Language Model Continual Learning</a> (Wang et al., EMNLP Findings 2023).</li>
+      <li><a href="https://arxiv.org/abs/2404.00228" target="_blank" rel="noopener noreferrer">InfLoRA: Interference-Free Low-Rank Adaptation for Continual Learning</a> (Liang &amp; Li, CVPR 2024).</li>
+      <li><a href="https://openreview.net/forum?id=ScI7IlKGdI" target="_blank" rel="noopener noreferrer">Spurious Forgetting in Continual Learning of Language Models</a> (ICLR 2025).</li>
+      <li><a href="https://arxiv.org/html/2510.15103v1" target="_blank" rel="noopener noreferrer">Continual Learning via Sparse Memory Finetuning</a> (Lin et al., FAIR at Meta &amp; UC Berkeley, Oct 2025).</li>
+      <li><a href="https://aclanthology.org/2025.acl-long.940/" target="_blank" rel="noopener noreferrer">Controlled Low-Rank Adaptation with Subspace Regularization for Continual Learning (CLoRA)</a> (Lu et al., ACL 2025).</li>
+      <li><a href="https://arxiv.org/html/2602.20162v1" target="_blank" rel="noopener noreferrer">Talking to Yourself: Defying Forgetting in Large Language Models (Sa-sft)</a> (arXiv:2602.20162, 2026).</li>
+      <li><a href="https://arxiv.org/html/2603.12658v1" target="_blank" rel="noopener noreferrer">An Evolving Framework for Continual Learning in Large Language Models</a> (arXiv:2603.12658, 2026).</li>
+      <li><a href="https://arxiv.org/html/2610.08312v1" target="_blank" rel="noopener noreferrer">Mitigating the Orthogonality Dilemma in Continual Learning of LLMs</a> (arXiv:2610.08312, 2026).</li>
+      <li><a href="https://arxiv.org/html/2610.16664" target="_blank" rel="noopener noreferrer">Making LoRA Identifiable: Orthogonal Alignment for Continual Learning</a> (arXiv:2610.16664, 2026).</li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
