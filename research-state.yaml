@@ -1,0 +1,122 @@
+# Research State — Central Project Tracking
+# Follows Orchestra-Research/AI-Research-SKILLs (0-autoresearch-skill)
+
+project:
+  title: "AGSO-LoRA: Resolving the Orthogonality Dilemma in LLM Continual Learning"
+  question: "In replay-free sequential LoRA continual learning for LLMs, can decoupling input subspace preservation (A) from output/style projection (B) via alignment-gated selective orthogonality simultaneously mitigate catastrophic forgetting and preserve positive forward transfer?"
+  status: active
+  started: "2026-11-29"
+  domain: "LLM Continual Learning / Parameter-Efficient Fine-Tuning"
+  compute_target: "Kaggle GPU (T4x2 16GBx2 or P100 16GB, awaiting user Kaggle API key)"
+
+literature:
+  key_papers:
+    - id: "wang2023trace"
+      title: "TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models"
+      authors: "Wang et al."
+      year: 2023
+      url: "https://arxiv.org/abs/2310.06762"
+      relevance: "Standard 8-task LLM continual learning benchmark showing severe general/reasoning degradation after sequential SFT."
+    - id: "wang2023olora"
+      title: "Orthogonal Subspace Learning for Language Model Continual Learning (O-LoRA)"
+      authors: "Wang et al."
+      year: 2023
+      url: "https://arxiv.org/abs/2310.14152"
+      relevance: "Primary replay-free orthogonal LoRA baseline; enforces strict orthogonality across sequential task subspaces."
+    - id: "liang2024inflora"
+      title: "InfLoRA: Interference-Free Low-Rank Adaptation for Continual Learning"
+      authors: "Liang & Li"
+      year: 2024
+      url: "https://arxiv.org/abs/2404.00228"
+      relevance: "Designs input-orthogonal LoRA subspaces and merges branches into base weights for constant parameter overhead."
+    - id: "spurious2025iclr"
+      title: "Spurious Forgetting in Continual Learning of Language Models"
+      authors: "ICLR 2025"
+      year: 2025
+      url: "https://openreview.net/forum?id=ScI7IlKGdI"
+      relevance: "Distinguishes task-alignment/format drift (spurious forgetting) from true parametric knowledge loss."
+    - id: "lin2025sparse"
+      title: "Continual Learning via Sparse Memory Finetuning"
+      authors: "Lin et al. (FAIR at Meta & UC Berkeley)"
+      year: 2025
+      url: "https://arxiv.org/html/2510.15103v1"
+      relevance: "Demonstrates sparse updates cut NQ forgetting from 71% (LoRA) / 89% (Full FT) to 11%, and shows AdamW momentum/WD hurts sparse continual retention vs SGD."
+    - id: "lu2025clora"
+      title: "Controlled Low-Rank Adaptation with Subspace Regularization for Continual Learning (CLoRA)"
+      authors: "Lu et al."
+      year: 2025
+      url: "https://aclanthology.org/2025.acl-long.940/"
+      relevance: "Replay-free subspace regularization controlling output change magnitude."
+    - id: "sasft2026"
+      title: "Talking to Yourself: Defying Forgetting in Large Language Models (Sa-sft)"
+      authors: "arXiv:2602.20162"
+      year: 2026
+      url: "https://arxiv.org/html/2602.20162v1"
+      relevance: "Shows style-induced parameter drift drives forgetting; self-generated dialogue mixing mitigates forgetting without external replay."
+    - id: "orthogonality2026"
+      title: "Mitigating the Orthogonality Dilemma in Continual Learning of LLMs"
+      authors: "arXiv:2610.08312"
+      year: 2026
+      url: "https://arxiv.org/html/2610.08312v1"
+      relevance: "Identifies the core tension between strict orthogonality (blocking interference) and positive cross-task transfer."
+    - id: "identifiable2026"
+      title: "Making LoRA Identifiable: Orthogonal Alignment for Continual Learning"
+      authors: "arXiv:2610.16664"
+      year: 2026
+      url: "https://arxiv.org/html/2610.16664"
+      relevance: "Highlights functional asymmetry of LoRA factors: input matrix A spans representation subspace while output matrix B captures task-specific adaptation."
+
+  open_problems:
+    - "The Orthogonality Dilemma: Strict orthogonality (O-LoRA/InfLoRA) blocks negative interference but also suppresses positive forward transfer on related reasoning tasks and exhausts subspace capacity over long sequences."
+    - "Factor & Layer Asymmetry: Existing subspace methods apply uniform constraints across all layers and LoRA factors, ignoring that A (input subspace) vs B (output/style projection) drive fundamentally different forgetting modes (true knowledge vs spurious/style forgetting)."
+    - "Optimizer Momentum Leakage: Adaptive optimizers (AdamW) carry stale momentum/variance across tasks in sequential LoRA, causing off-subspace parameter drift."
+
+  evidence_gaps:
+    - "Lack of controlled head-to-head ablations separating A-subspace orthogonality vs B-output regularization under identical small-LLM (1.5B-3B) sequential benchmarks."
+    - "Unexplored synergy between alignment-gated selective orthogonality (protecting conflicting directions while sharing aligned directions) and lightweight zero-external-data self-anchoring."
+
+hypotheses:
+  - id: H1
+    statement: "In sequential LoRA on Qwen2.5-1.5B-Instruct, forgetting is asymmetric across factors and layers: output matrix B drives rapid spurious/style forgetting while mid-layer input subspace A drives true knowledge erosion; selectively constraining mid-layer A while regularizing B reduces BWT by >=25% vs uniform Sequential LoRA."
+    status: pending
+    motivation: "Grounded in Spurious Forgetting (ICLR 2025) and LoRA A/B functional asymmetry (arXiv:2610.16664); establishes mechanistic diagnosis before algorithmic intervention."
+    parent: null
+    priority: high
+  - id: H2
+    statement: "Alignment-Gated Selective Orthogonality (AGSO-LoRA)—projecting LoRA gradients orthogonally ONLY against historical principal directions with negative cosine alignment while allowing positive-aligned directions to share subspace—outperforms both Sequential LoRA and strict O-LoRA by >=3.0 points in Overall Performance (OP) while achieving positive Forward Transfer (FWT > 0) on related reasoning tasks."
+    status: pending
+    motivation: "Directly resolves the Orthogonality Dilemma (arXiv:2610.08312) by distinguishing destructive interference from constructive transfer."
+    parent: null
+    priority: high
+  - id: H3
+    statement: "Resetting AdamW optimizer states at task boundaries and applying activation-salience Top-k rank masking reduces held-out MMLU/GSM8K degradation without sacrificing new-task accuracy (delta <= 0.5%)."
+    status: pending
+    motivation: "Inspired by FAIR Sparse Memory Finetuning (2025) showing AdamW momentum/WD exacerbates forgetting under sparse updates."
+    parent: null
+    priority: medium
+  - id: H4
+    statement: "Combining AGSO-LoRA (parametric subspace protection) with 5% zero-external-data self-generated dialogue anchoring (style-drift suppression) yields additive Pareto gains over either mechanism alone."
+    status: pending
+    motivation: "Combines orthogonal mechanisms: parametric subspace isolation (H2) + style-drift mitigation (Sa-sft, 2026)."
+    parent: H2
+    priority: medium
+
+experiments:
+  proxy_metric: "Composite Continual Score (CCS) = 0.5*OP + 0.3*HeldOut_Retention + 0.2*max(0, 100+BWT) on 4-task TRACE-inspired sequence (FOMC -> ScienceQA -> GSM8K-sub -> Code/C-STANCE) with Qwen2.5-1.5B-Instruct (~18 min/run on Kaggle T4x2)"
+  baseline_value: null
+  best_value: null
+  total_runs: 0
+  trajectory: []
+
+outer_loop:
+  cycle: 0
+  last_direction: null
+  last_reflection: "Bootstrap complete. Workspace initialized, literature synthesized, 4 hypotheses formed, and Protocol v1 locked. Ready to dispatch Run 001 (Sequential LoRA & O-LoRA baselines) once Kaggle API key is provided."
+
+workspace:
+  findings: "findings.md"
+  log: "research-log.md"
+  literature_dir: "literature/"
+  experiments_dir: "experiments/"
+  to_human_dir: "to_human/"
+  paper_dir: "paper/"
