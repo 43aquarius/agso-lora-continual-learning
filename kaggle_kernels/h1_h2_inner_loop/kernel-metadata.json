@@ -1,5 +1,5 @@
 {
-  "id": "merivirrat/agso-lora-llm-cl-inner-loop-1",
+  "id": "merivirrat/agso-lora-llm-continual-learning-inner-loop-1",
   "title": "AGSO-LoRA LLM Continual Learning Inner Loop 1",
   "code_file": "train_h1_h2.py",
   "language": "python",

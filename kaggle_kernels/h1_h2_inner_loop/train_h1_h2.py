@@ -34,6 +34,13 @@ ensure_packages()
 import torch
 import torch.nn.functional as F
 from datasets import load_dataset
+import peft.import_utils as _peft_iu
+_peft_iu.is_torchao_available = lambda: False
+try:
+    import peft.tuners.lora.torchao as _peft_tao
+    _peft_tao.is_torchao_available = lambda: False
+except Exception:
+    pass
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
 
@@ -430,7 +437,7 @@ def run_experiment(run_id: str, method: str, tasks: List[Dict], mmlu_eval: List[
                 attn = torch.tensor([[1] * len(x) + [0] * (max_b - len(x)) for x in input_ids_list], dtype=torch.long, device=device)
                 lbl_t = torch.tensor([x + [-100] * (max_b - len(x)) for x in labels_list], dtype=torch.long, device=device)
 
-                with torch.cuda.amp.autocast(enabled=torch.cuda.is_available(), dtype=torch.float16):
+                with torch.amp.autocast('cuda', enabled=torch.cuda.is_available(), dtype=torch.float16):
                     out = model(input_ids=inp, attention_mask=attn, labels=lbl_t)
                     loss = out.loss.float()
 
