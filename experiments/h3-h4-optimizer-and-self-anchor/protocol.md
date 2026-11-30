@@ -1,19 +1,17 @@
-# Experiment Protocol: H3 & H4 — Optimizer Reset, Salience Rank Masking & Self-Anchoring
+# Experiment Protocol: H2.1, H3 & H4 — Mid-Layer AGSO, Salience Rank Masking & Self-Anchoring
 
-- **Status**: LOCKED (Pre-registered before Kaggle GPU execution; contingent on Outer Loop Cycle 1 review of `run_001`–`run_004`)
-- **Date**: 2026-11-29
-- **Hypotheses Tested**: `H3` (Optimizer Momentum Leakage & Salience Top-k Rank Masking), `H4` (AGSO-LoRA + 5% Zero-External-Data Self-Anchoring)
-- **Compute Target**: Kaggle GPU (`T4` / `P100` 16GB)
+- **Status**: LOCKED (Pre-registered after Outer Loop Cycle 1 reflection, before Kaggle GPU execution of `run_005`–`run_007`)
+- **Date**: 2026-11-30
+- **Hypotheses Tested**:
+  - `H2.1` (`run_005`: `mid_agso_lora`): Unifying H1 (mid-layer L8–21 localization + B L2 anchoring) with H2 (Alignment-Gated Selective Orthogonality, $\tau=0.0$).
+  - `H3` (`run_006`: `mid_agso_salience_topk`): Adding Top-50% gradient-salient rank row masking to `mid_agso_lora` + task-boundary optimizer reset.
+  - `H4` (`run_007`: `mid_agso_self_anchor`): Combining `mid_agso_lora` with 5% (20 samples/task) zero-external-data self-generated anchor dialogues ([Sa-sft, 2026](https://arxiv.org/html/2602.20162v1)).
+- **Compute Target**: Kaggle Tesla T4 GPU (~35 min total for 3 runs)
 
-## 1. Motivation & Mechanism
+## 1. Locked Confirmatory Predictions
 
-1. **H3 (Optimizer-Sparsity Interaction)**: [Lin et al. (FAIR at Meta, 2025)](https://arxiv.org/html/2510.15103v1) showed that AdamW's adaptive per-parameter momentum and weight decay interact negatively with sparse continual updates compared to SGD. In sequential LoRA, retaining stale momentum across task boundaries or updating low-salience ranks causes unnecessary drift. We test:
-   - `run_005` (`agso_sgd_reset`): Resetting optimizer states at every task boundary + testing SGD-with-momentum vs AdamW on LoRA-A/B under AGSO projection.
-   - `run_006` (`agso_salience_topk`): Updating only Top-50% gradient-salient LoRA rank rows per task under AGSO projection.
-2. **H4 (Synergistic Self-Anchoring, Sa-sft Integration)**: [Talking to Yourself (arXiv:2602.20162, 2026)](https://arxiv.org/html/2602.20162v1) showed that mixing self-generated dialogues before fine-tuning counteracts style-induced parameter drift without external replay data.
-   - `run_007` (`agso_self_anchor`): Before each task $t > 1$, generate 20 short self-authored instruction-response anchor samples (5% of the 400-sample task budget) directly from the current model checkpoint $\theta_{t-1}$ using fixed neutral prompts, and mix them into task $t$'s training stream alongside AGSO-LoRA.
-
-## 2. Locked Confirmatory Predictions
-
-- **H3**: `run_005` / `run_006` preserves new-task accuracy within $\pm 0.5\%$ of `run_004` while improving Held-Out MMLU-mini Retention by $\ge +1.5$ percentage points.
-- **H4**: `run_007` (`agso_self_anchor`) reduces the Spurious Forgetting Gap (`Constrained_OP - FreeGen_OP`) by $\ge 30\%$ relative to `run_004` and achieves the highest overall `CCS`.
+| Run ID | Method | Mechanism Tested | Confirmatory Prediction |
+|---|---|---|---|
+| `run_005` | `mid_agso_lora` (H2.1) | AGSO ($\tau=0.0$) restricted to mid-layers (L8–21) $A$ + L2 anchor on $B$ ($\lambda_B=0.03$) | Surpasses both `run_004` (`agso_lora`, CCS=85.34) and `run_003` (`asym_lora`, CCS=86.03) by combining mid-layer plasticity with selective positive transfer |
+| `run_006` | `mid_agso_salience_topk` (H3) | `mid_agso_lora` + Top-50% gradient-norm rank masking on LoRA-$A$ | Improves Held-Out MMLU Retention to $\ge 99.0\%$ while keeping OP within $\pm 0.5\%$ of `run_005` |
+| `run_007` | `mid_agso_self_anchor` (H4) | `mid_agso_lora` + 5% (20 samples/task) model self-generated anchor dialogues | Achieves highest overall `OP` ($\ge 73.8\%$) and `CCS` ($\ge 86.4$) across all 7 runs |
