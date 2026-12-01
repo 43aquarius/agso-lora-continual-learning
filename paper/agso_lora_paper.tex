@@ -1,0 +1,334 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[letterpaper,margin=18mm,columnsep=7mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{29,78,216}
+\definecolor{tealaccent}{RGB}{15,118,110}
+\definecolor{crimson}{RGB}{185,28,28}
+\definecolor{slate}{RGB}{71,85,105}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={AGSO-LoRA: Resolving the Orthogonality Dilemma in Single-Adapter Continual Learning of Large Language Models},
+  pdfauthor={Autoresearch Agent}
+}
+
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{2pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\LARGE \textbf{Resolving the Orthogonality Dilemma in Single-Adapter Continual Learning of Large Language Models via Mid-Layer Alignment-Gated Projection}}
+
+\author{
+  \textbf{Autonomous Research Agent (\texttt{autoresearch} Workflow)}\\
+  Orchestrated via \href{https://github.com/orchestra-research/AI-research-SKILLs}{Orchestra-Research/AI-Research-SKILLs} on Kaggle Tesla T4 GPU\\
+  \texttt{Qwen/Qwen2.5-1.5B-Instruct} $\cdot$ 7 Confirmatory Continual Runs (\texttt{run\_001}--\texttt{run\_007})
+}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Continual fine-tuning of Large Language Models (LLMs) under a fixed parameter budget requires consolidating sequential tasks into a single shared Low-Rank Adaptation (LoRA) module ($\Delta W = B A$) without replaying historical data. While orthogonal subspace methods such as O-LoRA and InfLoRA mitigate interference by forcing new updates to be strictly orthogonal to historical subspaces, they face two critical bottlenecks in single-adapter continual learning: (1) \emph{Destructive Penalty Drift}, where applying a quadratic orthogonality penalty directly to shared active LoRA-$A$ weights actively erases previously acquired task directions; and (2) the \emph{Orthogonality Dilemma}, where uniform strict orthogonality across all transformer layers suppresses positive forward and backward transfer across related reasoning tasks. Through a systematic 7-run autonomous experimental campaign (\texttt{run\_001}--\texttt{run\_007}, 80.5 GPU-minutes on Kaggle Tesla T4) on \texttt{Qwen2.5-1.5B-Instruct} across a 4-task continual benchmark (\texttt{Finance} $\to$ \texttt{ARC-Challenge} $\to$ \texttt{GSM8K} $\to$ \texttt{AGNews}) and a held-out \texttt{MMLU-mini} probe, we show that decoupling mid-layer input-subspace gradient projection ($A$) from lightweight output-projection anchoring ($B$) resolves both bottlenecks. Specifically, \textbf{Mid-Layer Alignment-Gated Selective Orthogonality (\texttt{mid\_agso\_lora})}---which projects post-backward LoRA-$A$ gradients in middle transformer layers (layers 8--21) orthogonally \emph{only} against historical basis vectors with negative cosine alignment ($\cos(-\nabla_A, u_j) < 0$)---eliminates \textbf{92.2\%} of catastrophic forgetting ($\text{BWT} = -0.41\%$ vs.\ $-5.28\%$ in sequential LoRA and $-15.97\%$ in penalty O-LoRA), achieves the highest overall accuracy ($\text{OP} = \mathbf{73.86\%}$, $+3.23$ points over sequential LoRA), and induces $\mathbf{+3.75\%}$ positive backward transfer on multi-step \texttt{GSM8K} mathematical reasoning. Finally, we report a high-value negative finding: mixing short self-generated anchor completions preserves $100.0\%$ held-out MMLU accuracy but triggers \emph{Length Truncation Collapse} on Chain-of-Thought reasoning.
+\end{abstract}
+
+\section{Introduction: Why Shared-Adapter Continual LoRA Fails}
+
+Deploying Large Language Models (LLMs) in evolving real-world environments requires updating them sequentially on new domains and reasoning skills without erasing previously acquired capabilities \cite{mccloskey1989catastrophic,french1999catastrophic,wang2023trace}. Because storing and replaying historical training corpora violates data-privacy constraints and scales poorly across multi-stage post-training \cite{lin2025sparse,arxiv2603evolving}, parameter-efficient continual learning via Low-Rank Adaptation (LoRA; $\Delta W = B A$) \cite{hu2022lora} has become the dominant paradigm.
+
+However, maintaining a separate LoRA branch per task scales memory and routing complexity linearly with task count $T$. Consolidating updates into a \emph{single shared LoRA adapter} \cite{arxiv2610identifiable} is substantially harder and exposes three fundamental tensions identified in recent 2025--2026 literature:
+\begin{enumerate}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Penalty Drift vs.\ Gradient Projection}: Multi-adapter O-LoRA \cite{wang2023olora} freezes past adapters $A_{<t}$ and penalizes $\|A_t^\top A_{<t}\|_F^2$ on a newly initialized branch $A_t$. When a single shared matrix $A$ is continuously updated across tasks, penalizing $\|A U_{\text{hist}}\|_F^2$ directly attacks the historical weights encoded inside $A$.
+  \item \textbf{The Orthogonality Dilemma} \cite{arxiv2610orthogonality}: Even when enforced in gradient space, strict orthogonality ($\nabla_A \perp U_{\text{hist}}$) treats all historical subspace directions identically, blocking constructive cross-task transfer between related tasks (e.g., scientific deduction and mathematical reasoning).
+  \item \textbf{Factor and Layer Asymmetry} \cite{iclr2025spurious,arxiv2610identifiable}: In $\Delta W = B A$, the input factor $A \in \mathbb{R}^{r \times d_{\text{in}}}$ defines the low-dimensional feature extraction subspace, whereas the output factor $B \in \mathbb{R}^{d_{\text{out}} \times r}$ controls task-specific output formatting and style. Furthermore, semantic routing is concentrated in middle transformer layers, whereas early and late layers require lexical and formatting plasticity.
+\end{enumerate}
+
+Following the two-loop autonomous research methodology of \href{https://github.com/orchestra-research/AI-research-SKILLs}{Orchestra-Research/AI-Research-SKILLs}, we formulate and test four falsifiable hypotheses (H1--H4) across two inner-outer loop cycles on Kaggle GPU hardware.
+
+\takeaway{Core Contribution}{Unifying middle-layer localization (layers 8--21 of 28) with Alignment-Gated Selective Orthogonality (\texttt{mid\_agso\_lora}) and lightweight $B$-anchoring reduces backward forgetting by \textbf{92.2\%} ($\text{BWT} = -0.41\%$) while lifting overall 4-task accuracy to \textbf{73.86\%} ($+3.23$ points over sequential LoRA and $+12.81$ points over penalty O-LoRA).}
+
+\section{Related Work}
+
+\textbf{Continual Learning Benchmarks and Forgetting Modes.}
+The TRACE benchmark \cite{wang2023trace} demonstrated that sequential instruction tuning severely degrades general reasoning and math capabilities in aligned LLMs. Recent analyses \cite{iclr2025spurious,sasft2026} decompose this degradation into \emph{spurious forgetting} (reversible shifts in output style, formatting, or task alignment) and \emph{true parametric forgetting} (irreversible overwriting of internal semantic representations).
+
+\textbf{Subspace and Sparse Continual Adaptation.}
+O-LoRA \cite{wang2023olora}, InfLoRA \cite{liang2024inflora}, and CLoRA \cite{lu2025clora} constrain new task updates to low-rank subspaces orthogonal to prior tasks. Concurrent 2026 studies highlight the \emph{Orthogonality Dilemma} \cite{arxiv2610orthogonality}---strict orthogonality impedes forward knowledge transfer---and the functional asymmetry between LoRA's $A$ and $B$ matrices \cite{arxiv2610identifiable}. Separately, Sparse Memory Finetuning \cite{lin2025sparse} showed that updating only highly salient parameters cuts held-out NaturalQuestions forgetting from $71\%$ (standard LoRA) to $11\%$.
+
+\section{Methodology: Asymmetric \& Alignment-Gated LoRA}
+
+Consider a sequence of tasks $\mathcal{T} = \{1, 2, \dots, T\}$ trained sequentially on a single shared LoRA adapter $\{A^{(l)}, B^{(l)}\}_{l=0}^{L-1}$ attached to frozen pretrained weights $W_0^{(l)} \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$, where $W^{(l)} = W_0^{(l)} + \frac{\alpha}{r} B^{(l)} A^{(l)}$.
+
+\subsection{Historical Subspace Bank via Incremental SVD}
+After completing task $t$, for each target module in the active layer set $\mathcal{L}_{\text{mid}}$, we extract the row space of $A_t^{(l)} \in \mathbb{R}^{r \times d_{\text{in}}}$ and merge it with the existing orthonormal basis $U_{\text{hist}}^{(l)} \in \mathbb{R}^{d_{\text{in}} \times k_{t-1}}$ via Thin SVD:
+\begin{equation}
+  U, \Sigma, V^\top = \text{SVD}\left(\left[U_{\text{hist}}^{(l)}, \, (A_t^{(l)})^\top\right]\right),
+\end{equation}
+retaining the top $k_t \le K_{\max}$ left singular vectors capturing $\ge 95\%$ of spectral energy: $\sum_{j=1}^{k_t} \sigma_j^2 / \sum_{j} \sigma_j^2 \ge 0.95$.
+
+\subsection{Why Penalty O-LoRA Induces Destructive Drift}
+When a quadratic penalty $\mathcal{L}_{\text{orth}} = \frac{\lambda}{2} \|A^{(l)} U_{\text{hist}}^{(l)}\|_F^2$ is added to the task-$t$ loss on a \emph{shared} matrix $A^{(l)}$, its gradient with respect to $A^{(l)}$ is:
+\begin{equation}
+  \nabla_{A^{(l)}} \mathcal{L}_{\text{orth}} = \lambda A^{(l)} U_{\text{hist}}^{(l)} (U_{\text{hist}}^{(l)})^\top.
+\end{equation}
+During gradient descent, this term exponentially decays the projection of $A^{(l)}$ itself onto $U_{\text{hist}}^{(l)}$: $A^{(l)} U_{\text{hist}}^{(l)} \leftarrow (1 - \eta \lambda) A^{(l)} U_{\text{hist}}^{(l)}$, actively erasing prior task features stored in $A^{(l)}$.
+
+\subsection{Mid-Layer Alignment-Gated Selective Orthogonality (\texttt{mid\_agso\_lora})}
+To prevent overwriting historical features without erasing $A^{(l)}$ or blocking constructive transfer, we intervene in \emph{gradient space} post-backward exclusively within the middle semantic layers $\mathcal{L}_{\text{mid}} = \{l \in [0.30 L, 0.75 L]\}$ (layers 8--21 in the 28-layer \texttt{Qwen2.5-1.5B-Instruct}). Let $G = \nabla_{A^{(l)}} \mathcal{L}_t \in \mathbb{R}^{r \times d_{\text{in}}}$ be the raw task-$t$ gradient. The proposed weight update direction is $-G$. For each rank row $i \in \{1,\dots,r\}$ and each historical orthonormal basis column $u_j \in \mathbb{R}^{d_{\text{in}}}$ of $U_{\text{hist}}^{(l)}$, the cosine alignment between the update direction $-g_i$ and $u_j$ is:
+\begin{equation}
+  c_{i,j} = \frac{\langle -g_i, u_j \rangle}{\|g_i\|_2 + \epsilon} = -\frac{(G U_{\text{hist}}^{(l)})_{i,j}}{\|g_i\|_2 + \epsilon}.
+\end{equation}
+We define the binary conflict gate $M_{i,j}(\tau) = \mathbb{I}\left[c_{i,j} < \tau\right]$ with threshold $\tau = 0.0$:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Destructive Conflict ($c_{i,j} < 0$)}: The gradient update opposes historical basis direction $u_j$; $M_{i,j} = 1$ projects out this component.
+  \item \textbf{Constructive Alignment ($c_{i,j} \ge 0$)}: The gradient update reinforces $u_j$; $M_{i,j} = 0$ allows the update to pass unmodified.
+\end{itemize}
+The alignment-gated projected gradient $\tilde{G}_{\text{AGSO}}$ is computed in $O(r k d_{\text{in}})$ time without online SVD:
+\begin{equation}
+  \tilde{G}_{\text{AGSO}} = G - \left((G U_{\text{hist}}^{(l)}) \odot M(\tau)\right) (U_{\text{hist}}^{(l)})^\top.
+\end{equation}
+Setting $M_{i,j} \equiv 1$ recovers strict mid-layer gradient orthogonal projection (\texttt{asym\_lora}, H1); applying Eq.~(4) across all layers $0\dots L-1$ yields uniform \texttt{agso\_lora} (H2); restricting Eq.~(4) to $l \in \mathcal{L}_{\text{mid}}$ yields \texttt{mid\_agso\_lora} (H2.1). Finally, to stabilize output formatting and suppress spurious forgetting across tasks, we apply a lightweight L2 anchor to the output factor $B^{(l)}$ relative to the previous task snapshot $B_{t-1}^{(l)}$:
+\begin{equation}
+  \mathcal{L}_{\text{total}} = \mathcal{L}_{\text{CE}} + \lambda_B \sum_{l=0}^{L-1} \|B^{(l)} - B_{t-1}^{(l)}\|_F^2.
+\end{equation}
+
+\section{Pre-Registered Experimental Setup}
+
+All protocols and evaluation criteria were committed to Git prior to executing GPU runs on Kaggle (\texttt{Tesla T4}, 16GB VRAM, PyTorch 2.11.0+cu130).
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Backbone \& LoRA Config}: \texttt{Qwen/Qwen2.5-1.5B-Instruct} ($L=28$ layers), LoRA rank $r=16$, $\alpha=32$, dropout $0.05$ on $\{W_q, W_v, W_{\text{up}}, W_{\text{down}}\}$ ($4.36\text{M}$ trainable parameters stored in \texttt{float32} over \texttt{float16} base weights).
+  \item \textbf{4-Task Sequential Stream}: $T_1$: Financial News Sentiment (\texttt{twitter-financial-news-sentiment}, 3-way); $T_2$: Scientific Reasoning (\texttt{ai2\_arc/ARC-Challenge}, 4-way); $T_3$: Mathematical CoT Reasoning (\texttt{openai/gsm8k}, exact numerical match via greedy decoding up to 160 tokens); $T_4$: News Topic Classification (\texttt{SetFit/ag\_news}, 4-way). Each task uses 400 training samples (2 epochs, batch size 4, grad accum 4, cosine $\text{lr}=2\times 10^{-4}$).
+  \item \textbf{Held-Out General Capability Probe}: 160 stratified test questions from \texttt{cais/mmlu} (\texttt{all}), evaluated before $T_1$ ($R_{\text{init}} = 56.88\%$) and after $T_4$ ($R_{\text{final}}$).
+  \item \textbf{Locked Metrics}: Let $a_{t,i}$ be accuracy on task $i$ after training task $t$, and $a_{0,i}$ be zero-shot accuracy ($[45.00\%, 74.17\%, 25.00\%, 85.00\%]$). We measure Overall Performance $\text{OP} = \frac{1}{T}\sum_{i=1}^T a_{T,i}$, Backward Transfer $\text{BWT} = \frac{1}{T-1}\sum_{i=1}^{T-1}(a_{T,i} - a_{i,i})$, Forward Transfer $\text{FWT} = \frac{1}{T-1}\sum_{i=2}^T (a_{i-1,i} - a_{0,i})$, Held-Out Retention $\text{Ret}_{\text{HO}} = 100 \times \min(1, R_{\text{final}}/R_{\text{init}})$, and the locked Composite Continual Score:
+  \begin{equation}
+    \text{CCS} = 0.5\,\text{OP} + 0.3\,\text{Ret}_{\text{HO}} + 0.2\max(0, 100 + \text{BWT}).
+  \end{equation}
+\end{itemize}
+
+\begin{table*}[!htbp]
+\centering
+\caption{Complete 7-run confirmatory results on \texttt{Qwen/Qwen2.5-1.5B-Instruct} across the 4-task continual sequence and held-out \texttt{MMLU-mini} probe on Kaggle Tesla T4 GPU. Best values per column are \textbf{bolded}; second-best are \underline{underlined}.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrrrrrrrr}
+\toprule
+\textbf{Run ID} & \textbf{Method} & \textbf{Hypothesis} & \textbf{Subspace Constraint} & \textbf{$T_1$ Fin.} & \textbf{$T_2$ ARC} & \textbf{$T_3$ GSM8K} & \textbf{$T_4$ News} & \textbf{OP (\%)} & \textbf{BWT (\%)} & \textbf{FWT (\%)} & \textbf{MMLU Ret.} & \textbf{CCS} \\
+\midrule
+Zero-Shot & Pretrained Base & --- & None (Frozen) & 45.00 & 74.17 & 25.00 & 85.00 & 57.29 & --- & --- & 100.00 & --- \\
+\midrule
+\texttt{run\_001} & \texttt{seq\_lora} & Baseline & Unconstrained AdamW & 75.83 & 80.83 & 42.50 & \textbf{83.33} & 70.62 & $-5.28$ & $+3.33$ & 97.80 & 83.60 \\
+\texttt{run\_002} & \texttt{o\_lora} & Baseline & Full-Layer Loss Penalty ($\lambda=0.5$) & 42.50 & 79.17 & 42.50 & 80.00 & 61.04 & $-15.97$ & $+3.75$ & \textbf{100.00} & 77.33 \\
+\texttt{run\_003} & \texttt{asym\_lora} & H1 (Supported) & Mid-Layer (L8--21) Strict Grad Proj + $B_{0.05}$ & \textbf{80.00} & \textbf{81.67} & \underline{50.00} & 81.67 & \underline{73.34} & \underline{$-1.53$} & \underline{$+4.58$} & \underline{98.90} & \textbf{86.03} \\
+\texttt{run\_004} & \texttt{agso\_lora} & H2 (Supported) & Full-Layer AGSO ($\tau=0$, Gate $49.9\%$) + $B_{0.02}$ & \underline{79.17} & \textbf{81.67} & \underline{50.00} & 80.00 & 72.71 & $-1.80$ & $+3.47$ & 97.80 & 85.34 \\
+\midrule
+\texttt{run\_005} & \texttt{mid\_agso\_lora} & \textbf{H2.1 (Supported)} & \textbf{Mid-Layer (L8--21) AGSO ($\tau=0$) + $B_{0.035}$} & \textbf{80.00} & \textbf{81.67} & \textbf{51.25} & \underline{82.50} & \textbf{73.86} & \textbf{$-0.41$} & $+4.17$ & 96.70 & \underline{85.86} \\
+\texttt{run\_006} & \texttt{mid\_agso\_salience} & H3 (Partial) & Mid-Layer AGSO + Top-50\% Rank Salience Mask & 77.50 & \textbf{81.67} & 48.75 & \textbf{83.33} & 72.81 & $-4.03$ & \textbf{$+4.72$} & 97.80 & 84.94 \\
+\texttt{run\_007} & \texttt{mid\_agso\_anchor} & H4 (Refuted) & Mid-Layer AGSO + 5\% Short (24-tok) Self-Anchors & 63.33 & 80.83 & 30.00 & 80.00 & 63.54 & $-13.89$ & $-7.78$ & \textbf{100.00} & 78.99 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Empirical Results \& Mechanistic Analysis}
+
+Table~\ref{tab:main_results} summarizes all 7 confirmatory runs (total wall time: 80.51 minutes on Tesla T4; zero \texttt{NaN}/\texttt{Inf} anomalies).
+
+\subsection{Mid-Layer AGSO-LoRA Eliminates 92.2\% of Forgetting}
+In Cycle 1, testing H1 (\texttt{run\_003} \texttt{asym\_lora}) confirmed that restricting orthogonal gradient projection to the middle transformer layers (L8--21) while anchoring $B$ reduced backward forgetting by \textbf{71.1\%} ($\text{BWT} = -1.53\%$ vs.\ $-5.28\%$ in \texttt{seq\_lora}) and lifted $\text{OP}$ to $73.34\%$ ($\text{CCS} = 86.03$). Testing H2 (\texttt{run\_004} \texttt{agso\_lora}) showed that alignment-gated selective orthogonality across all 28 layers gated exactly $49.92\%$ of historical directions and reduced forgetting by $65.8\%$ ($\text{BWT} = -1.80\%$, $\text{OP} = 72.71\%$), but constraining layers 0--7 and 22--27 slightly reduced $T_4$ plasticity ($80.00\%$ vs.\ $81.67\%$).
+
+Synthesizing H1 and H2 in Cycle 2 (\texttt{run\_005} \texttt{mid\_agso\_lora}, H2.1) produced the strongest task continual learning performance across the entire study:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Near-Zero Catastrophic Forgetting}: $\text{BWT}$ reached $\mathbf{-0.41\%}$, representing a \textbf{92.2\% reduction in forgetting} relative to \texttt{seq\_lora} ($-5.28\%$) and a \textbf{73.0\% further reduction} relative to strict mid-layer \texttt{asym\_lora} ($-1.53\%$).
+  \item \textbf{Peak Overall Accuracy}: $\text{OP}$ reached $\mathbf{73.86\%}$ ($+3.23$ points over \texttt{seq\_lora} and $+12.81$ points over penalty \texttt{o\_lora}), recovering $T_4$ plasticity to $82.50\%$ while elevating $T_3$ (\texttt{GSM8K}) to $\mathbf{51.25\%}$.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.96\linewidth,
+    height=5.2cm,
+    xlabel={Sequential Training Stage Completed},
+    ylabel={$T_1$ (Finance) Accuracy (\%)},
+    xmin=1, xmax=4,
+    ymin=40, ymax=90,
+    xtick={1,2,3,4},
+    xticklabels={After $T_1$, After $T_2$, After $T_3$, After $T_4$},
+    ytick={40,50,60,70,80,90},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend pos=south west,
+    legend style={font=\scriptsize, draw=slate!40, fill=white},
+    tick label style={font=\footnotesize},
+    label style={font=\small\bfseries}
+]
+\addplot[color=primary, mark=square*, line width=1.4pt] coordinates {(1,85.83) (2,82.50) (3,85.00) (4,80.00)};
+\addlegendentry{\texttt{mid\_agso\_lora} (H2.1, 80.0\%)}
+
+\addplot[color=tealaccent, mark=triangle*, line width=1.3pt, dashed] coordinates {(1,85.83) (2,84.17) (3,85.00) (4,80.00)};
+\addlegendentry{\texttt{asym\_lora} (H1, 80.0\%)}
+
+\addplot[color=slate, mark=*, line width=1.1pt] coordinates {(1,85.83) (2,77.50) (3,77.50) (4,75.83)};
+\addlegendentry{\texttt{seq\_lora} Baseline (75.8\%)}
+
+\addplot[color=crimson, mark=diamond*, line width=1.2pt, dotted] coordinates {(1,85.83) (2,65.00) (3,50.00) (4,42.50)};
+\addlegendentry{\texttt{o\_lora} Penalty (42.5\%)}
+\end{axis}
+\end{tikzpicture}
+\caption{Task-1 (\texttt{T1\_Finance}) retention trajectory across sequential fine-tuning stages $T_1 \to T_4$. Penalty-based \texttt{o\_lora} suffers catastrophic \emph{Destructive Penalty Drift} ($85.83\% \to 42.50\%$), whereas post-backward gradient projection in \texttt{mid\_agso\_lora} and \texttt{asym\_lora} preserves $80.00\%$ final accuracy.}
+\label{fig:t1_retention}
+\end{figure}
+
+\subsection{Positive Backward Transfer on GSM8K Mathematical Reasoning}
+A striking mechanistic phenomenon emerges on $T_3$ (\texttt{GSM8K} multi-step math reasoning, zero-shot baseline $25.00\%$):
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item In standard \texttt{seq\_lora} (\texttt{run\_001}), training on $T_3$ lifts \texttt{GSM8K} to $47.50\%$, but subsequent training on $T_4$ (\texttt{AGNews} classification) causes \texttt{GSM8K} to drop by $-5.00$ points to $42.50\%$.
+  \item In \texttt{mid\_agso\_lora} (\texttt{run\_005}), \texttt{GSM8K} reaches $47.50\%$ after $T_3$ and \textbf{rises by $+3.75$ points to $51.25\%$} after training on $T_4$ (similarly rising from $48.75\% \to 50.00\%$ in \texttt{asym\_lora} and \texttt{agso\_lora}).
+\end{itemize}
+Because \texttt{mid\_agso\_lora} blocks negative gradient interference in middle semantic layers while allowing positively aligned directions ($50.02\%$ of basis components) to consolidate and anchoring $B$, subsequent adaptation acts as beneficial regularization rather than destructive overwriting.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    width=0.94\linewidth,
+    height=5.6cm,
+    xmin=74, xmax=88,
+    xlabel={Composite Continual Score (CCS)},
+    symbolic y coords={run002,run007,run001,run006,run004,run005,run003},
+    yticklabels={
+      \texttt{run\_002 o\_lora},
+      \texttt{run\_007 self\_anchor},
+      \texttt{run\_001 seq\_lora},
+      \texttt{run\_006 salience\_topk},
+      \texttt{run\_004 agso\_lora},
+      \texttt{run\_005 mid\_agso},
+      \texttt{run\_003 asym\_lora}
+    },
+    ytick=data,
+    nodes near coords,
+    nodes near coords align={horizontal},
+    every node near coord/.append style={font=\scriptsize\bfseries},
+    bar width=7pt,
+    xmajorgrids=true,
+    grid style={dashed,gray!30},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries}
+]
+\addplot[fill=primary!75, draw=primary] coordinates {
+    (77.33,run002)
+    (78.99,run007)
+    (83.60,run001)
+    (84.94,run006)
+    (85.34,run004)
+    (85.86,run005)
+    (86.03,run003)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Optimization trajectory of the locked Composite Continual Score (CCS) across all 7 runs on Kaggle Tesla T4.}
+\label{fig:ccs_bars}
+\end{figure}
+
+\subsection{Salience Masking (H3) \& The Short-Anchor Length Collapse (H4)}
+Testing H3 (\texttt{run\_006} \texttt{mid\_agso\_salience\_topk}) showed that restricting updates to the Top-50\% gradient-salient LoRA rank rows per step achieved the \textbf{highest Forward Transfer ($\text{FWT} = +4.72\%$)} and the \textbf{highest immediate \texttt{GSM8K} accuracy after $T_3$ ($52.50\%$)}, outperforming \texttt{seq\_lora} by $+2.19$ points in $\text{OP}$ ($72.81\%$, $\text{CCS}=84.94$). However, dynamic per-batch rank selection without a static background TF-IDF index \cite{lin2025sparse} allowed active ranks to shift during $T_4$, resulting in larger backward drift ($\text{BWT} = -4.03\%$) than dense \texttt{mid\_agso\_lora} ($-0.41\%$).
+
+Testing H4 (\texttt{run\_007} \texttt{mid\_agso\_self\_anchor}) yielded an important mechanistic negative finding. Mixing 5\% (20 samples/task) self-generated anchor completions capped at \texttt{max\_new\_tokens=24} achieved \textbf{100.00\% Held-Out MMLU Retention} ($56.88\% \to 56.88\%$). However, because those self-anchors were truncated to short single-line completions, rehearsing them during $T_2$ and $T_4$ conditioned the model to prematurely terminate multi-step Chain-of-Thought generation on $T_3$ (\texttt{GSM8K}), causing zero-shot \texttt{GSM8K} after $T_2$ to drop to $0.00\%$ and post-$T_4$ \texttt{GSM8K} to drop from $47.50\%$ to $30.00\%$. We term this phenomenon \textbf{Length Truncation Collapse}: in mixed classification and CoT continual learning, self-augmentation buffers \cite{sasft2026} must match the maximum reasoning horizon of the task stream.
+
+\section{Conclusion}
+
+By combining middle-layer subspace localization with Alignment-Gated Selective Orthogonality (\texttt{mid\_agso\_lora}) and lightweight output-factor anchoring, we resolve the Orthogonality Dilemma in single-adapter LLM continual learning---eliminating $92.2\%$ of catastrophic forgetting ($\text{BWT} = -0.41\%$) while improving overall accuracy by $+3.23$ points ($73.86\%$) and enabling $+3.75\%$ positive backward transfer on mathematical reasoning without external data replay.
+
+\begin{thebibliography}{99}
+
+\bibitem{mccloskey1989catastrophic}
+Michael McCloskey and Neal~J. Cohen.
+\newblock Catastrophic interference in connectionist networks: The sequential learning problem.
+\newblock \emph{Psychology of Learning and Motivation}, 24:109--165, 1989.
+
+\bibitem{french1999catastrophic}
+Robert~M. French.
+\newblock Catastrophic forgetting in connectionist networks.
+\newblock \emph{Trends in Cognitive Sciences}, 3(4):128--135, 1999.
+
+\bibitem{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem{wang2023trace}
+Xiao Wang, Yuansen Zhang, Tianze Chen, Songyang Gao, Senjie Jin, Xianjun Yang, Zhiheng Xi, Rui Zheng, Yicheng Zou, Tao Gui, et~al.
+\newblock {TRACE}: A comprehensive benchmark for continual learning in large language models.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/abs/2310.06762}{arXiv:2310.06762}, 2023.
+
+\bibitem{wang2023olora}
+Xiao Wang, Tianze Chen, Qiming Ge, Han Xia, Rong Bao, Rui Zheng, Qi~Zhang, Tao Gui, and Xuanjing Huang.
+\newblock Orthogonal subspace learning for language model continual learning ({O-LoRA}).
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2023}, \href{https://arxiv.org/abs/2310.14152}{arXiv:2310.14152}, 2023.
+
+\bibitem{liang2024inflora}
+Yan-Shuo Liang and Wu-Jun Li.
+\newblock {InfLoRA}: Interference-free low-rank adaptation for continual learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, \href{https://arxiv.org/abs/2404.00228}{arXiv:2404.00228}, 2024.
+
+\bibitem{iclr2025spurious}
+Spurious Forgetting in Continual Learning of Language Models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, \href{https://openreview.net/forum?id=ScI7IlKGdI}{OpenReview:ScI7IlKGdI}, 2025.
+
+\bibitem{lu2025clora}
+Controlled low-rank adaptation with subspace regularization for continual learning ({CLoRA}).
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)}, \href{https://aclanthology.org/2025.acl-long.940/}{ACL 2025 Long Paper 940}, 2025.
+
+\bibitem{lin2025sparse}
+Jessy Lin, Luke Zettlemoyer, Gargi Ghosh, Wen-Tau Yih, Aram Markosyan, Vincent-Pierre Berges, and Barlas O\u{g}uz.
+\newblock Continual learning via sparse memory finetuning.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/html/2510.15103v1}{arXiv:2510.15103}, 2025.
+
+\bibitem{sasft2026}
+Talking to yourself: Defying forgetting in large language models ({Sa-sft}).
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/html/2602.20162v1}{arXiv:2602.20162}, 2026.
+
+\bibitem{arxiv2603evolving}
+Beyond static models: An evolving framework for continual learning in large language models.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/html/2603.12658v1}{arXiv:2603.12658}, 2026.
+
+\bibitem{arxiv2610orthogonality}
+Mitigating the orthogonality dilemma in continual learning of {LLMs}.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/html/2610.08312v1}{arXiv:2610.08312}, 2026.
+
+\bibitem{arxiv2610identifiable}
+Making {LoRA} identifiable: Orthogonal alignment for continual learning.
+\newblock \emph{arXiv preprint} \href{https://arxiv.org/html/2610.16664}{arXiv:2610.16664}, 2026.
+
+\end{thebibliography}
+
+\end{document}
