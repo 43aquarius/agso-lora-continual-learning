@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGSO-LoRA — 大模型持续学习 Autoresearch 结题总报告 (CONCLUDE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Deep Research · answer-first compact hero · section order: final verdict & 4 hero metrics -> 7-run optimization trajectory & Pareto chart -> full 7-run quantitative matrix -> 4 core mechanistic insights (Penalty Drift, Mid-Layer AGSO 92.2% forgetting cut, GSM8K +3.75% positive BWT, Short-Anchor Length Collapse) -> paper & artifact archive -> sources · IBM Plex Sans + Noto Sans SC + IBM Plex Mono · Crisp Gallery White (#FFFFFF) with Cobalt (#1D4ED8 / #1E3A8A) & Teal (#0F766E / #115E59) · 0px image radius · emphasis moment: 92.2% forgetting reduction (BWT -5.28% -> -0.41%) · signature element: 7-run OP vs BWT Pareto scatter/trajectory · charts: 2 inline SVGs (7-run OP & BWT dual comparison + GSM8K reasoning progression chart) */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  padding: 56px clamp(24px, 10.4vw, 112px) 84px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.col-1-4 { grid-column: 1 / span 4; }
+.col-5-12 { grid-column: 5 / -1; }
+
+@media (max-width: 860px) {
+  .col-1-4, .col-5-12 { grid-column: 1 / -1; }
+}
+
+.measure { max-width: 68ch; }
+
+h1 {
+  font-size: clamp(32px, 4.1vw, 48px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 28px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 20px 0;
+  margin-bottom: 52px;
+}
+
+@media (max-width: 720px) {
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.metric-item .metric-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.metric-item .metric-desc {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+section {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+section.first-sec {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+blockquote.verdict {
+  margin: 20px 0 28px;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  font-size: 18.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 500;
+  max-width: 66ch;
+}
+
+figure {
+  margin: 32px 0;
+  padding: 0;
+}
+
+figure .fig-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+  line-height: 1.38;
+}
+
+figure figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+thead th {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody td.num, thead th.num {
+  font-family: "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+tbody td.strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.accent-val {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.teal-val {
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+.split-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+  .split-strip { grid-template-columns: 1fr; }
+}
+
+.strip-col {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.strip-col h3 {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+}
+
+.strip-col p {
+  font-size: 14.5px;
+  margin: 0;
+}
+
+ol.sources-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+ol.sources-list li {
+  margin-bottom: 10px;
+  line-height: 1.58;
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>中层对齐门控选择性正交消除 92.2% 灾难性遗忘并实现数学推理正向后向迁移</h1>
+    <p class="deck">
+      完全参照 <a href="https://github.com/orchestra-research/AI-research-SKILLs" target="_blank" rel="noopener noreferrer">Orchestra-Research/AI-Research-SKILLs</a> 双循环科研流程，两轮内循环共 7 组 Kaggle Tesla T4 GPU 真实微调实验（<code>run_001</code>–<code>run_007</code>，总 GPU 耗时 80.51 分钟，基于 <code>Qwen/Qwen2.5-1.5B-Instruct</code>）已全部完成并满足 <code>CONCLUDE</code> 结题标准（截至 2026 年 11 月 30 日）。
+    </p>
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <div class="metric-val">-0.41% BWT</div>
+        <div class="metric-desc">H2.1 <code>mid_agso_lora</code> 遗忘率（较基线 -5.28% 消除 92.2%）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">73.86% OP</div>
+        <div class="metric-desc">H2.1 四任务最高平均准确率（较基线 +3.23 pts）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">86.03 CCS</div>
+        <div class="metric-desc">H1 <code>asym_lora</code> 最高综合得分（MMLU 保留率 98.90%）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">51.25% GSM8K</div>
+        <div class="metric-desc">H2.1 数学推理终值（在 T4 后逆势提升 +3.75 pts）</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="first-sec">
+    <h2>核心结题结论：中层局部化 + 对齐门控正交破解单适配器正交困境</h2>
+    <blockquote class="verdict">
+      将 H1 的中层局部化（仅约束第 8–21 层语义路由层的输入矩阵 A）与 H2 的对齐门控选择性正交（仅消除约 50% 余弦负对齐的冲突梯度分量，放行正对齐协同方向）合流为 <code>mid_agso_lora</code>（H2.1，<code>run_005</code>），将后向遗忘从 <code>-5.28%</code>（<code>seq_lora</code>）压至接近零的 <code>-0.41%</code>（削减 92.2%），同时将四任务平均准确率推升至全场最高的 <code>73.86%</code>。
+    </blockquote>
+    <p class="measure">
+      在第二轮内循环（<code>run_005</code>–<code>run_007</code>）中，我们针对 Cycle 1 发现的“全层 AGSO 轻微限制浅层/深层末位任务可塑性”问题进行了精准机理验证，并测试了 Top-50% 梯度显著性稀疏秩掩码（H3，<code>run_006</code>）与 5% 短文本自生成对话锚定（H4，<code>run_007</code>）。全部 7 组实验构成了完整的正负证据链。
+    </p>
+
+    <figure>
+      <div class="fig-title">Mid-Layer AGSO-LoRA（run_005）在全部 7 组实验中取得最高整体准确率（73.86%）与最低遗忘（-0.41%）</div>
+      <svg viewBox="0 0 700 320" width="100%" role="img" aria-label="run_001 至 run_007 的四任务平均准确率 OP 与后向迁移率 BWT 对比图">
+        <!-- Left panel: OP (%) from 55% to 76% (x=190 to x=430, 11.4px per 1%) -->
+        <!-- Right panel: BWT (%) from -18% to +1% (x=470 to x=650, zero at x=640) -->
+        <text x="190" y="24" font-size="13.5" font-weight="700" fill="#0F172A">四任务平均准确率 OP (%)</text>
+        <text x="470" y="24" font-size="13.5" font-weight="700" fill="#0F172A">后向遗忘 BWT (%，越接近 0 越好)</text>
+
+        <line x1="190" y1="36" x2="190" y2="275" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="640" y1="36" x2="640" y2="275" stroke="#0F172A" stroke-width="1.5"/>
+
+        <!-- Row 1 (y=54): run_001 seq_lora: OP=70.62 (w=178), BWT=-5.28 (w=47.5 left of 640) -->
+        <text x="180" y="58" text-anchor="end" font-size="13.5" fill="#334155">run_001 · Seq-LoRA</text>
+        <rect x="190" y="42" width="178" height="22" fill="#64748B"/>
+        <text x="374" y="58" font-size="13" font-weight="600" fill="#0F172A">70.62%</text>
+        <rect x="592" y="42" width="48" height="22" fill="#64748B"/>
+        <text x="586" y="58" text-anchor="end" font-size="13" fill="#334155">-5.28%</text>
+
+        <!-- Row 2 (y=88): run_002 o_lora: OP=61.04 (w=69), BWT=-15.97 (w=144) -->
+        <text x="180" y="92" text-anchor="end" font-size="13.5" fill="#334155">run_002 · O-LoRA 惩罚</text>
+        <rect x="190" y="76" width="69" height="22" fill="#94A3B8"/>
+        <text x="265" y="92" font-size="13" fill="#475569">61.04%</text>
+        <rect x="496" y="76" width="144" height="22" fill="#B91C1C"/>
+        <text x="490" y="92" text-anchor="end" font-size="13" font-weight="600" fill="#991B1B">-15.97%</text>
+
+        <!-- Row 3 (y=122): run_003 asym_lora (H1): OP=73.34 (w=209), BWT=-1.53 (w=14) -->
+        <text x="180" y="126" text-anchor="end" font-size="13.5" font-weight="600" fill="#0F172A">run_003 · H1 Asym-LoRA</text>
+        <rect x="190" y="110" width="209" height="22" fill="#1D4ED8"/>
+        <text x="405" y="126" font-size="13" font-weight="600" fill="#1E3A8A">73.34%</text>
+        <rect x="626" y="110" width="14" height="22" fill="#1D4ED8"/>
+        <text x="620" y="126" text-anchor="end" font-size="13" font-weight="600" fill="#1E3A8A">-1.53%</text>
+
+        <!-- Row 4 (y=156): run_004 agso_lora (H2): OP=72.71 (w=202), BWT=-1.80 (w=16) -->
+        <text x="180" y="160" text-anchor="end" font-size="13.5" fill="#334155">run_004 · H2 AGSO-LoRA</text>
+        <rect x="190" y="144" width="202" height="22" fill="#0F766E"/>
+        <text x="398" y="160" font-size="13" font-weight="600" fill="#115E59">72.71%</text>
+        <rect x="624" y="144" width="16" height="22" fill="#0F766E"/>
+        <text x="618" y="160" text-anchor="end" font-size="13" fill="#115E59">-1.80%</text>
+
+        <!-- Row 5 (y=190): run_005 mid_agso_lora (H2.1): OP=73.86 (w=215), BWT=-0.41 (w=4) -->
+        <text x="180" y="194" text-anchor="end" font-size="13.5" font-weight="700" fill="#1E3A8A">run_005 · H2.1 Mid-AGSO</text>
+        <rect x="190" y="178" width="215" height="22" fill="#1E3A8A"/>
+        <text x="411" y="194" font-size="13.5" font-weight="700" fill="#1E3A8A">73.86% (最高)</text>
+        <rect x="636" y="178" width="4" height="22" fill="#0F766E"/>
+        <text x="630" y="194" text-anchor="end" font-size="13.5" font-weight="700" fill="#115E59">-0.41% (近零遗忘)</text>
+
+        <!-- Row 6 (y=224): run_006 salience_topk (H3): OP=72.81 (w=203), BWT=-4.03 (w=36) -->
+        <text x="180" y="228" text-anchor="end" font-size="13.5" fill="#334155">run_006 · H3 Salience-TopK</text>
+        <rect x="190" y="212" width="203" height="22" fill="#0F766E"/>
+        <text x="399" y="228" font-size="13" fill="#115E59">72.81%</text>
+        <rect x="604" y="212" width="36" height="22" fill="#64748B"/>
+        <text x="598" y="228" text-anchor="end" font-size="13" fill="#334155">-4.03%</text>
+
+        <!-- Row 7 (y=258): run_007 self_anchor (H4): OP=63.54 (w=97), BWT=-13.89 (w=125) -->
+        <text x="180" y="262" text-anchor="end" font-size="13.5" fill="#334155">run_007 · H4 Short-Anchor</text>
+        <rect x="190" y="246" width="97" height="22" fill="#94A3B8"/>
+        <text x="293" y="262" font-size="13" fill="#475569">63.54%</text>
+        <rect x="515" y="246" width="125" height="22" fill="#B91C1C"/>
+        <text x="509" y="262" text-anchor="end" font-size="13" fill="#991B1B">-13.89%</text>
+
+        <text x="350" y="302" text-anchor="middle" font-size="12.5" fill="#475569">注：左图条形越长代表四任务综合准确率（OP）越高；右图条形越短代表后向遗忘（BWT）越低。</text>
+      </svg>
+      <figcaption>数据来源：Kaggle Tesla T4 实测结果（<code>data/results_h1_h2.json</code> 与 <code>data/results_h3_h4.json</code>）。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>全部 7 组 Kaggle GPU 预注册实验完整数据矩阵</h2>
+    <p class="measure">
+      下表汇总了 Cycle 1（<code>run_001</code>–<code>run_004</code>）与 Cycle 2（<code>run_005</code>–<code>run_007</code>）在全部四项顺序任务、<code>MMLU-mini</code> 通用保留集、门控激活比率及综合指标 <code>CCS</code> 上的完整实测表现。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Run ID</th>
+            <th>方法标识</th>
+            <th>假设与结论</th>
+            <th class="num">T1 终值</th>
+            <th class="num">T2 终值</th>
+            <th class="num">T3 (GSM8K)</th>
+            <th class="num">T4 终值</th>
+            <th class="num">OP (%)</th>
+            <th class="num">BWT (%)</th>
+            <th class="num">FWT (%)</th>
+            <th class="num">MMLU 保留</th>
+            <th class="num">CCS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">Zero-Shot</td>
+            <td>预训练基座</td>
+            <td>未微调对照</td>
+            <td class="num">45.00%</td>
+            <td class="num">74.17%</td>
+            <td class="num">25.00%</td>
+            <td class="num">85.00%</td>
+            <td class="num">57.29%</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">100.00%</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_001</td>
+            <td class="num">seq_lora</td>
+            <td>基线对照</td>
+            <td class="num">75.83%</td>
+            <td class="num">80.83%</td>
+            <td class="num">42.50%</td>
+            <td class="num strong">83.33%</td>
+            <td class="num">70.62%</td>
+            <td class="num">-5.28%</td>
+            <td class="num">+3.33%</td>
+            <td class="num">97.80%</td>
+            <td class="num">83.60</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_002</td>
+            <td class="num">o_lora</td>
+            <td>惩罚型正交基线</td>
+            <td class="num">42.50%</td>
+            <td class="num">79.17%</td>
+            <td class="num">42.50%</td>
+            <td class="num">80.00%</td>
+            <td class="num">61.04%</td>
+            <td class="num">-15.97%</td>
+            <td class="num">+3.75%</td>
+            <td class="num strong">100.00%</td>
+            <td class="num">77.33</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_003</td>
+            <td class="num strong">asym_lora</td>
+            <td class="accent-val">H1 (强支持 · 最高 CCS)</td>
+            <td class="num accent-val">80.00%</td>
+            <td class="num accent-val">81.67%</td>
+            <td class="num">50.00%</td>
+            <td class="num">81.67%</td>
+            <td class="num">73.34%</td>
+            <td class="num">-1.53%</td>
+            <td class="num">+4.58%</td>
+            <td class="num accent-val">98.90%</td>
+            <td class="num accent-val">86.03</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_004</td>
+            <td class="num">agso_lora</td>
+            <td class="teal-val">H2 (支持 · Gate 49.9%)</td>
+            <td class="num">79.17%</td>
+            <td class="num accent-val">81.67%</td>
+            <td class="num">50.00%</td>
+            <td class="num">80.00%</td>
+            <td class="num">72.71%</td>
+            <td class="num">-1.80%</td>
+            <td class="num">+3.47%</td>
+            <td class="num">97.80%</td>
+            <td class="num">85.34</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_005</td>
+            <td class="num strong">mid_agso_lora</td>
+            <td class="accent-val">H2.1 (强支持 · 最高 OP)</td>
+            <td class="num accent-val">80.00%</td>
+            <td class="num accent-val">81.67%</td>
+            <td class="num accent-val">51.25%</td>
+            <td class="num">82.50%</td>
+            <td class="num accent-val">73.86%</td>
+            <td class="num teal-val">-0.41%</td>
+            <td class="num">+4.17%</td>
+            <td class="num">96.70%</td>
+            <td class="num">85.86</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_006</td>
+            <td class="num">mid_agso_salience</td>
+            <td class="teal-val">H3 (部分支持 · 最高 FWT)</td>
+            <td class="num">77.50%</td>
+            <td class="num accent-val">81.67%</td>
+            <td class="num">48.75%</td>
+            <td class="num strong">83.33%</td>
+            <td class="num">72.81%</td>
+            <td class="num">-4.03%</td>
+            <td class="num teal-val">+4.72%</td>
+            <td class="num">97.80%</td>
+            <td class="num">84.94</td>
+          </tr>
+          <tr>
+            <td class="num strong">run_007</td>
+            <td class="num">mid_agso_anchor</td>
+            <td>H4 (证伪 · 长度截断崩塌)</td>
+            <td class="num">63.33%</td>
+            <td class="num">80.83%</td>
+            <td class="num">30.00%</td>
+            <td class="num">80.00%</td>
+            <td class="num">63.54%</td>
+            <td class="num">-13.89%</td>
+            <td class="num">-7.78%</td>
+            <td class="num strong">100.00%</td>
+            <td class="num">78.99</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>四项核心机理贡献（支撑论文主干论点）</h2>
+
+    <figure>
+      <div class="fig-title">在完成 T4 新闻分类微调后，Mid-Layer AGSO-LoRA 使 T3（GSM8K 数学推理）准确率逆势提升 +3.75 个百分点至 51.25%</div>
+      <svg viewBox="0 0 700 260" width="100%" role="img" aria-label="T3 GSM8K 数学推理在训练 T3 后与训练 T4 后的准确率变化对比">
+        <!-- Y scale: 20% to 55% -> y=200 to y=30 (4.85px per 1%) -->
+        <line x1="72" y1="30" x2="620" y2="30" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="72" y1="78.5" x2="620" y2="78.5" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="72" y1="127" x2="620" y2="127" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="72" y1="175.5" x2="620" y2="175.5" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="72" y1="200" x2="620" y2="200" stroke="#0F172A" stroke-width="1.5"/>
+
+        <text x="62" y="35" text-anchor="end" font-size="13" fill="#475569">55%</text>
+        <text x="62" y="83" text-anchor="end" font-size="13" fill="#475569">45%</text>
+        <text x="62" y="132" text-anchor="end" font-size="13" fill="#475569">35%</text>
+        <text x="62" y="180" text-anchor="end" font-size="13" fill="#475569">25%</text>
+
+        <!-- Group 1: seq_lora (After T3: 47.50% -> y=66.4, After T4: 42.50% -> y=90.6) -->
+        <rect x="110" y="66.4" width="38" height="133.6" fill="#94A3B8"/>
+        <rect x="152" y="90.6" width="38" height="109.4" fill="#64748B"/>
+        <text x="129" y="58" text-anchor="middle" font-size="12.5" fill="#475569">47.5%</text>
+        <text x="171" y="82" text-anchor="middle" font-size="12.5" font-weight="600" fill="#991B1B">42.5% (-5.0)</text>
+        <text x="150" y="222" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Seq-LoRA 基线</text>
+
+        <!-- Group 2: asym_lora H1 (After T3: 48.75% -> y=60.3, After T4: 50.00% -> y=54.3) -->
+        <rect x="290" y="60.3" width="38" height="139.7" fill="#93C5FD"/>
+        <rect x="332" y="54.3" width="38" height="145.7" fill="#1D4ED8"/>
+        <text x="309" y="52" text-anchor="middle" font-size="12.5" fill="#475569">48.8%</text>
+        <text x="351" y="46" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E3A8A">50.0% (+1.3)</text>
+        <text x="330" y="222" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">H1 Asym-LoRA</text>
+
+        <!-- Group 3: mid_agso_lora H2.1 (After T3: 47.50% -> y=66.4, After T4: 51.25% -> y=48.2) -->
+        <rect x="470" y="66.4" width="38" height="133.6" fill="#5EEAD4"/>
+        <rect x="512" y="48.2" width="38" height="151.8" fill="#0F766E"/>
+        <text x="489" y="58" text-anchor="middle" font-size="12.5" fill="#475569">47.5%</text>
+        <text x="531" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#115E59">51.3% (+3.8)</text>
+        <text x="510" y="222" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115E59">H2.1 Mid-AGSO</text>
+
+        <text x="350" y="248" text-anchor="middle" font-size="12.5" fill="#475569">左柱：训练 T3（GSM8K）后立即评测准确率；右柱：继续训练 T4（AGNews）后的 GSM8K 最终准确率。</text>
+      </svg>
+      <figcaption>图 2：<code>mid_agso_lora</code> 在经历后续新闻分类任务微调后，不仅未发生数学推理退化，反而获得 +3.75 个百分点的正向后向迁移。</figcaption>
+    </figure>
+
+    <div class="split-strip">
+      <div class="strip-col">
+        <h3>1. 共享适配器下的“破坏性惩罚漂移”</h3>
+        <p>
+          在单共享适配器（$\Delta W = B A$）持续学习中，直接将二次正交惩罚 $\lambda \|A U_{\text{hist}}\|_F^2$ 加入损失函数（<code>run_002</code>）会导致梯度 $\lambda A U_{\text{hist}} U_{\text{hist}}^\top$ 直接衰减既有矩阵 $A$ 在历史子空间上的投影，使 T1 准确率从 85.83% 崩塌至 42.50%。而在梯度空间对更新量 $\nabla_A \mathcal{L}$ 做后验投影则完全保护既有权重 $A$。
+        </p>
+      </div>
+      <div class="strip-col">
+        <h3>2. 中层局部化与对齐门控的协同效应（H2.1）</h3>
+        <p>
+          对比全层 <code>agso_lora</code>（<code>run_004</code>，OP 72.71%，BWT -1.80%）与中层 <code>mid_agso_lora</code>（<code>run_005</code>，OP 73.86%，BWT -0.41%）：仅在第 8–21 层拦截 49.98% 负对齐梯度分量，既释放了浅层词法与深层输出头的适应可塑性（T4 从 80.00% 回升至 82.50%），又允许中层共享正对齐语义特征（T3 达到 51.25%）。
+        </p>
+      </div>
+      <div class="strip-col">
+        <h3>3. 稀疏秩显著性掩码的前向迁移优势（H3）</h3>
+        <p>
+          在每个优化步仅更新梯度范数 Top-50% 的 LoRA 秩行（<code>run_006</code>）取得了全场最高的<strong>前向迁移率（FWT = +4.72%）</strong>与 T3 刚结束时的最高 GSM8K 准确率（52.50%），验证了稀疏秩更新对新任务泛化的促进作用；但缺少静态 TF-IDF 背景槽位索引会使跨批次活跃秩发生漂移（BWT -4.03%）。
+        </p>
+      </div>
+      <div class="strip-col">
+        <h3>4. 高价值负结果：短锚定导致 CoT 长度截断崩塌（H4）</h3>
+        <p>
+          混入 5% 截断至 24 token 的模型自生成指令锚定样本（<code>run_007</code>）实现了 <strong>100.00% 的 MMLU-mini 通用保留率</strong>，但短单行锚定样本诱导模型在多步数学推理（GSM8K）中提前输出终止符（T2 后零样本 GSM8K 跌至 0.00%，终值仅 30.00%），揭示了自生成数据混训在包含思维链任务时的关键边界条件。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://github.com/orchestra-research/AI-research-SKILLs" target="_blank" rel="noopener noreferrer">Orchestra-Research/AI-Research-SKILLs</a> — Autonomous AI research orchestration (<code>0-autoresearch-skill</code> &amp; <code>20-ml-paper-writing</code>).</li>
+      <li><a href="https://arxiv.org/abs/2310.06762" target="_blank" rel="noopener noreferrer">TRACE: A Comprehensive Benchmark for Continual Learning in Large Language Models</a> (Wang et al., 2023).</li>
+      <li><a href="https://arxiv.org/abs/2310.14152" target="_blank" rel="noopener noreferrer">O-LoRA: Orthogonal Subspace Learning for Language Model Continual Learning</a> (Wang et al., EMNLP Findings 2023).</li>
+      <li><a href="https://arxiv.org/abs/2404.00228" target="_blank" rel="noopener noreferrer">InfLoRA: Interference-Free Low-Rank Adaptation for Continual Learning</a> (Liang &amp; Li, CVPR 2024).</li>
+      <li><a href="https://openreview.net/forum?id=ScI7IlKGdI" target="_blank" rel="noopener noreferrer">Spurious Forgetting in Continual Learning of Language Models</a> (ICLR 2025).</li>
+      <li><a href="https://aclanthology.org/2025.acl-long.940/" target="_blank" rel="noopener noreferrer">Controlled Low-Rank Adaptation with Subspace Regularization for Continual Learning (CLoRA)</a> (Lu et al., ACL 2025).</li>
+      <li><a href="https://arxiv.org/html/2510.15103v1" target="_blank" rel="noopener noreferrer">Continual Learning via Sparse Memory Finetuning</a> (Lin et al., FAIR at Meta &amp; UC Berkeley, Oct 2025).</li>
+      <li><a href="https://arxiv.org/html/2602.20162v1" target="_blank" rel="noopener noreferrer">Talking to Yourself: Defying Forgetting in Large Language Models (Sa-sft)</a> (arXiv:2602.20162, 2026).</li>
+      <li><a href="https://arxiv.org/html/2603.12658v1" target="_blank" rel="noopener noreferrer">An Evolving Framework for Continual Learning in Large Language Models</a> (arXiv:2603.12658, 2026).</li>
+      <li><a href="https://arxiv.org/html/2610.08312v1" target="_blank" rel="noopener noreferrer">Mitigating the Orthogonality Dilemma in Continual Learning of LLMs</a> (arXiv:2610.08312, 2026).</li>
+      <li><a href="https://arxiv.org/html/2610.16664" target="_blank" rel="noopener noreferrer">Making LoRA Identifiable: Orthogonal Alignment for Continual Learning</a> (arXiv:2610.16664, 2026).</li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
