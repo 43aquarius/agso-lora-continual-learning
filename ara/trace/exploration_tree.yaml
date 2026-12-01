@@ -1,0 +1,46 @@
+# Exploration Tree (`ara/trace/exploration_tree.yaml`)
+# Follows Orchestra-Research/AI-Research-SKILLs (22-agent-native-research-artifact)
+
+nodes:
+  - id: N01
+    type: decision
+    title: "Select Single-Shared-Adapter Continual LoRA Benchmark on Qwen2.5-1.5B-Instruct"
+    provenance: ai-suggested
+    choice: "4-task sequence (Finance -> ARC-Challenge -> GSM8K -> AGNews) + Held-Out MMLU-mini probe on Kaggle Tesla T4"
+    alternatives:
+      - "Multi-adapter per-task LoRA routing (rejected: parameter cost grows linearly and requires task ID at inference)"
+      - "Full parameter continual fine-tuning (rejected: 89% held-out forgetting reported by FAIR 2025 and high VRAM overhead)"
+    result: "Fast 11.5-min inner-loop turnaround on Tesla T4 with clear forgetting signal (seq_lora BWT = -5.28%)."
+
+  - id: N02
+    type: dead_end
+    title: "Quadratic Loss-Penalty O-LoRA on Shared Active LoRA-A Matrix (run_002)"
+    provenance: ai-executed
+    failure_mode: "Destructive Penalty Drift — penalizing ||A @ U_hist||_F^2 on a shared active matrix A forces gradient descent to decay historical task directions stored in A (T1 collapsed from 85.83% to 42.50%, BWT = -15.97%)."
+    lesson: "Never apply quadratic subspace penalties to shared active LoRA weights; intervene exclusively on post-backward gradients."
+
+  - id: N03
+    type: decision
+    title: "Outer Loop Cycle 1 Synthesis: Unify H1 Mid-Layer Localization with H2 Alignment-Gated Projection (run_005)"
+    provenance: ai-executed
+    choice: "Restrict AGSO gradient projection (tau=0.0) to middle layers 8-21 (mid_agso_lora, H2.1)"
+    alternatives:
+      - "Full-layer AGSO across all 28 layers (run_004: OP=72.71%, BWT=-1.80%; slightly restricted T4 plasticity to 80.00%)"
+      - "Strict mid-layer orthogonal projection (run_003: OP=73.34%, BWT=-1.53%; blocked ~50% positively aligned directions)"
+    result: "Achieved highest OP (73.86%, +3.23 pts over seq_lora), near-zero BWT (-0.41%, 92.2% forgetting reduction), and +3.75% positive BWT on GSM8K."
+
+  - id: N04
+    type: pivot
+    title: "Diagnose Short-Anchor Length Truncation Collapse (run_007) -> Long-Horizon CoT Anchoring (H4.1, run_012)"
+    provenance: ai-executed
+    failure_mode: "Capping self-generated anchor completions at 24 tokens (single line) achieved 100.0% MMLU retention but taught the model to truncate multi-step GSM8K reasoning prematurely (GSM8K dropped to 30.0%)."
+    lesson: "In mixed classification + CoT continual streams, self-generated anchors must preserve full multi-line CoT horizon (max_new_tokens=160). Dispatched as causal ablation run_012 in Inner Loop 3."
+
+  - id: N05
+    type: decision
+    title: "ARA Seal Level-2 Epistemic Review & Inner Loop 3 Rebuttal Suite (run_008-run_012)"
+    provenance: ai-executed
+    choice: "Execute 5 targeted rebuttal runs on Kaggle Tesla T4 (Version 4): lambda_B-matched mid_agso_lora (run_008), seed=1024 replication pair (run_009, run_010), tau=-0.15 ablation (run_011), and 160-token long-anchor causal test (run_012)."
+    alternatives:
+      - "Conclude at 7 runs without multi-seed variance or causal horizon repair (rejected by ARA Level-2 D1/D6 review)"
+    result: "Currently queued/running on Kaggle GPU (Kernel Version 4)."
