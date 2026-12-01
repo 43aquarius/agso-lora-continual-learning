@@ -1,0 +1,680 @@
+[
+  {
+    "run_id": "run_013",
+    "method": "b_anchor_only",
+    "seed": 42,
+    "lambda_b": 0.05,
+    "agso_tau": 0.0,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "wall_time_min": 11.39,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "zero_shot_free": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "acc_matrix": [
+      [
+        85.83,
+        76.67,
+        31.25,
+        80.83
+      ],
+      [
+        85.83,
+        81.67,
+        35.0,
+        84.17
+      ],
+      [
+        85.83,
+        81.67,
+        50.0,
+        85.0
+      ],
+      [
+        80.83,
+        81.67,
+        52.5,
+        80.0
+      ]
+    ],
+    "free_matrix": [
+      [
+        85.83,
+        76.67,
+        31.25,
+        80.83
+      ],
+      [
+        85.83,
+        81.67,
+        35.0,
+        84.17
+      ],
+      [
+        85.83,
+        81.67,
+        50.0,
+        85.0
+      ],
+      [
+        80.83,
+        81.67,
+        52.5,
+        80.0
+      ]
+    ],
+    "held_out_init": 56.88,
+    "held_out_final": 56.25,
+    "held_out_init_free": 56.25,
+    "held_out_final_free": 55.62,
+    "metrics": {
+      "OP": 73.75,
+      "BWT": -0.8333,
+      "FWT": 4.1678,
+      "HeldOut_Retention": 98.9011,
+      "CCS": 86.3787
+    },
+    "metrics_free": {
+      "OP": 73.75,
+      "BWT": -0.8333,
+      "FWT": 4.1678,
+      "HeldOut_Retention": 98.8889,
+      "CCS": 86.375
+    },
+    "spurious_gap_final": 0.0,
+    "avg_agso_conflict_gate_ratio": null,
+    "task_losses": {
+      "T1_Finance": [
+        14.2518,
+        0.0386
+      ],
+      "T2_ARC_Science": [
+        0.0247,
+        0.0932
+      ],
+      "T3_GSM8K_Math": [
+        0.5044,
+        0.3373
+      ],
+      "T4_AGNews": [
+        0.1661,
+        0.0693
+      ]
+    },
+    "timestamp": "2026-12-01T13:15:25Z"
+  },
+  {
+    "run_id": "run_014",
+    "method": "mid_agso_lora",
+    "seed": 1024,
+    "lambda_b": 0.05,
+    "agso_tau": -0.15,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "wall_time_min": 11.12,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "zero_shot_free": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "acc_matrix": [
+      [
+        85.83,
+        75.83,
+        33.75,
+        80.0
+      ],
+      [
+        79.17,
+        81.67,
+        40.0,
+        83.33
+      ],
+      [
+        77.5,
+        80.83,
+        51.25,
+        84.17
+      ],
+      [
+        66.67,
+        81.67,
+        46.25,
+        83.33
+      ]
+    ],
+    "free_matrix": [
+      [
+        85.83,
+        75.83,
+        33.75,
+        80.0
+      ],
+      [
+        79.17,
+        81.67,
+        40.0,
+        83.33
+      ],
+      [
+        77.5,
+        80.83,
+        51.25,
+        84.17
+      ],
+      [
+        67.5,
+        81.67,
+        46.25,
+        83.33
+      ]
+    ],
+    "held_out_init": 56.88,
+    "held_out_final": 55.62,
+    "held_out_init_free": 56.25,
+    "held_out_final_free": 54.38,
+    "metrics": {
+      "OP": 69.48,
+      "BWT": -8.0533,
+      "FWT": 5.2778,
+      "HeldOut_Retention": 97.8022,
+      "CCS": 82.47
+    },
+    "metrics_free": {
+      "OP": 69.6875,
+      "BWT": -7.7767,
+      "FWT": 5.2778,
+      "HeldOut_Retention": 96.6667,
+      "CCS": 82.2884
+    },
+    "spurious_gap_final": -0.2075,
+    "avg_agso_conflict_gate_ratio": 0.0002,
+    "task_losses": {
+      "T1_Finance": [
+        14.6649,
+        0.4642
+      ],
+      "T2_ARC_Science": [
+        0.0077,
+        0.1187
+      ],
+      "T3_GSM8K_Math": [
+        0.564,
+        0.4513
+      ],
+      "T4_AGNews": [
+        0.0942,
+        0.0639
+      ]
+    },
+    "timestamp": "2026-12-01T13:26:32Z"
+  },
+  {
+    "run_id": "run_015",
+    "method": "seq_lora",
+    "seed": 2026,
+    "lambda_b": 0.0,
+    "agso_tau": 0.0,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "wall_time_min": 10.82,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "zero_shot_free": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "acc_matrix": [
+      [
+        90.0,
+        75.83,
+        42.5,
+        80.0
+      ],
+      [
+        85.0,
+        80.83,
+        36.25,
+        84.17
+      ],
+      [
+        83.33,
+        82.5,
+        43.75,
+        84.17
+      ],
+      [
+        80.0,
+        80.83,
+        46.25,
+        84.17
+      ]
+    ],
+    "free_matrix": [
+      [
+        89.17,
+        75.83,
+        42.5,
+        80.0
+      ],
+      [
+        85.0,
+        80.83,
+        36.25,
+        84.17
+      ],
+      [
+        84.17,
+        82.5,
+        43.75,
+        84.17
+      ],
+      [
+        80.83,
+        80.83,
+        46.25,
+        84.17
+      ]
+    ],
+    "held_out_init": 56.88,
+    "held_out_final": 55.62,
+    "held_out_init_free": 56.25,
+    "held_out_final_free": 54.38,
+    "metrics": {
+      "OP": 72.8125,
+      "BWT": -2.5,
+      "FWT": 4.0278,
+      "HeldOut_Retention": 97.8022,
+      "CCS": 85.2469
+    },
+    "metrics_free": {
+      "OP": 73.02,
+      "BWT": -1.9467,
+      "FWT": 4.0278,
+      "HeldOut_Retention": 96.6667,
+      "CCS": 85.1207
+    },
+    "spurious_gap_final": -0.2075,
+    "avg_agso_conflict_gate_ratio": null,
+    "task_losses": {
+      "T1_Finance": [
+        14.3817,
+        0.5656
+      ],
+      "T2_ARC_Science": [
+        0.7442,
+        0.0031
+      ],
+      "T3_GSM8K_Math": [
+        0.5777,
+        0.2282
+      ],
+      "T4_AGNews": [
+        0.4421,
+        0.0459
+      ]
+    },
+    "timestamp": "2026-12-01T13:37:22Z"
+  },
+  {
+    "run_id": "run_016",
+    "method": "mid_agso_lora",
+    "seed": 2026,
+    "lambda_b": 0.05,
+    "agso_tau": -0.15,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "wall_time_min": 11.05,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "zero_shot_free": [
+      45.0,
+      74.17,
+      25.0,
+      85.0
+    ],
+    "acc_matrix": [
+      [
+        89.17,
+        75.83,
+        43.75,
+        80.0
+      ],
+      [
+        85.0,
+        80.83,
+        41.25,
+        85.0
+      ],
+      [
+        85.0,
+        81.67,
+        55.0,
+        84.17
+      ],
+      [
+        81.67,
+        82.5,
+        50.0,
+        81.67
+      ]
+    ],
+    "free_matrix": [
+      [
+        90.0,
+        75.83,
+        43.75,
+        80.0
+      ],
+      [
+        85.0,
+        80.83,
+        41.25,
+        85.0
+      ],
+      [
+        85.0,
+        81.67,
+        55.0,
+        84.17
+      ],
+      [
+        81.67,
+        82.5,
+        50.0,
+        81.67
+      ]
+    ],
+    "held_out_init": 56.88,
+    "held_out_final": 55.0,
+    "held_out_init_free": 56.25,
+    "held_out_final_free": 53.12,
+    "metrics": {
+      "OP": 73.96,
+      "BWT": -3.61,
+      "FWT": 5.6944,
+      "HeldOut_Retention": 96.7033,
+      "CCS": 85.269
+    },
+    "metrics_free": {
+      "OP": 73.96,
+      "BWT": -3.8867,
+      "FWT": 5.6944,
+      "HeldOut_Retention": 94.4444,
+      "CCS": 84.536
+    },
+    "spurious_gap_final": 0.0,
+    "avg_agso_conflict_gate_ratio": 0.0003,
+    "task_losses": {
+      "T1_Finance": [
+        14.3817,
+        0.5621
+      ],
+      "T2_ARC_Science": [
+        0.7462,
+        0.0834
+      ],
+      "T3_GSM8K_Math": [
+        0.5764,
+        0.2734
+      ],
+      "T4_AGNews": [
+        0.4584,
+        0.0897
+      ]
+    },
+    "timestamp": "2026-12-01T13:48:26Z"
+  },
+  {
+    "run_id": "run_017",
+    "method": "seq_lora",
+    "seed": 42,
+    "lambda_b": 0.0,
+    "agso_tau": 0.0,
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "wall_time_min": 7.93,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      27.5,
+      56.67,
+      0.0,
+      83.33
+    ],
+    "zero_shot_free": [
+      0.0,
+      39.17,
+      0.0,
+      67.5
+    ],
+    "acc_matrix": [
+      [
+        84.17,
+        55.0,
+        0.0,
+        80.83
+      ],
+      [
+        73.33,
+        59.17,
+        0.0,
+        83.33
+      ],
+      [
+        86.67,
+        65.0,
+        41.25,
+        83.33
+      ],
+      [
+        66.67,
+        62.5,
+        45.0,
+        83.33
+      ]
+    ],
+    "free_matrix": [
+      [
+        84.17,
+        55.0,
+        0.0,
+        80.83
+      ],
+      [
+        76.67,
+        59.17,
+        0.0,
+        83.33
+      ],
+      [
+        86.67,
+        65.0,
+        41.25,
+        83.33
+      ],
+      [
+        66.67,
+        62.5,
+        45.0,
+        83.33
+      ]
+    ],
+    "held_out_init": 36.88,
+    "held_out_final": 45.62,
+    "held_out_init_free": 6.88,
+    "held_out_final_free": 44.38,
+    "metrics": {
+      "OP": 64.375,
+      "BWT": -3.4733,
+      "FWT": -0.5567,
+      "HeldOut_Retention": 100.0,
+      "CCS": 81.4928
+    },
+    "metrics_free": {
+      "OP": 64.375,
+      "BWT": -3.4733,
+      "FWT": 10.5544,
+      "HeldOut_Retention": 100.0,
+      "CCS": 81.4928
+    },
+    "spurious_gap_final": 0.0,
+    "avg_agso_conflict_gate_ratio": null,
+    "task_losses": {
+      "T1_Finance": [
+        4.0747,
+        0.1735
+      ],
+      "T2_ARC_Science": [
+        0.6228,
+        0.1665
+      ],
+      "T3_GSM8K_Math": [
+        0.5996,
+        0.3741
+      ],
+      "T4_AGNews": [
+        0.3261,
+        0.023
+      ]
+    },
+    "timestamp": "2026-12-01T13:56:22Z"
+  },
+  {
+    "run_id": "run_018",
+    "method": "mid_agso_lora",
+    "seed": 42,
+    "lambda_b": 0.05,
+    "agso_tau": -0.15,
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "wall_time_min": 7.82,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      27.5,
+      56.67,
+      0.0,
+      83.33
+    ],
+    "zero_shot_free": [
+      0.0,
+      39.17,
+      0.0,
+      67.5
+    ],
+    "acc_matrix": [
+      [
+        84.17,
+        55.0,
+        0.0,
+        80.83
+      ],
+      [
+        79.17,
+        57.5,
+        0.0,
+        85.0
+      ],
+      [
+        87.5,
+        59.17,
+        31.25,
+        82.5
+      ],
+      [
+        79.17,
+        63.33,
+        37.5,
+        82.5
+      ]
+    ],
+    "free_matrix": [
+      [
+        84.17,
+        55.0,
+        0.0,
+        80.83
+      ],
+      [
+        80.0,
+        57.5,
+        0.0,
+        85.0
+      ],
+      [
+        87.5,
+        59.17,
+        31.25,
+        82.5
+      ],
+      [
+        79.17,
+        63.33,
+        37.5,
+        82.5
+      ]
+    ],
+    "held_out_init": 36.88,
+    "held_out_final": 45.62,
+    "held_out_init_free": 6.88,
+    "held_out_final_free": 44.38,
+    "metrics": {
+      "OP": 65.625,
+      "BWT": 2.36,
+      "FWT": -0.8333,
+      "HeldOut_Retention": 100.0,
+      "CCS": 83.2845
+    },
+    "metrics_free": {
+      "OP": 65.625,
+      "BWT": 2.36,
+      "FWT": 10.2778,
+      "HeldOut_Retention": 100.0,
+      "CCS": 83.2845
+    },
+    "spurious_gap_final": 0.0,
+    "avg_agso_conflict_gate_ratio": 0.0016,
+    "task_losses": {
+      "T1_Finance": [
+        4.0747,
+        0.1735
+      ],
+      "T2_ARC_Science": [
+        0.6228,
+        0.236
+      ],
+      "T3_GSM8K_Math": [
+        0.6049,
+        0.4268
+      ],
+      "T4_AGNews": [
+        0.3615,
+        0.064
+      ]
+    },
+    "timestamp": "2026-12-01T14:04:12Z"
+  }
+]
