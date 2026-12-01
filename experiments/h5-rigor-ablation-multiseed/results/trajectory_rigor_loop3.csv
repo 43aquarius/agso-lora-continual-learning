@@ -1,0 +1,6 @@
+run_id,method,OP,BWT,FWT,HeldOut_Retention,CCS,Spurious_Gap,Wall_Min
+run_008,mid_agso_lora,73.23,-1.8033,5.0011,98.9011,85.9247,0.0,11.42
+run_009,seq_lora,69.0625,-6.5267,7.6411,97.8022,82.5666,0.0,10.81
+run_010,mid_agso_lora,69.48,-7.5,4.4444,97.8022,82.5807,0.0,11.19
+run_011,mid_agso_lora,74.375,-0.4167,4.5844,100.0,87.1042,0.0,11.17
+run_012,mid_agso_long_anchor,66.46,-9.44,0.5578,96.7033,80.353,0.0,14.77
