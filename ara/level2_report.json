@@ -1,0 +1,35 @@
+{
+  "schema_version": "ara-seal-level-2-v3.0",
+  "artifact": "llm-cl-autoresearch (AGSO-LoRA)",
+  "review_cycle": "Pre-Rebuttal Audit (After 7 Runs: run_001-run_007)",
+  "date": "2026-11-30",
+  "overall_recommendation": "Borderline Accept -> Revision Requested (Close D1/D6 Rigor Gaps via Inner Loop 3)",
+  "scores": {
+    "D1_evidence_relevance": 3.5,
+    "D2_falsifiability_quality": 5.0,
+    "D3_scope_calibration": 4.5,
+    "D4_argument_coherence": 4.5,
+    "D5_exploration_integrity": 5.0,
+    "D6_methodological_rigor": 3.0
+  },
+  "severity_ranked_findings": [
+    {
+      "severity": "HIGH",
+      "dimension": "D6_methodological_rigor",
+      "finding": "All 7 confirmatory runs (run_001-run_007) use a single random seed (seed=42). Without multi-seed variance (mean +/- std) on the core seq_lora vs mid_agso_lora comparison, improvement margins (+3.23 pts OP, -0.41% vs -5.28% BWT) lack statistical robustness.",
+      "remediation": "Run paired multi-seed replication (seed=1024) for seq_lora (run_009) and mid_agso_lora (run_010) on Kaggle Tesla T4."
+    },
+    {
+      "severity": "HIGH",
+      "dimension": "D1_evidence_relevance",
+      "finding": "run_003 (asym_lora) used lambda_B=0.05 whereas run_005 (mid_agso_lora) used lambda_B=0.035, confounding the direct comparison between strict vs alignment-gated mid-layer projection and leaving tau sensitivity untested.",
+      "remediation": "Run lambda_B-matched mid_agso_lora (lambda_B=0.05, tau=0.0, run_008) and tau-ablation (tau=-0.15, run_011)."
+    },
+    {
+      "severity": "MEDIUM",
+      "dimension": "D1_evidence_relevance",
+      "finding": "Claim C04 attributes run_007's GSM8K collapse (30.0%) to 24-token truncation (Length Truncation Collapse), but this causal attribution has not yet been verified by an isolating intervention extending anchor length to 160 tokens.",
+      "remediation": "Run causal ablation H4.1 (run_012: mid_agso_long_anchor with max_new_tokens=160 and full multi-line CoT preserved)."
+    }
+  ]
+}
