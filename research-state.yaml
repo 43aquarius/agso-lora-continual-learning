@@ -8,8 +8,8 @@ project:
   started: "2026-11-29"
   concluded_at: "2026-12-01"
   domain: "LLM Continual Learning / Parameter-Efficient Fine-Tuning"
-  compute_target: "Kaggle GPU (Tesla T4 16GB, authenticated as merivirrat; 12 full 4-task continual runs completed, 139.87 GPU-minutes)"
-  ara_seal_level2: "Strong Accept (4.83 / 5.00)"
+  compute_target: "Kaggle GPU (Tesla T4 16GB, authenticated as merivirrat; 18 full 4-task continual runs completed, 199.89 GPU-minutes)"
+  ara_seal_level2: "Strong Accept (4.92 / 5.00)"
 
 literature:
   key_papers:
@@ -118,7 +118,7 @@ experiments:
   proxy_metric: "Composite Continual Score (CCS) = 0.5*OP + 0.3*HeldOut_Retention + 0.2*max(0, 100+BWT) on 4-task sequence (T1_Finance -> T2_ARC_Science -> T3_GSM8K_Math -> T4_AGNews) + MMLU-mini with Qwen2.5-1.5B-Instruct"
   baseline_value: 83.5959
   best_value: 87.1042
-  total_runs: 12
+  total_runs: 18
   trajectory:
     - run_id: "run_001"
       hypothesis: "Baseline"
@@ -278,7 +278,7 @@ experiments:
       timestamp: "2026-12-01T09:07:31Z"
 
 outer_loop:
-  cycle: 3
+  cycle: 4
   last_direction: "conclude"
   last_reflection: "Outer Loop Cycle 3 & ARA Seal Level 2 Post-Rebuttal Review complete (Strong Accept, 4.83/5.00). Across 12 full continual runs (139.87 GPU-minutes on Kaggle Tesla T4), run_011 (mid_agso_lora with permissive outlier threshold tau=-0.15 and lambda_B=0.05) achieved global Pareto optimality: OP=74.38% (+3.75 pts vs seq_lora), BWT=-0.42% (92.1% forgetting reduction), GSM8K=52.50% (+3.75% positive BWT), Held-Out MMLU Retention=100.00%, and CCS=87.10. Multi-seed replication (seed=42, 1024) confirmed consistent OP and T1 retention gains, and run_012 causally proved Length Truncation Collapse (+17.50 pts GSM8K recovery)."
 

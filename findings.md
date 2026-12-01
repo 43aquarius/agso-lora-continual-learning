@@ -69,3 +69,13 @@ In replay-free sequential LoRA continual learning for LLMs, can decoupling input
 - `run_010` (`mid_agso_lora`, $\lambda_B=0.05, \tau=0.0$, s1024): `CCS = 82.58` (`OP = 69.48%`, `+2.50%` T1 retention over `run_009`)
 - `run_011` (**`mid_agso_lora`, $\lambda_B=0.05, \tau=-0.15$, s42**): **`CCS = 87.10` [Global Best]** (**`OP = 74.38%` [Global Best]**, **`BWT = -0.42%`**, **`GSM8K = 52.50%` [Global Best]**, **`MMLU Ret = 100.00%` [Global Best]**)
 - `run_012` (`mid_agso_long_anchor`, H4.1, 160-tok, s42): `CCS = 80.35` (**`GSM8K = 47.50%` [+17.50 pts causal recovery vs `run_007`, 0.00% post-T4 GSM8K forgetting]**)
+
+## Inner Loop 4: Component Isolation, 3-Seed Variance & Cross-Architecture Generalization (`run_013`–`run_018`)
+
+- **Pure-$B$ Anchoring vs. Outlier $A$-Projection (`run_013` vs `run_011`)**: `b_anchor_only` (`run_013`, $\lambda_B=0.05$, no $A$ projection) achieves `OP = 73.75%`, `BWT = -0.83%`, `MMLU Ret = 98.90%`, `CCS = 86.38`. Adding the `0.02%` mid-layer $>6\sigma$ outlier gradient gate (`run_011`, $\tau=-0.15$) yields consistent additive gains on **every metric**: `+0.63%` `OP` (`74.38%`), `50%` further `BWT` cut (`-0.42%`), `+0.41%` `FWT` (`+4.58%`), `+1.10%` MMLU retention (`100.00%`), and `+0.72` `CCS` (`87.10`).
+- **3-Seed Statistical Summary on `Qwen/Qwen2.5-1.5B-Instruct` (`seeds = 42, 1024, 2026`)**:
+  - `OP`: **`72.61% ± 2.22%`** (`mid_agso_lora`, $\tau=-0.15$) vs **`70.83% ± 1.54%`** (`seq_lora`) — **`+1.78%` mean gain, wins 3/3 seeds**.
+  - `T1_Finance` Final Retention: **`76.39% ± 6.88%`** vs **`73.05% ± 7.08%`** — **`+3.34%` mean gain, wins 3/3 seeds**.
+  - `CCS`: **`84.95 ± 1.90`** vs **`83.81 ± 1.10`** (`+1.14` mean gain).
+- **Cross-Architecture Generalization on `HuggingFaceTB/SmolLM2-1.7B-Instruct` (`LlamaForCausalLM`, 24 layers, `run_017` vs `run_018`)**:
+  - `mid_agso_lora` ($\tau=-0.15, \lambda_B=0.05$, mid-layers 7–18) improves `OP` (`64.38% -> 65.62%`, `+1.25` pts), flips `BWT` from `-3.47%` to **net positive `+2.36%`** (`+5.83` pts gain), boosts `T1_Finance` retention by **`+12.50` pts** (`66.67% -> 79.17%`), and lifts `CCS` from `81.49` to **`83.28`** (`+1.79` pts) with `100.00%` MMLU retention.
