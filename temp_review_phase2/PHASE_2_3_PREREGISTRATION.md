@@ -1,4 +1,4 @@
-# Phase 2.3 完整实验预注册方案（第五轮终稿 `PHASE_2_3_PREREGISTRATION.md`）
+# Phase 2.3 完整实验预注册方案（终稿修订版 `PHASE_2_3_PREREGISTRATION.md`）
 
 * **预注册状态**：**仅设计方案与验收规范，当前严禁修改训练源码、严禁启动正式 Kaggle GPU 实验**。
 * **关联测试规范**：完整冻结前自动化测试与 GPU 冒烟测试详规范见独立文档 `PHASE_2_3_PREFREEZE_TESTS.md`。
@@ -48,7 +48,7 @@ $$\mathcal{L}_{B,\text{matched}}(S) = \frac{L}{|S|} \sum_{n \in S} \left\| B_n -
 ### 3.1 `strict` 模式接口抉择（核验 `train_loop4.py` L159–170）
 在真实源码 `project_grad_agso()` 中：
 - `selective_mode="strict"`（L159–161）计算 $(G U_{\text{hist}}) U_{\text{hist}}^\top$ 并**提前返回**，**跳过 L167 的 `self.conflict_ratios.append(...)`**，因此若直接调用 `"strict"`，其 `gate_ratio` 为 `None`/`N/A`，**不会自动得到 `gate_ratio = 1.0`**。
-- `selective_mode="agso", tau=float("inf")`（L163–170）计算 `update_cos = -coeffs / row_norms ∈ [-1, 1]`（因 `row_norms >= 1e-8` 恒有限），`conflict_mask = (update_cos < +inf)` 恒为全 `1.0`，**既进入 `conflict_ratios` 记录 `gate_ratio = 1.0`，又与 `"strict"` 在 FP32 数值上等价（差 $< 10^{-6}$）**。
+- `selective_mode="agso", tau=float("inf")`（L163–170）计算 `update_cos = -coeffs / row_norms ∈ [-1, 1]`（因 `row_norms >= 1e-8` 恒有限），`conflict_mask = (update_cos < +inf)` 恒为全 `1.0`，**既进入 `conflict_ratios` 记录 `gate_ratio = 1.0`，又与 `"strict"` 在 FP32 数值上等价**。
 - **WP3 正式决策**：WP3 统一采用 **`selective_mode="agso", tau=float("inf")`** 作为严格正交投影基线，并在冻结前测试 `test_wp3_strict_vs_agso_inf_equiv` 中验证其与 `"strict"` 的数值等价性。
 
 ### 3.2 $R_{\text{removed}}$ 计算与分层聚合规则
@@ -56,25 +56,35 @@ $$\mathcal{L}_{B,\text{matched}}(S) = \frac{L}{|S|} \sum_{n \in S} \left\| B_n -
    $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m \in \mathcal{M}} \|G_{s,l,m}\|_F^2 = 0 \\ \dfrac{\sum_{l \in S_A} \sum_{m \in \mathcal{M}} \|G_{s,l,m} - \tilde{G}_{s,l,m}\|_F^2}{\sum_{l \in S_A} \sum_{m \in \mathcal{M}} \|G_{s,l,m}\|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}, \quad \varepsilon = 10^{-12}$$
 2. **跨步骤统计量（按任务 $t > 0$ 的有效优化步集合 $\mathcal{S}_t$）**：记录步骤序列 $\{R_{\text{removed}}^{(s)}\}_{s \in \mathcal{S}_t}$ 的 `mean`、`P50`、`P90`、`P99` 与 `max`。
 
-### 3.3 新方向保留率（New-Direction Retention Rate）正式定义（已消除历史子空间污染）
+### 3.3 新方向保留率（`novel_a_subspace_coverage` / `Retention_new`）正式定义与边界
 对照 `SubspaceBank.update_from_lora_a`（`train_loop4.py` L119–129）：设更新前历史正交基为 $U_{\text{old}} \in \mathbb{R}^{d_{\text{in}} \times k_{\text{old}}}$（$U_{\text{old}}^\top U_{\text{old}} = I_{k_{\text{old}}}$；首个任务时为空矩阵 $k_{\text{old}} = 0$），新任务权重矩阵为 $V_{\text{new}} = (A_t^{(l)})^\top \in \mathbb{R}^{d_{\text{in}} \times r}$。拼接矩阵 $M = [U_{\text{old}}, V_{\text{new}}]$ 经 Thin SVD 与 95% 能量截断（上限 $k_{\max}=64$）后输出新正交基 $U_t \in \mathbb{R}^{d_{\text{in}} \times k_t}$。
 
-为避免 $U_{\text{old}}$ 的历史方向污染新方向保留率，先将 $V_{\text{new}}$ 投影至 $U_{\text{old}}$ 的正交补空间以提取**独立新方向分量**：
-$$V_{\perp} = \left(I_{d_{\text{in}}} - U_{\text{old}} U_{\text{old}}^\top\right) V_{\text{new}} = V_{\text{new}} - U_{\text{old}} \left(U_{\text{old}}^\top V_{\text{new}}\right)$$
-（当 $k_{\text{old}} = 0$ 时，$V_{\perp} = V_{\text{new}}$。）
-
-由于 `SubspaceBank` 对 $[U_{\text{old}}, V_{\text{new}}]$ 整体做 SVD 会旋转基向量，$U_t$ 中真正新增且正交于历史子空间的能量对应于 $U_{\text{add,raw}} = (I_{d_{\text{in}}} - U_{\text{old}} U_{\text{old}}^\top) U_t$（其有效新增正交基 $U_{\text{add}}$ 可通过对 $U_{\text{add,raw}}$ 做 SVD 并保留奇异值 $> 10^{-6}$ 得到，有效新增维度 $\Delta k_{\text{add}} = \|U_{\text{add,raw}}\|_F^2$）。又因 $V_{\perp} \perp U_{\text{old}}$，**$U_t$ 中任何落在 $\text{span}(U_{\text{old}})$ 内的分量对 $V_{\perp}$ 的内积严格为零**，因此真正被 $U_t$（即被新增独立方向）捕获的新方向能量占比定义为：
-$$\text{Retention}_{\text{new}}(U_{\text{old}}, V_{\text{new}}, U_t) = \begin{cases} 0.0 \quad (\text{并记 } \texttt{has\_novel}= \text{False}), & \text{if } \|V_{\perp}\|_F^2 \le \varepsilon_{\text{zero}} \\ \dfrac{\left\| U_t^\top V_{\perp} \right\|_F^2}{\left\| V_{\perp} \right\|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}$$
-其中 $\varepsilon = 10^{-12}, \, \varepsilon_{\text{zero}} = 10^{-12}$，取值严格保证 $\in [0, 1]$。
-
-- **多层多模块聚合规则（能量加权全局聚合，禁止简单算术平均）**：
-  $$\text{Retention}_{\text{new}}^{\text{global}} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m \in \mathcal{M}} \|V_{\perp}^{(l,m)}\|_F^2 \le \varepsilon_{\text{zero}} \\ \dfrac{\sum_{l \in S_A, m \in \mathcal{M}} \| (U_t^{(l,m)})^\top V_{\perp}^{(l,m)} \|_F^2}{\sum_{l \in S_A, m \in \mathcal{M}} \| V_{\perp}^{(l,m)} \|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}$$
-- **5 项解析验证案例（均已与 `SubspaceBank` 95% 能量截断一致）**：
-  1. **完全正交**（$U_{\text{old}}=[e_1], V_{\text{new}}=[e_2]$）：$V_{\perp}=[e_2]$，$\sigma_1=\sigma_2=1 \implies k_t=2, U_t=[e_1,e_2]$，分子 $=1$、分母 $=1+\varepsilon \implies \text{Retention}_{\text{new}} = \mathbf{1.0}$；
-  2. **完全位于历史子空间内**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.8 e_1]$）：$V_{\perp}=\mathbf{0} \implies \|V_{\perp}\|_F^2 = 0 \le \varepsilon_{\text{zero}} \implies \mathbf{0.0}$（旧定义曾错误给出 `1.0`，现已彻底修正）；
-  3. **部分位于历史子空间内**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.6 e_1 + 0.8 e_2]$）：$V_{\perp}=[0.8 e_2]$（能量 $0.64$），$[U_{\text{old}}, V_{\text{new}}]$ 奇异值平方为 $1.6, 0.4$（$1.6/2.0=0.80 < 0.95 \implies k_t=2$），$U_t$ 张成 $\{e_1, e_2\} \implies \|U_t^\top V_{\perp}\|_F^2 = 0.64 \implies \text{Retention}_{\text{new}} = \mathbf{1.0}$；
-  4. **因 95% 能量截断而丢失**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.01 e_2]$）：$V_{\perp}=[0.01 e_2]$（能量 $10^{-4}$），$1^2/(1+10^{-4}) = 0.9999 \ge 0.95 \implies k_t=1, U_t=[e_1]$，分子 $\|e_1^\top (0.01 e_2)\|_F^2 = 0 \implies \text{Retention}_{\text{new}} = \mathbf{0.0}$；
-  5. **零矩阵**（$V_{\text{new}}=\mathbf{0}$）：$V_{\perp}=\mathbf{0} \implies \|V_{\perp}\|_F^2 = 0 \le \varepsilon_{\text{zero}} \implies \mathbf{0.0}$（无 `NaN`/`Inf`）。
+1. **提取独立新方向分量（正交于历史子空间）**：
+   $$V_{\perp} = \left(I_{d_{\text{in}}} - U_{\text{old}} U_{\text{old}}^\top\right) V_{\text{new}} = V_{\text{new}} - U_{\text{old}} \left(U_{\text{old}}^\top V_{\text{new}}\right)$$
+   （当 $k_{\text{old}} = 0$ 时，$V_{\perp} = V_{\text{new}}$。）
+2. **严格区分“新增方向能量”与“有效新增维度 $\Delta k_{\text{add}}$”**：
+   令 $U_{\text{add,raw}} = (I_{d_{\text{in}}} - U_{\text{old}} U_{\text{old}}^\top) U_t$：
+   - **新增正交方向能量**（Frobenius 范数平方）：$E_{\text{add}} = \|U_{\text{add,raw}}\|_F^2 = \sum_i \sigma_i^2(U_{\text{add,raw}})$；
+   - **有效新增维度（秩）**：通过对 $U_{\text{add,raw}}$ 做 SVD 并统计超过奇异值阈值的奇异值个数：
+     $$\Delta k_{\text{add}} = \text{count}\!\left(\sigma_i(U_{\text{add,raw}}) > 10^{-6}\right) \in \mathbb{Z}_{\ge 0}$$
+     （绝对不将 Frobenius 范数平方 $\|U_{\text{add,raw}}\|_F^2$ 称为维度或秩！）
+   - 对超过阈值 $10^{-6}$ 的左奇异向量构成新增正交基 $U_{\text{add}} \in \mathbb{R}^{d_{\text{in}} \times \Delta k_{\text{add}}}$。
+3. **新方向覆盖率 / 压缩保留率主公式**：
+   因 $V_{\perp} \perp U_{\text{old}}$，$U_t$ 中落在 $\text{span}(U_{\text{old}})$ 内的分量与 $V_{\perp}$ 内积严格为零，故保留率为：
+   $$\text{Retention}_{\text{new}}(U_{\text{old}}, V_{\text{new}}, U_t) = \begin{cases} 0.0 \quad (\text{并记 } \texttt{has\_novel}= \text{False}), & \text{if } \|V_{\perp}\|_F^2 \le \varepsilon_{\text{zero}} \\ \dfrac{\left\| U_t^\top V_{\perp} \right\|_F^2}{\left\| V_{\perp} \right\|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}$$
+   其中 $\varepsilon = 10^{-12}, \, \varepsilon_{\text{zero}} = 10^{-12}$，取值严格保证 $\in [0, 1]$。
+4. **指标解释边界与日志字段规范**：
+   - **真实含义**：该指标仅衡量 **新任务 LoRA-$A$ 矩阵中正交于历史子空间的部分，有多少能量被更新后的 `SubspaceBank` 最终保留**，即 **`SubspaceBank` 的新方向覆盖率 / 压缩保留率**。
+   - **严禁混为一谈**：**它不直接等同于模型对新任务知识的长期记忆率或任务准确率保持率**，在论文与实验分析中严禁将两者混为一谈。
+   - **日志字段命名与兼容性**：推荐主日志字段命名为 **`novel_a_subspace_coverage`**，同时保留兼容别名字段 **`retention_new`**（数值完全一致，文档与注册表中显式映射 `novel_a_subspace_coverage == retention_new`）。
+5. **多层多模块聚合规则（能量加权全局聚合，禁止简单算术平均）**：
+   $$\text{Retention}_{\text{new}}^{\text{global}} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m \in \mathcal{M}} \|V_{\perp}^{(l,m)}\|_F^2 \le \varepsilon_{\text{zero}} \\ \dfrac{\sum_{l \in S_A, m \in \mathcal{M}} \| (U_t^{(l,m)})^\top V_{\perp}^{(l,m)} \|_F^2}{\sum_{l \in S_A, m \in \mathcal{M}} \| V_{\perp}^{(l,m)} \|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}$$
+6. **5 项解析验证案例（均与 `SubspaceBank` 95% 能量截断一致）**：
+   1. **完全正交**（$U_{\text{old}}=[e_1], V_{\text{new}}=[e_2]$）：$V_{\perp}=[e_2], k_t=2, U_t=[e_1,e_2] \implies \Delta k_{\text{add}}=1$, `novel_a_subspace_coverage = 1.0`；
+   2. **完全位于历史子空间内**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.8 e_1]$）：$V_{\perp}=\mathbf{0} \implies \Delta k_{\text{add}}=0$, `novel_a_subspace_coverage = 0.0`（`has_novel=False`）；
+   3. **部分位于历史子空间内**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.6 e_1 + 0.8 e_2]$）：$V_{\perp}=[0.8 e_2]$（能量 $0.64$），$k_t=2 \implies \Delta k_{\text{add}}=1$, `novel_a_subspace_coverage = 1.0`；
+   4. **因 95% 能量截断而丢失**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.01 e_2]$）：$k_t=1, U_t=[e_1] \implies \Delta k_{\text{add}}=0$, `novel_a_subspace_coverage = 0.0`；
+   5. **零矩阵**（$V_{\text{new}}=\mathbf{0}$）：$V_{\perp}=\mathbf{0} \implies \Delta k_{\text{add}}=0$, `novel_a_subspace_coverage = 0.0`（无 `NaN`/`Inf`）。
 
 ### 3.4 GSM8K 格式解析失败率正式定义（对齐 `train_loop4.py` L333–342）
 1. 主规则 `re.search(r"####\s*([-+]?\d[\d,\.]*)", pred_txt)`：允许可选正负号、千位逗号（提取后 `.replace(",", "")`）、小数点，且允许答案后出现其他文本（无 `$` 锚定）；
@@ -93,7 +103,7 @@ $$\text{Retention}_{\text{new}}(U_{\text{old}}, V_{\text{new}}, U_t) = \begin{ca
 | **F2** | `a_proj_layers` / `b_anchor_layers` 独立参数化 + `b_norm_mode` | **改变算法与结果**（非默认配置时） | 支持 `none/all/shallow/mid/deep` 与 `raw_sum/layer_matched_sum`；默认锁定 `mid / all / raw_sum` |
 | **F3** | `norm_svd`（`svd_mode="norm_cols"`）独立变体 | **改变算法与结果**（仅 `"norm_cols"` 时） | 默认 `"raw"`，严禁静默替换 |
 | **F4** | $\tau$ 扫描透传（`agso` + `+inf` 兼容） | **改变算法与结果** | 支持 `tau=float("inf")` 作为 strict 基线 |
-| **F5** | 全套诊断采集（`R_removed`、显存、CUDA 同步投影耗时、$A_t$ 谱、$\text{Retention}_{\text{new}}$、全量生成文本） | **纯诊断采集（CUDA 同步仅影响耗时统计，不改变张量数值与 RNG）** | 均在 `@torch.no_grad()` 内完成且不消耗 RNG |
+| **F5** | 全套诊断采集（`R_removed`、显存、CUDA 同步投影耗时、$A_t$ 谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}$、全量生成文本） | **纯诊断采集（CUDA 同步仅影响耗时统计，不改变张量数值与 RNG）** | 均在 `@torch.no_grad()` 内完成且不消耗 RNG |
 | **F6** | WP5 可选增强（`self_anchor` 样例采集 + 多分支 `O-LoRA`/`EWC`） | **改变算法与结果** | 仅 P2 可选组使用 |
 
 ---
@@ -105,6 +115,7 @@ $$\text{Retention}_{\text{new}}(U_{\text{old}}, V_{\text{new}}, U_t) = \begin{ca
 - **WP3（P1, 6 runs, `67.2m`）**：`G3-Tau-Scan` (4: `agso(+inf)`, `0.0`, `-0.05`, `-0.30`；`-0.15` 复用 `G1-AGSO s42`) + `G3-NormSVD` (2: `norm_cols` 配 `0.0, -0.15`)。
 - **WP4（P1, 10 runs, `79.0m`）**：SmolLM2-1.7B `seq_lora` (3) + `b_anchor_only` (3) + `a_proj_only` (1, s42) + `mid_agso_lora` (3)。
 - **WP5（P2, 3 runs, `36.3m`）**：`G5-SelfAnchor-Diag` (1) + `G5-Fair-OLoRA / EWC` (2)。
+- **正式总预算**：**36 runs / `373.3 min (~6.22 h)`**（P0 `190.8m`、P1 `146.2m`、P2 `36.3m`）。
 - **独立测试预算（非正式，不计入 36 runs）**：CPU 单元测试 `< 2 min` + T4 GPU 冒烟测试 1 次 `~2.5 min`。
 
-> **执行闸门**：完成本轮终稿修订与只读核验后立即停止，等待用户与外部独立审核；不修改 `main`、不启动训练代码开发或正式 GPU 实验。
+> **执行闸门**：完成本轮终稿修订与只读核验后立即停止，等待独立审核；不修改 `main`、不启动训练代码开发或 GPU 实验。
