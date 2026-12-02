@@ -1,46 +1,27 @@
-# Phase 2.2 勘误与证据补充报告（第三轮更新版 `PHASE_2_2_CORRECTION_REPORT.md`）
+# Phase 2.2 勘误与第四轮修订报告 (`PHASE_2_2_CORRECTION_REPORT.md`)
 
-- **审计基准**：仓库 `main` 分支 HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`
-- **只读与分支保护声明**：全部修订仅提交于临时评审分支 `review/phase-2-2-temp` 的 `temp_review_phase2/` 目录；`main` 分支、训练源码、论文 `.tex` 源码与原始历史实验数据均未改动，未启动 GPU，未运行新实验。
-
----
-
-## 一、第一轮勘误与源码核验汇总
-
-1. **数学形式化（`AGSO_MATHEMATICAL_FORMULATION.md`）**：逐行核验全部 4 个训练脚本（`train_h1_h2.py` L453、`train_h3_h4.py` L472、`train_loop3.py` L474、`train_loop4.py` L474），确认全部使用未归一化 `torch.sum`；区分 Kaiming 初始化元素尺度 $O(1/\sqrt{d_{\text{in}}})$ 与整行 L2 范数 $O(1) \approx 0.577$，将新旧基总能量比较列为待验证经验问题。
-2. **复杂度分析（`AGSO_COMPLEXITY_ANALYSIS.md`）**：按单模块 $\approx 4 r k d_{\text{in}}$ 重算单步投影 FLOPs（Qwen `~0.778 GFLOPs/步`，SmolLM2 `~0.705 GFLOPs/步`），移除亚毫秒耗时推断；按源码 `.cpu()` 与 `.to(device)` 区分 CPU RAM 常驻、GPU 常驻（`0 MB`）与临时拷贝数据规模，所有实测显存与微基准均标注 `NOT MEASURED`。
-3. **创新贡献归因（`AGSO_CLAIM_EVIDENCE_MATRIX.md`）**：将 `83.2% OP` / `79.4% CCS` 限定为跨版本 Seed 42 观测比例；补充 $R_{\text{removed}}$ 定义；将 `run_007` 降级为严重性能退化（缺生成样例统计）；将 SmolLM2 定位为单种子跨模型初步验证。
-4. **实验登记表（`experiment_registry_v2.csv`）**：保留旧版 `experiment_registry.csv`；规范化 `experiment_registry_v2.csv`（19 行 × 31 列，纯数字 `Seed`、新增 `Peak_VRAM_MB` 并统一 `N/A` / `NOT MEASURED`）。
+- **审计基准**：`main` 分支 HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`；临时评审分支 `review/phase-2-2-temp`（第四轮修订前父 Commit `1555d4b924e956091bf4dd084aa9b5096d3ea2d6`）
+- **只读与保护声明**：全部修订仅提交于 `review/phase-2-2-temp` 分支的 `temp_review_phase2/` 目录；`main` 分支、训练源码、论文正文与历史实验数据均未修改，未启动任何 GPU 实验。
 
 ---
 
-## 二、第二轮修订汇总（Commit `affb544`）
+## 一、第四轮修订核心内容（修订前后差异）
 
-1. 修复 `AGSO_ALGORITHM_PSEUDOCODE.md` 中 `L_B` 求和形式为 `sum(...)`，显式标注 CPU/GPU 设备转换、快照更新与投影-裁剪-AdamW 顺序。
-2. 修正 `PHASE_2_3_PREREGISTRATION.md` 计算预算：P0 `179.6 min`、P1 `146.2 min`（WP3 `67.2m` + WP4 `79.0m`）、P2 `36.3 min`、总计 **35 runs / `362.1 min (~6.04 h)`**。
-3. 明确 `AGSO_COMPLEXITY_ANALYSIS.md` 中 `≤ 24.3 MB` / `≤ 22.0 MB` 仅表示快照理论数据规模，不作为完整 GPU 临时峰值显存上界。
-4. 将 WP1 表述修订为“配对消融下的组件效应与交互效应估计”，并明示共用 `Data_Split_Seed=42` 不代表不同数据划分泛化能力。
-
----
-
-## 三、第三轮修订汇总（本轮）
-
-1. **进一步对齐 `AGSO_ALGORITHM_PSEUDOCODE.md` 与 `train_loop4.py` 真实实现**：
-   - 将调度器由误写的 `CosineAnnealingLR(opt, total_steps)` 修复为真实源码的 `get_cosine_schedule_with_warmup(opt, num_warmup_steps=max(2, total_steps // 10), num_training_steps=total_steps)`（`train_loop4.py` L435–436），并注明 `total_steps = max(1, ceil(len(train_data) / (B_micro * G_acc)) * E)`。
-   - 精确修正 5 处循环细节：`opt.zero_grad()` 位于 epoch 循环外（L439）；每 epoch 开头执行 `Random(run_seed + t*100 + epoch).shuffle(train_data)`（L442）并重置 `step_acc=0`（L443）；手动切片遍历微批而非 `DataLoader`（L444–445）；补充 `NaN/Inf` 中断检查（L477–480）及末个不完整累积窗口仍除以 `GRAD_ACCUM=4` 的行为说明（L482, L486）。
-   - 明确界定伪代码仅覆盖 `train_loop4.py` 已有行为，Phase 2.3 新变体均标注为计划功能。
-2. **在 `PHASE_2_3_PREREGISTRATION.md` 新增独立“代码实现与冻结前检查”章节**：
-   - 逐项细化 `F0`–`F6` 计划功能：`a_proj_only`、独立 `a_proj_layers/b_anchor_layers` 参数化（保护默认中层 A + 全层 B 行为）、`norm_svd` 独立开关（禁止静默替换 `raw` SVD）、全套诊断采集（`R_removed`、峰值 VRAM、投影耗时、$A_t$ 范数/奇异值谱、新方向保留率、生成样例与格式解析失败率）。
-   - 严格区分“纯诊断采集（不影响训练数学与轨迹）”与“会改变训练算法或训练结果的变更”。
-3. **修订随机种子冻结协议（`PHASE_2_3_PREREGISTRATION.md` 第一节）**：
-   - 明确计划设置的 Python/NumPy/PyTorch CPU/CUDA 种子与 `cudnn.deterministic=True / cudnn.benchmark=False`，保留 `Data_Split_Seed=42` 与 `Train_Seed` 分离，显式声明**不能保证所有 GPU 算子完全确定性**，制定 Phase 2.3 新版 `Seed_Implementation` 字段记录规范，且不将未实现项写作已完成。
-4. **完善实验矩阵依赖标记与冻结前测试门禁（`PHASE_2_3_PREREGISTRATION.md` 第三、四节）**：
-   - 保留已核对的 **35 runs / `362.1 min (~6.04 h)`** 预算（无重复计数、无漏计），在每个实验组中逐行标注依赖的新代码功能编号（`F0`–`F6`），并补充 WP1、WP2、WP3 冻结前必须通过的 8 项自动化测试门禁。
+1. **解决 WP2 层范围与惩罚强度混杂（`PHASE_2_3_PREREGISTRATION.md` 第二、五节）**
+   - **修订前**：WP2 仅设 `G2-MidB-MidA`（`raw_sum`, $\lambda_B=0.05$），与全层 `All` 相比参数量减半，存在层位置与总惩罚规模混杂；共 35 runs / `362.1 min`。
+   - **修订后**：明确拆分为**科学问题 A**（`raw_sum` 实际策略效果，`G2-MidB-Raw`）与**科学问题 B**（惩罚规模匹配下层位置效应，`G2-MidB-Matched` 采用 $\mathcal{L}_{B,\text{matched}}(S)=\frac{L}{|S|}\sum_{n\in S}\|B_n-B_{n,\text{prev}}\|_F^2$，$\lambda_B=0.05 \implies \lambda_B^{\text{eff}}=0.10$），保留原始 `raw_sum` 默认定义不变，并声明不宣称各层运行时梯度强度完全一致。新增 1 次正式运行（`+11.2 min`），正式实验预算更新为 **36 runs / `373.3 min (~6.22 h)`**。
+2. **补全冻结前自动化测试与 GPU 冒烟测试（新增 `PHASE_2_3_PREFREEZE_TESTS.md`）**
+   - **修订前**：仅列出简略测试名称，缺少默认 AGSO 回归、随机种子、`R_removed`、诊断无干扰与 GPU 冒烟测试的输入/操作/预期/失败条件。
+   - **修订后**：新增独立测试规范 `PHASE_2_3_PREFREEZE_TESTS.md`，完整定义上述 5 类核心测试及 WP1/WP2/WP3/strict/B-matched/正交保留率单元测试，并单独核算非正式测试预算（CPU `<2 min` + T4 GPU 冒烟 1 次 `~2.5 min`），不混入正式 36 runs 预算。
+3. **明确 `strict` 模式与诊断指标正式定义（`PHASE_2_3_PREREGISTRATION.md` 第三节）**
+   - **修订前**：未明确 `selective_mode="strict"` 提前返回导致不记录 `gate_ratio` 的问题，也未给出 $R_{\text{removed}}$ 多层多模块全局能量聚合规则、新方向保留率数学公式及 `train_loop4.py` L333–342 的 GSM8K 格式失败率双口径定义。
+   - **修订后**：WP3 正式选用 `selective_mode="agso", tau=float("inf")` 作为严格正交基线（既与 `strict` 在 FP32 等价 $<10^{-6}$，又正常进入 `conflict_ratios` 与 $R_{\text{removed}}$ 统计）；给出 $R_{\text{removed}}$ 全局分子/分母聚合与步骤分位数规则、新方向保留率公式及正交矩阵算例、基于真实正则的 GSM8K 双口径格式失败率与全量 80 条原始生成文本保存要求。
 
 ---
 
-## 四、本轮修改文件清单（`review/phase-2-2-temp` 分支 `temp_review_phase2/`）
+## 二、尚未解决的问题清单（留待后续代码实现或 Phase 2.3 实验回答）
 
-1. `temp_review_phase2/AGSO_ALGORITHM_PSEUDOCODE.md`
-2. `temp_review_phase2/PHASE_2_3_PREREGISTRATION.md`
-3. `temp_review_phase2/PHASE_2_2_CORRECTION_REPORT.md`
+1. **源码尚待实现项**：`F0`–`F6`（`a_proj_only`、层范围与 `b_norm_mode` 参数化、`norm_svd`、NumPy/cuDNN 种子设置、全套 F5 诊断采集）目前仅在预注册方案中定义，尚未写入冻结训练脚本。
+2. **历史实验未测项**：`run_001`–`run_018` 的 `Peak_VRAM_MB`、$R_{\text{removed}}$、各任务 $A_t$ 范数/奇异值谱、以及 `run_007` 原始生成文本均未在历史日志中留存（已如实标为 `NOT MEASURED` / 降级表述）。
+3. **未解科学问题**：`B-anchor` 与 `A-projection` 的同版本 3 种子组件效应拆解、中层定位剥离 $\lambda_B$ 后的净效应、原始 vs 归一化 SVD 的真实新方向保留率差异、以及 `SmolLM2-1.7B` 多种子稳健性，均需待 Phase 2.3 批准执行后方可回答。
+4. **数据集划分外推边界**：Phase 2.3 仍共用 `Data_Split_Seed=42`，跨数据划分的泛化性需留待更后期工作。
