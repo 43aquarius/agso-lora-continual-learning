@@ -1,28 +1,29 @@
-# Phase 2.2 勘误与终稿修订报告 (`PHASE_2_2_CORRECTION_REPORT.md`)
+# Phase 2.2 勘误与审核修订报告（`PHASE_2_2_CORRECTION_REPORT.md`）
 
-- **审计基准**：`main` 分支 HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`；临时评审分支 `review/phase-2-2-temp`（本轮修订前父 Commit `9f7244f54ea5d2fd5b66df4f9601d51b49bdc458`）
-- **状态与保护声明**：本轮仅修订 `review/phase-2-2-temp` 分支 `temp_review_phase2/` 目录下的 3 份文档；`main` 分支、训练源码、论文正文与历史实验数据均未修改，未启动 GPU，所有冻结前测试目前仍处于**未执行**状态。
-
----
-
-## 一、本轮终稿修订前后差异汇总
-
-1. **修正新增子空间维度 $\Delta k_{\text{add}}$ 数学定义（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节）**
-   - **修订前**：误将矩阵能量 `||U_add_raw||_F^2` 定义为有效新增维度 $\Delta k_{\text{add}}$。
-   - **修订后**：严格区分新增方向能量 $E_{\text{add}} = \|U_{\text{add,raw}}\|_F^2$ 与有效新增维度（秩）$\Delta k_{\text{add}} = \text{count}(\sigma_i(U_{\text{add,raw}}) > 10^{-6})$，保持 `Retention_new` 主公式与 `SubspaceBank` 算法不变。
-2. **明确 `Retention_new` 指标解释边界与日志字段命名（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节）**
-   - **修订前**：仅给出数学定义，未显式划清与任务长期记忆率的边界。
-   - **修订后**：明确该指标衡量 **`SubspaceBank` 对新任务 LoRA-$A$ 正交新方向能量的覆盖率 / 压缩保留率**，**不等同于模型对新任务知识的长期记忆率**；推荐使用 `novel_a_subspace_coverage` 为主日志字段，并保留 `retention_new` 兼容别名。
-3. **修正 GPU 冒烟测试显存验收条件（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 5）**
-   - **修订前**：包含 `memory_reserved() >= max_memory_allocated()` 绝对条件及无条件 `del model, base_model, optimizer`。
-   - **修订后**：改为仅记录并报告 `memory_reserved()` 与 `max_memory_allocated()`（不因 allocator 正常释放缓存误判失败）；明确 `memory_allocated()` 为判断泄漏的主依据；标明 `1 MB` 为测量噪声容差并要求报告基线、峰值、清理后及实际差值；对照 `train_loop4.py` L561 采用 `try/finally` 条件安全释放；保留 `torch.cuda.synchronize()` 计时规范。
-4. **明确默认 AGSO 回归测试浮点容差依据（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 1）**
-   - **修订前**：仅给出单一口径绝对误差阈值。
-   - **修订后**：在同硬件、同精度、同输入与同随机种子前提下，为 6 类比对对象分别规定**绝对误差 + 相对误差**双阈值，并给出 FP32 机器精度、AdamW 链式运算与 SVD 投影矩阵唯一性的阈值依据。
+- **审计基准**：`main` 分支 HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`；临时评审分支 `review/phase-2-2-temp`（本轮修订前父 Commit `a82fad6af15c45273e8727703a37e4e9c34af417`）
 
 ---
 
-## 二、预算与已审/待办边界确认
+## 一、本轮独立审查修订内容（共 3 份文档）
+
+1. **揭露并规划修复 `SubspaceBank` 全零/极小能量退化问题（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节 & `PHASE_2_3_PREFREEZE_TESTS.md` 测试 2）**
+   - **标记为现有源码待修复问题**：核实 `train_loop4.py` L125–129 `energy = cumsum(s**2) / (sum(s**2) + 1e-12)` 与 `searchsorted(energy, 0.95) + 1` 在“空历史基 + 全零输入”下返回 `k = r` 导致存入虚假正交基；在“非空历史基（$k_{\text{old}} \ge 20$）+ 全零输入”下因重复 95% 截断损失约 5% 既有历史维度；在“空历史基 + 极小能量输入（$\sum s_i^2 \ll 10^{-12}$）”下因固定 `+ 1e-12` 压低能量比而使 95% 截断失效。
+   - **未来代码修复方案（列入 `F0`，本轮未改源码）**：对 $\|V_{\text{new}}\|_F \le 10^{-6}$（或总能量 $\le 10^{-12}$）执行早期安全返回；仅在有效能量 $> 10^{-12}$ 时以纯信号总能量归一化。新增 4 项冻结前测试（Z1–Z4）。
+2. **明确 $\Delta k_{\text{add}}$ 含义并补充历史子空间保留指标（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节）**
+   - 明确 $\Delta k_{\text{add}} = \text{rank}((I - U_{\text{old}}U_{\text{old}}^\top)U_t)$ 表示更新后子空间在旧子空间正交补中的有效方向数，不一定等于净增长量 $k_t - k_{\text{old}}$；新增 `hist_subspace_retention = ||U_t^T U_old||_F^2 / k_old` 以严格区分旧方向保留、新方向加入与历史方向丢失。
+3. **消除 GPU 冒烟测试范围矛盾与 1 MB 概念混淆（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 4 Part C & 测试 6）**
+   - 将原属于 `T3` 的 GSM8K 原始生成文本与格式解析失败率验收从 `T1 -> T2` GPU 冒烟测试中移出，独立建立 CPU/合成单测 `test_gsm8k_format_parsing_and_raw_dump`；纠正 `memory_allocated()` 不含 CUDA 上下文元数据的概念混淆，明确 `alloc_baseline` 测量时点及 `1 MB` 为 PyTorch 内部小缓冲区波动容差。
+4. **完善回归测试容差公式与 AdamW 状态比对（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 1）**
+   - 给出带 $\delta_{\text{floor}} = 10^{-8}$ 的 `rel_diff` / `rel_F_diff` 公式，说明 FP32 机器精度不可作为通用绝对误差依据，并将 2 步 `exp_avg`、`exp_avg_sq` 与 `step` 计数器纳入对比。
+
+---
+
+## 二、预算与阶段状态严格边界
 
 - **正式实验预算无变化**：仍为 **36 runs / `373.3 min (~6.22 h)`**（P0 `190.8m`、P1 `146.2m`、P2 `36.3m`），独立测试预算（CPU `<2m` + GPU 冒烟 `~2.5m`）不计入正式预算。
-- **已完成 vs. 尚未执行**：文档与测试规范审查修订已完成；代码实现（`F0`–`F6`）、冻结前自动化测试、GPU 冒烟测试与 Phase 2.3 正式实验均**尚未执行**。
+- **严格状态区分**：
+  1. **已完成**：Phase 2.1/2.2/2.3 文档审查修订（仅位于 `review/phase-2-2-temp` 分支 `temp_review_phase2/`）；
+  2. **尚未实施**：`F0`–`F6` 及 `SubspaceBank` 全零保护的训练源码修改；
+  3. **尚未执行**：全部冻结前 CPU 单元测试；
+  4. **尚未执行**：`T1 -> T2` T4 GPU 冒烟测试；
+  5. **尚未执行**：Phase 2.3 正式 36 runs GPU 实验。

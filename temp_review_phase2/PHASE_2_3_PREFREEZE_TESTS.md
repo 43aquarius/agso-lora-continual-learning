@@ -1,71 +1,72 @@
-# Phase 2.3 代码冻结前自动化测试与 GPU 冒烟测试规范（终稿修订版 `PHASE_2_3_PREFREEZE_TESTS.md`）
+# Phase 2.3 代码冻结前自动化测试与 GPU 冒烟测试规范（`PHASE_2_3_PREFREEZE_TESTS.md`）
 
 - **状态声明**：本文件为 **Phase 2.3 代码冻结前测试设计规范**。当前尚未修改训练脚本、**尚未执行任何测试**、尚未启动正式 GPU 实验，不得将计划测试描述为已通过。
 - **预算隔离原则**：本文件中的所有 CPU 单元测试与 T4 GPU 冒烟测试**不属于正式研究实验**，独立核算测试预算，**绝不混入 Phase 2.3 正式 36 次运行（373.3 min）预算**。
 
 ---
 
-## 一、必须通过的 5 类核心冻结前测试（含输入、操作、预期结果与失败条件）
+## 一、必须通过的 6 类核心冻结前测试（含输入、操作、预期结果与失败条件）
 
 ### 测试 1：默认 AGSO 回归测试（`test_default_agso_regression`）
-- **目的**：验证引入 `F0`–`F6` 扩展与诊断开关后，默认 `mid_agso_lora` 完整计算路径的每一步数值与旧版 `train_loop4.py` 一致。
-- **受控前提（强制）**：旧版参考实现与新版冻结候选代码（默认配置：`a_proj_layers="mid"`, `b_anchor_layers="all"`, `svd_mode="raw"`, `b_norm_mode="raw_sum"` + 开启 `F5` 诊断）必须在**完全相同的硬件（同设备）、相同的计算精度（`float16` autocast 前向 / `float32` 可训练参数及投影计算）、相同的 4 层合成模型初始化、相同的 2 批合成输入、相同的预置历史子空间 `U_hist` 与快照 `prev_b_snapshots`、以及相同的随机种子（含 `AdamW(lr=2e-4, wd=0.01)` 状态）**下运行。
-- **逐项比较的 6 类对象及容差依据**（均须同时记录**最大绝对误差 `max_abs_diff`** 与 **相对误差 `rel_diff`**）：
+- **目的**：验证引入 `F0`–`F6` 扩展与诊断开关后，默认 `mid_agso_lora` 完整计算路径的每一步数值与 AdamW 优化器状态均与旧版 `train_loop4.py` 一致。
+- **受控前提（强制）**：旧版参考实现与新版冻结候选代码（默认配置：`a_proj_layers="mid"`, `b_anchor_layers="all"`, `svd_mode="raw"`, `b_norm_mode="raw_sum"` + 开启 `F5` 诊断）必须在**完全相同的硬件（同设备）、相同的计算精度（`float16` autocast 前向 / `float32` 可训练参数及投影计算）、相同的 4 层合成模型初始化、相同的 2 批合成输入（非全零正常能量输入）、相同的预置历史子空间 `U_hist` 与快照 `prev_b_snapshots`、以及相同的随机种子（含 `AdamW(lr=2e-4, wd=0.01)` 状态）**下运行 2 步更新。
+- **相对误差正式定义（处理参考值接近零的情形）**：
+  $$\text{rel\_diff}(a, b) = \frac{|a - b|}{\max(|a|, |b|, \delta_{\text{floor}})}, \quad \text{rel\_F\_diff}(X, Y) = \frac{\|X - Y\|_F}{\max(\|X\|_F, \|Y\|_F, \delta_{\text{floor}})}, \quad \delta_{\text{floor}} = 10^{-8}$$
+  当参考值接近零（如 `t=0` 时 `b_reg = 0` 或局部零梯度）时，$\delta_{\text{floor}} = 10^{-8}$ 可避免 `0/0` 或分母过小导致的虚假放大。
+- **容差依据边界说明**：FP32 机器精度（$\epsilon_{\text{mach}} \approx 1.19\times 10^{-7}$）仅是单次标量运算的舍入单位，**不能直接作为所有张量的统一绝对误差依据**（张量误差随维度、范数累积，且前向 `float16` autocast 单元精度为 $2^{-10} \approx 9.77\times 10^{-4}$）。本测试之所以采用严格的 `1e-7 / 1e-6` 阈值，**严格依赖于受控前提**：两套代码在同硬件、同精度、同输入与同算术执行顺序下，除不可避免的局部归约顺序外不存在数值分歧。
+- **逐项比较的对象与容差要求**（均须记录 `max_abs_diff` 与 `rel_diff`/`rel_F_diff`）：
+  1. `B-anchor loss`（`b_reg` 标量）：`abs_diff <= 1e-7` 且 `rel_diff <= 1e-6`；
+  2. **投影前梯度** `G_pre`：`max_abs_diff <= 1e-7` 且 `rel_F_diff <= 1e-6`；
+  3. **投影后梯度** `G_post`：`max_abs_diff <= 1e-7` 且 `rel_F_diff <= 1e-6`；
+  4. **梯度裁剪后梯度** `G_clip`：`max_abs_diff <= 1e-7` 且 `rel_F_diff <= 1e-6`；
+  5. **AdamW 更新后参数与优化器内部状态（2 步连续验证）**：
+     - 参数 `A_after, B_after`：`max_abs_diff <= 1e-6` 且 `rel_F_diff <= 1e-5`；
+     - 优化器一阶矩 `exp_avg`：$m_t$ 的 `max_abs_diff <= 1e-6` 且 `rel_F_diff <= 1e-5`；
+     - 优化器二阶矩 `exp_avg_sq`：$v_t$ 的 `max_abs_diff <= 1e-6` 且 `rel_F_diff <= 1e-5`；
+     - 步数计数器 `optimizer.state[p]["step"]`：**精确相等**（`step_old == step_new == 2`）；
+  6. **旧版 vs 新版 `SubspaceBank` 投影矩阵** $P_{\text{old}} = U_{\text{old,out}}U_{\text{old,out}}^\top$ vs $P_{\text{new}} = U_{\text{new,out}}U_{\text{new,out}}^\top$：`k_old == k_new`，且 $\|P_{\text{old}}-P_{\text{new}}\|_F \le 10^{-6}$、`rel_F_diff <= 1e-6`（明确比较旧版与新版输出，而非要求训练前后子空间保持不变）。
+- **失败条件与最小复现落盘**：任一项超差或步数不等即判定失败，并自动落盘 `repro_failure_default_agso.json`。
 
-| # | 比较对象 | 比较方式与容差要求 | 阈值依据 |
-|---|---|---|---|
-| 1 | `B-anchor loss`（`b_reg` 标量） | `abs_diff <= 1e-7` 且 `rel_diff <= 1e-6` | 相同 FP32 逐元素差平方求和，同硬件同精度下仅存在可忽略的浮点结合律舍入（FP32 机器精度 $\sim 1.19 \times 10^{-7}$）。 |
-| 2 | **投影前梯度** `G_pre`（`backward()` 后） | `max_abs_diff <= 1e-7` 且 `rel_F_diff <= 1e-6` | 相同前向 autocast 与反向传播图，不含额外随机性或分支修改。 |
-| 3 | **投影后梯度** `G_post`（`project_grad_agso` 后） | `max_abs_diff <= 1e-7` 且 `rel_F_diff <= 1e-6` | 单步 FP32 两次矩阵乘，同设备同输入下算术路径完全一致。 |
-| 4 | **梯度裁剪后梯度** `G_clip`（`clip_grad_norm_(1.0)` 后） | `max_abs_diff <= 1e-7` 且 `rel_F_diff <= 1e-6` | 仅做全局范数缩放，FP32 误差保持在 $10^{-7}$ 量级。 |
-| 5 | **AdamW 更新后参数** `A_after, B_after` | `max_abs_diff <= 1e-6` 且 `rel_F_diff <= 1e-5` | AdamW 串联一/二阶矩更新、$\sqrt{\hat{v}_t}+10^{-8}$ 除法与权重衰减，多步链式算术误差略高于单步梯度，故设 `1e-6 / 1e-5`。 |
-| 6 | **旧版 vs 新版 `SubspaceBank` 投影矩阵** $P_{\text{old}} = U_{\text{old,out}}U_{\text{old,out}}^\top$ vs $P_{\text{new}} = U_{\text{new,out}}U_{\text{new,out}}^\top$ | `k_old == k_new`，且 $\|P_{\text{old}}-P_{\text{new}}\|_F \le 10^{-6}$ 与相对 Frobenius 误差 $\le 10^{-6}$ | 比较子空间投影矩阵而非直接比较奇异向量（避免奇异向量符号翻转或简并旋转）；小规模合成矩阵 FP32 Thin SVD 误差稳定在 $10^{-6}$ 内（明确：**比较旧版与新版输出，而非要求训练前后子空间保持不变**）。 |
+### 测试 2：`SubspaceBank` 全零与极小能量输入退化测试（`test_subspace_bank_zero_and_tiny_energy`）
+针对现有源码 `update_from_lora_a()`（`train_loop4.py` L119–129）缺陷及 `F0` 修复方案的强制冻结前验证：
+1. **Case Z1（空历史基 + 全零输入 $V_{\text{new}} = \mathbf{0}$）**：
+   - *预期结果*：`module_name` 仍不在 `bank.bases` 中（**不允许存入由零矩阵 SVD 产生的任意虚假正交基**）；后续任务调用 `project_grad_agso(g)` 时 `g` 保持原样不变（`R_removed == 0.0`）。
+   - *失败条件*：写入了非空基矩阵或后续正常梯度被投影修改。
+2. **Case Z2（已有历史基 $U_{\text{old}}$ + 全零输入 $V_{\text{new}} = \mathbf{0}$）**：
+   - *预期结果*：即使 $k_{\text{old}} \ge 20$，**原样保留 $U_{\text{old}}$**（维度 $k_t == k_{\text{old}}$ 且 $P_t == U_{\text{old}}U_{\text{old}}^\top$），不引入新方向也不因重复 95% 截断丢失 5% 既有历史方向；`novel_a_subspace_coverage == 0.0`、$\Delta k_{\text{add}} == 0$、`hist_subspace_retention == 1.0`。
+   - *失败条件*：历史基维度缩水、方向改变或新增虚假方向。
+3. **Case Z3（极小能量输入，如 $V_{\text{new}}$ 第一列范数为 $10^{-7}$、$\sum s_i^2 = 10^{-14} \ll 10^{-12}$）**：
+   - *预期结果*：不因固定 `+ 1e-12` 导致 95% 能量截断失效并保留噪声方向；按 `F0` 能量阈值保护逻辑安全跳过（无历史基时不创建虚假基，有历史基时原样保留 $U_{\text{old}}$）；或当有效能量 $> 10^{-12}$ 且纯信号归一化时，95% 截断精确按真实信号能量比工作。
+   - *失败条件*：固定 `+ 1e-12` 压低归一化能量比从而保留全部 `r` 个奇异向量。
+4. **Case Z4（后续梯度投影安全验证）**：在 Case Z1 与 Z2 之后输入非零随机梯度 $G$，验证 Z1 下 `G_post == G`（不误删任何梯度），Z2 下仅按原始 $U_{\text{old}}$ 投影而不受零输入干扰。
 
-- **失败条件**：任一对象超出上述绝对或相对误差容忍度，或截断维度 $k_{\text{old}} \ne k_{\text{new}}$。
-- **失败时最小复现信息落盘**：自动保存 `repro_failure_default_agso.json`（含 `step_idx`、`param_name`、6 个比对对象的 `max_abs_diff` 与 `rel_diff`、`seed`、`dtype`、硬件标识及张量形状）。
+### 测试 3：随机种子与确定性控制测试（`test_seed_reproducibility_and_isolation`）
+验证新版 `set_seed(1024)` 后 Python / NumPy / PyTorch CPU 可复现性、`cudnn.deterministic == True`、`cudnn.benchmark == False`，以及 `Data_Split_Seed=42` 与 `Train_Seed` 隔离（显式声明 GPU 算子仍不保证完全确定性）。
 
-### 测试 2：随机种子与确定性控制测试（`test_seed_reproducibility_and_isolation`）
-- **测试操作**：验证新版 `set_seed(1024)` 后 Python `random`、NumPy `np.random`、PyTorch CPU `torch.randn` 的可复现性；检查 `cudnn.deterministic == True` 与 `cudnn.benchmark == False`；验证 `Random(1024 + 100*t + ep).shuffle` 与 `build_datasets()` 锁定 `Data_Split_Seed=42` 隔离。
-- **不可保证项声明**：实际 CUDA GPU 上仍不保证跨算子/跨驱动的完全确定性。
+### 测试 4：$R_{\text{removed}}$、$\text{novel\_a\_subspace\_coverage}$、$\text{hist\_subspace\_retention}$ 及 GSM8K 独立解析单测
+- **Part A — $R_{\text{removed}}$**：覆盖未移除（`0.0`）、完全移除（`1.0`）、部分移除（`0.18`）、零梯度（`0.0`）、极小梯度及多层全局聚合（`0.045`），误差 $< 10^{-6}$。
+- **Part B — $\text{novel\_a\_subspace\_coverage}$、$\Delta k_{\text{add}}$ 与 $\text{hist\_subspace\_retention}$**：覆盖完全正交（`cov=1.0, Δk=1, hist=1.0`）、完全在历史内（`cov=0.0, Δk=0, hist=1.0`）、部分在历史内（`cov=1.0, Δk=1, hist=1.0`）、95% 截断丢失（`cov=0.0, Δk=0, hist=1.0`）、零矩阵（`cov=0.0, Δk=0, hist=1.0`）。
+- **Part C — 独立 GSM8K 格式解析单测（`test_gsm8k_format_parsing_and_raw_dump`）**：从 `T1 -> T2` GPU 冒烟测试中**移出**，单独构造合成输出样例验证 `eval_gsm8k_task()`（`train_loop4.py` L333–342）正则 `r"####\s*([-+]?\d[\d,\.]*)"`（含正负号、逗号、小数、后置文本）、回退 `re.findall`、空提取 `""`、双口径失败率（`strict_hash_failure_rate`、`total_extraction_failure_rate`）与原始文本保存。
 
-### 测试 3：$R_{\text{removed}}$ 与 `novel_a_subspace_coverage`（$\text{Retention}_{\text{new}}$）正确性测试
-- **Part A — $R_{\text{removed}}$ 解析测试**：覆盖未移除（`0.0`）、完全移除（`1.0`）、部分移除（`9/50 = 0.18`）、零梯度（`0.0`）、极小梯度（$10^{-10}$, 有限 $\in [0,1]$）及多层全局能量聚合（`(9+0)/(50+150)=0.045`），误差容忍度 $< 10^{-6}$。
-- **Part B — 新方向覆盖率 `novel_a_subspace_coverage` 与 $\Delta k_{\text{add}}$ 5 项解析测试**：
-  1. **完全正交**（$U_{\text{old}}=[e_1], V_{\text{new}}=[e_2]$）→ 预期 `coverage = 1.0`，$\Delta k_{\text{add}} = 1$；
-  2. **完全位于历史子空间内**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.8 e_1]$）→ $V_{\perp}=\mathbf{0}$，预期 `coverage = 0.0`（`has_novel=False`），$\Delta k_{\text{add}} = 0$；
-  3. **部分位于历史子空间内**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.6 e_1 + 0.8 e_2]$）→ $V_{\perp}=[0.8 e_2]$，预期 `coverage = 1.0`，$\Delta k_{\text{add}} = 1$；
-  4. **因 95% 能量截断而丢失**（$U_{\text{old}}=[e_1], V_{\text{new}}=[0.01 e_2]$）→ $k_t=1, U_t=[e_1]$，预期 `coverage = 0.0`，$\Delta k_{\text{add}} = 0$；
-  5. **零矩阵**（$V_{\text{new}}=\mathbf{0}$）→ 预期 `coverage = 0.0`，$\Delta k_{\text{add}} = 0$（无 `NaN`/`Inf`）。
+### 测试 5：诊断无干扰测试（`test_diagnostics_non_interference`）
+对比 `enable_diagnostics=False` 与 `True`，要求损失差 $\le 10^{-7}$、参数差 $\le 10^{-6}$、全局 RNG 状态一致（CUDA 同步仅影响耗时而不改变数值）。
 
-### 测试 4：诊断无干扰测试（`test_diagnostics_non_interference`）
-- **测试操作**：对比 `enable_diagnostics=False` 与 `enable_diagnostics=True`（开启 `R_removed`、计时、显存统计、张量拷贝、SVD 谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}$、日志写入）。
-- **预期结果**：全部训练损失误差 $\le 10^{-7}$，最终权重差 $\le 10^{-6}$，全局 RNG 状态步进完全一致（CUDA 同步计时仅影响墙钟时间而不改变张量数值轨迹）。
-
-### 测试 5：T4 GPU 冒烟测试（`test_gpu_smoke_t4` — 显存状态分层、安全清理与同步计时）
-- **测试输入**：在 Kaggle Tesla T4 上加载 `Qwen2.5-1.5B-Instruct`（LoRA $r=16$），每任务 `16` 条样本、2 个任务（`T1 -> T2`）、`EPOCHS=1`、`mid_agso_lora` + `enable_diagnostics=True`。
-- **内存概念严格区分**：
-  - `torch.cuda.memory_allocated()`：当前活跃张量占用的 GPU 显存（**判断活跃张量是否残留与显存泄漏的主要依据**）；
-  - `torch.cuda.memory_reserved()`：PyTorch CUDA caching allocator 向驱动申请的总缓存池（allocator 可能正常释放或复用缓存块，**不能单独用于判定显存泄漏，也不强制要求 `memory_reserved() >= max_memory_allocated()` 在所有环境/阶段绝对成立**）；
-  - `torch.cuda.max_memory_allocated()`：自上次 `reset_peak_memory_stats()` 以来的活跃张量峰值水位。
-- **CUDA 同步与精确计时位置（保留不变）**：
-  - 在 `t > 0` 优化步中，**必须在进入 `project_grad_agso` 循环前调用 `torch.cuda.synchronize()` 再记录 `t0 = time.perf_counter()`，并在循环结束后立即再次调用 `torch.cuda.synchronize()` 再记录 `t1 = time.perf_counter()`**。
-- **安全、可复现的对象清理流程（对照真实 `train_loop4.py` L561）**：
-  - 真实源码仅在函数末尾执行 `del model, base_model; gc.collect(); torch.cuda.empty_cache()`（未显式 `del optimizer` 且未考虑异常提前退出路径）。冒烟测试应将单次实验封装于独立作用域内，并在 `try ... finally` 中使用安全条件释放（对存在于当前作用域的 `"out"`, `"loss"`, `"optimizer"`, `"scheduler"`, `"model"`, `"base_model"` 逐一检查存在性后释放），再执行 `gc.collect()` 与 `torch.cuda.empty_cache()`。
-- **最终验收标准（环境无关、无硬编码经验阈值）**：
-  1. **显存指标记录与峰值有效性**：记录并报告 `alloc_baseline`、`peak_max_memory_allocated`、`memory_allocated_after`、`memory_reserved_after` 及 `memory_stats()` 摘要；要求任务期间 `max_memory_allocated() >= memory_allocated() > 0`，对 `memory_reserved()` 与 `max_memory_allocated()` 仅作记录报告，不因 allocator 正常释放缓存而误判失败；
-  2. **同步计时有效性**：`t = 0` 投影耗时为 `0.0`；`t > 0` 同步计时 `t_proj_ms > 0` 且为有限正数；
-  3. **真实显存泄漏判定**：以 `memory_allocated()` 为主要依据——记录并报告实际差值 `leak_delta = memory_allocated_after - alloc_baseline`、基线、峰值与清理后数值；要求任务循环内部 `T1 -> T2` 清理后活跃张量不呈线性增长，且运行清理后 `leak_delta <= 1 MB`（**明确标注：该 `1 MB` 仅作为 CUDA 上下文/驱动元数据的测量噪声容差，而非算法阈值**）；
-  4. **诊断完整落盘**：`R_removed`、`gate_ratio`、显存指标、`t_proj_ms`、`A_t` 范数/谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}$、GSM8K 原始生成文本与双口径格式失败率全部非空且无 `NaN`/`Inf`。
-- **独立测试预算**：CPU 单元测试 `< 2 min`（零 GPU）；T4 GPU 冒烟测试 1 次 `~2.5 min`（**独立预算，不计入正式 36 runs / 373.3 min**）。
+### 测试 6：T4 GPU 冒烟测试（`test_gpu_smoke_t4` — 范围 `T1 -> T2` 严格一致）
+- **测试范围**：在 Kaggle T4 上加载 `Qwen2.5-1.5B-Instruct`，每任务 `16` 条样本，仅运行 **`T1 (Finance) -> T2 (ARC-Challenge)`**（`EPOCHS=1`），`mid_agso_lora` + `enable_diagnostics=True`。**与测试范围严格对齐：本冒烟测试仅验收 `T1/T2` 相关指标，不要求记录属于 `T3` 的 GSM8K 原始生成文本或格式解析失败率**（GSM8K 解析由测试 4 Part C 独立覆盖）。
+- **显存与基线定义（纠正概念混淆）**：
+  - `torch.cuda.memory_allocated()` 仅反映 PyTorch 活跃 CUDA 张量分配字节数，**不包含 CUDA 驱动/上下文自身元数据**；
+  - `alloc_baseline` 在 CUDA 上下文初始化完成后、调用 `run_smoke_experiment()` **之前**测量；
+  - 在 `run_smoke_experiment()` 独立作用域的 `try ... finally` 中按存在性条件释放 `"out", "loss", "optimizer", "scheduler", "model", "base_model"` 后执行 `gc.collect(); torch.cuda.empty_cache()`，再测量 `memory_allocated_after`；
+  - 计算并报告 `alloc_baseline`、`peak_max_memory_allocated`、`memory_allocated_after`、`memory_reserved_after` 及真实差值 `leak_delta = memory_allocated_after - alloc_baseline`。
+  - **验收标准**：`max_memory_allocated() >= memory_allocated() > 0`；`t=0` 投影耗时 `0.0`，`t>0` 前后调用 `torch.cuda.synchronize()` 后 `t_proj_ms > 0`；`leak_delta <= 1 MB`（**明确标注：`1 MB` 仅是 PyTorch 内部小缓冲区/统计波动的测量噪声容差，而非算法阈值或 CUDA 上下文元数据**）；`memory_reserved()` 仅作记录报告，不单独用于判定泄漏。`T1/T2` 诊断字段（`R_removed`、`gate_ratio`、显存、`t_proj_ms`、$A_t$ 谱、`novel_a_subspace_coverage`、$\Delta k_{\text{add}}$、`hist_subspace_retention`）完整落盘且无 `NaN`/`Inf`。
+- **独立测试预算**：CPU 单元测试 `< 2 min`；T4 GPU 冒烟测试 1 次 `~2.5 min`（不计入正式 36 runs / 373.3 min）。
 
 ---
 
 ## 二、WP1 / WP2 / WP3 / strict / B-matched 专项单元测试清单
 
-| 测试名称 | 测试输入与操作 | 预期结果 | 失败条件 |
-|---|---|---|---|
-| `test_wp1_a_proj_only_isolation` | 运行 `a_proj_only` 2 任务合成训练 | `b_reg == 0`、`prev_b_snapshots == {}`、仅指定层更新 `SubspaceBank` 且 $t>0$ 投影 | 任何层产生 `b_reg` 或写入 `prev_b_snapshots` |
-| `test_wp2_layer_partition_disjoint_complete` | 对 $L=28, 24$ 调用层划分函数 | `shallow ∪ mid ∪ deep == all`，两两交集为空 | 漏层、重层或默认 `mid` 与 `train_loop4.py` 不一致 |
-| `test_wp2_b_matched_sum_math` | 合成 4 层模型，`Mid` 含 2 层（$\frac{L}{|S|}=2$）；对比 `All(λ=0.05)` 与 `Mid(matched, λ=0.05)` | 当各层 $\Delta B_l$ 相等时，`b_reg_matched == b_reg_all`（误差 $<10^{-6}$），单中层梯度为 `raw_sum` 的 2 倍 | 缩放因子错误或修改了 `raw_sum` 默认行为 |
-| `test_wp3_strict_vs_agso_inf_equiv` | 同一合成梯度分别调用 `selective_mode="strict"` 与 `selective_mode="agso", tau=float("inf")` | 投影梯度最大绝对误差 $\le 10^{-6}$；`agso(+inf)` 记录 `gate_ratio == 1.0` | 数值偏差 $> 10^{-6}$ 或 `agso(+inf)` 的 `gate_ratio != 1.0` |
-| `test_wp3_svd_raw_vs_norm_isolation` | 同一未归一化 `A_t` 分别调用 `svd_mode="raw"` 与 `"norm_cols"` | `"norm_cols"` 拼接前各新列范数均为 `1.0`；`"raw"` 输出与旧版逐比特一致 | `"norm_cols"` 静默影响了 `"raw"` 默认路径 |
+- `test_wp1_a_proj_only_isolation`
+- `test_wp2_layer_partition_disjoint_complete`
+- `test_wp2_b_matched_sum_math`
+- `test_wp3_strict_vs_agso_inf_equiv`
+- `test_wp3_svd_raw_vs_norm_isolation`
