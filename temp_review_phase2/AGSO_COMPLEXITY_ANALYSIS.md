@@ -1,7 +1,7 @@
 # AGSO-LoRA 时间与空间复杂度分析（修正版 `AGSO_COMPLEXITY_ANALYSIS.md`）
 
 - **审计基准**：`kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py`（HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`）及 `data/results_loop*.json`
-- **诚实性声明**：全部 4 个训练脚本均未采集峰值 GPU 显存（`torch.cuda.max_memory_allocated()`）、CPU 内存峰值或单步投影微基准耗时（micro-benchmark）。下文所有实测显存与微基准耗时均严格标注为 **`NOT MEASURED`**；理论空间开销则严格按真实代码的存储位置拆分为 **CPU RAM 常驻**、**GPU 常驻** 与 **GPU 临时峰值**。
+- **诚实性声明**：全部 4 个训练脚本均未采集峰值 GPU 显存（`torch.cuda.max_memory_allocated()`）、CPU 内存峰值或单步投影微基准耗时（micro-benchmark）。下文所有实测显存与微基准耗时均严格标注为 **`NOT MEASURED`**；理论空间开销则严格按真实代码的存储位置拆分为 **CPU RAM 常驻**、**GPU 常驻** 与 **GPU 临时拷贝的理论数据规模**（不作为完整峰值显存严格上界）。
 
 ---
 
@@ -35,10 +35,10 @@
 - **单模块投影主项 FLOPs**：$\approx \mathbf{4 r k d_{\text{in}}}$ FLOPs。
 - **整模型单优化步总投影计算量（按最坏 $k = k_{\max} = 64, \, r = 16$ 计）**：
   $$\text{FLOPs}_{\text{step}} = L_{\text{mid}} \cdot (4 r k) \cdot \sum_{m \in \mathcal{M}} d_{\text{in}}^{(m)} = L_{\text{mid}} \cdot (4 \times 16 \times 64) \cdot (3 d_{\text{model}} + d_{\text{ff}})$$
-  - **Qwen2.5-1.5B**：$14 \times 4096 \times 13{,}568 = 778{,}043{,}392 \text{ FLOPs} \approx \mathbf{0.778\text{ GFLOPs/步}}$（此前公式写法中误把 4 个模块和系数 4 混写，现按 $\sum_m d_{\text{in}}^{(m)}$ 严格展开，数值验证无误）。
+  - **Qwen2.5-1.5B**：$14 \times 4096 \times 13{,}568 = 778{,}043{,}392 \text{ FLOPs} \approx \mathbf{0.778\text{ GFLOPs/步}}$。
   - **SmolLM2-1.7B**：$12 \times 4096 \times 14{,}336 = 704{,}643{,}072 \text{ FLOPs} \approx \mathbf{0.705\text{ GFLOPs/步}}$。
 
-> **重要方法论警告（不可将理论 FLOPs 直接等同于实际耗时）**：上述 `0.78 GFLOPs` 仅衡量纯浮点算术次数，**不代表实际运行耗时处于亚毫秒量级**。在 `train_loop4.py` 中，每步投影需执行 56 次（Qwen）或 48 次（SmolLM2）串行 Python 循环、56/48 次 CPU→GPU 张量拷贝（`self.bases[module_name].to(g.device)`, L157）以及多次小矩阵 CUDA kernel 启动开销，实际调度与访存延迟通常远高于纯 FLOPs 估算。由于未做微基准计时，单步投影真实耗时标注为 **`NOT MEASURED`**。
+> **重要方法论警告（不可将理论 FLOPs 直接等同于实际耗时）**：上述 `0.778 GFLOPs` / `0.705 GFLOPs` 仅衡量纯浮点算术次数，**不代表实际运行耗时处于亚毫秒量级**。在 `train_loop4.py` 中，每步投影需执行 56 次（Qwen）或 48 次（SmolLM2）串行 Python 循环、56/48 次 CPU→GPU 张量拷贝（`self.bases[module_name].to(g.device)`, L157）以及多次小矩阵 CUDA kernel 启动开销，实际调度与访存延迟通常远高于纯 FLOPs 估算。由于未做微基准计时，单步投影真实耗时标注为 **`NOT MEASURED`**。
 
 ### 2.2 单步全层 $B$ 矩阵 L2 锚定（L470–475）
 每个 micro-batch 对全部 $4L$ 个 `lora_B` 参数执行 `torch.sum((p - prev_b_snapshots[n].to(device)) ** 2)`：
@@ -52,19 +52,19 @@
 
 ---
 
-## 3. 空间复杂度分析（严格区分 CPU 常驻、GPU 常驻与 GPU 临时峰值）
+## 3. 空间复杂度分析（严格区分 CPU 常驻、GPU 常驻与临时张量理论数据规模）
 
 根据 `train_loop4.py` 真实内存放置位置（L129 `u[:, :k].cpu()`、L515 `p.detach().float().cpu().clone()`、L157 与 L474 逐模块 `.to(device)`）：
 
-| 存储层级 | 组件与源码依据 | 理论渐近复杂度 | Qwen2.5-1.5B 理论估算（FP32, $k=64$） | SmolLM2-1.7B 理论估算（FP32, $k=64$） | 实测状态 |
+| 存储层级 | 组件与源码依据 | 理论渐近复杂度 | Qwen2.5-1.5B 理论数据规模（FP32, $k=64$） | SmolLM2-1.7B 理论数据规模（FP32, $k=64$） | 实测峰值状态 |
 |---|---|---|---|---|---|
 | **CPU RAM 常驻** | `SubspaceBank.bases`（L129 `.cpu()`） | $O(L_{\text{mid}} (3 d_{\text{model}} + d_{\text{ff}}) k)$ | $\approx \mathbf{48.6\text{ MB}}$ | $\approx \mathbf{44.0\text{ MB}}$ | **NOT MEASURED** |
-| **CPU RAM 常驻** | `prev_b_snapshots`（L515 `.cpu()`） | $O(L \cdot r \cdot \sum_m d_{\text{out}}^{(m)})$ | $\le \mathbf{24.3\text{ MB}}^*$ | $\le \mathbf{22.0\text{ MB}}^*$ | **NOT MEASURED** |
+| **CPU RAM 常驻** | `prev_b_snapshots`（L515 `.cpu()`） | $O(L \cdot r \cdot \sum_m d_{\text{out}}^{(m)})$ | 理论快照数据规模 $\le \mathbf{24.3\text{ MB}}^*$ | 理论快照数据规模 $\le \mathbf{22.0\text{ MB}}^*$ | **NOT MEASURED** |
 | **CPU RAM 常驻合计** | 上述两项之和 | $O(L_{\text{mid}} d_{\text{in}} k + L d_{\text{out}} r)$ | **$\le 72.9\text{ MB}$** | **$\le 66.0\text{ MB}$** | **NOT MEASURED** |
 | **GPU 常驻额外显存** | 无（`bases` 与 `prev_b_snapshots` 均不在 GPU 常驻） | $O(1)$ | **$0\text{ MB}$** | **$0\text{ MB}$** | **NOT MEASURED** |
-| **GPU 临时峰值显存** | ① 投影时单模块 `u_hist.to(gpu)`（L157，最大 `down_proj`）<br>② `b_reg` 逐模块 `prev_b.to(gpu)` 与反向传播计算图激活保留（L474） | $O(d_{\text{in,max}} k + L \cdot r \cdot \sum_m d_{\text{out}}^{(m)})$ | ① 单模块约 `2.2 MB`<br>② `b_reg` 计算图约 `≤ 24.3 MB`（含中间激活） | ① 单模块约 `2.0 MB`<br>② `b_reg` 计算图约 `≤ 22.0 MB`（含中间激活） | **NOT MEASURED** |
+| **GPU 临时张量理论数据规模** | ① 投影时单模块 `u_hist.to(gpu)`（L157，最大为 `down_proj`）<br>② `b_reg` 循环中 `prev_b_snapshots[n].to(gpu)` 拷贝的快照张量本体（L474） | $O(d_{\text{in,max}} k)$ / $O(L r \sum_m d_{\text{out}}^{(m)})$ | ① 单模块基张量约 `2.2 MB`<br>② `b_reg` 快照数据规模约 `≤ 24.3 MB`（**仅为快照张量理论数据规模，不含 autograd 中间图、缓存分配器与碎片，不代表完整 GPU 临时显存峰值上界**） | ① 单模块基张量约 `2.0 MB`<br>② `b_reg` 快照数据规模约 `≤ 22.0 MB`（**仅为快照张量理论数据规模，不代表完整 GPU 临时显存峰值上界**） | **实际 GPU 临时显存峰值：NOT MEASURED** |
 
-> \*注：`v_proj` 在 GQA 下输出维度 $d_{\text{kv}} < d_{\text{model}}$，此处统一按 $d_{\text{model}}$ 给出严格上界。推理阶段不保存上述两种训练状态，单共享适配器推理参数量与 `seq_lora` 完全一致。
+> \*注：`v_proj` 在 GQA 下输出维度 $d_{\text{kv}} < d_{\text{model}}$，此处统一按 $d_{\text{model}}$ 给出快照数据规模的理论估算。需要特别强调：`b_reg` 在微批次前向阶段会构建反向传播计算图并产生中间差值张量，同时受 PyTorch CUDA caching allocator 与碎片影响，因此 **~24.3 MB / ~22.0 MB 仅代表快照数据本体规模，绝不能等同于完整 GPU 临时峰值显存上界**；实际峰值显存严格为 **`NOT MEASURED`**。此外，推理阶段不保存上述两种训练状态，单共享适配器推理参数量与 `seq_lora` 完全一致。
 
 ---
 
