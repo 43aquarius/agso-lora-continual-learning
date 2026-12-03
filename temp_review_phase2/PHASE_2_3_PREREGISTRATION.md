@@ -63,20 +63,24 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 #### B. 历史基能量掩盖弱新方向问题（维持四类备选方案中性对比）
 当 $U_{\text{old}}$ 含 20 个正交方向（能量 `20.0`）、新任务含 1 个正交方向幅度 $10^{-7}$（能量 $10^{-14}$）时，统一 95% 累积能量截断不会保留该弱方向（`novel_a_subspace_coverage = 0.0`），属策略设计取舍而非数值不稳定。四类备选方案维持中性对比，不擅自替换 `raw` 默认实现。
 
-#### C. 严格区分 SVD 后向稳定性、数值秩判据与实际投影残差，及 $\Delta k_{\text{add}}$ 统计定义（与测试规范完全一致）
+#### C. 严格区分 SVD 后向稳定性、数值秩判据与实际投影残差，及基底无关子空间指标体系
 1. **三类概念严格区分**：LAPACK `xGESVD` 后向稳定性（参考尺度）$\ne$ PyTorch `matrix_rank` 启发式经验默认 tolerance（绝非 SVD 实际误差上界）$\ne$ 实际 FP32 投影残差。
 2. **统一测试网格（与 `PHASE_2_3_PREFREEZE_TESTS.md` 完全一致）**：
    $$\delta \in \left\{10^{-7}, \; 10^{-6}\text{ (provisional)}, \; 10^{-5}, \; 10^{-4}, \; 10^{-3}\right\}$$
    - 已知夹角 $\theta \in \{0.01^\circ, 0.1^\circ, 1^\circ, 10^\circ, 90^\circ\}$ 对应 $\sin(\theta) \in \{1.745\times 10^{-4}, 1.745\times 10^{-3}, 1.745\times 10^{-2}, 1.736\times 10^{-1}, 1.0\}$；
    - **主指标**采用无阈值依赖的 `novel_a_subspace_coverage`（兼容别名 `retention_new`）与 `hist_subspace_retention`；保留 $\Delta k_{\text{add}}(10^{-6})$ 为 `provisional`，同步报告统一网格下的 $\Delta k_{\text{add}}(\delta)$、奇异值谱与 `unstable_transition_band`。
-3. **敏感性测试统计指标体系（严格区分秩缺失比例与方向级 FNR）**：
-   - **唯一独立统计单位**：每次重复 $r \in \{1, \dots, 50\}$（严禁把同一矩阵内多个方向假设为独立样本）。
-   - **方向级漏检率 `direction_fnr`（基于已知 Ground Truth $Q_{\perp}$ 的旋转不变子空间匹配）**：设被检出正交左奇异向量为 $U_{\text{det}}^{(r)}(\delta) \in \mathbb{R}^{d_{\text{in}} \times \Delta k_{\text{add}}^{(r)}(\delta)}$，对每个真实方向 $q_{\perp, j}$（$j=1,\dots,m_{\text{true}}$），定义匹配判据 $\| (U_{\text{det}}^{(r)}(\delta))^\top q_{\perp, j} \|_2^2 \ge \gamma_{\text{match}}$（$\gamma_{\text{match}} = 0.5$，对应与检出子空间夹角 $\le 45^\circ$，且对简并奇异值子空间内部正交旋转严格不变）。单次重复方向级漏检率为：
-     $$\text{direction\_fnr}^{(r)}(\delta) = \frac{1}{m_{\text{true}}}\sum_{j=1}^{m_{\text{true}}} \mathbb{I}\!\left[ \| (U_{\text{det}}^{(r)}(\delta))^\top q_{\perp, j} \|_2^2 < 0.5 \right]$$
-     同时报告连续未覆盖能量 `uncovered_gt_energy = 1 - ||U_det^T Q_perp||_F^2 / m_true` 及检出伪方向数 `spurious_fp_count`（$\|Q_{\perp}^\top u_i\|_2^2 < 0.5$ 的检出方向数）。
-   - **秩缺失比例 `rank_deficit_fraction`（仅反映数量差，不包装为方向级 FNR）**：
-     $$\text{rank\_deficit\_fraction}^{(r)}(\delta) = \frac{\max(0, m_{\text{true}} - \Delta k_{\text{add}}^{(r)}(\delta))}{m_{\text{true}}}$$
-   - **置信区间与有限样本边界**：`direction_fnr`、`rank_deficit_fraction` 与平均伪方向数均报告 50 次重复分布及**重复级非参数 Bootstrap 95% CI**（$B=2000$）；**Wilson Score 95% CI** 仅用于分母为 $N_{\text{rep}}=50$ 的试次级二值独立事件（如 `gt=0` 情景下的 `has_fp_r = I[Δk_add^(r)(δ) > 0]`）；明示 **`0/50` 误报的 95% Wilson 上界仍为 `7.13%`，不能证明真实误报率极低**。
+3. **严格基底无关（双正交旋转不变）的敏感性测试子空间指标体系**：
+   设已知真实正交新方向基 $Q_{\perp} \in \mathbb{R}^{d_{\text{in}} \times m_{\text{true}}}$，超阈值 $\delta$ 检出的正交左奇异向量矩阵为 $U_{\text{det}}^{(r)}(\delta) \in \mathbb{R}^{d_{\text{in}} \times k_{\text{det}}}$（$k_{\text{det}} = \Delta k_{\text{add}}^{(r)}(\delta)$）。以下全部指标对任意正交变换 $Q_{\perp} \to Q_{\perp} R_1$ 与 $U_{\text{det}} \to U_{\text{det}} R_2$ **严格不变**：
+   - **子空间漏检比例 `subspace_miss_fraction`（基于 $M = Q_{\perp}^\top U_{\text{det}}$ 主角度 SVD，取代有基底依赖与一对多误判的原 `direction_fnr`）**：
+     令 $\sigma_1(M) \ge \dots \ge \sigma_p(M) \ge 0$ 为 $M \in \mathbb{R}^{m_{\text{true}} \times k_{\text{det}}}$ 的奇异值（即主夹角余弦 $\cos(\phi_i) \in [0, 1]$，$p = \min(m_{\text{true}}, k_{\text{det}})$），被覆盖的真实子空间维度定义为 $m_{\text{cov}} = \text{count}(\sigma_i(M) \ge \gamma_{\cos}) \le \min(m_{\text{true}}, k_{\text{det}})$（阈值 $\gamma_{\cos} = 1/\sqrt{2} \approx 0.7071$ *provisional*，对应主夹角 $\phi_i \le 45^\circ$）：
+     $$\text{subspace\_miss\_fraction}^{(r)}(\delta) = \begin{cases} \text{N/A}, & \text{if } m_{\text{true}} = 0 \\ 1.0, & \text{if } m_{\text{true}} > 0 \text{ and } k_{\text{det}} = 0 \\ 1 - \dfrac{m_{\text{cov}}}{m_{\text{true}}}, & \text{otherwise} \end{cases}$$
+   - **连续未覆盖能量 `uncovered_gt_energy`**：$1 - \|M\|_F^2 / m_{\text{true}} \in [0, 1]$（$m_{\text{true}}=0$ 时为 `N/A`），无阈值依赖。
+   - **伪子空间有效维度 `spurious_subspace_dim` 与连续伪能量 `spurious_subspace_energy`（基于 $N = (I - Q_{\perp}Q_{\perp}^\top) U_{\text{det}}$ SVD，取代依赖列基底的原 `spurious_fp_count`）**：
+     当 $m_{\text{true}}=0$ 时 $N = U_{\text{det}}$；$N$ 的奇异值 $\sigma_i(N) \in [0, 1]$ 度量检出子空间在真实子空间正交补中的主夹角正弦：
+     $$\text{spurious\_subspace\_dim}^{(r)}(\delta) = \begin{cases} 0, & \text{if } k_{\text{det}} = 0 \\ \text{count}\!\left(\sigma_i(N) > \gamma_{\sin}\right), & \text{otherwise} \end{cases}, \quad \gamma_{\sin} = \frac{1}{\sqrt{2}}\text{ (provisional)}$$
+     同时保留连续指标 `spurious_subspace_energy` $= \|N\|_F^2 \in [0, k_{\text{det}}]$（避免单一阈值掩盖信息）。
+   - **秩缺失比例 `rank_deficit_fraction`**：$\max(0, m_{\text{true}} - k_{\text{det}}) / m_{\text{true}}$（$m_{\text{true}}=0$ 时为 `N/A`），仅衡量标量秩差。
+   - **重复级统计推断与有限样本边界**：每次重复 $r \in \{1, \dots, 50\}$ 为**唯一独立统计单位**（不将矩阵内多个方向视为独立样本）；全部连续与维度指标报告 50 次重复分布及**重复级 Bootstrap 95% CI**（$B=2000$）；**Wilson Score 95% CI** 仅用于分母为 $N_{\text{rep}}=50$ 的试次级二值独立事件（`has_spurious_r = I[spurious_subspace_dim^(r)(δ) > 0]` 与 `has_miss_r = I[subspace_miss_fraction^(r)(δ) > 0]`），明示 **`0/50` 误报的 95% Wilson 上界仍为 `7.13%`**。
 
 ### 3.4 GSM8K 格式解析失败率正式定义（对齐 `train_loop4.py` L333–342）
 对齐主正则 `r"####\s*([-+]?\d[\d,\.]*)"` 与数字回退 `re.findall`，以 `N = len(samples) = 80` 为分母报告 `strict_hash_failure_rate` 与 `total_extraction_failure_rate`，并保存全部 80 条原始 `pred_txt`。
@@ -105,9 +109,9 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 - **WP4（P1, 10 runs, `79.0m`）**：SmolLM2-1.7B `seq_lora` (3) + `b_anchor_only` (3) + `a_proj_only` (1, s42) + `mid_agso_lora` (3)。
 - **WP5（P2, 3 runs, `36.3m`）**：`G5-SelfAnchor-Diag` (1) + `G5-Fair-OLoRA / EWC` (2)。
 - **正式总预算**：**36 runs / `373.3 min (~6.22 h)`**（P0 `190.8m`、P1 `146.2m`、P2 `36.3m`）。
-- **三层独立测试预算（非正式，均不计入 36 runs）**：
+- **三层独立测试预算（非正式，均不计入 36 runs，无需新增情景）**：
   1. **快速 CPU 单元测试**：`< 2 min` CPU；
-  2. **独立统计敏感性测试套件**（3 维度 × **9 情景** × 50 重复 = **1,350 次重复**，2,250 次 FP64 QR，1,350 次 FP32 SVD，含新增 1 个“真实新方向 + 人工扰动”混合情景）：`~2.5–7 min` CPU（或 `< 1 min` GPU）；
+  2. **独立统计敏感性测试套件**（3 维度 × 9 情景 × 50 重复 = **1,350 次重复**，2,250 次 FP64 QR，1,350 次 FP32 SVD）：`~2.5–7 min` CPU（或 `< 1 min` GPU）；
   3. **T4 GPU 冒烟测试**（`T1->T2` 1 次）：`~2.5 min` T4 GPU。
 
 > **执行闸门**：完成本轮文档修订与只读核验后立即停止，等待独立审核；不进入 `F0`–`F6` 代码实现或 GPU 实验阶段。
