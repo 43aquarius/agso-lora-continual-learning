@@ -66,21 +66,24 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 #### C. 共享奇异值子空间指标体系、错误分类与数值边界规范（与测试规范完全一致）
 1. **三类概念严格区分**：LAPACK `xGESVD` 后向稳定性（参考尺度）$\ne$ PyTorch `matrix_rank` 启发式经验默认 tolerance（绝非 SVD 实际误差上界）$\ne$ 实际 FP32 投影残差。
 2. **统一测试网格**：$\delta \in \{10^{-7}, 10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$；已知夹角 $\theta \in \{0.01^\circ, 0.1^\circ, 1^\circ, 10^\circ, 90^\circ\}$ 对应 $\sin(\theta) \in \{1.745\times 10^{-4}, 1.745\times 10^{-3}, 1.745\times 10^{-2}, 1.736\times 10^{-1}, 1.0\}$；主指标采用无阈值依赖的 `novel_a_subspace_coverage`（兼容别名 `retention_new`）与 `hist_subspace_retention`。
-3. **四类严格区分的错误类型与输入前置校验（绝不静默接受或隐式正交化）**：
-   - **`INVALID_SHAPE`**：`Q_perp` 或 `U_det` 非 2D 张量、行数 $d_{\text{in}}$ 不一致或维度非法；
-   - **`NON_FINITE_INPUT`**：输入张量包含 `NaN` 或 `Inf`；
-   - **`INVALID_NON_ORTHONORMAL_INPUT`**：非空矩阵（列数 $> 0$）列正交误差 `||X.T @ X - I||_F > tol_orth`（继续保留暂定容差 FP64 `1e-11` / FP32 `1e-5` **`provisional`**，绝不表述为已验证通用标准；每次记录 `dtype`、形状与列数、`||X.T@X-I||_F`、`max_abs(X.T@X-I)`、`CPU/CUDA` 及 PyTorch/CUDA/BLAS/LAPACK 版本）；
+3. **四类错误类型与正交性容差校准原则（绝不静默接受或隐式正交化）**：
+   - **`INVALID_SHAPE`**：非 2D、行数 $d_{\text{in}}$ 不一致或形状非法；
+   - **`NON_FINITE_INPUT`**：输入含 `NaN` 或 `Inf`；
+   - **`INVALID_NON_ORTHONORMAL_INPUT`**：非空矩阵列正交误差 `||X.T @ X - I||_F > tol_orth`。继续保留暂定容差 FP64 `1e-11` / FP32 `1e-5`（**`provisional`，在实际校准数据产生前绝不宣称已验证**）；校准网格覆盖 `d_in ∈ {64, 1536, 8960}` × `k_cols ∈ {1, 4, 20, 64}` × `dtype ∈ {FP64, FP32}` × `CPU 与可用 CUDA 设备`，完整记录 `||X.T@X-I||_F`、`max_abs(X.T@X-I)`、`dtype`、形状及 PyTorch/CUDA/BLAS/LAPACK 版本；若固定阈值表现不合理，先报告实测数据与原因，绝不随意放宽；
    - **`NUMERIC_BOUND_VIOLATION`**：连续能量指标越出理论范围且越界幅度超过 $\tau_{\text{clip}}$。
-4. **45° 边界的共享奇异值定义（消除双 SVD 浮点不一致）与低秩能量投影**：
-   - 令 $p = \min(m_{\text{true}}, k_{\text{det}})$，仅对 $M = Q_{\perp}^\top U_{\text{det}} \in \mathbb{R}^{m_{\text{true}} \times k_{\text{det}}}$ 执行**一次共享 SVD**，得 $p$ 个奇异值 $\sigma_1 \ge \dots \ge \sigma_p \ge 0$（$p=0$ 时为空集）。使用**同一组奇异值与同一阈值 $\gamma = 1/\sqrt{2}$** *(provisional)* 定义 `subspace_miss_fraction` 与 `spurious_subspace_dim`：
+4. **45° 边界的共享奇异值定义与三层分类概念区分**：
+   - 令 $p = \min(m_{\text{true}}, k_{\text{det}})$，仅对 $M = Q_{\perp}^\top U_{\text{det}} \in \mathbb{R}^{m_{\text{true}} \times k_{\text{det}}}$ 执行**一次共享 SVD** 得 $p$ 个奇异值 $\sigma_1 \ge \dots \ge \sigma_p \ge 0$（$p=0$ 时为空集），使用同一阈值 $\gamma = 1/\sqrt{2}$ *(provisional)* 定义 `subspace_miss_fraction` 与 `spurious_subspace_dim`：
      $$m_{\text{cov}} = \text{count}\!\left(\sigma_i \ge \frac{1}{\sqrt{2}}\right), \qquad \text{spurious\_subspace\_dim} = (k_{\text{det}} - p) + \text{count}\!\left(\sigma_i < \frac{1}{\sqrt{2}}\right) = k_{\text{det}} - m_{\text{cov}}$$
      $$\text{subspace\_miss\_fraction} = \begin{cases} \text{N/A}, & m_{\text{true}} = 0 \\ 1.0, & m_{\text{true}} > 0 \text{ 且 } k_{\text{det}} = 0 \\ 1 - m_{\text{cov}} / m_{\text{true}}, & \text{otherwise} \end{cases}$$
-   - **代数互补恒等式与双正交旋转不变性**：无论浮点舍入如何，恒有 $m_{\text{cov}} + \text{spurious\_subspace\_dim} \equiv k_{\text{det}}$，**彻底杜绝双 SVD 误差差异导致的 45° 附近双重判定或双重漏判**。对任意正交矩阵 $R_1 \in O(m_{\text{true}}), R_2 \in O(k_{\text{det}})$，$M' = R_1^\top M R_2$ 与 $M$ 酉等价，奇异值 $\{\sigma_i\}$ 严格不变，且 $k_{\text{det}}, p$ 不变，故两指标对 $Q_{\perp}$ 与 $U_{\text{det}}$ 的列基底正交旋转**严格不变**。
-   - **全维度情形覆盖**：$m_{\text{true}} > k_{\text{det}}$ 时 $k_{\text{det}}-p=0$；$k_{\text{det}} > m_{\text{true}}$ 时 $k_{\text{det}}-p$ 自动计入必然位于 $Q_{\perp}^\perp$ 中的额外检出维度；$m_{\text{true}}=k_{\text{det}}$ 时 $k_{\text{det}}-p=0$；空矩阵（$k_{\text{det}}=0$ 或 $m_{\text{true}}=0$ 或均空）时 $p=0, m_{\text{cov}}=0$，`spurious_subspace_dim = k_det`。
-   - **浮点边界诊断标记 `boundary_ambiguous`（区分精确定义与浮点实现）**：在精确数学下 $45^\circ$ 对应 $\sigma_i = 1/\sqrt{2} \implies m_{\text{cov}}=1, \text{spurious\_subspace\_dim}=0$；在浮点实现中，若存在 $|\sigma_i - 1/\sqrt{2}| \le \text{tol}_{\text{bnd}}$（FP64 `1e-12` / FP32 `1e-5` *provisional*），置诊断标记 **`boundary_ambiguous = True`**。该标记仅提示数值不确定性，**绝不改变共享奇异值的互补判定规则**。
-   - **保留低秩投影计算 `spurious_subspace_energy`（无需第二次 SVD）**：严禁显式构造 `torch.eye(d_in)`，复用 $M$ 计算 **`N = U_det - Q_perp @ M`**（`m_true=0` 时 `N = U_det`），定义 `spurious_subspace_energy = ||N||_F^2`（理论范围 $[0, k_{\text{det}}]$）与 `uncovered_gt_energy = 1 - ||M||_F^2 / m_true`（理论范围 $[0, 1]$，`m_true=0` 时为 `N/A`），以及 `rank_deficit_fraction = max(0, m_true - k_det) / m_true`。
-5. **连续能量边界与原始值保存规范**：强制保存未裁剪原始值 `raw_uncovered_gt_energy` 与 `raw_spurious_subspace_energy`；仅在越界幅度 $\le \tau_{\text{clip}}$（FP64 `1e-12` / FP32 `1e-5` *provisional*）时允许额外输出裁剪展示值；超容差立即抛出 **`NUMERIC_BOUND_VIOLATION`**，严禁裁剪掩盖错误。
-6. **重复级统计推断**：每次重复 $r \in \{1,\dots,50\}$ 为唯一独立统计单位；连续与维度指标采用**重复级 Bootstrap 95% CI（$B=2000$）**；Wilson Score 95% CI 仅用于 $N_{\text{rep}}=50$ 试次级二值独立事件（`0/50` 上界 `7.13%`）。
+   - **三层概念严格区分**：
+     1. **`raw_classification`**：严格依据实际浮点计算得到的 $\hat{\sigma}_i$ 与固定阈值 $1/\sqrt{2}$ 进行分类；
+     2. **`boundary_ambiguous`**：当存在 $|\hat{\sigma}_i - 1/\sqrt{2}| \le \text{tol}_{\text{bnd}}$（FP64 `1e-12` / FP32 `1e-5` *provisional*）时置为 `True`，仅提示对浮点扰动敏感，**绝不隐式改变 `raw_classification`**；
+     3. **`theoretical_boundary_expectation`**：解析构造下的精确数学预期。
+     **核心说明**：共享 SVD 解决的是**两个独立 SVD 之间的浮点判定不一致**（恒满足 `m_cov + spurious_subspace_dim == k_det`），但**不保证浮点计算结果一定与精确数学边界相同**。
+   - **`spurious_subspace_dim` 的准确语义边界（保持原字段名与公式不变）**：准确定义为 **“45° 主夹角阈值下，检出子空间中被判定为污染的维度数量”**。它**不是**实际噪声方向的真实数量、**不是**无条件成立的错误子空间维数、也**不是**算法产生的独立错误方向数量（论文展示层如需要可加注说明，日志字段名维持 `spurious_subspace_dim`）。
+   - **不同指标同时非零的解析说明（60° 一维反例）**：设 $m_{\text{true}}=1, k_{\text{det}}=1$ 且两一维子空间夹角为 $60^\circ$（$\cos 60^\circ = 0.5 < 1/\sqrt{2}$），则理论结果为 `subspace_miss_fraction = 1.0`、`spurious_subspace_dim = 1`、`rank_deficit_fraction = 0.0`、`uncovered_gt_energy = 0.75`、`spurious_subspace_energy = 0.75`。这并不矛盾：`subspace_miss_fraction` 度量真实子空间未被充分覆盖的比例，`spurious_subspace_dim` 度量检出子空间中超过 45° 阈值的污染维度，后者不是前者的补集。**严禁将这几个指标简单相加作为总错误率，也不得宣称它们是互斥的错误事件**；恒等式 `m_cov + spurious_subspace_dim = k_det` 仅作用于检出子空间维度分类，不意味着 `subspace_miss_fraction` 与 `spurious_subspace_dim` 互斥。
+   - **低秩投影与连续能量边界**：严禁构造 `torch.eye(d_in)`，复用 $M$ 以 **`N = U_det - Q_perp @ M`** 计算 `spurious_subspace_energy = ||N||_F^2`（不再二次 SVD）与 `uncovered_gt_energy = 1 - ||M||_F^2 / m_true` 及 `rank_deficit_fraction = max(0, m_true - k_det) / m_true`。强制保存原始未裁剪值 `raw_*`；仅越界 $\le \tau_{\text{clip}}$ 时输出裁剪展示值，超容差抛 `NUMERIC_BOUND_VIOLATION`。
+5. **重复级统计推断**：每次重复 $r \in \{1,\dots,50\}$ 为唯一独立统计单位；连续与维度指标采用**重复级 Bootstrap 95% CI（$B=2000$）**；Wilson Score 95% CI 仅用于 $N_{\text{rep}}=50$ 试次级二值独立事件（`0/50` 上界 `7.13%`）。
 
 ### 3.4 GSM8K 格式解析失败率正式定义（对齐 `train_loop4.py` L333–342）
 对齐主正则 `r"####\s*([-+]?\d[\d,\.]*)"` 与数字回退 `re.findall`，以 `N = len(samples) = 80` 为分母报告 `strict_hash_failure_rate` 与 `total_extraction_failure_rate`，并保存全部 80 条原始 `pred_txt`。
