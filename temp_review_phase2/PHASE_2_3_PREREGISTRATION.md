@@ -63,24 +63,28 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 #### B. 历史基能量掩盖弱新方向问题（维持四类备选方案中性对比）
 当 $U_{\text{old}}$ 含 20 个正交方向（能量 `20.0`）、新任务含 1 个正交方向幅度 $10^{-7}$（能量 $10^{-14}$）时，统一 95% 累积能量截断不会保留该弱方向（`novel_a_subspace_coverage = 0.0`），属策略设计取舍而非数值不稳定。四类备选方案维持中性对比，不擅自替换 `raw` 默认实现。
 
-#### C. 严格区分 SVD 后向稳定性、数值秩判据与实际投影残差，及基底无关子空间指标体系
+#### C. 基底无关子空间指标体系、输入前置条件与数值边界规范（与测试规范完全一致）
 1. **三类概念严格区分**：LAPACK `xGESVD` 后向稳定性（参考尺度）$\ne$ PyTorch `matrix_rank` 启发式经验默认 tolerance（绝非 SVD 实际误差上界）$\ne$ 实际 FP32 投影残差。
-2. **统一测试网格（与 `PHASE_2_3_PREFREEZE_TESTS.md` 完全一致）**：
-   $$\delta \in \left\{10^{-7}, \; 10^{-6}\text{ (provisional)}, \; 10^{-5}, \; 10^{-4}, \; 10^{-3}\right\}$$
-   - 已知夹角 $\theta \in \{0.01^\circ, 0.1^\circ, 1^\circ, 10^\circ, 90^\circ\}$ 对应 $\sin(\theta) \in \{1.745\times 10^{-4}, 1.745\times 10^{-3}, 1.745\times 10^{-2}, 1.736\times 10^{-1}, 1.0\}$；
-   - **主指标**采用无阈值依赖的 `novel_a_subspace_coverage`（兼容别名 `retention_new`）与 `hist_subspace_retention`；保留 $\Delta k_{\text{add}}(10^{-6})$ 为 `provisional`，同步报告统一网格下的 $\Delta k_{\text{add}}(\delta)$、奇异值谱与 `unstable_transition_band`。
-3. **严格基底无关（双正交旋转不变）的敏感性测试子空间指标体系**：
-   设已知真实正交新方向基 $Q_{\perp} \in \mathbb{R}^{d_{\text{in}} \times m_{\text{true}}}$，超阈值 $\delta$ 检出的正交左奇异向量矩阵为 $U_{\text{det}}^{(r)}(\delta) \in \mathbb{R}^{d_{\text{in}} \times k_{\text{det}}}$（$k_{\text{det}} = \Delta k_{\text{add}}^{(r)}(\delta)$）。以下全部指标对任意正交变换 $Q_{\perp} \to Q_{\perp} R_1$ 与 $U_{\text{det}} \to U_{\text{det}} R_2$ **严格不变**：
-   - **子空间漏检比例 `subspace_miss_fraction`（基于 $M = Q_{\perp}^\top U_{\text{det}}$ 主角度 SVD，取代有基底依赖与一对多误判的原 `direction_fnr`）**：
-     令 $\sigma_1(M) \ge \dots \ge \sigma_p(M) \ge 0$ 为 $M \in \mathbb{R}^{m_{\text{true}} \times k_{\text{det}}}$ 的奇异值（即主夹角余弦 $\cos(\phi_i) \in [0, 1]$，$p = \min(m_{\text{true}}, k_{\text{det}})$），被覆盖的真实子空间维度定义为 $m_{\text{cov}} = \text{count}(\sigma_i(M) \ge \gamma_{\cos}) \le \min(m_{\text{true}}, k_{\text{det}})$（阈值 $\gamma_{\cos} = 1/\sqrt{2} \approx 0.7071$ *provisional*，对应主夹角 $\phi_i \le 45^\circ$）：
-     $$\text{subspace\_miss\_fraction}^{(r)}(\delta) = \begin{cases} \text{N/A}, & \text{if } m_{\text{true}} = 0 \\ 1.0, & \text{if } m_{\text{true}} > 0 \text{ and } k_{\text{det}} = 0 \\ 1 - \dfrac{m_{\text{cov}}}{m_{\text{true}}}, & \text{otherwise} \end{cases}$$
-   - **连续未覆盖能量 `uncovered_gt_energy`**：$1 - \|M\|_F^2 / m_{\text{true}} \in [0, 1]$（$m_{\text{true}}=0$ 时为 `N/A`），无阈值依赖。
-   - **伪子空间有效维度 `spurious_subspace_dim` 与连续伪能量 `spurious_subspace_energy`（基于 $N = (I - Q_{\perp}Q_{\perp}^\top) U_{\text{det}}$ SVD，取代依赖列基底的原 `spurious_fp_count`）**：
-     当 $m_{\text{true}}=0$ 时 $N = U_{\text{det}}$；$N$ 的奇异值 $\sigma_i(N) \in [0, 1]$ 度量检出子空间在真实子空间正交补中的主夹角正弦：
-     $$\text{spurious\_subspace\_dim}^{(r)}(\delta) = \begin{cases} 0, & \text{if } k_{\text{det}} = 0 \\ \text{count}\!\left(\sigma_i(N) > \gamma_{\sin}\right), & \text{otherwise} \end{cases}, \quad \gamma_{\sin} = \frac{1}{\sqrt{2}}\text{ (provisional)}$$
-     同时保留连续指标 `spurious_subspace_energy` $= \|N\|_F^2 \in [0, k_{\text{det}}]$（避免单一阈值掩盖信息）。
-   - **秩缺失比例 `rank_deficit_fraction`**：$\max(0, m_{\text{true}} - k_{\text{det}}) / m_{\text{true}}$（$m_{\text{true}}=0$ 时为 `N/A`），仅衡量标量秩差。
-   - **重复级统计推断与有限样本边界**：每次重复 $r \in \{1, \dots, 50\}$ 为**唯一独立统计单位**（不将矩阵内多个方向视为独立样本）；全部连续与维度指标报告 50 次重复分布及**重复级 Bootstrap 95% CI**（$B=2000$）；**Wilson Score 95% CI** 仅用于分母为 $N_{\text{rep}}=50$ 的试次级二值独立事件（`has_spurious_r = I[spurious_subspace_dim^(r)(δ) > 0]` 与 `has_miss_r = I[subspace_miss_fraction^(r)(δ) > 0]`），明示 **`0/50` 误报的 95% Wilson 上界仍为 `7.13%`**。
+2. **统一测试网格**：$\delta \in \{10^{-7}, 10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$；已知夹角 $\theta \in \{0.01^\circ, 0.1^\circ, 1^\circ, 10^\circ, 90^\circ\}$ 对应 $\sin(\theta) \in \{1.745\times 10^{-4}, 1.745\times 10^{-3}, 1.745\times 10^{-2}, 1.736\times 10^{-1}, 1.0\}$；主指标采用无阈值依赖的 `novel_a_subspace_coverage`（兼容别名 `retention_new`）与 `hist_subspace_retention`。
+3. **输入前置条件与非法输入拒绝策略（严禁静默接受或隐式正交化）**：
+   - 矩阵维度：$Q_{\perp} \in \mathbb{R}^{d_{\text{in}} \times m_{\text{true}}}$（允许 `m_true=0` 的 `(d_in, 0)` 空矩阵），$U_{\text{det}} \in \mathbb{R}^{d_{\text{in}} \times k_{\text{det}}}$（允许 `k_det=0` 的 `(d_in, 0)` 空矩阵），二者行数 $d_{\text{in}}$ 必须一致且不含 `NaN`/`Inf`；
+   - 列正交性校验：当列数 $>0$ 时，必须分别满足 $\|Q_{\perp}^\top Q_{\perp} - I\|_F \le \text{tol}_{\text{orth}}$ 与 $\|U_{\text{det}}^\top U_{\text{det}} - I\|_F \le \text{tol}_{\text{orth}}$（FP64 暂定 `1e-11`，FP32 暂定 `1e-5` *provisional*）；
+   - **违规处理**：不满足列正交性或维度/有限性检查时**立即抛出 `ValueError`（标记 `INVALID_NON_ORTHONORMAL_INPUT`）拒绝计算**，**绝不静默接受，也不在指标函数内隐式重正交化**（防止掩盖上游算法破坏正交性的缺陷）。
+4. **低秩投影实现约束（严禁构造 $d_{\text{in}} \times d_{\text{in}}$ 单位矩阵）**：
+   - 计算 $N$ 时**严禁显式创建 `torch.eye(d_in)`**（在 `d_in=8960` 时占用 321 MB FP32 / 642 MB FP64）；
+   - 必须先算 $M = Q_{\perp}^\top U_{\text{det}}$，再以 **`N = U_det - Q_perp @ M`**（即 `U_det - Q_perp @ (Q_perp.T @ U_det)`）实现（当 `m_true == 0` 时直接令 `N = U_det`）。
+5. **四个双正交旋转不变子空间指标与 45° 边界语义**：
+   - `subspace_miss_fraction`：基于 $M = Q_{\perp}^\top U_{\text{det}}$ 奇异值 $\sigma_i(M) = \cos(\phi_i)$，$m_{\text{cov}} = \text{count}(\sigma_i(M) \ge 1/\sqrt{2})$（$\phi_i \le 45^\circ$），`m_true=0` 时为 `N/A`，`m_true>0, k_det=0` 时为 `1.0`，否则为 $1 - m_{\text{cov}} / m_{\text{true}}$；
+   - `uncovered_gt_energy`：$1 - \|M\|_F^2 / m_{\text{true}}$（理论范围 $[0, 1]$，`m_true=0` 时为 `N/A`）；
+   - `spurious_subspace_dim`：基于 $N = U_{\text{det}} - Q_{\perp} M$ 奇异值 $\sigma_i(N) = \sin(\phi_i)$，当 `k_det=0` 时为 `0`，否则为 $\text{count}(\sigma_i(N) > 1/\sqrt{2})$（$\phi_i > 45^\circ$）；
+   - `spurious_subspace_energy`：$\|N\|_F^2$（理论范围 $[0, k_{\text{det}}]$）；
+   - `rank_deficit_fraction`：$\max(0, m_{\text{true}} - k_{\text{det}}) / m_{\text{true}}$（`m_true=0` 时为 `N/A`）。
+   - **45° 阈值边界有意设计说明**：`subspace_miss_fraction` 采用闭区间 $\cos(\phi) \ge 1/\sqrt{2}$（$\phi \in [0^\circ, 45^\circ]$，即达到 $\ge 50\%$ 能量覆盖即计入覆盖），`spurious_subspace_dim` 采用开区间 $\sin(\phi) > 1/\sqrt{2}$（$\phi \in (45^\circ, 90^\circ]$，即严格超过 $50\%$ 能量落入正交补才计入伪方向）。二者在精确算术下构成互补划分，确保恰好 $45^\circ$ 的同一主角度**不会同时被判为“既覆盖又伪方向”或“既漏检又非伪方向”**。
+6. **连续能量指标数值边界与原始值保存规范**：
+   - 区分理论范围（`uncovered_gt_energy ∈ [0, 1]`，`spurious_subspace_energy ∈ [0, k_det]`）与浮点实测范围；
+   - **强制保存原始未裁剪值** `raw_uncovered_gt_energy` 与 `raw_spurious_subspace_energy`；
+   - 仅当浮点越界幅度 $\le \tau_{\text{clip}}$（FP64 暂定 `1e-12`，FP32 暂定 `1e-5` *provisional*）时，允许额外输出裁剪展示值 `clipped_*`；若越界幅度 $> \tau_{\text{clip}}$，**严禁裁剪掩盖，必须触发 `NUMERIC_BOUND_VIOLATION` 报错**。
+7. **重复级统计推断**：每次重复 $r \in \{1,\dots,50\}$ 为唯一独立统计单位；连续与维度指标采用**重复级 Bootstrap 95% CI（$B=2000$）**；Wilson Score 95% CI 仅用于 $N_{\text{rep}}=50$ 试次级二值独立事件（`0/50` 上界 `7.13%`）。
 
 ### 3.4 GSM8K 格式解析失败率正式定义（对齐 `train_loop4.py` L333–342）
 对齐主正则 `r"####\s*([-+]?\d[\d,\.]*)"` 与数字回退 `re.findall`，以 `N = len(samples) = 80` 为分母报告 `strict_hash_failure_rate` 与 `total_extraction_failure_rate`，并保存全部 80 条原始 `pred_txt`。
@@ -96,7 +100,7 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 | **F2** | `a_proj_layers` / `b_anchor_layers` 独立参数化 + `b_norm_mode` | **改变算法与结果**（非默认配置时） | 支持 `none/all/shallow/mid/deep` 与 `raw_sum/layer_matched_sum`；默认锁定 `mid / all / raw_sum` |
 | **F3** | `norm_svd`（`svd_mode="norm_cols"`）独立变体 | **改变算法与结果**（仅 `"norm_cols"` 时） | 默认 `"raw"`，严禁静默替换 |
 | **F4** | $\tau$ 扫描透传（`agso` + `+inf` 兼容） | **改变算法与结果** | 支持 `tau=float("inf")` 作为 strict 基线 |
-| **F5** | 全套诊断采集（`R_removed`、显存、CUDA 同步投影耗时、$A_t$ 谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}(\delta)$ / 奇异值谱 / 不稳定区间 / `hist_subspace_retention`、全量生成文本） | **纯诊断采集（不改变张量数值与 RNG）** | 均在 `@torch.no_grad()` 内完成 |
+| **F5** | 全套诊断采集（`R_removed`、显存、CUDA 同步投影耗时、$A_t$ 谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}(\delta)$ / `hist_subspace_retention`、全量生成文本） | **纯诊断采集（不改变张量数值与 RNG）** | 均在 `@torch.no_grad()` 内完成 |
 | **F6** | WP5 可选增强（`self_anchor` 样例采集 + 多分支 `O-LoRA`/`EWC`） | **改变算法与结果** | 仅 P2 可选组使用 |
 
 ---
@@ -109,9 +113,9 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 - **WP4（P1, 10 runs, `79.0m`）**：SmolLM2-1.7B `seq_lora` (3) + `b_anchor_only` (3) + `a_proj_only` (1, s42) + `mid_agso_lora` (3)。
 - **WP5（P2, 3 runs, `36.3m`）**：`G5-SelfAnchor-Diag` (1) + `G5-Fair-OLoRA / EWC` (2)。
 - **正式总预算**：**36 runs / `373.3 min (~6.22 h)`**（P0 `190.8m`、P1 `146.2m`、P2 `36.3m`）。
-- **三层独立测试预算（非正式，均不计入 36 runs，无需新增情景）**：
+- **三层独立测试预算（非正式，均不计入 36 runs）**：
   1. **快速 CPU 单元测试**：`< 2 min` CPU；
-  2. **独立统计敏感性测试套件**（3 维度 × 9 情景 × 50 重复 = **1,350 次重复**，2,250 次 FP64 QR，1,350 次 FP32 SVD）：`~2.5–7 min` CPU（或 `< 1 min` GPU）；
+  2. **独立统计敏感性测试套件**（3 维度 × 9 情景 × 50 重复 = **1,350 次重复**，2,250 次 FP64 QR，1,350 次 FP32 SVD，Bootstrap 2,000 次）：`~2.5–7 min` CPU（或 `< 1 min` GPU）；
   3. **T4 GPU 冒烟测试**（`T1->T2` 1 次）：`~2.5 min` T4 GPU。
 
 > **执行闸门**：完成本轮文档修订与只读核验后立即停止，等待独立审核；不进入 `F0`–`F6` 代码实现或 GPU 实验阶段。
