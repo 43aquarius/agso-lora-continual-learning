@@ -47,38 +47,45 @@ Kaggle T4、`Qwen2.5-1.5B-Instruct`、16 样本、`T1 -> T2`（`EPOCHS=1`，不�
 
 ## 二、独立统计敏感性测试套件（测试 4B — 独立于快速单测核算预算）
 
-### 2.1 已知夹角 Ground Truth 精确构造方法与 FP64 QR 门禁
+### 2.1 已知夹角 Ground Truth 精确构造方法与正交容差验证规范
 1. 在 **FP64** 下采样随机高斯矩阵 $Z \in \mathbb{R}^{d_{\text{in}} \times (k_{\text{old}} + m_{\text{true}})}$（$k_{\text{old}} = 20, m_{\text{true}} = 4$），执行 Householder QR 得 $Q = [Q_{\text{old}}, Q_{\perp}]$。
-2. **FP64 QR 正交误差实测门禁**：记录 `||Q.T @ Q - I||_F`、`max_abs(Q.T @ Q - I)`、`(d_in, k_cols)`、`dtype`、`CPU/GPU` 与 PyTorch/BLAS 版本；暂定门禁 `max_abs <= 1e-12` 且 `||Q.T @ Q - I||_F <= 1e-11` *(provisional)*，超标即标 `CONSTRUCTION_FAILED` 并剔除。
-3. **已知夹角旋转构造**：仅对旋转方向矩阵 $U_{\text{rot}} = \cos(\theta) Q_{\text{old}, 1:m} + \sin(\theta) Q_{\perp}$ 执行 QR 得 $U_t$（严禁把 $Q_{\text{old}}$ 拼入 QR），对 $\theta \in \{90^\circ, 10^\circ, 1^\circ, 0.1^\circ, 0.01^\circ\}$ 分别比对并记录理论值 $\sin(\theta)$、FP64 构造实测值与 FP32 投影实测值及误差。
+2. **正交性容差验证规范（保留 `provisional`，不宣称已验证通用标准）**：
+   - 保留暂定正交容差：FP64 `1e-11`、FP32 `1e-5` *(provisional)*；
+   - 每次校验必须记录：`dtype`、矩阵形状 `(d_in, k_cols)`、`||X.T @ X - I||_F`、`max_abs(X.T @ X - I)`、`CPU/CUDA` 以及 `PyTorch / CUDA / BLAS / LAPACK` 版本；
+   - **多列数与多设备校准测试**：对列数 $k_{\text{cols}} \in \{1, 4, 20, 64\}$、维度 $d_{\text{in}} \in \{64, 1536, 8960\}$ 及 `CPU` vs `CUDA`（若可用）分别采集实测正交误差分布，评估固定 Frobenius 容差是否合理；若发现不合理，先报告实测证据与建议，**绝不为了通过测试而任意放宽或静默替换阈值**。
+3. **已知夹角旋转构造**：仅对 $U_{\text{rot}} = \cos(\theta) Q_{\text{old}, 1:m} + \sin(\theta) Q_{\perp}$ 执行 QR 得 $U_t$（严禁拼入 $Q_{\text{old}}$），对 $\theta \in \{90^\circ, 10^\circ, 1^\circ, 0.1^\circ, 0.01^\circ\}$ 分别比对并记录理论值 $\sin(\theta)$、FP64 构造值与 FP32 投影实测值及误差。
 
 ### 2.2 重复次数、9 情景与独立预算核算
 - **统一阈值网格（与 `PHASE_2_3_PREREGISTRATION.md` 一致）**：$\delta \in \{10^{-7}, 10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$。
 - **维度与 9 情景**：3 维度 $d_{\text{in}} \in \{64, 1536, 8960\}$ × 9 情景 × 50 重复 = **1,350 次重复**（**2,250 次 FP64 QR**，**1,350 次 FP32 SVD**，Bootstrap **2,000 次**，独立预算 `~2.5–7 min` CPU / `< 1 min` GPU）。
 
-### 2.3 基底无关子空间指标实现约束、11 项解析与边界测试及统计推断
-1. **输入前置校验与低秩实现约束**：
-   - `Q_perp`（`d_in × m_true`）与 `U_det`（`d_in × k_det`）行数必须一致且非空时满足列正交性 `||X.T @ X - I||_F <= tol_orth`（FP64 暂定 `1e-11`，FP32 暂定 `1e-5` *provisional*）；违规立即抛出 `ValueError`（`INVALID_NON_ORTHONORMAL_INPUT`），绝不静默接受或隐式 QR 正交化。
-   - **禁止显式构造 `torch.eye(d_in)`**，必须按 `M = Q_perp.T @ U_det`、`N = U_det - Q_perp @ M`（`m_true=0` 时 `N = U_det`）计算。
-   - **45° 互补边界**：`subspace_miss_fraction` 采用 $\sigma_i(M) \ge 1/\sqrt{2}$（$\phi_i \le 45^\circ$），`spurious_subspace_dim` 采用 $\sigma_i(N) > 1/\sqrt{2}$（$\phi_i > 45^\circ$），确保恰好 $45^\circ$ 在精确算术下互斥完备。
-   - **连续能量边界规范**：强制保存原始未裁剪值 `raw_uncovered_gt_energy` 与 `raw_spurious_subspace_energy`；仅在越界幅度 $\le \tau_{\text{clip}}$（FP64 `1e-12` / FP32 `1e-5` *provisional*）时允许输出裁剪展示值，超容差立即报 `NUMERIC_BOUND_VIOLATION`。
-2. **8 项核心解析测试 + 3 项新增边界与前置校验测试（全部必须断言精确解析值/异常）**：
+### 2.3 共享奇异值实现约束、四类错误分类与解析/边界测试（#1–#11c）
+1. **共享奇异值定义与低秩能量投影**：
+   - 仅对 $M = Q_{\perp}^\top U_{\text{det}}$ 做一次 SVD 得 $p = \min(m_{\text{true}}, k_{\text{det}})$ 个奇异值 $\{\sigma_i\}$：
+     `m_cov = count(sigma_i >= 1/sqrt(2))`，`spurious_subspace_dim = (k_det - p) + count(sigma_i < 1/sqrt(2))`（恒满足 `m_cov + spurious_subspace_dim == k_det`）；若存在 `|sigma_i - 1/sqrt(2)| <= tol_bnd`（FP64 `1e-12` / FP32 `1e-5` *provisional*），置诊断标记 `boundary_ambiguous = True`（不改变互补判定规则）；
+   - 禁止构造 `torch.eye(d_in)`，复用 $M$ 以 `N = U_det - Q_perp @ M` 计算 `spurious_subspace_energy = ||N||_F^2`（不再对 `N` 执行独立 SVD）。
+2. **四类明确错误类型**：`INVALID_SHAPE`、`NON_FINITE_INPUT`、`INVALID_NON_ORTHONORMAL_INPUT`、`NUMERIC_BOUND_VIOLATION`。
+3. **解析与边界测试表（#1–#11c，全部须断言精确解析值或精确异常类型）**：
 
-| # | 解析与边界测试场景 | 精确构造输入 | 预期解析值（`miss` / `uncov_E` / `spur_dim` / `spur_E` / `rank_def`） |
+| # | 解析与边界测试场景 | 精确构造输入 | 预期解析值 / 预期异常 |
 |---|---|---|---|
-| 1 | **1 检出方向覆盖 2 真实方向反例** | $Q_{\perp}=[e_1, e_2], U_{\text{det}}=[(e_1+e_2)/\sqrt{2}]$ | `0.5` / `0.5` / `0` / `0.0` / `0.5` |
-| 2 | **1 真实 + 1 伪方向** | $Q_{\perp}=[e_1], U_{\text{det}}=[e_1, e_5]$ | `0.0` / `0.0` / `1` / `1.0` / `0.0` |
-| 3 | **对 $U_{\text{det}}$ 任意正交旋转（含 45°）** | 场景 2 施加 $U_{\text{det}}' = U_{\text{det}} R_2$ | `0.0` / `0.0` / `1` / `1.0` / `0.0`（与场景 2 一致） |
-| 4 | **对 $Q_{\perp}$ 任意正交旋转** | 场景 1 施加 $Q_{\perp}' = Q_{\perp} R_1$ | `0.5` / `0.5` / `0` / `0.0` / `0.5`（与场景 1 一致） |
-| 5 | **检出与真实子空间完全相同** | $Q_{\perp}=U_{\text{det}}=[e_1,e_2,e_3,e_4]$ | `0.0` / `0.0` / `0` / `0.0` / `0.0` |
-| 6 | **检出与真实子空间完全正交** | $Q_{\perp}=[e_1, e_2], U_{\text{det}}=[e_3, e_4]$ | `1.0` / `1.0` / `2` / `2.0` / `0.0` |
-| 7 | **检出维度大于真实维度** | $Q_{\perp}=[e_1, e_2], U_{\text{det}}=[e_1,e_2,e_3,e_4]$ | `0.0` / `0.0` / `2` / `2.0` / `0.0` |
+| 1 | **1 检出方向覆盖 2 真实方向反例** | $Q_{\perp}=[e_1, e_2], U_{\text{det}}=[(e_1+e_2)/\sqrt{2}]$ | `miss=0.5 / uncov_E=0.5 / spur_dim=0 / spur_E=0.0 / rank_def=0.5` |
+| 2 | **1 真实 + 1 伪方向** | $Q_{\perp}=[e_1], U_{\text{det}}=[e_1, e_5]$ | `0.0 / 0.0 / 1 / 1.0 / 0.0` |
+| 3 | **对 $U_{\text{det}}$ 任意正交旋转（含 45°）** | 场景 2 施加 $U_{\text{det}}' = U_{\text{det}} R_2$ | 与场景 2 一致：`0.0 / 0.0 / 1 / 1.0 / 0.0` |
+| 4 | **对 $Q_{\perp}$ 任意正交旋转** | 场景 1 施加 $Q_{\perp}' = Q_{\perp} R_1$ | 与场景 1 一致：`0.5 / 0.5 / 0 / 0.0 / 0.5` |
+| 5 | **检出与真实子空间完全相同** | $Q_{\perp}=U_{\text{det}}=[e_1,e_2,e_3,e_4]$ | `0.0 / 0.0 / 0 / 0.0 / 0.0` |
+| 6 | **检出与真实子空间完全正交** | $Q_{\perp}=[e_1, e_2], U_{\text{det}}=[e_3, e_4]$ | `1.0 / 1.0 / 2 / 2.0 / 0.0` |
+| 7 | **检出维度大于真实维度** | $Q_{\perp}=[e_1, e_2], U_{\text{det}}=[e_1,e_2,e_3,e_4]$ | `0.0 / 0.0 / 2 / 2.0 / 0.0` |
 | 8 | **空检出与空真实边界** | ① `k_det=0, m_true=4`；② `m_true=0, k_det=2`；③ 均为空 | ① `1.0/1.0/0/0.0/1.0`；② `N/A/N/A/2/2.0/N/A`；③ `N/A/N/A/0/0.0/N/A` |
-| 9 | **恰好 45° 边界及 $\pm 0.01^\circ$ 两侧测试** *(新增)* | $Q_{\perp}=[e_1]$；① $U_{\text{det}}=[(e_1+e_5)/\sqrt{2}]$（45°）；② $44.99^\circ$；③ $45.01^\circ$ | ① 连续 `0.5 / 0.5`，FP64 理论 `miss=0.0, spur_dim=0`（注明浮点边界翻转风险）；② `miss=0.0, spur_dim=0`；③ `miss=1.0, spur_dim=1` |
-| 10 | **非正交非法输入拒绝测试** *(新增)* | 非单位/非正交列矩阵 $U_{\text{det}} = [2 e_1]$ 或 $[e_1, (e_1+e_2)/\sqrt{2}]$ | **必须抛出 `ValueError` (`INVALID_NON_ORTHONORMAL_INPUT`)**，禁止静默通过 |
-| 11 | **连续能量越界检测与原始值保存测试** *(新增)* | ① 构造 $\le 10^{-6}$ FP32 轻微越界；② 人工注入超容差越界（如 `-0.05`） | ① 保留原始值且裁剪值落于 `[0, 1]`；② **必须触发 `NUMERIC_BOUND_VIOLATION`**，严禁静默裁剪 |
+| 9 | **恰好 45° 及 $44.99^\circ / 45.01^\circ$ 共享奇异值边界测试** | $Q_{\perp}=[e_1]$；① 45°；② $44.99^\circ$；③ $45.01^\circ$ | ① 连续 `0.5/0.5`，精确数学 `miss=0.0, spur_dim=0`，浮点触发 `boundary_ambiguous=True` 且恒满足 `m_cov + spur_dim == 1`；② `miss=0.0, spur_dim=0, ambiguous=False`；③ `miss=1.0, spur_dim=1, ambiguous=False` |
+| 10a | **非法形状拒绝测试** | 行数不等或 1D/3D 张量 | 必须抛出 **`INVALID_SHAPE`** |
+| 10b | **非有限数拒绝测试** | 含 `NaN` 或 `Inf` 矩阵 | 必须抛出 **`NON_FINITE_INPUT`** |
+| 10c | **非正交矩阵拒绝测试** | `[2 e_1]` 或 `[e_1, (e_1+e_2)/\sqrt{2}]` | 必须抛出 **`INVALID_NON_ORTHONORMAL_INPUT`** |
+| 11a | **合法正交输入真实能量计算** | 场景 1/2 合法列正交输入 | `raw_uncovered_gt_energy` 与 `raw_spurious_subspace_energy` 与解析值误差 `<1e-12` (FP64) / `<1e-6` (FP32)，无异常 |
+| 11b | **边界处理函数轻微越界直测** | 直接向边界处理函数输入 FP32 轻微越界值 `raw = -1e-7` 与 `1.0 + 1e-7` | 保留 `raw_* = -1e-7 / 1.0+1e-7`，展示值 `clipped_* = 0.0 / 1.0`，不抛异常 |
+| 11c | **边界处理函数明显越界拦截** | 直接向边界处理函数输入明显越界值 `raw = -0.05` 或 `k_det + 0.05` | **必须抛出 `NUMERIC_BOUND_VIOLATION`**，严禁静默裁剪掩盖错误 |
 
-3. **重复级统计推断**：每次重复 $r \in \{1,\dots,50\}$ 为唯一独立统计单位；5 项指标（`subspace_miss_fraction`、`uncovered_gt_energy`、`spurious_subspace_dim`、`spurious_subspace_energy`、`rank_deficit_fraction`）报告 50 次重复分布及**重复级 Bootstrap 95% CI（$B=2000$）**；**Wilson Score 95% CI** 仅用于 $N_{\text{rep}}=50$ 试次级二值独立事件（`0/50` 上界 `7.13%`）。
+4. **重复级统计推断**：每次重复 $r \in \{1,\dots,50\}$ 为唯一独立统计单位；5 项指标（`subspace_miss_fraction`、`uncovered_gt_energy`、`spurious_subspace_dim`、`spurious_subspace_energy`、`rank_deficit_fraction`）报告 50 次重复分布及**重复级 Bootstrap 95% CI（$B=2000$）**；**Wilson Score 95% CI** 仅用于 $N_{\text{rep}}=50$ 试次级二值独立事件（`0/50` 上界 `7.13%`）。
 
 ---
 
