@@ -9,7 +9,7 @@
 
 > **实现状态声明**：当前仓库 `kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py` **尚未实现**下述 NumPy 种子、cuDNN 确定性开关及新增诊断采集；本节新增控制项均属 **Phase 2.3 冻结前待开发计划**。
 
-1. **单一冻结代码版本**：基于 `train_loop4.py` 清理死代码（L493–499）、修复 `SubspaceBank` 数值保护缺陷（见第 3.3 节）并实现第四节计划扩展，通过 `PHASE_2_3_PREFREEZE_TESTS.md` 全部测试后打 Git Tag（如 `v2.3-frozen`），所有正式实验共用同一冻结版本。
+1. **单一冻结代码版本**：基于 `train_loop4.py` 清理死代码（L493–499）、修复 `SubspaceBank` 数值可靠性缺陷（见第 3.3 节）并实现第四节计划扩展，通过 `PHASE_2_3_PREFREEZE_TESTS.md` 全部测试后打 Git Tag（如 `v2.3-frozen`），所有正式实验共用同一冻结版本。
 2. **统一数据与任务顺序**：`T1 (twitter-financial-news-sentiment, 400/120) -> T2 (ARC-Challenge, 400/120) -> T3 (GSM8K, 400/80) -> T4 (AGNews, 400/120)` 及 `HeldOut: MMLU (160)`；训练超参锁定 `r=16, alpha=32, dropout=0.05, lr=2e-4, wd=0.01, epochs=2, bs=4x4, max_len=384`，学习率调度器为 `get_cosine_schedule_with_warmup(opt, num_warmup_steps=max(2, total_steps // 10), num_training_steps=total_steps)`。
 3. **随机种子冻结协议（计划实现）**：
    * 固定 Python `random.seed(seed)`、NumPy `np.random.seed(seed)`、PyTorch CPU `torch.manual_seed(seed)`、PyTorch CUDA `torch.cuda.manual_seed_all(seed)`；每 epoch 使用隔离 RNG `Random(run_seed + t_idx * 100 + epoch).shuffle(train_data)`。
@@ -46,45 +46,33 @@ $$\mathcal{L}_{B,\text{matched}}(S) = \frac{L}{|S|} \sum_{n \in S} \left\| B_n -
 $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m \in \mathcal{M}} \|G_{s,l,m}\|_F^2 = 0 \\ \dfrac{\sum_{l \in S_A} \sum_{m \in \mathcal{M}} \|G_{s,l,m} - \tilde{G}_{s,l,m}\|_F^2}{\sum_{l \in S_A} \sum_{m \in \mathcal{M}} \|G_{s,l,m}\|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}, \quad \varepsilon = 10^{-12}$$
 跨步骤按有效优化步序列 $\mathcal{S}_t$ 报告 `mean`、`P50`、`P90`、`P99` 与 `max`。
 
-### 3.3 `SubspaceBank` 数值保护、弱新方向掩盖分析与 $\Delta k_{\text{add}}$ 阈值重审
+### 3.3 `SubspaceBank` 浮点可靠性规范（`F0`）、弱新方向分析与 $\Delta k_{\text{add}}$ 统计设计
 
-#### A. `F0` 三层数值保护策略（本轮不修改源码）
-1. **精确零能量保护**：`new_energy = torch.sum(new_vecs ** 2) == 0.0` 时直接返回（空历史不建基；非空历史原样保留 $U_{\text{old}}$，避免重复 95% 截断丢失 5% 既有历史方向）。
-2. **数值下溢保护 + 纯信号能量归一化**：仅当 `new_energy <= finfo(float32).tiny`（$\approx 1.18\times 10^{-38}$）或 SVD 总能量为 `0.0` 时安全返回；对正常非零小能量信号，移除固定 `+ 1e-12` 偏置，直接按 $\sum_{j=1}^k \sigma_j^2 / \sum_{j=1}^q \sigma_j^2$ 归一化。
-3. **相对机器精度噪声过滤（仅限空历史基下过滤秩亏浮点尾差）**：采用启发式相对阈值 $\sigma_i \le \sqrt{\min(d_{\text{in}}, k+r)} \cdot \epsilon_{\text{fp32}} \cdot \sigma_1$（说明：在非空历史基 $\sigma_1=1$ 场景下，任何相对 $\sigma_1$ 的截断都会将弱幅度新信号与舍入噪声同等截除）。
+#### A. FP32 `tiny` / `subnormal` / `underflow` 概念纠正与 `F0` 五类输入处理规范（本轮不修改源码）
+- **概念纠正**：`torch.finfo(torch.float32).tiny`（$\approx 1.1755 \times 10^{-38}$）是 **FP32 最小正正规数（smallest positive normal）**，并非最小可表示正数；FP32 在 $(0, \text{tiny})$ 之间还存在**非正规数（subnormal）**，最小正非正规数约为 $1.4013 \times 10^{-45}$。通过 `new_energy = torch.sum(new_vecs ** 2)` 计算平方和时，可能出现非正规数、真正舍入为零的下溢、上溢为 `Inf` 或 `NaN`，**不得将所有 `new_energy <= tiny` 的非零信号统称为已发生下溢**。
+- **五类输入处理规范（不引入新的任意绝对幅度阈值）**：
+  1. **`NaN` / `Inf` 异常输入（含平方和上溢为 `Inf`）**：执行 `not torch.isfinite(new_vecs).all() or not torch.isfinite(new_energy)` 检查；触发时**拒绝更新 `SubspaceBank`**（原样保留 $U_{\text{old}}$），记录 `non_finite_subspace_input=True`（严格测试模式下抛出异常），防止 SVD 崩溃或污染历史基。
+  2. **精确零输入（`torch.all(new_vecs == 0)` $\implies$ `new_energy == 0.0`）**：直接返回（空历史基时不创建任何基向量；非空历史基时原样保留 $U_{\text{old}}$，不重做 95% 截断）。
+  3. **真正舍入为零的下溢能量（`torch.any(new_vecs != 0)` 但 `new_energy == 0.0`，例如元素 $\sim 10^{-25} \implies (10^{-25})^2 \to 0.0$）**：同精确零安全返回，不创建虚假基，同时记录 `true_underflow_warning=True`。
+  4. **非正规数能量（`0.0 < new_energy < finfo(float32).tiny`）**：**主动丢弃并安全返回**。明确声明：此举是**数值可靠性策略**（避免 FP32 subnormal 精度退化及部分 CUDA FTZ 模式下 CPU/GPU 行为分歧），**而非数学上必然的下溢**；该策略可能丢失的信号范围为 $\|V_{\text{new}}\|_F \in (\sim 1.18\times 10^{-23}, \sim 1.08\times 10^{-19})$（注意此时 `new_vecs` 本身仍处于正规数范围）。
+  5. **正规非零能量（`new_energy >= finfo(float32).tiny` 且有限）**：正常执行 SVD 并采用**纯信号能量归一化** $\sum_{j=1}^k \sigma_j^2 / \sum_{j=1}^q \sigma_j^2$（移除固定 `+ 1e-12` 偏置）；空历史基下可配合相对机器精度参考尺度 $\sqrt{\min(d_{\text{in}}, k+r)}\cdot \epsilon_{\text{fp32}}\cdot \sigma_1$ 过滤秩亏浮点尾差。
 
-#### B. 历史基能量掩盖弱新方向问题（场景分析与四类方案比较 — 不擅自选择或实施）
-考虑场景：$U_{\text{old}}$ 含 $k_{\text{old}} = 20$ 个正交方向（总能量 $20.0$），新任务产生 1 个正交新方向 $v_{\text{new}}$（幅度 $10^{-7}$，能量 $10^{-14}$），拼接后执行统一 95% 累积能量截断：
-1. **当前算法会保留该方向吗？** **不会**。总能量为 $20 + 10^{-14}$，仅前 19–20 个历史方向已达 $\ge 95\%$ 能量，该弱正交新方向在 95% 截断中被直接丢弃。
-2. **这是否意味着 `novel_a_subspace_coverage` 可能很低甚至为零？** **是**，尽管 $v_{\text{new}}$ 与 $U_{\text{old}}$ 100% 正交，在此场景下 `novel_a_subspace_coverage` 仍为 **`0.0`**。
-3. **这是数值稳定性问题还是设计取舍？** **是统一 95% 累积能量截断策略本身的设计取舍**（而非浮点不稳定所致）：即便在无限精度实数运算下，$10^{-14}$ 能量在 $20.0$ 中也仅占 $5\times 10^{-16}$。
-4. **四类备选处理方案中性对比（本轮不擅自选定或修改默认算法）**：
+#### B. 历史基能量掩盖弱新方向问题（场景分析与四类方案中性对比）
+当 $U_{\text{old}}$ 含 20 个正交方向（能量 `20.0`）、新任务含 1 个正交方向幅度 $10^{-7}$（能量 $10^{-14}$）时，统一 95% 累积能量截断不会保留该弱方向（`novel_a_subspace_coverage = 0.0`），这属于**统一 95% 能量截断策略本身的设计取舍**，而非数值不稳定。四类备选方案（① 维持 `raw` 统一截断；② 保护 $U_{\text{old}}$ 后单独评估 $V_{\perp}$；③ 历史与新方向分组配额；④ WP3 `G3-NormSVD` 列归一化）的开销与副作用对比维持不变，本轮不擅自替换 `raw` 默认实现，也不得将子空间覆盖率解释为模型知识保留率。
 
-| 备选方案 | 算法变化 | 计算开销 | 潜在副作用 | 公平比较要求 |
-|---|---|---|---|---|
-| **方案 1：维持统一 95% 能量截断（当前 `raw`）** | 无变化 | 零额外开销 | 明确接受弱正交新方向可能被历史能量掩盖而丢失，`novel_a_subspace_coverage` 偏低或为 0 | 与历史 `run_001`–`run_018` 完全同口径，作为基准默认路径 |
-| **方案 2：保护 $U_{\text{old}}$ 不动，单独对 $V_{\perp}$ 评估/截断** | 冻结 $U_{\text{old}}$ 后对 $V_{\perp}$ 单独做 SVD 并追加至 $U_t$ | 增加一次矩阵投影与 $d_{\text{in}} \times r$ SVD（$O(d_{\text{in}} k r + d_{\text{in}} r^2)$） | 可能把极微弱的随机/噪声方向同等保留并迅速填满 `k_max=64`（需额外淘汰策略） | 必须作为独立消融变体对比，不可静默替换 `raw` |
-| **方案 3：历史与新方向分组/分层配额保留** | 为历史基与新方向分配固定配额（如 $k_{\text{hist}} + k_{\text{new}} \le k_{\max}$） | 与方案 2 相近 | 引入新超参（配额比例），可能挤压高能量历史方向或低估强冲突新任务 | 需固定配额规则并在同超参下与 `raw` 对照 |
-| **方案 4：列归一化 SVD（`G3-NormSVD`）** | 对 $V_{\text{new}}$ 按列做 L2 归一化后再与 $U_{\text{old}}$ 拼接做 SVD | 仅增加 `r` 列向量归一化（可忽略） | 会将所有非零方向统一放大至单位能量 `1.0`，可能放大低信噪比更新 | WP3 已单列为 `G3-NormSVD` 独立对照 |
-
-> **解释边界重申**：不得为了提高 `novel_a_subspace_coverage` 而事后修改实验结果，也不得将子空间覆盖率直接解释为模型知识保留率。
-
-#### C. $\Delta k_{\text{add}}$ 数值阈值重审、四类残差来源与多阈值报告规范
-1. **重新核查 `sqrt(min(d_in, k+r)) * eps_fp32 * sigma_1`**：
-   - 该式**不是经过证明的严格误差上界**，仅是一种基于随机向量内积标准差的**启发式尺度估计**。
-   - 对照标准数值线性代数判据：LAPACK `xGESVD` 确定性后向误差界与 PyTorch `torch.linalg.matrix_rank` 默认数值秩判据均为 $c \cdot \max(m, n) \cdot \epsilon_{\text{mach}} \cdot \sigma_1$（含 $\max(m, n)$ 而非 $\sqrt{\min}$）。在 $d_{\text{in}}=8960$ 时，$\max(d_{\text{in}}, k_t)\cdot\epsilon_{\text{fp32}}\cdot 1 \approx 1.07\times 10^{-3}$，而投影 $U_{\text{old}}(U_{\text{old}}^\top U_t)$ 的统计内积残差量级亦可达 $\sim 10^{-5}$。
-2. **四类物理/数值来源严格区分**：
-   - **SVD 后向误差**：$O(\max(d_{\text{in}}, k_t)\epsilon_{\text{fp32}}\sigma_1)$ 级等价矩阵扰动；
-   - **正交投影数值残差**：$(I - U_{\text{old}}U_{\text{old}}^\top)U_t$ 在长内积 $d_{\text{in}}$ 与基轻微非正交下产生的 $10^{-7}$–$10^{-5}$ 残差；
-   - **真实但夹角很小的新方向**：$\sin(\theta_i)$ 真实非零但微小（如 $\theta_i = 10^{-4}\text{ rad} \implies \sigma_i \approx 10^{-4}$）；
-   - **浮点舍入伪方向**：当 $\text{span}(U_t) \subseteq \text{span}(U_{\text{old}})$ 时仅由上述前两项叠加产生的伪奇异值。
-3. **对 $\delta = 10^{-6}$ 作为主报告阈值的最终判断**：
-   - **判断结果：证据不足，明确标记为 `provisional`（暂定），不适合直接作为已验证的可靠主阈值**。在大维度矩阵（$d_{\text{in}}=8960$）上，`1e-6` 低于统计残差量级（$\sim 10^{-5}$），存在将旧方向数值漂移误判为新方向的高误报风险；最终阈值选择必须等待合成敏感性测试（同时评估误报率与漏报率）实测校准。
-4. **多阈值报告规范**：
-   - **主指标**：报告无阈值依赖的连续能量指标 **`novel_a_subspace_coverage`**（兼容别名 `retention_new`）与 **`hist_subspace_retention`**；
-   - **敏感性指标**：并行报告网格 $\delta \in \{10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$ 下的 $\Delta k_{\text{add}}(\delta)$；
-   - **奇异值谱**：记录 $\{\sigma_i(U_{\text{add,raw}})\}$ 的 `max / P50 / min` 及落入 $[10^{-7}, 10^{-3}]$ 的数量；
-   - **不稳定区间标记**：若 $\Delta k_{\text{add}}(10^{-6}) \ne \Delta k_{\text{add}}(10^{-4})$，显式标记该模块处于**数值不稳定过渡区间（`unstable_transition_band=True`）**并报告差值。
+#### C. 严格区分 SVD 后向稳定性、数值秩判据与实际投影残差，及 $\Delta k_{\text{add}}$ 统计设计
+1. **三类概念严格区分（不得将 `matrix_rank` 默认 tolerance 说成 SVD 实际误差上界）**：
+   - **算法后向稳定性（LAPACK `xGESVD`）**：在无溢出/下溢的 IEEE 754 浮点条件下，数值 SVD 满足 $\hat{U}\hat{\Sigma}\hat{V}^\top = M + \Delta M$，其中 $\|\Delta M\|_2 \le p(m, n)\,\epsilon_{\text{mach}}\,\|M\|_2$（$p(m, n)$ 为依赖具体实现与维度的温和多项式因子），奇异值误差满足 $|\hat{\sigma}_i - \sigma_i| \le \|\Delta M\|_2$。该性质不给出常数系数为 1 的具体上界，仅作**参考尺度**。
+   - **数值秩判据（如 PyTorch `matrix_rank` 默认 $\max(m, n)\cdot\epsilon_{\text{mach}}\cdot\sigma_1$）**：这是线性代数库用于区分零/非零奇异值的**启发式经验判据**，**绝非 SVD 算法的实际误差上界**。
+   - **实际投影残差**：$U_{\text{add,raw}} = (I - U_{\text{old}}U_{\text{old}}^\top)U_t$ 在 FP32 长内积与基轻微非正交下产生的经验残差，须通过合成敏感性测试实测统计分布。
+2. **真实新方向夹角 $\theta$ 与检测阈值网格的科学关系**：
+   因 $\sigma_i(U_{\text{add,raw}}) = \sin(\theta_i)$，统一测试网格 $\delta \in \{10^{-7}, 10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$（与 `PHASE_2_3_PREFREEZE_TESTS.md` 完全一致）下各夹角的理想信号强度如下：
+   - $\theta = 0.01^\circ \implies \sin(\theta) \approx \mathbf{1.745 \times 10^{-4}}$：在 $\delta \le 10^{-4}$ 可检出，但在 $\delta = 10^{-3}$ 下必然**漏报（False Negative）**；
+   - $\theta = 0.1^\circ \implies \sin(\theta) \approx \mathbf{1.745 \times 10^{-3}}$：在全部 $\delta \le 10^{-3}$ 可检出；
+   - $\theta = 1^\circ \implies \sin(\theta) \approx \mathbf{1.745 \times 10^{-2}}$、$\theta = 10^\circ \implies \mathbf{1.736 \times 10^{-1}}$、$\theta = 90^\circ \implies \mathbf{1.0}$：显著高于 FP32 残差量级。
+3. **$\Delta k_{\text{add}}(10^{-6})$ 定位与多阈值报告规范**：
+   - 保留 $\Delta k_{\text{add}}(10^{-6})$ 为 **`provisional`（暂定）**，不人为改用 `1e-4` 或 `1e-3`；
+   - 主报告采用无阈值依赖的 `novel_a_subspace_coverage`（兼容别名 `retention_new`）与 `hist_subspace_retention`；同步报告统一网格 $\delta \in \{10^{-7}, 10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$ 下的 $\Delta k_{\text{add}}(\delta)$、奇异值谱与 `unstable_transition_band` 标记；严禁利用敏感性测试结果事后调整正式实验数据。
 
 ### 3.4 GSM8K 格式解析失败率正式定义（对齐 `train_loop4.py` L333–342）
 对齐主正则 `r"####\s*([-+]?\d[\d,\.]*)"` 与数字回退 `re.findall`，以 `N = len(samples) = 80` 为分母报告 `strict_hash_failure_rate` 与 `total_extraction_failure_rate`，并保存全部 80 条原始 `pred_txt`（不单独据此推断格式坍塌）。
@@ -95,7 +83,7 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 
 | 编号 | 计划功能 | 是否改变训练算法/结果 | 关键约束 |
 |---|---|---|---|
-| **F0** | 清理 L493–499 死代码 + 三层数值保护（精确零/下溢早期返回 + 纯信号归一化 + 相对噪声过滤）+ 种子冻结协议 + 配置哈希 | **改变零/下溢边界与可能轻微改变轨迹** | 严禁以绝对 `1e-6` 阈值丢弃有效小幅度新方向 |
+| **F0** | 清理 L493–499 死代码 + 五类输入浮点可靠性规范 + 种子冻结协议 + 配置哈希 | **改变退化边界与可能轻微改变轨迹** | 精确区分零/下溢/非正规数/`NaN`/`Inf`，不引入新绝对幅度阈值 |
 | **F1** | `a_proj_only` 独立变体 | **改变算法与结果** | 禁用 `b_reg` 与 `prev_b_snapshots`，保留中层 `lora_A` 更新与投影 |
 | **F2** | `a_proj_layers` / `b_anchor_layers` 独立参数化 + `b_norm_mode` | **改变算法与结果**（非默认配置时） | 支持 `none/all/shallow/mid/deep` 与 `raw_sum/layer_matched_sum`；默认锁定 `mid / all / raw_sum` |
 | **F3** | `norm_svd`（`svd_mode="norm_cols"`）独立变体 | **改变算法与结果**（仅 `"norm_cols"` 时） | 默认 `"raw"`，严禁静默替换 |
@@ -115,4 +103,4 @@ $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m 
 - **正式总预算**：**36 runs / `373.3 min (~6.22 h)`**（P0 `190.8m`、P1 `146.2m`、P2 `36.3m`）。
 - **独立测试预算（非正式，不计入 36 runs）**：CPU 单元测试 `< 2 min` + T4 GPU 冒烟测试（`T1->T2`）1 次 `~2.5 min`。
 
-> **执行闸门**：完成本轮文档修订与只读核验后立即停止，等待独立审核；不进入代码实现或 GPU 实验阶段。
+> **执行闸门**：完成本轮文档修订与只读核验后立即停止，等待独立审核；不进入 `F0`–`F6` 代码实现或 GPU 实验阶段。
