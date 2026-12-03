@@ -1,0 +1,1336 @@
+{
+  "timestamp_utc": "2026-12-03T05:21:56Z",
+  "env": {
+    "python": "3.11.2",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "torch": "NOT INSTALLED",
+    "cuda": "NOT AVAILABLE (no GPU / torch not installed)",
+    "cublas": "NOT AVAILABLE (CUDA not available)",
+    "blas_lapack": "scipy-openblas 0.3.27 (OpenBLAS 0.3.27 USE64BITINT DYNAMIC_ARCH)",
+    "seed_base": 20261202
+  },
+  "summary": {
+    "total": 60,
+    "PASS": 56,
+    "FAIL": 0,
+    "SKIP": 4
+  },
+  "failed_tests": [],
+  "skipped_tests": [
+    {
+      "test_id": "CAL_CUDA_ALL_24_CELLS",
+      "category": "orthogonality_calibration",
+      "status": "SKIP",
+      "details": {
+        "reason": "CUDA / PyTorch not available in local CPU environment (24 grid cells skipped, not faked)."
+      }
+    },
+    {
+      "test_id": "TORCH_DEFAULT_AGSO_REGRESSION",
+      "category": "torch_or_gpu_dependent",
+      "status": "SKIP",
+      "details": {
+        "reason": "PyTorch not installed in local CPU sandbox; requires PyTorch environment."
+      }
+    },
+    {
+      "test_id": "TORCH_SEED_CUDNN_TEST",
+      "category": "torch_or_gpu_dependent",
+      "status": "SKIP",
+      "details": {
+        "reason": "PyTorch/CUDA not installed in local CPU sandbox."
+      }
+    },
+    {
+      "test_id": "GPU_SMOKE_T4_T1_T2",
+      "category": "torch_or_gpu_dependent",
+      "status": "SKIP",
+      "details": {
+        "reason": "No Tesla T4 GPU available in local sandbox; formal GPU budget untouched (0 runs)."
+      }
+    }
+  ],
+  "existing_source_gaps": {
+    "defect_1_empty_zero": {
+      "observed_k": 16,
+      "expected_k": 0,
+      "reproduced": true
+    },
+    "defect_2_nonempty_zero_shrink": {
+      "k_old": 24,
+      "observed_k": 23,
+      "expected_k": 24,
+      "reproduced": true
+    },
+    "defect_3_small_normal_signal": {
+      "observed_k": 16,
+      "expected_k": 1,
+      "reproduced": true
+    },
+    "static_checks": {
+      "has_dead_code_L493_salience_topk": true,
+      "strict_skips_conflict_ratios": true,
+      "has_a_proj_only": false,
+      "has_layer_params": false,
+      "has_b_norm_mode": false,
+      "has_norm_svd": false,
+      "has_r_removed": false,
+      "has_peak_vram": false,
+      "has_numpy_seed": false,
+      "has_cudnn_deterministic": false,
+      "has_nan_inf_guard_in_svd": false
+    }
+  },
+  "results": [
+    {
+      "test_id": "M1_1d_covers_2d_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 2.641,
+      "details": {
+        "m_true": 2,
+        "k_det": 1,
+        "p": 1,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0
+        ],
+        "m_cov": 1,
+        "subspace_miss_fraction": 0.5,
+        "spurious_subspace_dim": 0,
+        "rank_deficit_fraction": 0.5,
+        "raw_uncovered_gt_energy": 0.5000000000000001,
+        "uncovered_gt_energy": 0.5000000000000001,
+        "raw_spurious_subspace_energy": 0.0,
+        "spurious_subspace_energy": 0.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float64",
+          "frob_err": 2.220446049250313e-16,
+          "max_abs_err": 2.220446049250313e-16
+        }
+      }
+    },
+    {
+      "test_id": "M2_1true_1spurious_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.186,
+      "details": {
+        "m_true": 1,
+        "k_det": 2,
+        "p": 1,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0
+        ],
+        "m_cov": 1,
+        "subspace_miss_fraction": 0.0,
+        "spurious_subspace_dim": 1,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.0,
+        "uncovered_gt_energy": 0.0,
+        "raw_spurious_subspace_energy": 1.0,
+        "spurious_subspace_energy": 1.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M3_U_det_rotation_inv_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.377,
+      "details": {
+        "orig": 1,
+        "rot": 1,
+        "sigmas_rot": [
+          1.0
+        ]
+      }
+    },
+    {
+      "test_id": "M4_Q_perp_rotation_inv_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 11.849,
+      "details": {
+        "orig_miss": 0.5,
+        "rot_miss": 0.5
+      }
+    },
+    {
+      "test_id": "M5_identical_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.12,
+      "details": {
+        "m_true": 4,
+        "k_det": 4,
+        "p": 4,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "m_cov": 4,
+        "subspace_miss_fraction": 0.0,
+        "spurious_subspace_dim": 0,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.0,
+        "uncovered_gt_energy": 0.0,
+        "raw_spurious_subspace_energy": 0.0,
+        "spurious_subspace_energy": 0.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            4
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            4
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M6_orthogonal_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.133,
+      "details": {
+        "m_true": 2,
+        "k_det": 2,
+        "p": 2,
+        "svd_calls": 1,
+        "sigmas": [
+          0.0,
+          0.0
+        ],
+        "m_cov": 0,
+        "subspace_miss_fraction": 1.0,
+        "spurious_subspace_dim": 2,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 1.0,
+        "uncovered_gt_energy": 1.0,
+        "raw_spurious_subspace_energy": 2.0,
+        "spurious_subspace_energy": 2.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M7_kdet_gt_mtrue_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.074,
+      "details": {
+        "m_true": 2,
+        "k_det": 4,
+        "p": 2,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0,
+          1.0
+        ],
+        "m_cov": 2,
+        "subspace_miss_fraction": 0.0,
+        "spurious_subspace_dim": 2,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.0,
+        "uncovered_gt_energy": 0.0,
+        "raw_spurious_subspace_energy": 2.0,
+        "spurious_subspace_energy": 2.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            4
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M8_empty_boundaries_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.08,
+      "details": {
+        "empty_U": 1.0,
+        "empty_Q_spur": 2,
+        "both_empty_spur": 0
+      }
+    },
+    {
+      "test_id": "M8b_60deg_non_exclusive_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.078,
+      "details": {
+        "m_true": 1,
+        "k_det": 1,
+        "p": 1,
+        "svd_calls": 1,
+        "sigmas": [
+          0.5000000000000001
+        ],
+        "m_cov": 0,
+        "subspace_miss_fraction": 1.0,
+        "spurious_subspace_dim": 1,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.7499999999999999,
+        "uncovered_gt_energy": 0.7499999999999999,
+        "raw_spurious_subspace_energy": 0.7499999999999999,
+        "spurious_subspace_energy": 0.7499999999999999,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float64",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M9ABC_45deg_boundary_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.18,
+      "details": {
+        "theoretical_45": {
+          "sigma": 0.7071067811865475,
+          "m_cov": 1,
+          "spurious_subspace_dim": 0
+        },
+        "actual_45": {
+          "sigma": 0.7071067811865476,
+          "m_cov": 1,
+          "spurious_subspace_dim": 0,
+          "boundary_ambiguous": true
+        },
+        "actual_44_99": {
+          "sigma": 0.7072301838310177,
+          "m_cov": 1,
+          "spurious_subspace_dim": 0,
+          "boundary_ambiguous": false
+        },
+        "actual_45_01": {
+          "sigma": 0.7069833570023731,
+          "m_cov": 0,
+          "spurious_subspace_dim": 1,
+          "boundary_ambiguous": false
+        }
+      }
+    },
+    {
+      "test_id": "M10a_invalid_shape_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.017,
+      "details": {
+        "raised": "INVALID_SHAPE"
+      }
+    },
+    {
+      "test_id": "M10b_non_finite_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.025,
+      "details": {
+        "raised": "NON_FINITE_INPUT"
+      }
+    },
+    {
+      "test_id": "M10c_non_orthonormal_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.046,
+      "details": {
+        "raised": "INVALID_NON_ORTHONORMAL_INPUT"
+      }
+    },
+    {
+      "test_id": "M11a_energy_valid_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.07,
+      "details": {
+        "raw_uncov": 0.5000000000000001,
+        "raw_spur": 0.0
+      }
+    },
+    {
+      "test_id": "M11b_energy_mild_clip_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.003,
+      "details": {
+        "raw_low": -1e-13,
+        "clipped_low": 0.0,
+        "raw_hi": 1.0000000000001,
+        "clipped_hi": 1.0
+      }
+    },
+    {
+      "test_id": "M11c_energy_violation_FP64",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.006,
+      "details": {
+        "raised": "NUMERIC_BOUND_VIOLATION"
+      }
+    },
+    {
+      "test_id": "M1_1d_covers_2d_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.407,
+      "details": {
+        "m_true": 2,
+        "k_det": 1,
+        "p": 1,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0
+        ],
+        "m_cov": 1,
+        "subspace_miss_fraction": 0.5,
+        "spurious_subspace_dim": 0,
+        "rank_deficit_fraction": 0.5,
+        "raw_uncovered_gt_energy": 0.5000000298023224,
+        "uncovered_gt_energy": 0.5000000298023224,
+        "raw_spurious_subspace_energy": 0.0,
+        "spurious_subspace_energy": 0.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float32",
+          "frob_err": 5.960464477539063e-08,
+          "max_abs_err": 5.960464477539063e-08
+        }
+      }
+    },
+    {
+      "test_id": "M2_1true_1spurious_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.076,
+      "details": {
+        "m_true": 1,
+        "k_det": 2,
+        "p": 1,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0
+        ],
+        "m_cov": 1,
+        "subspace_miss_fraction": 0.0,
+        "spurious_subspace_dim": 1,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.0,
+        "uncovered_gt_energy": 0.0,
+        "raw_spurious_subspace_energy": 1.0,
+        "spurious_subspace_energy": 1.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M3_U_det_rotation_inv_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.237,
+      "details": {
+        "orig": 1,
+        "rot": 1,
+        "sigmas_rot": [
+          1.0
+        ]
+      }
+    },
+    {
+      "test_id": "M4_Q_perp_rotation_inv_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.249,
+      "details": {
+        "orig_miss": 0.5,
+        "rot_miss": 0.5
+      }
+    },
+    {
+      "test_id": "M5_identical_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.076,
+      "details": {
+        "m_true": 4,
+        "k_det": 4,
+        "p": 4,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "m_cov": 4,
+        "subspace_miss_fraction": 0.0,
+        "spurious_subspace_dim": 0,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.0,
+        "uncovered_gt_energy": 0.0,
+        "raw_spurious_subspace_energy": 0.0,
+        "spurious_subspace_energy": 0.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            4
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            4
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M6_orthogonal_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.102,
+      "details": {
+        "m_true": 2,
+        "k_det": 2,
+        "p": 2,
+        "svd_calls": 1,
+        "sigmas": [
+          0.0,
+          0.0
+        ],
+        "m_cov": 0,
+        "subspace_miss_fraction": 1.0,
+        "spurious_subspace_dim": 2,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 1.0,
+        "uncovered_gt_energy": 1.0,
+        "raw_spurious_subspace_energy": 2.0,
+        "spurious_subspace_energy": 2.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M7_kdet_gt_mtrue_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.07,
+      "details": {
+        "m_true": 2,
+        "k_det": 4,
+        "p": 2,
+        "svd_calls": 1,
+        "sigmas": [
+          1.0,
+          1.0
+        ],
+        "m_cov": 2,
+        "subspace_miss_fraction": 0.0,
+        "spurious_subspace_dim": 2,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.0,
+        "uncovered_gt_energy": 0.0,
+        "raw_spurious_subspace_energy": 2.0,
+        "spurious_subspace_energy": 2.0,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            2
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            4
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M8_empty_boundaries_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.088,
+      "details": {
+        "empty_U": 1.0,
+        "empty_Q_spur": 2,
+        "both_empty_spur": 0
+      }
+    },
+    {
+      "test_id": "M8b_60deg_non_exclusive_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.069,
+      "details": {
+        "m_true": 1,
+        "k_det": 1,
+        "p": 1,
+        "svd_calls": 1,
+        "sigmas": [
+          0.5
+        ],
+        "m_cov": 0,
+        "subspace_miss_fraction": 1.0,
+        "spurious_subspace_dim": 1,
+        "rank_deficit_fraction": 0.0,
+        "raw_uncovered_gt_energy": 0.75,
+        "uncovered_gt_energy": 0.75,
+        "raw_spurious_subspace_energy": 0.75,
+        "spurious_subspace_energy": 0.75,
+        "boundary_ambiguous": false,
+        "q_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        },
+        "u_orth_info": {
+          "shape": [
+            16,
+            1
+          ],
+          "dtype": "float32",
+          "frob_err": 0.0,
+          "max_abs_err": 0.0
+        }
+      }
+    },
+    {
+      "test_id": "M9ABC_45deg_boundary_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.177,
+      "details": {
+        "theoretical_45": {
+          "sigma": 0.7071067811865475,
+          "m_cov": 1,
+          "spurious_subspace_dim": 0
+        },
+        "actual_45": {
+          "sigma": 0.7071067690849304,
+          "m_cov": 1,
+          "spurious_subspace_dim": 0,
+          "boundary_ambiguous": true
+        },
+        "actual_44_99": {
+          "sigma": 0.7072302103042603,
+          "m_cov": 1,
+          "spurious_subspace_dim": 0,
+          "boundary_ambiguous": false
+        },
+        "actual_45_01": {
+          "sigma": 0.7069833278656006,
+          "m_cov": 0,
+          "spurious_subspace_dim": 1,
+          "boundary_ambiguous": false
+        }
+      }
+    },
+    {
+      "test_id": "M10a_invalid_shape_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.012,
+      "details": {
+        "raised": "INVALID_SHAPE"
+      }
+    },
+    {
+      "test_id": "M10b_non_finite_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.024,
+      "details": {
+        "raised": "NON_FINITE_INPUT"
+      }
+    },
+    {
+      "test_id": "M10c_non_orthonormal_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.037,
+      "details": {
+        "raised": "INVALID_NON_ORTHONORMAL_INPUT"
+      }
+    },
+    {
+      "test_id": "M11a_energy_valid_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.072,
+      "details": {
+        "raw_uncov": 0.5000000298023224,
+        "raw_spur": 0.0
+      }
+    },
+    {
+      "test_id": "M11b_energy_mild_clip_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.003,
+      "details": {
+        "raw_low": -1e-07,
+        "clipped_low": 0.0,
+        "raw_hi": 1.0000001,
+        "clipped_hi": 1.0
+      }
+    },
+    {
+      "test_id": "M11c_energy_violation_FP32",
+      "category": "subspace_metrics",
+      "status": "PASS",
+      "elapsed_ms": 0.007,
+      "details": {
+        "raised": "NUMERIC_BOUND_VIOLATION"
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d64_k1",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 1,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 1.3322676295501878e-16,
+        "frob_p95": 3.441691376337983e-16,
+        "frob_max": 4.440892098500626e-16,
+        "max_abs_mean": 1.3322676295501878e-16,
+        "max_abs_max": 4.440892098500626e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d64_k4",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 4,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 6.057526031028663e-16,
+        "frob_p95": 8.329471009932999e-16,
+        "frob_max": 8.644976184856675e-16,
+        "max_abs_mean": 4.551914400963141e-16,
+        "max_abs_max": 6.661338147750939e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d64_k20",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 20,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 1.761030097517788e-15,
+        "frob_p95": 2.000689246655588e-15,
+        "frob_max": 2.004568110107586e-15,
+        "max_abs_mean": 7.105427357601002e-16,
+        "max_abs_max": 8.881784197001252e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d64_k64",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 64,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 5.580001966211978e-15,
+        "frob_p95": 5.8942322692749815e-15,
+        "frob_max": 5.9225202172078945e-15,
+        "max_abs_mean": 1.0325074129013957e-15,
+        "max_abs_max": 1.3322676295501878e-15,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d1536_k1",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 1,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 1.2212453270876723e-16,
+        "frob_p95": 3.9412917374193045e-16,
+        "frob_max": 4.440892098500626e-16,
+        "max_abs_mean": 1.2212453270876723e-16,
+        "max_abs_max": 4.440892098500626e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d1536_k4",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 4,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 7.394023932968735e-16,
+        "frob_p95": 9.69107744624161e-16,
+        "frob_max": 1.028942752071198e-15,
+        "max_abs_mean": 5.884182030513329e-16,
+        "max_abs_max": 8.881784197001252e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d1536_k20",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 20,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 1.7247171760031653e-15,
+        "frob_p95": 2.077246600917025e-15,
+        "frob_max": 2.1530882272412993e-15,
+        "max_abs_mean": 7.660538869913581e-16,
+        "max_abs_max": 1.1102230246251565e-15,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d1536_k64",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 64,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 3.213513156871504e-15,
+        "frob_p95": 3.3879404610660464e-15,
+        "frob_max": 3.391496775718658e-15,
+        "max_abs_mean": 8.770761894538737e-16,
+        "max_abs_max": 1.1102230246251565e-15,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d8960_k1",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 1,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 1.887379141862766e-16,
+        "frob_p95": 4.440892098500626e-16,
+        "frob_max": 4.440892098500626e-16,
+        "max_abs_mean": 1.887379141862766e-16,
+        "max_abs_max": 4.440892098500626e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d8960_k4",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 4,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 5.48870304826075e-16,
+        "frob_p95": 9.646792130333201e-16,
+        "frob_max": 9.822033843520196e-16,
+        "max_abs_mean": 3.885780586188048e-16,
+        "max_abs_max": 6.661338147750939e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d8960_k20",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 20,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 1.2562745690820187e-15,
+        "frob_p95": 1.5503654582594954e-15,
+        "frob_max": 1.6091573285200113e-15,
+        "max_abs_mean": 5.440092820663267e-16,
+        "max_abs_max": 7.771561172376096e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP64_d8960_k64",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 64,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-11,
+        "frob_mean": 2.5900511458503196e-15,
+        "frob_p95": 2.8835286727303095e-15,
+        "frob_max": 2.9273410508575618e-15,
+        "max_abs_mean": 7.993605777301127e-16,
+        "max_abs_max": 9.992007221626409e-16,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d64_k1",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 1,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 5.960464477539063e-09,
+        "frob_p95": 3.278255462646478e-08,
+        "frob_max": 5.960464477539063e-08,
+        "max_abs_mean": 5.960464477539063e-09,
+        "max_abs_max": 5.960464477539063e-08,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d64_k4",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 4,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 2.532447823000439e-07,
+        "frob_p95": 3.3034553297284215e-07,
+        "frob_max": 3.4192478892691724e-07,
+        "max_abs_mean": 1.8477439880371094e-07,
+        "max_abs_max": 2.384185791015625e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d64_k20",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 20,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 5.475910654695326e-07,
+        "frob_p95": 6.490694204330794e-07,
+        "frob_max": 6.518550321743533e-07,
+        "max_abs_mean": 2.384185791015625e-07,
+        "max_abs_max": 3.5762786865234375e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d64_k64",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 64,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 1.1167182037752354e-06,
+        "frob_p95": 1.2023062538446539e-06,
+        "frob_max": 1.2054741773681599e-06,
+        "max_abs_mean": 2.86102294921875e-07,
+        "max_abs_max": 3.5762786865234375e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d1536_k1",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 1,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 0.0,
+        "frob_p95": 0.0,
+        "frob_max": 0.0,
+        "max_abs_mean": 0.0,
+        "max_abs_max": 0.0,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d1536_k4",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 4,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 3.2823244850987975e-07,
+        "frob_p95": 4.625590335649576e-07,
+        "frob_max": 4.916730631521204e-07,
+        "max_abs_mean": 2.3245811462402343e-07,
+        "max_abs_max": 3.5762786865234375e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d1536_k20",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 20,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 7.126978175620024e-07,
+        "frob_p95": 8.057975236397396e-07,
+        "frob_max": 8.328808576152369e-07,
+        "max_abs_mean": 3.814697265625e-07,
+        "max_abs_max": 4.76837158203125e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d1536_k64",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 64,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 1.3701661259801766e-06,
+        "frob_p95": 1.476765129382329e-06,
+        "frob_max": 1.480664423070266e-06,
+        "max_abs_mean": 3.933906555175781e-07,
+        "max_abs_max": 4.76837158203125e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d8960_k1",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 1,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 1.1920928955078126e-08,
+        "frob_p95": 5.960464477539063e-08,
+        "frob_max": 5.960464477539063e-08,
+        "max_abs_mean": 1.1920928955078126e-08,
+        "max_abs_max": 5.960464477539063e-08,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d8960_k4",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 4,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 1.7192945165334094e-07,
+        "frob_p95": 3.0437259326276926e-07,
+        "frob_max": 3.7712510447818204e-07,
+        "max_abs_mean": 1.1920928955078125e-07,
+        "max_abs_max": 2.384185791015625e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d8960_k20",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 20,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 4.008079315553914e-07,
+        "frob_p95": 4.665108036761012e-07,
+        "frob_max": 4.799678663403029e-07,
+        "max_abs_mean": 1.7881393432617188e-07,
+        "max_abs_max": 2.384185791015625e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CPU_FP32_d8960_k64",
+      "category": "orthogonality_calibration",
+      "status": "PASS",
+      "details": {
+        "device": "CPU",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 64,
+        "n_seeds": 10,
+        "provisional_tol_frob": 1e-05,
+        "frob_mean": 7.962083998336312e-07,
+        "frob_p95": 8.514548454741089e-07,
+        "frob_max": 8.540361022824072e-07,
+        "max_abs_mean": 2.4437904357910154e-07,
+        "max_abs_max": 2.980232238769531e-07,
+        "passes_provisional_tol": true
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_ALL_24_CELLS",
+      "category": "orthogonality_calibration",
+      "status": "SKIP",
+      "details": {
+        "reason": "CUDA / PyTorch not available in local CPU environment (24 grid cells skipped, not faked)."
+      }
+    },
+    {
+      "test_id": "TORCH_DEFAULT_AGSO_REGRESSION",
+      "category": "torch_or_gpu_dependent",
+      "status": "SKIP",
+      "details": {
+        "reason": "PyTorch not installed in local CPU sandbox; requires PyTorch environment."
+      }
+    },
+    {
+      "test_id": "TORCH_SEED_CUDNN_TEST",
+      "category": "torch_or_gpu_dependent",
+      "status": "SKIP",
+      "details": {
+        "reason": "PyTorch/CUDA not installed in local CPU sandbox."
+      }
+    },
+    {
+      "test_id": "GPU_SMOKE_T4_T1_T2",
+      "category": "torch_or_gpu_dependent",
+      "status": "SKIP",
+      "details": {
+        "reason": "No Tesla T4 GPU available in local sandbox; formal GPU budget untouched (0 runs)."
+      }
+    }
+  ]
+}
