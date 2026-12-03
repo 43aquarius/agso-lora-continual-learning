@@ -2,8 +2,8 @@
 
 - **状态声明**：本文件为 **Phase 2.3 测试设计规范**。当前尚未修改训练脚本、**尚未执行任何测试**、尚未启动正式 GPU 实验，不得将计划测试描述为已通过。
 - **三层独立测试预算（均不计入正式 36 runs / 373.3 min 预算）**：
-  1. **第一层：快速 CPU 单元测试**（测试 1、2、3、4A、4C、5 及第二节单测）：预计 **`< 2 min` CPU**；
-  2. **第二层：独立统计敏感性测试套件**（测试 4B：3 维度 × 8 情景 × 50 重复 = **1,200 次重复**，保持完整 50 次重复不缩减）：预计 **`~2–6 min` CPU**（或 `< 1 min` GPU），**绝不冒充普通快速单元测试**；
+  1. **第一层：快速 CPU 单元测试**（测试 1、2、3、4A、4C、5 及第三节单测）：预计 **`< 2 min` CPU**；
+  2. **第二层：独立统计敏感性测试套件**（测试 4B：3 维度 × **9 情景** × 50 重复 = **1,350 次重复**，2,250 次 FP64 QR，1,350 次 FP32 SVD，保持完整 50 次重复不缩减）：预计 **`~2.5–7 min` CPU**（或 `< 1 min` GPU），**绝不冒充普通快速单元测试**；
   3. **第三层：T4 GPU 冒烟测试**（测试 6，`T1 -> T2` 1 次）：预计 **`~2.5 min` T4 GPU**。
 
 ---
@@ -47,32 +47,36 @@ Kaggle T4、`Qwen2.5-1.5B-Instruct`、16 样本、`T1 -> T2`（`EPOCHS=1`，不�
 
 ## 二、独立统计敏感性测试套件（测试 4B — 独立于快速单测核算预算）
 
-### 2.1 已知夹角 Ground Truth 精确构造方法（最高优先级修复）
+### 2.1 已知夹角 Ground Truth 精确构造方法与 FP64 QR 门禁
 1. 在 **FP64** 下采样随机高斯矩阵 $Z \in \mathbb{R}^{d_{\text{in}} \times (k_{\text{old}} + m_{\text{true}})}$（固定 $k_{\text{old}} = 20, m_{\text{true}} = 4$），执行一次 Householder QR 得 $Q = [Q_{\text{old}}, Q_{\perp}]$。
-2. **FP64 QR 正交误差实测门禁（取消无条件正交误差保证，改为实测门禁）**：每次构造必须实测并记录 `||Q.T @ Q - I||_F`、`max_abs(Q.T @ Q - I)`、`(d_in, k_cols)`、`dtype`、`CPU/GPU` 与 PyTorch/BLAS 版本；预先规定暂定验收门禁 `max_abs <= 1e-12` 且 `||Q.T @ Q - I||_F <= 1e-11` *(provisional)*，**超出门禁的构造必须标记 `CONSTRUCTION_FAILED` 并剔除，严禁混入统计**。
+2. **FP64 QR 正交误差实测门禁**：每次构造实测记录 `||Q.T @ Q - I||_F`、`max_abs(Q.T @ Q - I)`、`(d_in, k_cols)`、`dtype`、`CPU/GPU` 与 PyTorch/BLAS 版本；暂定门禁 `max_abs <= 1e-12` 且 `||Q.T @ Q - I||_F <= 1e-11` *(provisional)*，超标即标 `CONSTRUCTION_FAILED` 并剔除统计。
 3. **已知夹角旋转构造（严禁把 $Q_{\text{old}}$ 拼接进第二次 QR）**：
-   - 对 $i = 1, \dots, m_{\text{true}}$ 构造 $u_{\text{new}, i} = \cos(\theta)\, q_{\text{old}, i} + \sin(\theta)\, q_{\perp, i}$；
-   - **仅对由旋转方向组成的矩阵 $U_{\text{rot}} = [u_{\text{new}, 1}, \dots, u_{\text{new}, m_{\text{true}}}]$ 执行 QR 得到 $U_t \in \mathbb{R}^{d_{\text{in}} \times m_{\text{true}}}$**（绝不将 $Q_{\text{old}}$ 拼入 QR 输入矩阵，避免将投影奇异值错误变成 `1.0`）；
-   - **解析验证要求**：对全部 5 个夹角 $\theta \in \{90^\circ, 10^\circ, 1^\circ, 0.1^\circ, 0.01^\circ\}$，必须分别计算并记录：
-     - **理论值** $\sin(\theta) \in \{1.0, \; 0.17364818, \; 0.01745241, \; 0.00174533, \; 0.00017453\}$；
-     - **FP64 构造实测值** $\text{svdvals}((I - Q_{\text{old}}Q_{\text{old}}^\top)U_t)$ 及与理论值误差；
-     - **转 FP32 投影实测值** $\text{svdvals}((I - Q_{\text{old,32}}Q_{\text{old,32}}^\top)U_{t,32})$ 及与理论值误差。
+   - 构造 $u_{\text{new}, i} = \cos(\theta)\, q_{\text{old}, i} + \sin(\theta)\, q_{\perp, i}$（$i=1,\dots,m_{\text{true}}$）；因 $U_{\text{rot}}^\top U_{\text{rot}} = I_{m_{\text{true}}}$，**仅对 $U_{\text{rot}}$ 做 QR 得 $U_t \in \mathbb{R}^{d_{\text{in}} \times m_{\text{true}}}$**，满足 $(I - Q_{\text{old}}Q_{\text{old}}^\top)U_t = \sin(\theta) Q_{\perp} D$，其 $m_{\text{true}}$ 个奇异值精确等于 $\sin(\theta)$；
+   - 对 $\theta \in \{90^\circ, 10^\circ, 1^\circ, 0.1^\circ, 0.01^\circ\}$ 分别比对并记录**理论值 $\sin(\theta)$**、**FP64 构造实测值**与**FP32 投影实测值**及误差。
 
-### 2.2 重复次数、矩阵规模与独立预算核算
+### 2.2 重复次数、新增混合情景与独立预算核算
 - **统一阈值网格（与 `PHASE_2_3_PREREGISTRATION.md` 一致）**：$\delta \in \{10^{-7}, 10^{-6}\text{ (provisional)}, 10^{-5}, 10^{-4}, 10^{-3}\}$。
-- **维度与情景矩阵**：3 个维度 $d_{\text{in}} \in \{64, 1536, 8960\}$ × **8 个情景**（① 相同历史子空间 `gt=0` 无扰动；②–⑥ 5 个已知夹角 `gt=4`；⑦–⑧ `gt=0` 加 $\|E\|_2 \in \{10^{-6}, 10^{-5}\}$ 人工扰动）× **$N_{\text{rep}} = 50$ 次重复** = **1,200 次总重复**。
-- **QR/SVD 次数与耗时评估**：
-  - 每次重复执行 1 次 FP64 QR（`d_in × 24`）+（5 个夹角情景额外 1 次 FP64 QR `d_in × 4`）+ 1 次 FP32 投影 + 1 次 FP32 Thin SVD；
-  - 总计 **1,950 次 FP64 QR** 与 **1,200 次 FP32 SVD**；其中 `d_in = 8960` 占 400 次重复（650 次 FP64 QR，单次 `8960×24` QR 约 `1.03×10^7` FLOPs + 内存带宽开销）。在普通 CPU 上预计 **`~2–6 min`**（超出 `< 2 min` 快速单测预算），故已拆分为**第二层独立统计敏感性测试套件**，保持 50 次重复与 3 维度不缩减。
+- **维度与 9 情景矩阵**（新增情景 9 以检验漏检与伪方向同时存在时的方向匹配能力）：
+  - 3 维度 $d_{\text{in}} \in \{64, 1536, 8960\}$ × **9 情景**（① 相同历史 `gt=0` 无扰动；②–⑥ 5 个已知夹角 `gt=4`；⑦–⑧ `gt=0` 加 $\|E\|_2 \in \{10^{-6}, 10^{-5}\}$ 扰动；**⑨ 混合情景：真实夹角 $\theta = 0.01^\circ$ `gt=4` + 人工扰动 $\|E\|_2 = 10^{-5}$**）× **$N_{\text{rep}} = 50$ 次重复** = **1,350 次总重复**（较 8 情景新增 `+150` 次重复）。
+- **QR/SVD 次数与独立预算变化**：
+  - 3 个无夹角情景（1 次 QR）+ 6 个含夹角情景（2 次 QR）$\implies 3 \times (3 \times 1 + 6 \times 2) \times 50 = \mathbf{2{,}250}$ **次 FP64 QR**（新增 `+300` 次）与 **1,350 次 FP32 SVD**（新增 `+150` 次）；
+  - 独立统计敏感性测试预算更新为 **`~2.5–7 min` CPU（或 `< 1 min` GPU）**，不影响正式 36 runs / `373.3 min` 预算。
 
-### 2.3 重复级统计推断与有限样本边界
-1. **以每次重复 $r \in \{1, \dots, 50\}$ 为独立统计单位**：每次重复独立记录 $m_{\text{miss}}^{(r)} = \max(0, m_{\text{true}} - \Delta k_{\text{add}}^{(r)}(\delta))$、$m_{\text{true}}$ 与单次 $\text{FNR}^{(r)}(\delta) = m_{\text{miss}}^{(r)} / m_{\text{true}}$；报告 50 次重复的 FNR 分布（`mean, std, median, IQR, min, max`）。
-2. **置信区间**：
-   - 对平均 FNR 与平均误报方向数，采用**重复级非参数 Bootstrap 95% 置信区间**（$B = 2000$ 次重采样，不假设同一矩阵内多个方向独立）；
-   - Wilson Score 95% CI **仅用于试次级二值独立事件**（分母明确为 $N_{\text{rep}} = 50$ 次独立重复）：
-     - 误报事件：`has_fp_r = I[Δk_add^(r)(δ) > 0]`（`gt=0` 情景）；
-     - 漏报事件：`has_fn_r = I[m_miss^(r) > 0]`（`gt=4` 情景）。
-3. **有限样本警示**：当 $N_{\text{rep}} = 50$ 且观测到 **`0/50` 误报**时，95% Wilson 上界仍高达 **`7.13%`**（精确 Clopper-Pearson 上界 `7.11%`），**绝不能据此宣称真实误报率极低**。
+### 2.3 方向级 `direction_fnr` 与 `rank_deficit_fraction` 统计定义及反例解析测试
+1. **严格区分方向级漏检与秩数量差（修复 `max(0, m_true - Δk_add)` 盲区）**：
+   - 设超过阈值 $\delta$ 的检出左奇异向量为 $U_{\text{det}}^{(r)}(\delta) \in \mathbb{R}^{d_{\text{in}} \times \Delta k_{\text{add}}^{(r)}(\delta)}$。
+   - **方向级漏检率 `direction_fnr`**（基于已知 $Q_{\perp}$ 的旋转不变子空间投影匹配，匹配阈值 $\gamma_{\text{match}} = 0.5$ *provisional*，对应夹角 $\le 45^\circ$）：
+     $$\text{direction\_fnr}^{(r)}(\delta) = \frac{1}{m_{\text{true}}}\sum_{j=1}^{m_{\text{true}}} \mathbb{I}\!\left[ \| (U_{\text{det}}^{(r)}(\delta))^\top q_{\perp, j} \|_2^2 < 0.5 \right]$$
+     *边界处理*：`Δk_add == 0` 时所有投影能量为 `0` $\implies$ `direction_fnr = 1.0`；`m_true == 0` 时 `direction_fnr = N/A`。同步记录连续指标 `uncovered_gt_energy = 1 - ||U_det^T Q_perp||_F^2 / m_true` 与伪检出方向数 `spurious_fp_count`（$\|Q_{\perp}^\top u_i\|_2^2 < 0.5$ 的列数）。
+   - **秩缺失比例 `rank_deficit_fraction`**：
+     $$\text{rank\_deficit\_fraction}^{(r)}(\delta) = \frac{\max(0, m_{\text{true}} - \Delta k_{\text{add}}^{(r)}(\delta))}{m_{\text{true}}}$$
+     （明确仅表示秩数量缺失比例，绝不包装为方向级 FNR。）
+   - **必过反例解析测试（`test_direction_fnr_vs_rank_deficit_oracle`）**：人工构造 $m_{\text{true}}=4$（$Q_{\perp} = [e_1, e_2, e_3, e_4]$），设检出矩阵 $U_{\text{det}} = [e_1, e_2, e_5, e_6]$（捕获 2 个真实方向、漏检 2 个、同时检出 2 个正交伪方向）→ 预期 **`rank_deficit_fraction == 0.0`**，但 **`direction_fnr == 0.5`**、`uncovered_gt_energy == 0.5`、`spurious_fp_count == 2`；另测退化旋转 $U_{\text{det}}' = U_{\text{det}} R$（任意 $4\times 4$ 正交矩阵 $R$）验证 `direction_fnr` 严格保持 `0.5`（旋转不变性）。
+2. **重复级统计推断与有限样本边界**：
+   - 以每次重复 $r \in \{1, \dots, 50\}$ 为独立统计单位，严禁假设同一矩阵内多个方向独立；
+   - `direction_fnr`、`rank_deficit_fraction` 与平均伪方向数均报告 50 次重复分布（`mean, std, median, IQR, min, max`）及**重复级非参数 Bootstrap 95% CI**（$B=2000$）；
+   - **Wilson Score 95% CI** 仅用于分母明确为 $N_{\text{rep}}=50$ 的试次级二值独立事件：`has_fp_r = I[Δk_add^(r)(δ) > 0]`（`gt=0` 情景）与 `has_fn_r = I[direction_fnr^(r)(δ) > 0]`（`gt=4` 情景）；
+   - 明示 **`0/50` 误报的 95% Wilson 上界仍为 `7.13%`**，不能证明真实误报率极低。
 
 ---
 
