@@ -1,0 +1,52 @@
+[{"stream_name":"stdout","time":33.706409559,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":33.706479991,"data":"  \"python\": \"3.13.16\",\n"}
+,{"stream_name":"stdout","time":33.706486947,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":33.706491165,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":33.706495422,"data":"  \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":33.706499625,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":33.706503083,"data":"  \"cuda_version\": \"13.0\",\n"}
+,{"stream_name":"stdout","time":33.706506551,"data":"  \"cudnn_version\": 92700,\n"}
+,{"stream_name":"stdout","time":33.706510158,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":33.706513714,"data":"  \"gpu_total_vram_mb\": 14911.7,\n"}
+,{"stream_name":"stdout","time":33.706517301,"data":"  \"blas\": \"scipy-openblas 0.3.27\",\n"}
+,{"stream_name":"stdout","time":33.706520948,"data":"  \"lapack\": \"scipy-openblas 0.3.27\"\n"}
+,{"stream_name":"stdout","time":33.706524613,"data":"}\n"}
+,{"stream_name":"stdout","time":35.145764364,"data":"[TASK1 CAL SUMMARY] {\n"}
+,{"stream_name":"stdout","time":35.145798845,"data":"  \"QR_FP64\": {\n"}
+,{"stream_name":"stdout","time":35.145806431,"data":"    \"total\": 12,\n"}
+,{"stream_name":"stdout","time":35.145808927,"data":"    \"pass\": 12,\n"}
+,{"stream_name":"stdout","time":35.145811297,"data":"    \"fail\": 0,\n"}
+,{"stream_name":"stdout","time":35.145813648,"data":"    \"frob_max\": 8.490500369404008e-15\n"}
+,{"stream_name":"stdout","time":35.145815964,"data":"  },\n"}
+,{"stream_name":"stdout","time":35.145818119,"data":"  \"QR_FP32\": {\n"}
+,{"stream_name":"stdout","time":35.145820462,"data":"    \"total\": 12,\n"}
+,{"stream_name":"stdout","time":35.145822702,"data":"    \"pass\": 12,\n"}
+,{"stream_name":"stdout","time":35.145824914,"data":"    \"fail\": 0,\n"}
+,{"stream_name":"stdout","time":35.145827132,"data":"    \"frob_max\": 4.367475412436761e-06\n"}
+,{"stream_name":"stdout","time":35.145829474,"data":"  },\n"}
+,{"stream_name":"stdout","time":35.145831604,"data":"  \"SVD_FP32\": {\n"}
+,{"stream_name":"stdout","time":35.145833837,"data":"    \"total\": 12,\n"}
+,{"stream_name":"stdout","time":35.145836047,"data":"    \"pass\": 6,\n"}
+,{"stream_name":"stdout","time":35.145838305,"data":"    \"fail\": 6,\n"}
+,{"stream_name":"stdout","time":35.14584054,"data":"    \"frob_max\": 6.122561171650887e-05\n"}
+,{"stream_name":"stdout","time":35.145842804,"data":"  }\n"}
+,{"stream_name":"stdout","time":35.145844972,"data":"}\n"}
+,{"stream_name":"stdout","time":35.307112163,"data":"[TASK2 REG] PASS\n"}
+,{"stream_name":"stdout","time":35.310108285,"data":"[TASK3 SEED] PASS\n"}
+,{"stream_name":"stderr","time":35.548844827,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":36.271177084,"data":"\rGenerating train split:   0%|          | 0/9543 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9543/9543 [00:00\u003c00:00, 183436.65 examples/s]\n"}
+,{"stream_name":"stderr","time":36.278683339,"data":"\rGenerating validation split:   0%|          | 0/2388 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 2388/2388 [00:00\u003c00:00, 336740.11 examples/s]\n"}
+,{"stream_name":"stderr","time":37.863777934,"data":"\rGenerating train split:   0%|          | 0/1119 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 1119/1119 [00:00\u003c00:00, 26354.53 examples/s]\n"}
+,{"stream_name":"stderr","time":37.869373196,"data":"\rGenerating test split:   0%|          | 0/1172 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1172/1172 [00:00\u003c00:00, 229728.21 examples/s]\n"}
+,{"stream_name":"stderr","time":37.872685549,"data":"\rGenerating validation split:   0%|          | 0/299 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 299/299 [00:00\u003c00:00, 103507.50 examples/s]\n"}
+,{"stream_name":"stderr","time":39.261935563,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":59.729864403,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c04:01,  1.39it/s]\rLoading weights:  54%|█████▍    | 183/338 [00:00\u003c00:00, 297.70it/s]\rLoading weights:  83%|████████▎ | 279/338 [00:01\u003c00:00, 285.96it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 249.26it/s]\n"}
+,{"stream_name":"stderr","time":66.505035613,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c04:19,  1.30it/s]\rLoading weights:  65%|██████▌   | 221/338 [00:00\u003c00:00, 344.64it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 286.15it/s]\n"}
+,{"stream_name":"stdout","time":69.847478374,"data":"[TASK4\u00265 SMOKE] FAIL [(1, 'FAIL', 9.125), (2, 'FAIL', 0.0)]\n"}
+,{"stream_name":"stderr","time":75.473618556,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":75.473656377,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":75.679785148,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":75.67981809,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":76.422330567,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":77.453081707,"data":"[NbConvertApp] Writing 451846 bytes to __results__.html\n"}
+]

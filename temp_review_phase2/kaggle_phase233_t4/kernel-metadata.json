@@ -1,0 +1,15 @@
+{
+  "id": "merivirrat/agso-lora-phase233-prefreeze-verify",
+  "title": "agso-lora-phase233-prefreeze-verify",
+  "code_file": "verify_phase233_t4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

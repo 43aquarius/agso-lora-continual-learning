@@ -1,0 +1,181 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "regression": {
+    "scope": "synthetic_4layer_lora_cpu_pytorch_vs_independent_numpy_fp64_reference (NOT production train_loop4.py)",
+    "independent_numpy_fp64_reference": {
+      "status": "PASS",
+      "checks": {
+        "b_reg_step1": {
+          "pytorch_val": 24.797466278076172,
+          "ref_val": 24.79746768842347,
+          "abs_diff": 1.4103472985027565e-06,
+          "rel_diff": 5.6874650114421465e-08,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "bound": 0.00025797467688423476,
+          "passed": true
+        },
+        "g_pre_step1": {
+          "frob_diff": 8.12114960031969e-06,
+          "max_abs_diff": 3.0207203689514017e-06,
+          "rel_diff": 2.2094747871331777e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "conflict_mask_step1": {
+          "exact_match": true,
+          "pt_conflict_rate": 0.1666666567325592,
+          "np_conflict_rate": 0.16666666666666669,
+          "passed": true
+        },
+        "g_post_step1": {
+          "frob_diff": 8.010349948610928e-06,
+          "max_abs_diff": 3.1769352393240524e-06,
+          "rel_diff": 2.2097399740953894e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "g_clip_step1": {
+          "frob_diff": 9.19680757509471e-08,
+          "max_abs_diff": 2.8600798965272567e-08,
+          "rel_diff": 2.067884328847062e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "b_reg_step2": {
+          "pytorch_val": 24.3752498626709,
+          "ref_val": 24.375250439080677,
+          "abs_diff": 5.764097785743161e-07,
+          "rel_diff": 2.364733769668935e-08,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "bound": 0.0002537525043908068,
+          "passed": true
+        },
+        "g_pre_step2": {
+          "frob_diff": 4.169807787123014e-06,
+          "max_abs_diff": 1.0543458275336093e-06,
+          "rel_diff": 1.9030232534141015e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "conflict_mask_step2": {
+          "exact_match": true,
+          "pt_conflict_rate": 0.3125,
+          "np_conflict_rate": 0.3125,
+          "passed": true
+        },
+        "g_post_step2": {
+          "frob_diff": 4.13443461447342e-06,
+          "max_abs_diff": 1.0918129840220558e-06,
+          "rel_diff": 2.077653805033547e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "g_clip_step2": {
+          "frob_diff": 7.384527996785869e-08,
+          "max_abs_diff": 2.1276762171562602e-08,
+          "rel_diff": 1.935306488773202e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "params_after_2steps": {
+          "frob_diff": 1.6113487202867167e-07,
+          "max_abs_diff": 7.936603740876791e-08,
+          "rel_diff": 7.19020599752149e-08,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "adam_exp_avg": {
+          "frob_diff": 1.2137783939038e-08,
+          "max_abs_diff": 5.011524997072803e-09,
+          "rel_diff": 2.2859110882775345e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "adam_exp_avg_sq": {
+          "frob_diff": 2.3341361742284702e-11,
+          "max_abs_diff": 9.67069924912912e-12,
+          "rel_diff": 3.181951766932188e-07,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "adam_step_counter": {
+          "expected": 2,
+          "all_exact_equal": true,
+          "passed": true
+        }
+      }
+    },
+    "pytorch_diag_invariance_same_impl": {
+      "note": "Same PyTorch implementation with/without diagnostic logging; NOT an independent reference.",
+      "status": "PASS",
+      "checks": {
+        "b_reg_step2": {
+          "pytorch_val": 24.3752498626709,
+          "ref_val": 24.3752498626709,
+          "abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "atol": 1e-07,
+          "rtol": 1e-06,
+          "bound": 2.4475249862670896e-05,
+          "passed": true
+        },
+        "g_post_step2": {
+          "frob_diff": 0.0,
+          "max_abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "atol": 1e-07,
+          "rtol": 1e-06,
+          "passed": true
+        },
+        "params_after_2steps": {
+          "frob_diff": 0.0,
+          "max_abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "atol": 1e-06,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "adam_exp_avg": {
+          "frob_diff": 0.0,
+          "max_abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "atol": 1e-06,
+          "rtol": 1e-05,
+          "passed": true
+        },
+        "adam_exp_avg_sq": {
+          "frob_diff": 0.0,
+          "max_abs_diff": 0.0,
+          "rel_diff": 0.0,
+          "atol": 1e-06,
+          "rtol": 1e-05,
+          "passed": true
+        }
+      }
+    },
+    "overall_status": "PASS"
+  }
+}
