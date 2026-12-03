@@ -40,7 +40,14 @@ def get_env_info() -> Dict[str, Any]:
         "torch": "NOT INSTALLED",
         "cuda": "NOT AVAILABLE (no GPU / torch not installed)",
         "cublas": "NOT AVAILABLE (CUDA not available)",
-        "blas_lapack": "scipy-openblas 0.3.27 (OpenBLAS 0.3.27 USE64BITINT DYNAMIC_ARCH)",
+        "blas_lapack": (
+            lambda cfg: {
+                "blas": cfg.get("Build Dependencies", {}).get("blas", {}).get("name", "unknown")
+                + " " + str(cfg.get("Build Dependencies", {}).get("blas", {}).get("version", "unknown")),
+                "lapack": cfg.get("Build Dependencies", {}).get("lapack", {}).get("name", "unknown")
+                + " " + str(cfg.get("Build Dependencies", {}).get("lapack", {}).get("version", "unknown")),
+            }
+        )(np.show_config(mode="dicts")),
         "seed_base": 20261202,
     }
     try:
@@ -354,13 +361,23 @@ def stage3_orthogonality_calibration(results: List[Dict[str, Any]]) -> List[Dict
                     "details": row,
                 })
 
-    # Record CUDA calibration explicitly as SKIP
-    results.append({
-        "test_id": "CAL_CUDA_ALL_24_CELLS",
-        "category": "orthogonality_calibration",
-        "status": "SKIP",
-        "details": {"reason": "CUDA / PyTorch not available in local CPU environment (24 grid cells skipped, not faked)."},
-    })
+    # Record each of the 24 CUDA calibration cells explicitly as an individual SKIP item
+    for dt_name, _, prov_tol in dtypes:
+        for d_in in dims:
+            for k_cols in cols_list:
+                results.append({
+                    "test_id": f"CAL_CUDA_{dt_name}_d{d_in}_k{k_cols}",
+                    "category": "orthogonality_calibration_cuda",
+                    "status": "SKIP",
+                    "details": {
+                        "device": "CUDA",
+                        "dtype": dt_name,
+                        "d_in": d_in,
+                        "k_cols": k_cols,
+                        "provisional_tol_frob": prov_tol,
+                        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately).",
+                    },
+                })
     return cal_rows
 
 

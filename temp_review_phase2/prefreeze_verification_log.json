@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T05:21:56Z",
+  "timestamp_utc": "2026-12-03T05:30:54Z",
   "env": {
     "python": "3.11.2",
     "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
@@ -8,23 +8,330 @@
     "torch": "NOT INSTALLED",
     "cuda": "NOT AVAILABLE (no GPU / torch not installed)",
     "cublas": "NOT AVAILABLE (CUDA not available)",
-    "blas_lapack": "scipy-openblas 0.3.27 (OpenBLAS 0.3.27 USE64BITINT DYNAMIC_ARCH)",
+    "blas_lapack": {
+      "blas": "scipy-openblas 0.3.27",
+      "lapack": "scipy-openblas 0.3.27"
+    },
     "seed_base": 20261202
   },
   "summary": {
-    "total": 60,
+    "total": 83,
     "PASS": 56,
     "FAIL": 0,
-    "SKIP": 4
+    "SKIP": 27
   },
   "failed_tests": [],
   "skipped_tests": [
     {
-      "test_id": "CAL_CUDA_ALL_24_CELLS",
-      "category": "orthogonality_calibration",
+      "test_id": "CAL_CUDA_FP64_d64_k1",
+      "category": "orthogonality_calibration_cuda",
       "status": "SKIP",
       "details": {
-        "reason": "CUDA / PyTorch not available in local CPU environment (24 grid cells skipped, not faked)."
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d64_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d64_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d64_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
       }
     },
     {
@@ -88,7 +395,7 @@
       "test_id": "M1_1d_covers_2d_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 2.641,
+      "elapsed_ms": 0.513,
       "details": {
         "m_true": 2,
         "k_det": 1,
@@ -130,7 +437,7 @@
       "test_id": "M2_1true_1spurious_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.186,
+      "elapsed_ms": 0.119,
       "details": {
         "m_true": 1,
         "k_det": 2,
@@ -172,7 +479,7 @@
       "test_id": "M3_U_det_rotation_inv_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.377,
+      "elapsed_ms": 0.184,
       "details": {
         "orig": 1,
         "rot": 1,
@@ -185,7 +492,7 @@
       "test_id": "M4_Q_perp_rotation_inv_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 11.849,
+      "elapsed_ms": 7.409,
       "details": {
         "orig_miss": 0.5,
         "rot_miss": 0.5
@@ -195,7 +502,7 @@
       "test_id": "M5_identical_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.12,
+      "elapsed_ms": 0.137,
       "details": {
         "m_true": 4,
         "k_det": 4,
@@ -240,7 +547,7 @@
       "test_id": "M6_orthogonal_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.133,
+      "elapsed_ms": 0.105,
       "details": {
         "m_true": 2,
         "k_det": 2,
@@ -283,7 +590,7 @@
       "test_id": "M7_kdet_gt_mtrue_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.074,
+      "elapsed_ms": 0.09,
       "details": {
         "m_true": 2,
         "k_det": 4,
@@ -326,7 +633,7 @@
       "test_id": "M8_empty_boundaries_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.08,
+      "elapsed_ms": 0.079,
       "details": {
         "empty_U": 1.0,
         "empty_Q_spur": 2,
@@ -337,7 +644,7 @@
       "test_id": "M8b_60deg_non_exclusive_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.078,
+      "elapsed_ms": 0.082,
       "details": {
         "m_true": 1,
         "k_det": 1,
@@ -379,7 +686,7 @@
       "test_id": "M9ABC_45deg_boundary_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.18,
+      "elapsed_ms": 0.179,
       "details": {
         "theoretical_45": {
           "sigma": 0.7071067811865475,
@@ -410,7 +717,7 @@
       "test_id": "M10a_invalid_shape_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.017,
+      "elapsed_ms": 0.015,
       "details": {
         "raised": "INVALID_SHAPE"
       }
@@ -419,7 +726,7 @@
       "test_id": "M10b_non_finite_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.025,
+      "elapsed_ms": 0.027,
       "details": {
         "raised": "NON_FINITE_INPUT"
       }
@@ -428,7 +735,7 @@
       "test_id": "M10c_non_orthonormal_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.046,
+      "elapsed_ms": 0.038,
       "details": {
         "raised": "INVALID_NON_ORTHONORMAL_INPUT"
       }
@@ -437,7 +744,7 @@
       "test_id": "M11a_energy_valid_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.07,
+      "elapsed_ms": 0.066,
       "details": {
         "raw_uncov": 0.5000000000000001,
         "raw_spur": 0.0
@@ -447,7 +754,7 @@
       "test_id": "M11b_energy_mild_clip_FP64",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.003,
+      "elapsed_ms": 0.002,
       "details": {
         "raw_low": -1e-13,
         "clipped_low": 0.0,
@@ -468,7 +775,7 @@
       "test_id": "M1_1d_covers_2d_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.407,
+      "elapsed_ms": 0.144,
       "details": {
         "m_true": 2,
         "k_det": 1,
@@ -552,7 +859,7 @@
       "test_id": "M3_U_det_rotation_inv_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.237,
+      "elapsed_ms": 0.178,
       "details": {
         "orig": 1,
         "rot": 1,
@@ -565,7 +872,7 @@
       "test_id": "M4_Q_perp_rotation_inv_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.249,
+      "elapsed_ms": 0.229,
       "details": {
         "orig_miss": 0.5,
         "rot_miss": 0.5
@@ -575,7 +882,7 @@
       "test_id": "M5_identical_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.076,
+      "elapsed_ms": 0.072,
       "details": {
         "m_true": 4,
         "k_det": 4,
@@ -620,7 +927,7 @@
       "test_id": "M6_orthogonal_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.102,
+      "elapsed_ms": 0.072,
       "details": {
         "m_true": 2,
         "k_det": 2,
@@ -663,7 +970,7 @@
       "test_id": "M7_kdet_gt_mtrue_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.07,
+      "elapsed_ms": 0.064,
       "details": {
         "m_true": 2,
         "k_det": 4,
@@ -706,7 +1013,7 @@
       "test_id": "M8_empty_boundaries_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.088,
+      "elapsed_ms": 0.072,
       "details": {
         "empty_U": 1.0,
         "empty_Q_spur": 2,
@@ -717,7 +1024,7 @@
       "test_id": "M8b_60deg_non_exclusive_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.069,
+      "elapsed_ms": 0.064,
       "details": {
         "m_true": 1,
         "k_det": 1,
@@ -759,7 +1066,7 @@
       "test_id": "M9ABC_45deg_boundary_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.177,
+      "elapsed_ms": 0.175,
       "details": {
         "theoretical_45": {
           "sigma": 0.7071067811865475,
@@ -808,7 +1115,7 @@
       "test_id": "M10c_non_orthonormal_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.037,
+      "elapsed_ms": 0.033,
       "details": {
         "raised": "INVALID_NON_ORTHONORMAL_INPUT"
       }
@@ -817,7 +1124,7 @@
       "test_id": "M11a_energy_valid_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.072,
+      "elapsed_ms": 0.107,
       "details": {
         "raw_uncov": 0.5000000298023224,
         "raw_spur": 0.0
@@ -827,7 +1134,7 @@
       "test_id": "M11b_energy_mild_clip_FP32",
       "category": "subspace_metrics",
       "status": "PASS",
-      "elapsed_ms": 0.003,
+      "elapsed_ms": 0.004,
       "details": {
         "raw_low": -1e-07,
         "clipped_low": 0.0,
@@ -1301,11 +1608,315 @@
       }
     },
     {
-      "test_id": "CAL_CUDA_ALL_24_CELLS",
-      "category": "orthogonality_calibration",
+      "test_id": "CAL_CUDA_FP64_d64_k1",
+      "category": "orthogonality_calibration_cuda",
       "status": "SKIP",
       "details": {
-        "reason": "CUDA / PyTorch not available in local CPU environment (24 grid cells skipped, not faked)."
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d64_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d64_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d64_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 64,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d1536_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 1536,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP64_d8960_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP64",
+        "d_in": 8960,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-11,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d64_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 64,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d1536_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 1536,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k1",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 1,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k4",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 4,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k20",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 20,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
+      }
+    },
+    {
+      "test_id": "CAL_CUDA_FP32_d8960_k64",
+      "category": "orthogonality_calibration_cuda",
+      "status": "SKIP",
+      "details": {
+        "device": "CUDA",
+        "dtype": "FP32",
+        "d_in": 8960,
+        "k_cols": 64,
+        "provisional_tol_frob": 1e-05,
+        "reason": "CUDA / PyTorch not available in local CPU sandbox (run on Kaggle T4 separately)."
       }
     },
     {

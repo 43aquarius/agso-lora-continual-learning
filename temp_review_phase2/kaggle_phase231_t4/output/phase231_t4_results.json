@@ -1,0 +1,221 @@
+{
+  "timestamp_utc": "2026-12-03T05:33:20Z",
+  "total_elapsed_sec": 38.01,
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "cublas": "libcublas.so loaded (CUDA 13.0)",
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "section3_pytorch_cpu": {
+    "subspace_bank_degeneracy": {
+      "Z1_empty_zero": {
+        "status": "REPRODUCED_EXISTING_BEHAVIOR",
+        "exception": null,
+        "k_old": 0,
+        "k_out": 16,
+        "finite_out": true,
+        "s_top5": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Z2_hist24_zero": {
+        "status": "REPRODUCED_EXISTING_BEHAVIOR",
+        "exception": null,
+        "k_old": 24,
+        "k_out": 23,
+        "finite_out": true,
+        "s_top5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "Z3_empty_rank1_1e-7": {
+        "status": "REPRODUCED_EXISTING_BEHAVIOR",
+        "exception": null,
+        "k_old": 0,
+        "k_out": 16,
+        "finite_out": true,
+        "s_top5": [
+          1e-07,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Z4_nan_input": {
+        "status": "RAISED_EXCEPTION",
+        "exception": "_LinAlgError: linalg.svd: The algorithm failed to converge because the input matrix contained non-finite values.",
+        "k_old": 4,
+        "k_out": 4,
+        "polluted": false
+      },
+      "Z5_inf_input": {
+        "status": "RAISED_EXCEPTION",
+        "exception": "_LinAlgError: linalg.svd: The algorithm failed to converge because the input matrix is ill-conditioned or has too many repeated singular values (error code: 19).",
+        "k_old": 4,
+        "k_out": 4,
+        "polluted": false
+      },
+      "Z6_overflow_1e25": {
+        "status": "REPRODUCED_EXISTING_BEHAVIOR",
+        "exception": null,
+        "k_old": 0,
+        "k_out": 16,
+        "finite_out": true,
+        "s_top5": [
+          9.999999562023526e+24,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "agso_regression_cpu": {
+      "b_reg_step2_abs_diff": 0.0,
+      "g_pre_step2": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "g_post_step2": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "g_clip_step2": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "params_after_2steps": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "adam_exp_avg": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "adam_exp_avg_sq": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "adam_step_exact_equal": true,
+      "subspace_proj_P": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "bitwise_equal": true
+      },
+      "status": "PASS"
+    },
+    "seed_tests": {
+      "python_reproducible": true,
+      "numpy_reproducible": true,
+      "torch_cpu_reproducible": true,
+      "torch_cuda_reproducible": true,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "status": "PASS"
+    }
+  },
+  "section4_cuda_45deg": {
+    "FP64": {
+      "deg_45.0": {
+        "sigma": 0.7071067811865476,
+        "m_cov": 1,
+        "spurious_subspace_dim": 0,
+        "boundary_ambiguous": true
+      },
+      "deg_44.99": {
+        "sigma": 0.7072301838310177,
+        "m_cov": 1,
+        "spurious_subspace_dim": 0,
+        "boundary_ambiguous": false
+      },
+      "deg_45.01": {
+        "sigma": 0.7069833570023731,
+        "m_cov": 0,
+        "spurious_subspace_dim": 1,
+        "boundary_ambiguous": false
+      }
+    },
+    "FP32": {
+      "deg_45.0": {
+        "sigma": 0.7071067690849304,
+        "m_cov": 0,
+        "spurious_subspace_dim": 1,
+        "boundary_ambiguous": true
+      },
+      "deg_44.99": {
+        "sigma": 0.7072302103042603,
+        "m_cov": 1,
+        "spurious_subspace_dim": 0,
+        "boundary_ambiguous": false
+      },
+      "deg_45.01": {
+        "sigma": 0.7069833278656006,
+        "m_cov": 0,
+        "spurious_subspace_dim": 1,
+        "boundary_ambiguous": false
+      }
+    }
+  },
+  "section4_cuda_cal_summary": {
+    "total_cells": 24,
+    "pass_cells": 24,
+    "fail_cells": 0
+  },
+  "section4_t4_smoke_t1_t2": {
+    "status": "FAIL",
+    "alloc_baseline_mb": 8.125,
+    "task_logs": [
+      {
+        "task": "T1_Finance_smoke",
+        "max_memory_allocated_mb": 4406.56,
+        "memory_allocated_mb": 3166.96,
+        "memory_reserved_mb": 5320.0,
+        "t_proj_ms_total": 0.0,
+        "r_removed_steps": [],
+        "bank_modules": 56,
+        "prev_b_modules": 112
+      },
+      {
+        "task": "T2_ARC_smoke",
+        "max_memory_allocated_mb": 4830.34,
+        "memory_allocated_mb": 3188.92,
+        "memory_reserved_mb": 5974.0,
+        "t_proj_ms_total": 34.995,
+        "r_removed_steps": [
+          0.0
+        ],
+        "bank_modules": 56,
+        "prev_b_modules": 112
+      }
+    ],
+    "avg_gate_ratio": 0.0,
+    "elapsed_sec": 32.92,
+    "memory_allocated_after_mb": 62.54,
+    "memory_reserved_after_mb": 136.0,
+    "leak_delta_mb": 54.4146
+  }
+}
