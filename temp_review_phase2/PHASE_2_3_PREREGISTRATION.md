@@ -9,7 +9,7 @@
 
 > **实现状态声明**：当前仓库 `kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py` **尚未实现**下述 NumPy 种子、cuDNN 确定性开关及新增诊断采集；本节新增控制项均属 **Phase 2.3 冻结前待开发计划**。
 
-1. **单一冻结代码版本**：基于 `train_loop4.py` 清理死代码（L493–499）、修复 `SubspaceBank` 全零/极小能量退化缺陷（见第 3.3 节）并实现第四节计划扩展，通过 `PHASE_2_3_PREFREEZE_TESTS.md` 全部测试后打 Git Tag（如 `v2.3-frozen`），所有正式实验共用同一冻结版本。
+1. **单一冻结代码版本**：基于 `train_loop4.py` 清理死代码（L493–499）、修复 `SubspaceBank` 数值保护缺陷（见第 3.3 节）并实现第四节计划扩展，通过 `PHASE_2_3_PREFREEZE_TESTS.md` 全部测试后打 Git Tag（如 `v2.3-frozen`），所有正式实验共用同一冻结版本。
 2. **统一数据与任务顺序**：`T1 (twitter-financial-news-sentiment, 400/120) -> T2 (ARC-Challenge, 400/120) -> T3 (GSM8K, 400/80) -> T4 (AGNews, 400/120)` 及 `HeldOut: MMLU (160)`；训练超参锁定 `r=16, alpha=32, dropout=0.05, lr=2e-4, wd=0.01, epochs=2, bs=4x4, max_len=384`，学习率调度器为 `get_cosine_schedule_with_warmup(opt, num_warmup_steps=max(2, total_steps // 10), num_training_steps=total_steps)`。
 3. **随机种子冻结协议（计划实现）**：
    * 固定 Python `random.seed(seed)`、NumPy `np.random.seed(seed)`、PyTorch CPU `torch.manual_seed(seed)`、PyTorch CUDA `torch.cuda.manual_seed_all(seed)`；每 epoch 使用隔离 RNG `Random(run_seed + t_idx * 100 + epoch).shuffle(train_data)`。
@@ -46,38 +46,35 @@ $$\mathcal{L}_{B,\text{matched}}(S) = \frac{L}{|S|} \sum_{n \in S} \left\| B_n -
 $$R_{\text{removed}}^{(s)} = \begin{cases} 0.0, & \text{if } \sum_{l \in S_A, m \in \mathcal{M}} \|G_{s,l,m}\|_F^2 = 0 \\ \dfrac{\sum_{l \in S_A} \sum_{m \in \mathcal{M}} \|G_{s,l,m} - \tilde{G}_{s,l,m}\|_F^2}{\sum_{l \in S_A} \sum_{m \in \mathcal{M}} \|G_{s,l,m}\|_F^2 + \varepsilon}, & \text{otherwise} \end{cases}, \quad \varepsilon = 10^{-12}$$
 跨步骤按有效优化步序列 $\mathcal{S}_t$ 报告 `mean`、`P50`、`P90`、`P99` 与 `max`。
 
-### 3.3 `SubspaceBank` 全零/极小能量退化审计与新方向/历史方向指标体系
+### 3.3 `SubspaceBank` 数值保护策略（`F0`）与新方向/历史方向指标体系
 
-#### A. 现有源码 `SubspaceBank.update_from_lora_a()`（`train_loop4.py` L119–129）真实行为核验
-现有代码为：
-```python
-energy = torch.cumsum(s ** 2, dim=0) / (torch.sum(s ** 2) + 1e-12)
-k = int(torch.searchsorted(energy, torch.tensor(self.energy_threshold, device=s.device)).item()) + 1
-k = min(k, self.max_basis_dim, u.shape[1])
-self.bases[module_name] = u[:, :k].cpu()
-```
-经逐行核查，该实现存在以下**待修复源码缺陷（当前未修改源码）**：
-1. **历史子空间为空 + $V_{\text{new}}$ 全零**：$s = \mathbf{0}$，$\text{energy} = \mathbf{0} / 10^{-12} = \mathbf{0}$；`searchsorted(0, 0.95)` 返回数组末端索引 `r`，经 `min(r+1, 64, r)` 得 `k = r`。SVD 对零矩阵返回任意标准正交左奇异向量 `u[:, :r]`，导致 **`SubspaceBank` 凭空存入 `r=16` 个虚假正交基向量**，并在后续任务中错误投影删除正常梯度。
-2. **历史子空间非空（$k_{\text{old}} \ge 1$）+ $V_{\text{new}}$ 全零**：$s$ 前 $k_{\text{old}}$ 项为 $1$、后 $r$ 项为 $0$，不引入零奇异值方向；但当 $k_{\text{old}} \ge 20$ 时，$\lceil 0.95 \, k_{\text{old}} \rceil < k_{\text{old}}$，**即便新任务输入全零，重复 95% 截断也会丢失约 5% 既有历史维度**。
-3. **极小能量输入**（如 $\|V_{\text{new}}\|_F = 10^{-7} \implies \sum s_i^2 = 10^{-14} \ll 10^{-12}$）且历史为空：固定分母 `+ 1e-12` 压低分子比值至 $\approx 0.01 < 0.95$，导致 `searchsorted` 再次返回末端 `r`，**95% 能量截断完全失效**并保留全部方向（含噪声/零奇异向量）。
-4. **未来代码修复方案（列入 `F0`，本轮不修改）**：在 `update_from_lora_a` 中当 $\|V_{\text{new}}\|_F \le 10^{-6}$（或 $\sum s_i^2 \le 10^{-12}$ 且无历史基）时直接返回（无历史基时不创建条目；已有历史基时原样保留 $U_{\text{old}}$ 不重做 95% 截断）；仅在有效能量 $> 10^{-12}$ 时以纯信号总能量归一化（或按 $s_i > 10^{-6}$ 过滤后再截断）。
+#### A. 现有源码缺陷与 `F0` 三层数值保护策略（本轮只写方案，不修改 `train_loop4.py`）
+现有 `train_loop4.py` L125–129（`cumsum(s**2) / (sum(s**2) + 1e-12)` 与 `searchsorted(..., 0.95) + 1`）存在全零返回 `k=r`、重复截断 `U_old`、以及固定 `+ 1e-12` 破坏小能量信号截断的缺陷。**修订后的 `F0` 方案严禁使用任意绝对阈值（如 `<= 1e-6`）丢弃有效但幅度较小的新方向**，而是严格区分三层保护：
+1. **精确零能量保护（Exact Zero-Energy Protection）**：计算 `new_energy = torch.sum(new_vecs ** 2)`。若 `new_energy == 0.0`：
+   - 历史基为空时**直接返回**（不创建任何基向量，杜绝虚假基）；
+   - 历史基非空时**直接返回**（原样保留 $U_{\text{old}}$，不重做 95% 截断）。
+2. **数值下溢保护（Numerical Underflow Protection）**：当 `new_energy > 0` 但奇异值平方发生 FP32 下溢（`new_energy <= torch.finfo(torch.float32).tiny` $\approx 1.18\times 10^{-38}$，或 SVD 后 `total_energy == 0.0`）时安全返回（同精确零处理）。对任意正常非零小能量信号（如 $\|V_{\text{new}}\|_F = 10^{-7}$，`new_energy = 10^{-14} \gg 10^{-38}$），**绝不因其绝对幅度小而跳过**，而是执行**纯信号能量归一化**：
+   $$\text{energy}_k = \frac{\sum_{j=1}^k \sigma_j^2}{\sum_{j=1}^q \sigma_j^2} \quad (\text{移除固定 } + 10^{-12} \text{ 偏置})$$
+3. **有效信号过滤（相对机器精度噪声过滤及适用范围）**：若在 `U_old` 为空时需过滤低秩输入伴随的 SVD 数值舍入奇异值，采用与矩阵规模和主奇异值相关的相对阈值：
+   $$\sigma_i \le \varepsilon_{\text{noise}} = \sqrt{\min(d_{\text{in}}, k+r)} \cdot \epsilon_{\text{fp32}} \cdot \sigma_1, \quad \epsilon_{\text{fp32}} \approx 1.19 \times 10^{-7}$$
+   * **适用范围与局限**：该相对阈值随 $\sigma_1$ 与矩阵维度自适应缩放（如 `down_proj` $d_{\text{in}}=8960, k+r\le 80$ 时 $\sqrt{80}\cdot\epsilon_{\text{fp32}} \approx 1.06\times 10^{-6}$），可在空历史基下滤除秩亏零方向的浮点尾差；但当已有历史基（$\sigma_1=1$）拼接极小幅度新信号（如 $\|V_{\text{new}}\|_F = 10^{-7}$）时，相对主奇异值的噪声过滤会将其视为低于舍入误差，且在 95% 能量截断下同样被历史基主导能量淹没——这是基于能量谱截断算法的固有属性。
 
-#### B. 新方向覆盖率、有效正交新增维度与历史保留指标（三者严格区分）
-设更新前历史正交基 $U_{\text{old}} \in \mathbb{R}^{d_{\text{in}} \times k_{\text{old}}}$、新任务权重 $V_{\text{new}} = (A_t^{(l)})^\top$、更新后正交基 $U_t \in \mathbb{R}^{d_{\text{in}} \times k_t}$：
+#### B. 新方向覆盖率、$\Delta k_{\text{add}}$ 阈值依据与敏感性检查、历史保留指标
+设更新前历史基 $U_{\text{old}} \in \mathbb{R}^{d_{\text{in}} \times k_{\text{old}}}$、新任务权重 $V_{\text{new}} = (A_t^{(l)})^\top$、更新后正交基 $U_t \in \mathbb{R}^{d_{\text{in}} \times k_t}$：
 1. **提取独立新方向分量**：$V_{\perp} = (I_{d_{\text{in}}} - U_{\text{old}} U_{\text{old}}^\top) V_{\text{new}}$（$k_{\text{old}}=0$ 时 $V_{\perp} = V_{\text{new}}$）。
-2. **严格区分能量、有效新增维度 $\Delta k_{\text{add}}$ 与净维度增长**：
+2. **有效正交新增维度 $\Delta k_{\text{add}}$ 的数值依据与阈值敏感性检查**：
    令 $U_{\text{add,raw}} = (I_{d_{\text{in}}} - U_{\text{old}} U_{\text{old}}^\top) U_t$：
-   - **新增正交方向能量**：$E_{\text{add}} = \|U_{\text{add,raw}}\|_F^2 = \sum_i \sigma_i^2(U_{\text{add,raw}})$；
-   - **更新后子空间中处于旧子空间正交补空间的有效方向数**：
-     $$\Delta k_{\text{add}} = \text{rank}\!\left((I - U_{\text{old}}U_{\text{old}}^\top)U_t\right) = \text{count}\!\left(\sigma_i(U_{\text{add,raw}}) > 10^{-6}\right)$$
-     **明确边界**：$\Delta k_{\text{add}}$ 衡量的是更新后 $U_t$ 在 $U_{\text{old}}^\perp$ 中的有效方向数，**不一定等于维度净增长量 $k_t - k_{\text{old}}$**（因截断或上限 $k_{\max}=64$ 可能同时丢弃部分旧方向），**不得将其描述为子空间维度的净增长量**。
+   - **新增方向能量**：$E_{\text{add}} = \|U_{\text{add,raw}}\|_F^2 = \sum_i \sigma_i^2(U_{\text{add,raw}})$；
+   - **有效新增维度**：$\Delta k_{\text{add}}(\delta) = \text{count}(\sigma_i(U_{\text{add,raw}}) > \delta)$（主报告阈值 $\delta = 10^{-6}$；**不等于净增长量 $k_t - k_{\text{old}}$**）。
+   - **$\delta = 10^{-6}$ 的数值依据与维度/精度影响**：因 $U_t, U_{\text{old}}$ 均列正交，奇异值 $\sigma_i(U_{\text{add,raw}}) = \sin(\theta_i) \in [0, 1]$（主夹角正弦）。在 FP32 下（$\epsilon_{\text{fp32}} \approx 1.19\times 10^{-7}$），随矩阵维度 $d_{\text{in}}$ 增大（`Qwen` `down_proj` $d_{\text{in}}=8960$），正交投影与 SVD 舍入误差上界约为 $O(\sqrt{d_{\text{in}}}\cdot\epsilon_{\text{fp32}}) \approx 95 \times 1.19\times 10^{-7} \approx 1.1\times 10^{-5}$。因此单靠 $\delta=10^{-6}$ 在大维度矩阵上可能把 $10^{-6}$–$10^{-5}$ 量级的**旧方向数值漂移伪新增方向**误计入。
+   - **阈值敏感性检查方案（纯诊断审计，严禁用于调高实验结果）**：在任务末同时记录 $U_{\text{add,raw}}$ 完整奇异值谱及多尺度阈值 $\delta \in \{10^{-7}, 10^{-6}, 10^{-5}, 10^{-4}, 10^{-3}\}$ 下的 $\Delta k_{\text{add}}(\delta)$：
+     - **真正正交新方向**：$\sigma_i \gg 10^{-3}$，在 $\delta \in [10^{-6}, 10^{-4}]$ 区间计数稳定；
+     - **浮点微小残差 / 旧方向漂移伪新增方向**：$\sigma_i \in [10^{-8}, 10^{-5}]$，在 $\delta$ 从 $10^{-6}$ 升至 $10^{-4}$ 时急剧归零。
 3. **新方向覆盖率（主字段 `novel_a_subspace_coverage`，兼容别名 `retention_new`）**：
-   $$\text{novel\_a\_subspace\_coverage} = \begin{cases} 0.0 \quad (\texttt{has\_novel}=\text{False}), & \text{if } \|V_{\perp}\|_F^2 \le 10^{-12} \\ \dfrac{\|U_t^\top V_{\perp}\|_F^2}{\|V_{\perp}\|_F^2 + 10^{-12}}, & \text{otherwise} \end{cases}$$
-   多层多模块按新方向总能量加权聚合。**解释边界**：仅衡量 `SubspaceBank` 对正交新方向能量的压缩保留率，**不直接等同于模型对新任务知识的长期记忆率**。
-4. **历史子空间保留指标（新增独立指标 `hist_subspace_retention`）**：
-   为区分“旧方向保留”“新方向加入”与“历史方向丢失”，新增：
+   $$\text{novel\_a\_subspace\_coverage} = \begin{cases} 0.0 \quad (\texttt{has\_novel}=\text{False}), & \text{if } \|V_{\perp}\|_F^2 \le \text{finfo(float32).tiny} \\ \dfrac{\|U_t^\top V_{\perp}\|_F^2}{\|V_{\perp}\|_F^2}, & \text{otherwise} \end{cases}$$
+   （多层多模块按新方向总能量加权聚合；仅衡量 `SubspaceBank` 对正交新方向能量的覆盖率，**不等同于模型对新任务知识的长期记忆率**。）
+4. **历史子空间保留指标（`hist_subspace_retention`）**：
    $$\text{hist\_subspace\_retention}(U_{\text{old}}, U_t) = \begin{cases} 1.0, & \text{if } k_{\text{old}} = 0 \\ \dfrac{\|U_t^\top U_{\text{old}}\|_F^2}{k_{\text{old}}}, & \text{otherwise} \end{cases} \in [0, 1]$$
-   `1.0 - hist_subspace_retention` 即度量更新过程中既有历史方向能量丢失的比例。
 
 ### 3.4 GSM8K 格式解析失败率正式定义（对齐 `train_loop4.py` L333–342）
 对齐主正则 `r"####\s*([-+]?\d[\d,\.]*)"` 与数字回退 `re.findall`，以 `N = len(samples) = 80` 为分母报告 `strict_hash_failure_rate` 与 `total_extraction_failure_rate`，并保存全部 80 条原始 `pred_txt`（不单独据此推断格式坍塌）。
@@ -88,12 +85,12 @@ self.bases[module_name] = u[:, :k].cpu()
 
 | 编号 | 计划功能 | 是否改变训练算法/结果 | 关键约束 |
 |---|---|---|---|
-| **F0** | 清理 L493–499 死代码 + 修复 `SubspaceBank` 全零/极小能量保护 + 种子冻结协议 + 配置哈希 | **改变退化边界与可能轻微改变轨迹** | 空/极小输入早期返回，按第一节设置四源种子与 cuDNN 标志 |
+| **F0** | 清理 L493–499 死代码 + 三层数值保护（精确零/下溢早期返回 + 纯信号归一化 + 相对噪声过滤）+ 种子冻结协议 + 配置哈希 | **改变零/下溢边界与可能轻微改变轨迹** | 严禁以绝对 `1e-6` 阈值丢弃有效小幅度新方向 |
 | **F1** | `a_proj_only` 独立变体 | **改变算法与结果** | 禁用 `b_reg` 与 `prev_b_snapshots`，保留中层 `lora_A` 更新与投影 |
 | **F2** | `a_proj_layers` / `b_anchor_layers` 独立参数化 + `b_norm_mode` | **改变算法与结果**（非默认配置时） | 支持 `none/all/shallow/mid/deep` 与 `raw_sum/layer_matched_sum`；默认锁定 `mid / all / raw_sum` |
 | **F3** | `norm_svd`（`svd_mode="norm_cols"`）独立变体 | **改变算法与结果**（仅 `"norm_cols"` 时） | 默认 `"raw"`，严禁静默替换 |
 | **F4** | $\tau$ 扫描透传（`agso` + `+inf` 兼容） | **改变算法与结果** | 支持 `tau=float("inf")` 作为 strict 基线 |
-| **F5** | 全套诊断采集（`R_removed`、显存、CUDA 同步投影耗时、$A_t$ 谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}$ / `hist_subspace_retention`、全量生成文本） | **纯诊断采集（不改变张量数值与 RNG）** | 均在 `@torch.no_grad()` 内完成 |
+| **F5** | 全套诊断采集（`R_removed`、显存、CUDA 同步投影耗时、$A_t$ 谱、`novel_a_subspace_coverage` / $\Delta k_{\text{add}}(\delta)$ 敏感性 / `hist_subspace_retention`、全量生成文本） | **纯诊断采集（不改变张量数值与 RNG）** | 均在 `@torch.no_grad()` 内完成 |
 | **F6** | WP5 可选增强（`self_anchor` 样例采集 + 多分支 `O-LoRA`/`EWC`） | **改变算法与结果** | 仅 P2 可选组使用 |
 
 ---

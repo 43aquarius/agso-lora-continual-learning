@@ -1,29 +1,23 @@
 # Phase 2.2 勘误与审核修订报告（`PHASE_2_2_CORRECTION_REPORT.md`）
 
-- **审计基准**：`main` 分支 HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`；临时评审分支 `review/phase-2-2-temp`（本轮修订前父 Commit `a82fad6af15c45273e8727703a37e4e9c34af417`）
+- **审计基准**：`main` 分支 HEAD `58ffeba94d0aaae8f331a9e1c18ee2f022a5839f`；临时评审分支 `review/phase-2-2-temp`（本轮修订前父 Commit `1a787b12982f67dea7a9997c32ac8f836ee25f9c`）
 
 ---
 
-## 一、本轮独立审查修订内容（共 3 份文档）
+## 一、本轮修订内容（共 3 份文档）
 
-1. **揭露并规划修复 `SubspaceBank` 全零/极小能量退化问题（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节 & `PHASE_2_3_PREFREEZE_TESTS.md` 测试 2）**
-   - **标记为现有源码待修复问题**：核实 `train_loop4.py` L125–129 `energy = cumsum(s**2) / (sum(s**2) + 1e-12)` 与 `searchsorted(energy, 0.95) + 1` 在“空历史基 + 全零输入”下返回 `k = r` 导致存入虚假正交基；在“非空历史基（$k_{\text{old}} \ge 20$）+ 全零输入”下因重复 95% 截断损失约 5% 既有历史维度；在“空历史基 + 极小能量输入（$\sum s_i^2 \ll 10^{-12}$）”下因固定 `+ 1e-12` 压低能量比而使 95% 截断失效。
-   - **未来代码修复方案（列入 `F0`，本轮未改源码）**：对 $\|V_{\text{new}}\|_F \le 10^{-6}$（或总能量 $\le 10^{-12}$）执行早期安全返回；仅在有效能量 $> 10^{-12}$ 时以纯信号总能量归一化。新增 4 项冻结前测试（Z1–Z4）。
-2. **明确 $\Delta k_{\text{add}}$ 含义并补充历史子空间保留指标（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节）**
-   - 明确 $\Delta k_{\text{add}} = \text{rank}((I - U_{\text{old}}U_{\text{old}}^\top)U_t)$ 表示更新后子空间在旧子空间正交补中的有效方向数，不一定等于净增长量 $k_t - k_{\text{old}}$；新增 `hist_subspace_retention = ||U_t^T U_old||_F^2 / k_old` 以严格区分旧方向保留、新方向加入与历史方向丢失。
-3. **消除 GPU 冒烟测试范围矛盾与 1 MB 概念混淆（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 4 Part C & 测试 6）**
-   - 将原属于 `T3` 的 GSM8K 原始生成文本与格式解析失败率验收从 `T1 -> T2` GPU 冒烟测试中移出，独立建立 CPU/合成单测 `test_gsm8k_format_parsing_and_raw_dump`；纠正 `memory_allocated()` 不含 CUDA 上下文元数据的概念混淆，明确 `alloc_baseline` 测量时点及 `1 MB` 为 PyTorch 内部小缓冲区波动容差。
-4. **完善回归测试容差公式与 AdamW 状态比对（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 1）**
-   - 给出带 $\delta_{\text{floor}} = 10^{-8}$ 的 `rel_diff` / `rel_F_diff` 公式，说明 FP32 机器精度不可作为通用绝对误差依据，并将 2 步 `exp_avg`、`exp_avg_sq` 与 `step` 计数器纳入对比。
+1. **修订 `SubspaceBank` `F0` 数值保护策略（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节 & `PHASE_2_3_PREFREEZE_TESTS.md` 测试 2）**
+   - **修订前**：使用绝对阈值 `||V_new||_F <= 1e-6` 直接跳过更新，存在误丢弃有效小幅度新方向的风险。
+   - **修订后**：改为三层分离策略——① 精确零输入早期安全返回（空历史不建基、有历史原样保留 $U_{\text{old}}$）；② 数值下溢保护（$\le \text{finfo(float32).tiny}$）及对正常非零小信号使用纯信号能量归一化（移除固定 `+ 1e-12`）；③ 相对机器精度噪声过滤 $\sqrt{\min(d_{\text{in}}, k+r)}\cdot \epsilon_{\text{fp32}} \cdot \sigma_1$ 并明示其适用局限；同步更新测试 Z3 预期结果。
+2. **修正回归测试误差判据（`PHASE_2_3_PREFREEZE_TESTS.md` 测试 1）**
+   - **修订前**：`abs_diff <= atol` 与 `rel_diff <= rtol`（含 `delta_floor=1e-8`）组合导致参考值近零时收紧至 `1e-14`。
+   - **修订后**：改用标准组合判据 `|a-b| <= atol + rtol * max(|a|, |b|)` 与 `||X-Y||_F <= atol + rtol * max(||X||_F, ||Y||_F)`，为 6 类比对对象（含 2 步 AdamW 参数、`exp_avg`、`exp_avg_sq`、`step`）逐项给出 `atol/rtol`、理论依据与 dtype 边界。
+3. **补充 $\Delta k_{\text{add}}$ 奇异值阈值依据与敏感性检查（`PHASE_2_3_PREREGISTRATION.md` 第 3.3 节 & `PHASE_2_3_PREFREEZE_TESTS.md` 测试 4 Part B）**
+   - 说明 $\sigma_i(U_{\text{add,raw}}) = \sin(\theta_i)$ 的几何含义及大维度（$d_{\text{in}}=8960$）下 FP32 SVD 舍入误差上界（$\sim 1.1\times 10^{-5}$），新增多尺度网格 $\delta \in \{10^{-7}, 10^{-6}, 10^{-5}, 10^{-4}, 10^{-3}\}$ 阈值敏感性审计方案（严禁用于调整实验结果）。
 
 ---
 
-## 二、预算与阶段状态严格边界
+## 二、预算与状态确认
 
-- **正式实验预算无变化**：仍为 **36 runs / `373.3 min (~6.22 h)`**（P0 `190.8m`、P1 `146.2m`、P2 `36.3m`），独立测试预算（CPU `<2m` + GPU 冒烟 `~2.5m`）不计入正式预算。
-- **严格状态区分**：
-  1. **已完成**：Phase 2.1/2.2/2.3 文档审查修订（仅位于 `review/phase-2-2-temp` 分支 `temp_review_phase2/`）；
-  2. **尚未实施**：`F0`–`F6` 及 `SubspaceBank` 全零保护的训练源码修改；
-  3. **尚未执行**：全部冻结前 CPU 单元测试；
-  4. **尚未执行**：`T1 -> T2` T4 GPU 冒烟测试；
-  5. **尚未执行**：Phase 2.3 正式 36 runs GPU 实验。
+- **正式实验预算无变化**：仍为 **36 runs / `373.3 min (~6.22 h)`**（独立测试预算 `<2m CPU + ~2.5m GPU 冒烟`）。
+- **状态边界**：仅完成文档审查修订；`train_loop4.py` 等源码未修改，`main`、论文与历史数据未修改；CPU 单测、GPU 冒烟与正式 36 runs 均**尚未执行**。
