@@ -1,0 +1,194 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "total_elapsed_sec": 37.18,
+  "smoke": {
+    "overall_status": "FAIL",
+    "runs": [
+      {
+        "run_idx": 1,
+        "task_logs": [
+          {
+            "task": "T1_Finance_smoke",
+            "max_memory_allocated_mb": 4406.56,
+            "memory_allocated_mb": 3166.97,
+            "memory_reserved_mb": 5318.0,
+            "t_proj_ms_total": 0.0,
+            "proj_module_calls": 0,
+            "b_reg_mean": 0.0,
+            "min_update_cos": null,
+            "r_removed_steps": [],
+            "pad_tokens_masked_neg100": true,
+            "bank_modules": 56,
+            "bank_basis_dims_sample": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "prev_b_modules": 112
+          },
+          {
+            "task": "T2_ARC_smoke",
+            "max_memory_allocated_mb": 4830.34,
+            "memory_allocated_mb": 3189.48,
+            "memory_reserved_mb": 5974.0,
+            "t_proj_ms_total": 68.816,
+            "proj_module_calls": 56,
+            "b_reg_mean": 0.0,
+            "min_update_cos": -0.0,
+            "r_removed_steps": [
+              0.0
+            ],
+            "pad_tokens_masked_neg100": true,
+            "bank_modules": 56,
+            "bank_basis_dims_sample": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "prev_b_modules": 112
+          }
+        ],
+        "avg_gate_ratio": 0.0,
+        "lora_A_total_delta_frob": 0.0,
+        "lora_B_total_delta_frob": 0.0,
+        "stages_inside": [
+          {
+            "stage": "1_after_model_load",
+            "allocated_mb": 2953.4023,
+            "reserved_mb": 3154.0,
+            "max_allocated_mb": 2953.4023
+          },
+          {
+            "stage": "2_after_lora_inject",
+            "allocated_mb": 2997.5898,
+            "reserved_mb": 3194.0,
+            "max_allocated_mb": 2997.8164
+          },
+          {
+            "stage": "3_after_T1_Finance_smoke",
+            "allocated_mb": 3166.9653,
+            "reserved_mb": 5318.0,
+            "max_allocated_mb": 4406.5591
+          },
+          {
+            "stage": "4_after_T2_ARC_smoke",
+            "allocated_mb": 3189.4751,
+            "reserved_mb": 5974.0,
+            "max_allocated_mb": 4830.3433
+          },
+          {
+            "stage": "5_after_del_model_base_opt_sched",
+            "allocated_mb": 155.8257,
+            "reserved_mb": 5974.0,
+            "max_allocated_mb": 4830.3433
+          },
+          {
+            "stage": "6_after_del_trainable_and_loop_vars",
+            "allocated_mb": 18.8921,
+            "reserved_mb": 5974.0,
+            "max_allocated_mb": 4830.3433
+          },
+          {
+            "stage": "7_after_inner_gc",
+            "allocated_mb": 18.8921,
+            "reserved_mb": 5974.0,
+            "max_allocated_mb": 4830.3433
+          },
+          {
+            "stage": "8_after_inner_empty_cache",
+            "allocated_mb": 18.8921,
+            "reserved_mb": 52.0,
+            "max_allocated_mb": 4830.3433
+          },
+          {
+            "stage": "9_after_function_return_and_outer_cleanup",
+            "allocated_mb": 17.25,
+            "reserved_mb": 42.0,
+            "max_allocated_mb": 4830.3433
+          }
+        ],
+        "env_gpu": "Tesla T4",
+        "alloc_baseline_mb": 8.125,
+        "res_baseline_mb": 20.0,
+        "allocated_after_mb": 17.25,
+        "reserved_after_mb": 42.0,
+        "leak_delta_mb": 9.125,
+        "elapsed_sec": 26.38,
+        "status": "FAIL"
+      },
+      {
+        "run_idx": 2,
+        "task_logs": [
+          {
+            "task": "T1_Finance_smoke",
+            "max_memory_allocated_mb": 4407.84,
+            "memory_allocated_mb": 3166.97,
+            "memory_reserved_mb": 5320.0,
+            "t_proj_ms_total": 0.0,
+            "proj_module_calls": 0,
+            "b_reg_mean": 0.0,
+            "min_update_cos": null,
+            "r_removed_steps": [],
+            "pad_tokens_masked_neg100": true,
+            "bank_modules": 56,
+            "bank_basis_dims_sample": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "prev_b_modules": 112
+          },
+          {
+            "task": "T2_ARC_smoke",
+            "max_memory_allocated_mb": 4830.34,
+            "memory_allocated_mb": 3189.48,
+            "memory_reserved_mb": 5972.0,
+            "t_proj_ms_total": 46.551,
+            "proj_module_calls": 56,
+            "b_reg_mean": 0.0,
+            "min_update_cos": -0.0,
+            "r_removed_steps": [
+              0.0
+            ],
+            "pad_tokens_masked_neg100": true,
+            "bank_modules": 56,
+            "bank_basis_dims_sample": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "prev_b_modules": 112
+          }
+        ],
+        "avg_gate_ratio": 0.0,
+        "lora_A_total_delta_frob": 0.0,
+        "lora_B_total_delta_frob": 0.0,
+        "stages_inside": [],
+        "env_gpu": "Tesla T4",
+        "alloc_baseline_mb": 17.25,
+        "res_baseline_mb": 42.0,
+        "allocated_after_mb": 17.25,
+        "reserved_after_mb": 42.0,
+        "leak_delta_mb": 0.0,
+        "elapsed_sec": 5.16,
+        "status": "FAIL"
+      }
+    ]
+  }
+}

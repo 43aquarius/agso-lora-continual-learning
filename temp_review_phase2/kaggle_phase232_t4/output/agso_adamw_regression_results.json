@@ -1,0 +1,107 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "regression": {
+    "scope": "synthetic_4layer_lora_cpu_same_process_plus_independent_numpy_ref (NOT production train_loop4.py full regression)",
+    "checks": {
+      "b_reg_step2": {
+        "abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-07,
+        "rtol": 1e-06,
+        "bound": 1.54896492511034e-07,
+        "passed": true
+      },
+      "g_pre_step2": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-07,
+        "rtol": 1e-06,
+        "passed": true
+      },
+      "g_post_step2": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-07,
+        "rtol": 1e-06,
+        "passed": true
+      },
+      "g_clip_step2": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-07,
+        "rtol": 1e-06,
+        "passed": true
+      },
+      "params_after_2steps": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-06,
+        "rtol": 1e-05,
+        "passed": true
+      },
+      "adam_exp_avg": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-06,
+        "rtol": 1e-05,
+        "passed": true
+      },
+      "adam_exp_avg_sq": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-06,
+        "rtol": 1e-05,
+        "passed": true
+      },
+      "adam_step_counter": {
+        "expected": 2,
+        "all_exact_equal": true,
+        "passed": true
+      },
+      "subspace_proj_P": {
+        "frob_diff": 0.0,
+        "max_abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "bitwise_equal": true,
+        "atol": 1e-06,
+        "rtol": 1e-06,
+        "passed": true
+      },
+      "independent_numpy_ref_proj_step2_l1": {
+        "frob_diff": 3.29703664370129e-09,
+        "max_abs_diff": 1.862645149230957e-09,
+        "rel_diff": 2.3615060004536688e-08,
+        "bitwise_equal": false,
+        "atol": 1e-06,
+        "rtol": 1e-05,
+        "passed": true
+      }
+    },
+    "status": "PASS"
+  }
+}
