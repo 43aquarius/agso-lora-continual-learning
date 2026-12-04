@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":6.778338099,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":6.778491566,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":6.778499012,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":6.778503797,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":6.778507941,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":6.778511967,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":6.778516993,"data":"  \"gpu_name\": \"NONE (CPU)\",\n"}
+,{"stream_name":"stdout","time":6.778521598,"data":"  \"eps_fp64\": 2.220446049250313e-16\n"}
+,{"stream_name":"stdout","time":6.778543504,"data":"}\n"}
+,{"stream_name":"stdout","time":13.414157087,"data":"[PHASE 2.3.18 ALL 16 SCENARIOS] PASS=6 FATAL=10 FAIL=0\n"}
+,{"stream_name":"stdout","time":13.414195287,"data":"[DONE] total_elapsed_sec=6.64\n"}
+,{"stream_name":"stderr","time":17.142751115,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17.142810205,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17.499227650999998,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17.499263154,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18.517975848,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":20.032416013,"data":"[NbConvertApp] Writing 473112 bytes to __results__.html\n"}
+]
