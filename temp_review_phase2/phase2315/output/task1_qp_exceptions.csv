@@ -1,0 +1,10 @@
+case,module_id,expected_status,actual_status,exception_stage,exception_type,rollback_bit_exact,passed
+01_LinAlgError,layer_8.q_proj,FAIL_QP_EXCEPTION,FAIL_QP_EXCEPTION,QP_SOLVE,LinAlgError,True,True
+02_FloatingPointError,layer_8.q_proj,FAIL_QP_EXCEPTION,FAIL_QP_EXCEPTION,QP_SOLVE,FloatingPointError,True,True
+03_RuntimeError,layer_8.q_proj,FAIL_QP_EXCEPTION,FAIL_QP_EXCEPTION,QP_SOLVE,RuntimeError,True,True
+04_CustomQPException,layer_8.q_proj,FAIL_QP_EXCEPTION,FAIL_QP_EXCEPTION,QP_SOLVE,CustomQPException,True,True
+05_return_None,layer_8.q_proj,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,QP_VALIDATE,NoneType,True,True
+06_return_wrong_type,layer_8.q_proj,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,QP_VALIDATE,list,True,True
+07_missing_status,layer_8.q_proj,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,QP_VALIDATE,KeyError,True,True
+08_missing_lam,layer_8.q_proj,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,QP_VALIDATE,KeyError,True,True
+09_wrong_dim_lam,layer_8.q_proj,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,QP_VALIDATE,InvalidMultiplier,True,True

@@ -1,0 +1,9 @@
+scenario,n_failed,n_committed,fail_state_exact,commit_state_exact,grads_cleared,next_step_recovered,passed
+01_first_mod_exc,1,3,True,True,True,True,True
+02_mid_mod_exc,1,3,True,True,True,True,True
+03_last_mod_exc,1,3,True,True,True,True,True
+04_multi_consec_exc,2,2,True,True,True,True,True
+05_one_exc_others_commit,1,3,True,True,True,True,True
+06_after_prev_commit_next_exc,1,3,True,True,True,True,True
+07_qp_exc_in_multimod,1,3,True,True,True,True,True
+08_postcheck_exc_in_multimod,1,3,True,True,True,True,True
