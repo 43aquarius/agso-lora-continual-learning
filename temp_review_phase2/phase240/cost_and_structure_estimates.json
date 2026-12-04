@@ -1,0 +1,43 @@
+{
+  "train_loop4_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "models": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "num_layers": 28,
+      "n_mid_layers": 14,
+      "mid_layer_indices": "8..21",
+      "total_lora_modules": 112,
+      "mid_lora_modules": 56,
+      "all_lora_params": 11583488,
+      "mid_lora_params": 5791744,
+      "mid_param_snap_fp32_mb": 22.09,
+      "mid_adamw_snap_fp32_mb": 44.19,
+      "mid_total_snap_fp32_mb": 66.28,
+      "dense_3tasks_anchors_fp64_mb": 9702.0,
+      "factored_3tasks_anchors_fp32_mb": 66.28,
+      "factored_3tasks_anchors_fp64_mb": 132.56,
+      "svd_calls_per_step": 56,
+      "qp_calls_per_step_max": 56,
+      "factored_m5_mflops_per_step_m3": 644.09,
+      "dense_m5_mflops_per_step_m3": 40693.14
+    },
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+      "num_layers": 24,
+      "n_mid_layers": 12,
+      "mid_layer_indices": "7..18",
+      "total_lora_modules": 96,
+      "mid_lora_modules": 48,
+      "all_lora_params": 11010048,
+      "mid_lora_params": 5505024,
+      "mid_param_snap_fp32_mb": 21.0,
+      "mid_adamw_snap_fp32_mb": 42.0,
+      "mid_total_snap_fp32_mb": 63.0,
+      "dense_3tasks_anchors_fp64_mb": 11520.0,
+      "factored_3tasks_anchors_fp32_mb": 63.0,
+      "factored_3tasks_anchors_fp64_mb": 126.0,
+      "svd_calls_per_step": 48,
+      "qp_calls_per_step_max": 48,
+      "factored_m5_mflops_per_step_m3": 616.56,
+      "dense_m5_mflops_per_step_m3": 48318.38
+    }
+  }
+}
