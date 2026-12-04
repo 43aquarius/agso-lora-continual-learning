@@ -1,0 +1,8 @@
+{
+  "mean_final_A_norm": 27.6178,
+  "max_final_A_norm": 61.0435,
+  "min_final_A_norm": 8.3541,
+  "outlier_dominated": false,
+  "mean_pearson_eval_vs_AB_ratio": 0.3904,
+  "mean_pearson_eval_vs_corr_ratio": -0.2345
+}

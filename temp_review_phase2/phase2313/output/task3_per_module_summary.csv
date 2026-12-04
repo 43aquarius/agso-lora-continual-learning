@@ -1,0 +1,5 @@
+module_id,init_A_norm,final_A_norm,A_growth_x,init_B_norm,final_B_norm,final_AB_ratio,max_AB_ratio,init_W_eff_norm,final_W_eff_norm,W_growth_x,mean_corr_ratio,max_corr_ratio,pct_steps_corr_ge_0p9,init_eval_loss,final_eval_loss,eval_delta,pearson_eval_vs_AB_ratio,pearson_eval_vs_corr_ratio
+layer_8.q_proj,1.7432,31.1811,17.89,0.5,1.5853,19.669,19.669,0.4358,5.4264,12.45,0.8683,1.6624,49.0,0.42747,0.58467,0.1572,0.8869,-0.0515
+layer_9.q_proj,1.9706,9.8925,5.02,0.5,1.0005,9.888,14.315,0.4927,3.1636,6.42,0.9201,1.8729,41.5,0.446,0.43361,-0.01239,0.5052,-0.3847
+layer_10.q_proj,1.7963,8.3541,4.65,0.5,1.4393,5.804,5.804,0.4491,3.3397,7.44,0.9476,2.2276,48.0,0.43362,0.40375,-0.02986,-0.3983,-0.1524
+layer_11.q_proj,1.817,61.0435,33.6,0.5,1.0047,60.76,100.322,0.4542,4.2034,9.25,0.867,1.7614,39.5,0.49889,0.48826,-0.01063,0.5677,-0.3496

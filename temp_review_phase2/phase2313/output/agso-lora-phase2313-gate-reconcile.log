@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":9.037935913,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":9.037994312,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":9.038001371,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":9.038006587,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":9.038011368,"data":"  \"scipy\": \"1.16.3\",\n"}
+,{"stream_name":"stdout","time":9.038016139,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":9.038020716,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":9.038025116,"data":"  \"gpu_name\": \"NONE (CPU)\",\n"}
+,{"stream_name":"stdout","time":9.038029568,"data":"  \"eps_fp64\": 2.220446049250313e-16\n"}
+,{"stream_name":"stdout","time":9.038034494,"data":"}\n"}
+,{"stream_name":"stdout","time":9.726400124,"data":"[TASK1 QP 2-CASES] summary={\"n_total\": 200, \"ours_pass\": 200, \"slsqp_pass\": 200, \"lbfgsb_pass\": 198, \"strict_and_pass\": 198} | n_failed=2 | classifications=['REFERENCE_SOLVER_LIMITATION', 'REFERENCE_SOLVER_LIMITATION']\n"}
+,{"stream_name":"stdout","time":16.719947412,"data":"[TASK2 FULL ADAMW ROLLBACK] pass=12/12\n"}
+,{"stream_name":"stdout","time":18.258503741,"data":"[TASK3 PER-MODULE DRIFT] {\"mean_final_A_norm\": 27.6178, \"max_final_A_norm\": 61.0435, \"min_final_A_norm\": 8.3541, \"outlier_dominated\": false, \"mean_pearson_eval_vs_AB_ratio\": 0.3904, \"mean_pearson_eval_vs_corr_ratio\": -0.2345}\n"}
+,{"stream_name":"stdout","time":18.258556839,"data":"[DONE] total_elapsed_sec=9.23\n"}
+,{"stream_name":"stderr","time":22.393454319,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22.393497911,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":22.827108005,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":22.827145859,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23.950823796999998,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25.638990939,"data":"[NbConvertApp] Writing 453902 bytes to __results__.html\n"}
+]

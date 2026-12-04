@@ -1,0 +1,289 @@
+{
+  "summary": {
+    "n_total": 200,
+    "ours_pass": 200,
+    "slsqp_pass": 200,
+    "lbfgsb_pass": 198,
+    "strict_and_pass": 198
+  },
+  "lbfgsb_failed_cases": [
+    {
+      "idx": 67,
+      "m": 4,
+      "deg_type": "regular",
+      "K": [
+        [
+          1.5574320225333511,
+          0.06327820332868814,
+          0.34448867912861847,
+          -0.21137053259811509
+        ],
+        [
+          0.06327820332868814,
+          1.3833821172816296,
+          0.08248993785880365,
+          -0.07484613870298165
+        ],
+        [
+          0.34448867912861847,
+          0.08248993785880365,
+          1.2356609750889138,
+          0.08289136160482007
+        ],
+        [
+          -0.21137053259811509,
+          -0.07484613870298165,
+          0.08289136160482007,
+          1.5458974986597338
+        ]
+      ],
+      "b": [
+        -0.09497236596480532,
+        0.039519230272326566,
+        0.0954589424932855,
+        -0.11793639401016882
+      ],
+      "eigs_K": [
+        0.9505385567482402,
+        1.3615672297144468,
+        1.536444180672134,
+        1.8738226464288066
+      ],
+      "indep_psd": true,
+      "ours": {
+        "status": "PASS_FEASIBLE",
+        "lam": [
+          0.0,
+          0.024056318677736534,
+          0.07564739855422022,
+          0.0
+        ],
+        "kkt_ok": true,
+        "obj": -0.0040859539328419485,
+        "dual_viol_raw": 0.0,
+        "primal_viol_raw": 1.3877787807814457e-17,
+        "comp_viol_raw": 3.3384848604679126e-19,
+        "dual_viol_norm": 0.0,
+        "primal_viol_norm": 7.570624694854511e-17,
+        "comp_viol_norm": 1.5473247049120013e-17
+      },
+      "slsqp": {
+        "solver": "SLSQP",
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "lam": [
+          1.651371807567062e-17,
+          0.024056318585121667,
+          0.07564739861030499,
+          0.0
+        ],
+        "status": "REFERENCE_PASS",
+        "kkt_ok": true,
+        "obj": -0.004085953932841947,
+        "dual_viol_raw": 0.0,
+        "primal_viol_raw": 1.234953320161658e-10,
+        "comp_viol_raw": 4.664568461611003e-12,
+        "dual_viol_norm": 0.0,
+        "primal_viol_norm": 6.736929712489099e-10,
+        "comp_viol_norm": 2.1619394186476778e-10
+      },
+      "lbfgsb": {
+        "solver": "L-BFGS-B",
+        "success": false,
+        "message": "ABNORMAL: ",
+        "lam": [
+          0.0,
+          0.02405631867280853,
+          0.07564739864166058,
+          0.0
+        ],
+        "status": "REFERENCE_SOLVER_FAIL",
+        "kkt_ok": true,
+        "obj": -0.0040859539328419485,
+        "dual_viol_raw": 0.0,
+        "primal_viol_raw": 0.0,
+        "comp_viol_raw": 8.142696044695736e-12,
+        "dual_viol_norm": 0.0,
+        "primal_viol_norm": 0.0,
+        "comp_viol_norm": 3.773985889150042e-10
+      },
+      "third_ref_nnls_and_exact_as": {
+        "nnls_lam": [
+          0.0,
+          0.02405631867773653,
+          0.07564739855422023,
+          0.0
+        ],
+        "nnls_kkt": {
+          "kkt_ok": true,
+          "obj": -0.004085953932841949,
+          "dual_viol_raw": 0.0,
+          "primal_viol_raw": 1.3877787807814457e-17,
+          "comp_viol_raw": 2.099637090697277e-18,
+          "dual_viol_norm": 0.0,
+          "primal_viol_norm": 7.570624694854511e-17,
+          "comp_viol_norm": 9.731421520749719e-17
+        },
+        "exact_active_set_lam": [
+          0.0,
+          0.02405631867773654,
+          0.0756473985542202,
+          0.0
+        ],
+        "exact_active_set_kkt": {
+          "kkt_ok": true,
+          "obj": -0.004085953932841948,
+          "dual_viol_raw": 0.0,
+          "primal_viol_raw": 1.3877787807814457e-17,
+          "comp_viol_raw": 1.049818545348638e-18,
+          "dual_viol_norm": 0.0,
+          "primal_viol_norm": 7.570624694854511e-17,
+          "comp_viol_norm": 4.865710760374858e-17
+        }
+      },
+      "rel_obj_diff_ours_vs_slsqp": 4.24557766555688e-16,
+      "rel_obj_diff_ours_vs_nnls": 2.12278883277844e-16,
+      "rel_obj_diff_ours_vs_exact_as": 2.12278883277844e-16,
+      "classification": "REFERENCE_SOLVER_LIMITATION"
+    },
+    {
+      "idx": 175,
+      "m": 4,
+      "deg_type": "near_singular_1e8",
+      "K": [
+        [
+          1.9277919491330373,
+          -0.11657029052859758,
+          -0.002672964573794779,
+          1.9277919485393942
+        ],
+        [
+          -0.11657029052859758,
+          1.0045393368549986,
+          -0.21497972879754046,
+          -0.11657028960691028
+        ],
+        [
+          -0.002672964573794779,
+          -0.21497972879754046,
+          1.3188654692447437,
+          -0.002672963958589271
+        ],
+        [
+          1.9277919485393942,
+          -0.11657028960691028,
+          -0.002672963958589271,
+          1.9277919479457517
+        ]
+      ],
+      "b": [
+        -0.12462606617849316,
+        0.13265014542709305,
+        0.07507381666340525,
+        -0.12462606630457843
+      ],
+      "eigs_K": [
+        5.767955557622884e-16,
+        0.8879254310846572,
+        1.4259494486776767,
+        3.865113823416197
+      ],
+      "indep_psd": true,
+      "ours": {
+        "status": "PASS_FEASIBLE",
+        "lam": [
+          0.0,
+          0.14944601200477445,
+          0.08128325617278868,
+          0.0
+        ],
+        "kkt_ok": true,
+        "obj": -0.012963139748826477,
+        "dual_viol_raw": 0.0,
+        "primal_viol_raw": 0.0,
+        "comp_viol_raw": 1.6591840346610814e-17,
+        "dual_viol_norm": 0.0,
+        "primal_viol_norm": 0.0,
+        "comp_viol_norm": 2.9738543242583866e-16
+      },
+      "slsqp": {
+        "solver": "SLSQP",
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "lam": [
+          0.0,
+          0.14944601545955616,
+          0.08128325816555604,
+          2.0129039509367116e-17
+        ],
+        "status": "REFERENCE_PASS",
+        "kkt_ok": true,
+        "obj": -0.01296313974882646,
+        "dual_viol_raw": 0.0,
+        "primal_viol_raw": 0.0,
+        "comp_viol_raw": 4.5462369493694004e-10,
+        "dual_viol_norm": 0.0,
+        "primal_viol_norm": 0.0,
+        "comp_viol_norm": 8.148490761018735e-09
+      },
+      "lbfgsb": {
+        "solver": "L-BFGS-B",
+        "success": false,
+        "message": "ABNORMAL: ",
+        "lam": [
+          0.0,
+          0.14944601222712814,
+          0.0812832562936172,
+          0.0
+        ],
+        "status": "REFERENCE_SOLVER_FAIL",
+        "kkt_ok": true,
+        "obj": -0.012963139748826475,
+        "dual_viol_raw": 0.0,
+        "primal_viol_raw": 0.0,
+        "comp_viol_raw": 2.949876987881206e-11,
+        "dual_viol_norm": 0.0,
+        "primal_viol_norm": 0.0,
+        "comp_viol_norm": 5.287240129533764e-10
+      },
+      "third_ref_nnls_and_exact_as": {
+        "nnls_lam": [
+          0.0,
+          0.1494460120047743,
+          0.08128325617278859,
+          0.0
+        ],
+        "nnls_kkt": {
+          "kkt_ok": true,
+          "obj": -0.012963139748826473,
+          "dual_viol_raw": 0.0,
+          "primal_viol_raw": 6.938893903907228e-17,
+          "comp_viol_raw": 5.640158907470923e-18,
+          "dual_viol_norm": 0.0,
+          "primal_viol_norm": 2.1157908335848737e-16,
+          "comp_viol_norm": 1.0109192594728099e-16
+        },
+        "exact_active_set_lam": [
+          0.0,
+          0.14944601200477434,
+          0.08128325617278864,
+          0.0
+        ],
+        "exact_active_set_kkt": {
+          "kkt_ok": true,
+          "obj": -0.012963139748826475,
+          "dual_viol_raw": 0.0,
+          "primal_viol_raw": 1.3877787807814457e-17,
+          "comp_viol_raw": 1.1280317814941854e-18,
+          "dual_viol_norm": 0.0,
+          "primal_viol_norm": 4.231581667169747e-17,
+          "comp_viol_norm": 2.021838518945621e-17
+        }
+      },
+      "rel_obj_diff_ours_vs_slsqp": 1.3381970028779853e-15,
+      "rel_obj_diff_ours_vs_nnls": 2.6763940057559705e-16,
+      "rel_obj_diff_ours_vs_exact_as": 1.3381970028779852e-16,
+      "classification": "REFERENCE_SOLVER_LIMITATION"
+    }
+  ]
+}
