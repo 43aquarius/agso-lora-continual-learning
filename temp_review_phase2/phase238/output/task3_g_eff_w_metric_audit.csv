@@ -1,0 +1,11 @@
+group,case,metric_a,metric_b,passed
+subspace_invariance,U_neg,0.0,0.0,True
+subspace_invariance,U_rand_sign_UD,0.0,0.0,True
+subspace_invariance,U_orth_rot_UQ,0.0,0.0,True
+gl_r_covariance,GL_cond_1,4e-08,0.0,True
+gl_r_covariance,GL_cond_10,7e-08,0.0,True
+gl_r_covariance,GL_cond_100,4.3e-07,0.0,True
+denoising_G_vs_F,denoise_100pct,1.0,1.0,True
+denoising_G_vs_F,denoise_50pct,1.0,0.651809,True
+denoising_G_vs_F,denoise_20pct,1.0,0.321411,True
+denoising_G_vs_F,denoise_0pct_orth,0.0,-0.0,True

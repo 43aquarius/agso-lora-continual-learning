@@ -1,0 +1,67 @@
+[{"stream_name":"stdout","time":8.439931658,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":8.439978804,"data":"  \"python\": \"3.13.16\",\n"}
+,{"stream_name":"stdout","time":8.439983181,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":8.43998581,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":8.439988137,"data":"  \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":8.439990472,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":8.43999284,"data":"  \"cuda_version\": \"13.0\",\n"}
+,{"stream_name":"stdout","time":8.439995164,"data":"  \"cudnn_version\": 92700,\n"}
+,{"stream_name":"stdout","time":8.439997551,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":8.439999858,"data":"  \"gpu_total_vram_mb\": 14911.7,\n"}
+,{"stream_name":"stdout","time":8.440002498,"data":"  \"blas\": \"scipy-openblas 0.3.27\",\n"}
+,{"stream_name":"stdout","time":8.440005071,"data":"  \"lapack\": \"scipy-openblas 0.3.27\"\n"}
+,{"stream_name":"stdout","time":8.440007552,"data":"}\n"}
+,{"stream_name":"stdout","time":9.445832504,"data":"[TASK1 DAMPING]\n"}
+,{"stream_name":"stdout","time":9.445862004,"data":"  qr_undamped           : pass=4/4 | max_k_diff=0.00e+00 | max_g_diff=1.97e-06\n"}
+,{"stream_name":"stdout","time":9.445867928,"data":"  svd_rel_pinv          : pass=5/6 | max_k_diff=1.79e-01 | max_g_diff=1.97e-06\n"}
+,{"stream_name":"stdout","time":9.44587231,"data":"  fixed_damping_1e-10   : pass=4/4 | max_k_diff=9.30e-07 | max_g_diff=1.97e-06\n"}
+,{"stream_name":"stdout","time":9.445876578,"data":"  fixed_damping_1e-04   : pass=2/6 | max_k_diff=1.14e-01 | max_g_diff=1.97e-06\n"}
+,{"stream_name":"stdout","time":15.14061762,"data":"[TASK2 ADAMW JOINT (5 steps)]\n"}
+,{"stream_name":"stdout","time":15.140647267,"data":"  01_permutation     nat_gd_A_only  proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140651659,"data":"  01_permutation     nat_gd_A_only  proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140655013,"data":"  01_permutation     sgd            proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140657975,"data":"  01_permutation     sgd            proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140661183,"data":"  01_permutation     adamw          proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140664028,"data":"  01_permutation     adamw          proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140667245,"data":"  02_orthogonal      nat_gd_A_only  proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140670292,"data":"  02_orthogonal      nat_gd_A_only  proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140673484,"data":"  02_orthogonal      sgd            proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140676597,"data":"  02_orthogonal      sgd            proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.14067961,"data":"  02_orthogonal      adamw          proj=False dW_rel=0.360531 inv=False\n"}
+,{"stream_name":"stdout","time":15.140682526,"data":"  02_orthogonal      adamw          proj=True  dW_rel=0.360873 inv=False\n"}
+,{"stream_name":"stdout","time":15.140685608,"data":"  03_diag_scale_10x  nat_gd_A_only  proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140689053,"data":"  03_diag_scale_10x  nat_gd_A_only  proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140692528,"data":"  03_diag_scale_10x  sgd            proj=False dW_rel=2.005517 inv=False\n"}
+,{"stream_name":"stdout","time":15.140708492,"data":"  03_diag_scale_10x  sgd            proj=True  dW_rel=2.008194 inv=False\n"}
+,{"stream_name":"stdout","time":15.140712453999999,"data":"  03_diag_scale_10x  adamw          proj=False dW_rel=0.590179 inv=False\n"}
+,{"stream_name":"stdout","time":15.14071549,"data":"  03_diag_scale_10x  adamw          proj=True  dW_rel=0.590938 inv=False\n"}
+,{"stream_name":"stdout","time":15.14073372,"data":"  04_gl_cond10       nat_gd_A_only  proj=False dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140737152,"data":"  04_gl_cond10       nat_gd_A_only  proj=True  dW_rel=0.000000 inv=True\n"}
+,{"stream_name":"stdout","time":15.140740763,"data":"  04_gl_cond10       sgd            proj=False dW_rel=12.004013 inv=False\n"}
+,{"stream_name":"stdout","time":15.140744218,"data":"  04_gl_cond10       sgd            proj=True  dW_rel=11.996205 inv=False\n"}
+,{"stream_name":"stdout","time":15.140768258,"data":"  04_gl_cond10       adamw          proj=False dW_rel=2.602184 inv=False\n"}
+,{"stream_name":"stdout","time":15.140785374,"data":"  04_gl_cond10       adamw          proj=True  dW_rel=2.600806 inv=False\n"}
+,{"stream_name":"stdout","time":15.255947987,"data":"[TASK3 G_EFF_W_METRIC] pass=10/10\n"}
+,{"stream_name":"stdout","time":15.255972886,"data":"  subspace_invariance  U_neg                a=0.0 b=0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.255977497,"data":"  subspace_invariance  U_rand_sign_UD       a=0.0 b=0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.255980921,"data":"  subspace_invariance  U_orth_rot_UQ        a=0.0 b=0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.25598435,"data":"  gl_r_covariance      GL_cond_1            a=4e-08 b=0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.255987767,"data":"  gl_r_covariance      GL_cond_10           a=7e-08 b=0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.255991121,"data":"  gl_r_covariance      GL_cond_100          a=4.3e-07 b=0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.25599444,"data":"  denoising_G_vs_F     denoise_100pct       a=1.0 b=1.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.255997627,"data":"  denoising_G_vs_F     denoise_50pct        a=1.0 b=0.651809 pass=True\n"}
+,{"stream_name":"stdout","time":15.256000809,"data":"  denoising_G_vs_F     denoise_20pct        a=1.0 b=0.321411 pass=True\n"}
+,{"stream_name":"stdout","time":15.256003955,"data":"  denoising_G_vs_F     denoise_0pct_orth    a=0.0 b=-0.0 pass=True\n"}
+,{"stream_name":"stdout","time":15.729625208,"data":"[TASK4 MULTI-HISTORY QP]\n"}
+,{"stream_name":"stdout","time":15.729649697,"data":"  S1_onepass_seq    : sat=2/4 | order_inv=1/4 | gl_cov=4/4 | max_viol=1.76e+00\n"}
+,{"stream_name":"stdout","time":15.729654367,"data":"  S2_dykstra_iter   : sat=4/4 | order_inv=1/4 | gl_cov=2/4 | max_viol=0.00e+00\n"}
+,{"stream_name":"stdout","time":15.729658035,"data":"  S3_exact_dual_qp  : sat=4/4 | order_inv=1/4 | gl_cov=1/4 | max_viol=0.00e+00\n"}
+,{"stream_name":"stdout","time":15.729663065,"data":"[TASK4 EXTRA] {\"numpy_fp64_ref_rel_diff\": 0.002854706524355257, \"numpy_ref_pass\": false, \"t4_micro_benchmark_d8960_r16_m3\": {\"F_eff_W_qr_single\": {\"median_ms\": 1.3152, \"p95_ms\": 1.4175, \"peak_alloc_mb\": 29.828, \"peak_res_mb\": 44.0}, \"G_eff_W_single\": {\"median_ms\": 4.7655, \"p95_ms\": 5.3282, \"peak_alloc_mb\": 33.297, \"peak_res_mb\": 44.0}, \"S3_exact_dual_qp_m3\": {\"median_ms\": 1.5646, \"p95_ms\": 1.8784, \"peak_alloc_mb\": 31.293, \"peak_res_mb\": 44.0}}}\n"}
+,{"stream_name":"stdout","time":15.729671612,"data":"[DONE] total_elapsed_sec=8.29\n"}
+,{"stream_name":"stderr","time":20.601430264,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.601469795,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":20.844272001,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":20.844294927,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21.642389303,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22.705406687,"data":"[NbConvertApp] Writing 455040 bytes to __results__.html\n"}
+]

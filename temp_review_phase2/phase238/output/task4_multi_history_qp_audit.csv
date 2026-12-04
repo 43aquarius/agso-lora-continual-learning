@@ -1,0 +1,13 @@
+scenario,solver,max_constraint_violation,all_constraints_satisfied,order_invariance_rel_diff,order_invariant,gl_r_cov_rel_diff,gl_r_covariant
+01_nonorth_reviolation,S1_onepass_seq,1.76205971,False,0.73920276,False,6e-08,True
+01_nonorth_reviolation,S2_dykstra_iter,0.0,True,0.63542865,False,0.00339712,False
+01_nonorth_reviolation,S3_exact_dual_qp,0.0,True,0.00222745,False,0.01078006,False
+02_exact_opposing_H2_negH1,S1_onepass_seq,0.0,True,0.0,True,6e-08,True
+02_exact_opposing_H2_negH1,S2_dykstra_iter,0.0,True,0.0,True,6e-08,True
+02_exact_opposing_H2_negH1,S3_exact_dual_qp,0.0,True,0.0,True,6e-08,True
+03_three_task_correlated,S1_onepass_seq,1.00362601,False,0.46684671,False,6e-08,True
+03_three_task_correlated,S2_dykstra_iter,0.0,True,1.15779964,False,0.00308959,False
+03_three_task_correlated,S3_exact_dual_qp,0.0,True,0.00638792,False,0.01133452,False
+04_three_task_random,S1_onepass_seq,0.0,True,1.30543105,False,6e-08,True
+04_three_task_random,S2_dykstra_iter,0.0,True,1.30543105,False,6e-08,True
+04_three_task_random,S3_exact_dual_qp,0.0,True,0.00330014,False,0.02217489,False
