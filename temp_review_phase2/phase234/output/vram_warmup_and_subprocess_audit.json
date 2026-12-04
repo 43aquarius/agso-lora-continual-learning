@@ -1,0 +1,146 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "vram_audit": {
+    "threshold_mb": 1.0,
+    "single_process": {
+      "process_start_alloc_mb": 0.0,
+      "process_start_res_mb": 0.0,
+      "post_warmup_alloc_mb": 17.25,
+      "post_warmup_res_mb": 42.0,
+      "cold_start_init_delta_alloc_mb": 17.25,
+      "cold_start_vram_status": "FAIL",
+      "steady_runs": [
+        {
+          "run_idx": 1,
+          "alloc_baseline_mb": 17.25,
+          "res_baseline_mb": 42.0,
+          "peak_allocated_mb": 4832.38,
+          "peak_reserved_mb": 6028.0,
+          "allocated_after_mb": 17.25,
+          "reserved_after_mb": 42.0,
+          "delta_allocated_mb": 0.0,
+          "delta_reserved_mb": 0.0,
+          "threshold_mb": 1.0,
+          "status": "PASS",
+          "elapsed_sec": 7.58
+        },
+        {
+          "run_idx": 2,
+          "alloc_baseline_mb": 17.25,
+          "res_baseline_mb": 42.0,
+          "peak_allocated_mb": 4832.38,
+          "peak_reserved_mb": 6026.0,
+          "allocated_after_mb": 17.25,
+          "reserved_after_mb": 42.0,
+          "delta_allocated_mb": 0.0,
+          "delta_reserved_mb": 0.0,
+          "threshold_mb": 1.0,
+          "status": "PASS",
+          "elapsed_sec": 7.51
+        },
+        {
+          "run_idx": 3,
+          "alloc_baseline_mb": 17.25,
+          "res_baseline_mb": 42.0,
+          "peak_allocated_mb": 4832.38,
+          "peak_reserved_mb": 6028.0,
+          "allocated_after_mb": 17.25,
+          "reserved_after_mb": 42.0,
+          "delta_allocated_mb": 0.0,
+          "delta_reserved_mb": 0.0,
+          "threshold_mb": 1.0,
+          "status": "PASS",
+          "elapsed_sec": 7.56
+        }
+      ],
+      "steady_state_vram_status": "PASS"
+    },
+    "independent_subprocesses": {
+      "runs": [
+        {
+          "process_idx": 1,
+          "pid": 120,
+          "process_start_alloc_mb": 0.0,
+          "process_start_res_mb": 0.0,
+          "post_warmup_alloc_mb": 17.25,
+          "post_warmup_res_mb": 42.0,
+          "warmup_peak_alloc_mb": 4712.52,
+          "warmup_peak_res_mb": 5928.0,
+          "cold_start_init_delta_alloc_mb": 17.25,
+          "cold_start_pass_1mb": false,
+          "post_run_alloc_mb": 17.25,
+          "post_run_res_mb": 42.0,
+          "run_peak_alloc_mb": 4712.18,
+          "run_peak_res_mb": 5928.0,
+          "steady_delta_alloc_mb": 0.0,
+          "steady_delta_res_mb": 0.0,
+          "steady_pass_1mb": true,
+          "total_from_start_delta_alloc_mb": 17.25,
+          "elapsed_sec": 14.62
+        },
+        {
+          "process_idx": 2,
+          "pid": 157,
+          "process_start_alloc_mb": 0.0,
+          "process_start_res_mb": 0.0,
+          "post_warmup_alloc_mb": 17.25,
+          "post_warmup_res_mb": 42.0,
+          "warmup_peak_alloc_mb": 4712.52,
+          "warmup_peak_res_mb": 5928.0,
+          "cold_start_init_delta_alloc_mb": 17.25,
+          "cold_start_pass_1mb": false,
+          "post_run_alloc_mb": 17.25,
+          "post_run_res_mb": 42.0,
+          "run_peak_alloc_mb": 4712.18,
+          "run_peak_res_mb": 5928.0,
+          "steady_delta_alloc_mb": 0.0,
+          "steady_delta_res_mb": 0.0,
+          "steady_pass_1mb": true,
+          "total_from_start_delta_alloc_mb": 17.25,
+          "elapsed_sec": 14.89
+        },
+        {
+          "process_idx": 3,
+          "pid": 194,
+          "process_start_alloc_mb": 0.0,
+          "process_start_res_mb": 0.0,
+          "post_warmup_alloc_mb": 17.25,
+          "post_warmup_res_mb": 42.0,
+          "warmup_peak_alloc_mb": 4712.52,
+          "warmup_peak_res_mb": 5928.0,
+          "cold_start_init_delta_alloc_mb": 17.25,
+          "cold_start_pass_1mb": false,
+          "post_run_alloc_mb": 17.25,
+          "post_run_res_mb": 42.0,
+          "run_peak_alloc_mb": 4712.18,
+          "run_peak_res_mb": 5930.0,
+          "steady_delta_alloc_mb": 0.0,
+          "steady_delta_res_mb": 0.0,
+          "steady_pass_1mb": true,
+          "total_from_start_delta_alloc_mb": 17.25,
+          "elapsed_sec": 14.94
+        }
+      ],
+      "subprocess_cold_start_status": "FAIL",
+      "subprocess_steady_state_status": "PASS"
+    },
+    "summary_verdicts": {
+      "cold_start_single_process": "FAIL",
+      "steady_state_single_process_3runs": "PASS",
+      "cold_start_3_independent_subprocesses": "FAIL",
+      "steady_state_3_independent_subprocesses": "PASS"
+    }
+  }
+}
