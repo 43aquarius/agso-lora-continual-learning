@@ -1,0 +1,39 @@
+[{"stream_name":"stdout","time":9.818253899,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":9.818305946,"data":"  \"python\": \"3.13.16\",\n"}
+,{"stream_name":"stdout","time":9.818310966,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":9.818313843,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":9.818316319000001,"data":"  \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":9.818318868,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":9.818321322,"data":"  \"cuda_version\": \"13.0\",\n"}
+,{"stream_name":"stdout","time":9.81832377,"data":"  \"cudnn_version\": 92700,\n"}
+,{"stream_name":"stdout","time":9.818326938,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":9.818346142,"data":"  \"gpu_total_vram_mb\": 14911.7,\n"}
+,{"stream_name":"stdout","time":9.818350425,"data":"  \"blas\": \"scipy-openblas 0.3.27\",\n"}
+,{"stream_name":"stdout","time":9.818354808,"data":"  \"lapack\": \"scipy-openblas 0.3.27\"\n"}
+,{"stream_name":"stdout","time":9.818358766,"data":"}\n"}
+,{"stream_name":"stdout","time":11.044629934,"data":"[TASK6 SUMMARY]\n"}
+,{"stream_name":"stdout","time":11.044657597,"data":"  D_orig_agso       : total= 8/15 | inv(1-4)=1/4 | sv(5-7)=0/3 | sem(8-15)=7/8 | same_dir_chg=0.754 opp_dir_chg=0.618\n"}
+,{"stream_name":"stdout","time":11.04466427,"data":"  A_sign_canon      : total=10/15 | inv(1-4)=3/4 | sv(5-7)=0/3 | sem(8-15)=7/8 | same_dir_chg=0.693 opp_dir_chg=0.686\n"}
+,{"stream_name":"stdout","time":11.044689754,"data":"  C1_geom_hard      : total=13/15 | inv(1-4)=4/4 | sv(5-7)=2/3 | sem(8-15)=7/8 | same_dir_chg=1.000 opp_dir_chg=1.000\n"}
+,{"stream_name":"stdout","time":11.044694041,"data":"  C2_geom_soft      : total=13/15 | inv(1-4)=4/4 | sv(5-7)=2/3 | sem(8-15)=7/8 | same_dir_chg=1.000 opp_dir_chg=1.000\n"}
+,{"stream_name":"stdout","time":11.044712136,"data":"  C3_geom_sigmoid   : total=13/15 | inv(1-4)=4/4 | sv(5-7)=2/3 | sem(8-15)=7/8 | same_dir_chg=1.000 opp_dir_chg=1.000\n"}
+,{"stream_name":"stdout","time":11.044716511,"data":"  E_hist_grad_ref   : total=15/15 | inv(1-4)=4/4 | sv(5-7)=3/3 | sem(8-15)=8/8 | same_dir_chg=0.000 opp_dir_chg=1.000\n"}
+,{"stream_name":"stdout","time":11.045354473,"data":"  F_hist_delta_ref  : total=15/15 | inv(1-4)=4/4 | sv(5-7)=3/3 | sem(8-15)=8/8 | same_dir_chg=0.000 opp_dir_chg=1.000\n"}
+,{"stream_name":"stdout","time":11.045364651,"data":"  G_subspace_anchor : total=14/15 | inv(1-4)=4/4 | sv(5-7)=2/3 | sem(8-15)=8/8 | same_dir_chg=0.000 opp_dir_chg=1.000\n"}
+,{"stream_name":"stdout","time":15.51631218,"data":"[TASK8 BENCHMARK SUMMARY (d=8960, k=32, r=16, fp32)]\n"}
+,{"stream_name":"stdout","time":15.516348203,"data":"  D_orig_agso       : median=0.2022 ms | p95=0.2210 ms | peak_alloc=11.959 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516353467,"data":"  A_sign_canon      : median=0.3966 ms | p95=0.4398 ms | peak_alloc=13.053 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516356404,"data":"  C1_geom_hard      : median=0.2108 ms | p95=0.2554 ms | peak_alloc=12.501 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516359076,"data":"  C2_geom_soft      : median=0.1813 ms | p95=0.2083 ms | peak_alloc=12.501 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516361723,"data":"  C3_geom_sigmoid   : median=0.2066 ms | p95=0.2284 ms | peak_alloc=12.501 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516364483,"data":"  E_hist_grad_ref   : median=0.2553 ms | p95=0.2770 ms | peak_alloc=12.503 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516366962,"data":"  F_hist_delta_ref  : median=0.2739 ms | p95=0.3107 ms | peak_alloc=12.503 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516379833,"data":"  G_subspace_anchor : median=0.3739 ms | p95=0.3983 ms | peak_alloc=13.050 MB | peak_res=26.000 MB\n"}
+,{"stream_name":"stdout","time":15.516382592,"data":"[DONE] total_elapsed_sec=6.86\n"}
+,{"stream_name":"stderr","time":20.336346484,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.33637603,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":20.605993471,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":20.606022599,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21.415217219,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22.535046468,"data":"[NbConvertApp] Writing 381621 bytes to __results__.html\n"}
+]
