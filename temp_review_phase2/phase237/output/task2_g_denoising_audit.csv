@@ -1,0 +1,17 @@
+regime,orth_check_frob,anchor_retained_norm_ratio,anchor_proj_angle_deg,method,destr_gate_rate,constr_gate_rate,destr_signal_suppression,constr_signal_retention,orth_perp_collateral_err,removed_grad_energy_ratio
+01_subspace_100pct,6e-08,1.0,0.004,F_raw_delta,1.0,0.0,1.0,1.0,0.0,0.917431
+01_subspace_100pct,6e-08,1.0,0.004,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431
+02_subspace_95pct,6e-08,0.974679,12.921,F_raw_delta,1.0,0.0,1.015383,1.0,0.776483,0.995658
+02_subspace_95pct,6e-08,0.974679,12.921,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431
+03_subspace_80pct,6e-08,0.894427,26.565,F_raw_delta,1.0,0.0,0.92,1.0,0.466667,0.970642
+03_subspace_80pct,6e-08,0.894427,26.565,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431
+04_subspace_50pct,6e-08,0.707107,45.0,F_raw_delta,1.0,0.0,0.65,1.0,0.166667,0.775229
+04_subspace_50pct,6e-08,0.707107,45.0,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431
+05_subspace_20pct,6e-08,0.447214,63.435,F_raw_delta,1.0,0.0,0.32,1.0,0.133333,0.469725
+05_subspace_20pct,6e-08,0.447214,63.435,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431
+06_subspace_0pct_orth,6e-08,0.0,90.0,F_raw_delta,1.0,1.0,0.0,1.0,1.0,0.082569
+06_subspace_0pct_orth,6e-08,0.0,90.0,G_subspace_proj,0.5,0.5,0.023977,0.965503,0.0,0.021997
+07_noisy_high_scale,6e-08,0.316228,71.565,F_raw_delta,1.0,0.0,0.19,1.0,0.1,0.331193
+07_noisy_high_scale,6e-08,0.316228,71.565,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431
+08_multi_task_sum,6e-08,0.707107,45.0,F_raw_delta,1.0,0.0,0.65,1.0,0.166667,0.775229
+08_multi_task_sum,6e-08,0.707107,45.0,G_subspace_proj,1.0,0.0,1.0,1.0,0.0,0.917431

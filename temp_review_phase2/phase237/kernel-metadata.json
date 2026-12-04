@@ -1,0 +1,15 @@
+{
+  "id": "merivirrat/agso-lora-phase237-readiness-audit",
+  "title": "agso-lora-phase237-readiness-audit",
+  "code_file": "verify_phase237.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
