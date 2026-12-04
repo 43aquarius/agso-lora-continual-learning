@@ -1,0 +1,25 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "cudnn_version": null,
+    "gpu_name": "NONE",
+    "gpu_total_vram_mb": 0.0,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "random_200": {
+    "n_random_tests": 200,
+    "passed": 200,
+    "failed": 0,
+    "max_primal_viol": 1.3877787807814457e-16,
+    "max_dual_viol": 0.0,
+    "max_comp_viol": 1.9288963924470736e-17,
+    "max_stat_viol": 5.551115123125783e-17,
+    "failures": []
+  }
+}

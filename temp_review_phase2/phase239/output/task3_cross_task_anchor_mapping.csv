@@ -1,0 +1,9 @@
+scenario,rep_frac,unrep_residual_frac,true_effW_ip,naive_dA_rel_err,remapped_R_rel_err,Mt_R_eq_Qs_err,remap_exact_pass
+01_B_unchanged,1.0,0.0,-0.395545,0.0,7.02e-16,1.43e-16,True
+02_B_orth_rot,1.0,0.0,-0.081885,1.113191,3.05e-15,1.45e-16,True
+03_B_nonorth_GL,1.0,0.0,0.018888,6.168611,2.04e-13,3.29e-16,True
+04_B_scaled_5x,1.0,0.0,0.049423,4.0,1.42e-14,1.40e-16,True
+05_B_colspace_shifted_50pct,0.868911,0.494968,0.360543,0.136783,1.54e-16,1.67e-16,True
+06_H_orth_to_Bt,0.0,1.0,-0.0,471864528533.96106,8.62e-06,1.81e-15,True
+07_H_partial_50pct_in_Bt,0.869546,0.493851,0.027569,2.373828,5.03e-16,8.74e-17,True
+08_H_fully_in_Bt_reparam,1.0,0.0,0.602944,0.992764,1.84e-15,4.27e-16,True

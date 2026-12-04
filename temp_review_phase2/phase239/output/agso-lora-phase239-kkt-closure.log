@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":5.57738827,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":5.577442532,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":5.577449708,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":5.577453598,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":5.577457432,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":5.577460964,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":5.577464384,"data":"  \"cuda_version\": null,\n"}
+,{"stream_name":"stdout","time":5.577468059,"data":"  \"cudnn_version\": null,\n"}
+,{"stream_name":"stdout","time":5.577471589,"data":"  \"gpu_name\": \"NONE\",\n"}
+,{"stream_name":"stdout","time":5.577475263,"data":"  \"gpu_total_vram_mb\": 0.0,\n"}
+,{"stream_name":"stdout","time":5.577478806,"data":"  \"blas\": \"scipy-openblas 0.3.27\",\n"}
+,{"stream_name":"stdout","time":5.577482441,"data":"  \"lapack\": \"scipy-openblas 0.3.27\"\n"}
+,{"stream_name":"stdout","time":5.577486176,"data":"}\n"}
+,{"stream_name":"stdout","time":5.803434435,"data":"[TASK1 KKT] named=15/15 | random200=200/200 (max_p=1.39e-16, max_c=1.93e-17)\n"}
+,{"stream_name":"stdout","time":5.879067786,"data":"[TASK2 ZERO/PERM/GL] pass=9/9\n"}
+,{"stream_name":"stdout","time":5.882657163,"data":"[TASK3 CROSS-TASK MAPPING] exact_pass=8/8\n"}
+,{"stream_name":"stdout","time":11.908803933,"data":"[TASK4 ADAMW JOINT CONSTRAINTS]\n"}
+,{"stream_name":"stdout","time":11.908836796,"data":"  M1_unproj_adamw         : zero_viol_runs=1/4 | max_traj_diff=2.5819\n"}
+,{"stream_name":"stdout","time":11.908842009,"data":"  M2_proj_A_grad          : zero_viol_runs=1/4 | max_traj_diff=2.5814\n"}
+,{"stream_name":"stdout","time":11.908845852,"data":"  M3_proj_B_grad          : zero_viol_runs=1/4 | max_traj_diff=2.5873\n"}
+,{"stream_name":"stdout","time":11.908850528,"data":"  M4_proj_AB_joint_grad   : zero_viol_runs=1/4 | max_traj_diff=2.5868\n"}
+,{"stream_name":"stdout","time":11.908854386,"data":"  M5_post_adamw_effW_corr : zero_viol_runs=4/4 | max_traj_diff=2.5807\n"}
+,{"stream_name":"stdout","time":11.922913403,"data":"[TASK5 QR RANK/SCALE] total=32, finite=32/32, valid=32/32\n"}
+,{"stream_name":"stdout","time":11.924945764,"data":"[TASK6 GUARD 1e-08] FP=3 FN=0\n"}
+,{"stream_name":"stdout","time":11.924968638,"data":"[TASK6 GUARD 1e-06] FP=3 FN=1\n"}
+,{"stream_name":"stdout","time":11.924972895,"data":"[TASK6 GUARD 1e-05] FP=3 FN=1\n"}
+,{"stream_name":"stdout","time":11.924977048,"data":"[TASK6 GUARD 1e-04] FP=0 FN=1\n"}
+,{"stream_name":"stdout","time":11.924980583,"data":"[TASK6 GUARD 1e-03] FP=0 FN=2\n"}
+,{"stream_name":"stdout","time":11.92498419,"data":"[TASK6 GUARD 1e-02] FP=0 FN=2\n"}
+,{"stream_name":"stdout","time":11.924987844,"data":"[DONE] total_elapsed_sec=6.35\n"}
+,{"stream_name":"stderr","time":15.407677329,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15.407716238,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15.708451095000001,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15.708482579,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16.668854286,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":18.12782875,"data":"[NbConvertApp] Writing 489742 bytes to __results__.html\n"}
+]
