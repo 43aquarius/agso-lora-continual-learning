@@ -1,0 +1,8 @@
+scale,status,activated,min_c_abs_before,min_c_norm_before,min_c_abs_after,min_c_norm_after,c_scale_anchor0,postcheck_tol_abs,postcheck_tol_rel,corr_to_cand_ratio,ratio_diff_vs_1x,rollback,passed
+1e+00,PASS_FEASIBLE,True,-2.029e-01,-0.771394,-4.337e-18,-3.874e-17,1.670e-01,1.574e-12,9.423e-12,0.772485272876,0.00e+00,False,True
+1e-12,PASS_FEASIBLE,True,-2.029e-25,-0.771394,-3.587e-41,-2.148e-16,1.670e-25,1.574e-36,9.423e-12,0.772485272876,2.22e-16,False,True
+1e-10,PASS_FEASIBLE,True,-2.029e-21,-0.771394,-1.011e-36,-6.930e-16,1.670e-21,1.574e-32,9.423e-12,0.772485272876,5.55e-16,False,True
+1e-06,PASS_FEASIBLE,True,-2.029e-13,-0.771394,-1.120e-28,-6.707e-16,1.670e-13,1.574e-24,9.423e-12,0.772485272876,3.33e-16,False,True
+1e+06,PASS_FEASIBLE,True,-2.029e+11,-0.771394,-1.173e-04,-7.496e-16,1.670e+11,1.574e+00,9.423e-12,0.772485272876,5.55e-16,False,True
+1e+10,PASS_FEASIBLE,True,-2.029e+19,-0.771394,-1.088e+03,-9.719e-17,1.670e+19,1.574e+08,9.423e-12,0.772485272876,1.11e-16,False,True
+1e+12,PASS_FEASIBLE,True,-2.029e+23,-0.771394,7.655e+07,6.837e-16,1.670e+23,1.574e+12,9.423e-12,0.772485272876,5.55e-16,False,True

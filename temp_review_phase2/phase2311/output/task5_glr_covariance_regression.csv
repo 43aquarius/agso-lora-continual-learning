@@ -1,0 +1,8 @@
+transform,cond_S,ref_status,trans_status,rel_dW_final_err,rel_dW_corr_err,max_c_after_diff,param_A_rel_diff,fp64_bound,passed
+01_orthogonal,1.00e+00,PASS_FEASIBLE,PASS_FEASIBLE,2.615e-15,1.084e-15,3.816e-17,1.603e+00,1.00e-12,True
+02_diagonal_scale_100,1.00e+02,PASS_FEASIBLE,PASS_FEASIBLE,8.516e-15,6.853e-15,4.857e-16,3.601e+00,2.22e-11,True
+03_nonorth_glr_cond5,5.00e+00,PASS_FEASIBLE,PASS_FEASIBLE,3.713e-15,1.668e-15,1.622e-16,1.484e+00,1.11e-12,True
+04_glr_cond_10,1.00e+01,PASS_FEASIBLE,PASS_FEASIBLE,5.924e-15,2.994e-15,8.674e-17,1.844e+00,2.22e-12,True
+05_glr_cond_100,1.00e+02,PASS_FEASIBLE,PASS_FEASIBLE,3.532e-14,3.961e-15,7.433e-16,4.614e+00,2.22e-11,True
+06_glr_cond_1000,1.00e+03,PASS_FEASIBLE,PASS_FEASIBLE,4.188e-13,3.855e-14,7.468e-15,1.575e+01,2.22e-10,True
+07_extreme_scale_1e6,1.00e+06,PASS_FEASIBLE,FAIL_POSTCHECK,4.724e-01,1.000e+00,6.836e-12,4.308e+02,2.22e-07,False

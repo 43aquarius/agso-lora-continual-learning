@@ -1,0 +1,9 @@
+regime,B_rank,expected,actual,activated,c_abs_before,c_norm_before,c_abs_after,c_norm_after,tol_rel,rollback,passed
+01_full_rank,8,PASS_FEASIBLE,PASS_FEASIBLE,True,-6.644e-02,-0.855780,3.871e-17,9.637e-16,8.57e-12,False,True
+02_near_rank_def_1e11,8,PASS_FEASIBLE,PASS_FEASIBLE,True,-2.422e-02,-0.856333,1.902e-08,1.302e-06,8.56e-12,False,True
+03_exact_rank4,4,PASS_FEASIBLE,PASS_FEASIBLE,True,-2.470e-02,-0.837298,0.000e+00,0.000e+00,8.10e-12,False,True
+04_zero_B,0,FAIL_RANK_DEFICIENT,FAIL_RANK_DEFICIENT,False,-1.320e-02,-1.000000,-1.320e-02,-1.000e+00,1.00e-12,True,True
+05_tiny_B_1e10,8,PASS_FEASIBLE,PASS_FEASIBLE,True,-5.569e-22,-0.852237,1.146e-37,3.353e-16,9.39e-12,False,True
+06_huge_B_1e6,8,PASS_FEASIBLE,PASS_FEASIBLE,True,-5.720e+10,-0.857735,3.338e-05,9.737e-16,9.39e-12,False,True
+07_nonuniform_cols_1e8,8,PASS_FEASIBLE,FAIL_POSTCHECK,False,-9.963e+05,-0.848596,-2.695e-04,-4.340e-10,1.04e-11,True,False
+08_high_cond_1e6,8,PASS_FEASIBLE,FAIL_POSTCHECK,False,-1.628e-02,-0.845853,-1.294e-13,-1.261e-11,6.07e-12,True,False

@@ -1,0 +1,17 @@
+scenario,scheme,n_committed,n_rolled_back,param_rollback_exact,opt_state_consistent,silent_violations,snap_bytes,time_ms,passed
+01_all_4_pass,A_global,4,0,True,True,0,27680,6.811,True
+01_all_4_pass,B_isolated,4,0,True,True,0,27680,7.16,True
+02_first_fails,A_global,0,4,True,True,0,27680,7.844,True
+02_first_fails,B_isolated,3,1,True,True,0,27680,7.516,True
+03_second_fails,A_global,0,4,True,True,0,27680,7.709,True
+03_second_fails,B_isolated,3,1,True,True,0,27680,7.694,True
+04_last_fails,A_global,0,4,True,True,0,27680,8.492,True
+04_last_fails,B_isolated,3,1,True,True,0,27680,7.803,True
+05_multi_consecutive_fail,A_global,0,4,True,True,0,27680,7.092,True
+05_multi_consecutive_fail,B_isolated,2,2,True,True,0,27680,7.326,True
+06_qp_fail,A_global,0,4,True,True,0,27680,9.446,True
+06_qp_fail,B_isolated,3,1,True,True,0,27680,8.329,True
+07_postcheck_fail,A_global,0,4,True,True,0,27680,7.991,True
+07_postcheck_fail,B_isolated,3,1,True,True,0,27680,8.628,True
+08_rank_deficient,A_global,0,4,True,True,0,27680,10.419,True
+08_rank_deficient,B_isolated,3,1,True,True,0,27680,7.541,True

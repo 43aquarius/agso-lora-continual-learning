@@ -1,0 +1,11 @@
+{
+  "bug_repro": {
+    "mod0_param_changed": true,
+    "mod0_opt_reverted_to_old": true,
+    "bug_reproduced": true
+  },
+  "A_global_mean_ms": 8.225,
+  "B_isolated_mean_ms": 7.75,
+  "A_global_snap_bytes": 27680,
+  "B_isolated_snap_bytes": 27680
+}
