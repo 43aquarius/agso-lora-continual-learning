@@ -1,0 +1,8 @@
+case,expected,actual,reason,rollback,bit_exact_rollback,passed
+01_valid_1d_m2,PASS_FEASIBLE,PASS_FEASIBLE,ACCEPTED_1D,False,True,True
+02_col_2d_m2x1,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,"ndim=2, shape=(2, 1), expected 1D (2,)",True,True,True
+03_row_2d_1xm2,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,"ndim=2, shape=(1, 2), expected 1D (2,)",True,True,True
+04_3d_m2x1x1,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,"ndim=3, shape=(2, 1, 1), expected 1D (2,)",True,True,True
+05_wrong_len_1d_3,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,"ndim=1, shape=(3,), expected 1D (2,)",True,True,True
+06_nan_inf_1d,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,lam contains NaN/Inf,True,True,True
+07_empty_1d,FAIL_QP_MALFORMED,FAIL_QP_MALFORMED,"ndim=1, shape=(0,), expected 1D (2,)",True,True,True

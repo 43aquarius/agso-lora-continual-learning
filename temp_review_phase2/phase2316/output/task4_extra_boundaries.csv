@@ -1,0 +1,7 @@
+boundary,expected,actual,note,passed
+01_H_all_fn_raises,GLOBAL_ROLLBACK_EXACT,POST_OPT_PRE_M5_ABORT,All 4 modules + opt states restored bit-exact,True
+02_manager_loop_raises,FAIL_MANAGER_EXCEPTION_AND_ROLLBACK,FAIL_MANAGER_EXCEPTION,"Mod 1 rolled back bit-exact; mods 0,2,3 committed",True
+03_restore_module_raises,RAISE_CriticalRollbackError,CriticalRollbackError,Fatal rollback failure escalated immediately; finally cleared grads=True,True
+04_KeyboardInterrupt_not_swallowed,PROPAGATE_KeyboardInterrupt,KeyboardInterrupt,BaseException propagated cleanly; finally cleared grads=True,True
+05a_unrelated_param_optimizer_zero_grad,EXPOSES_UNRELATED_GRAD_WIPE,WIPED_UNRELATED_GRAD,LIMITATION CONFIRMED: optimizer.zero_grad() wipes non-LoRA P_other.grad in shared optimizer,True
+05b_unrelated_param_scoped_lora_only,PRESERVES_UNRELATED_GRAD,PRESERVED,Scoped LoRA-only grad clear cleans LoRA grads without touching unrelated P_other.grad,True

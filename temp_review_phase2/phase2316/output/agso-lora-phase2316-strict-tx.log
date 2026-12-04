@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":6.615343289,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":6.615399534,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":6.615405769,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":6.615408992,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":6.615411944,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":6.6154147089999995,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":6.61541743,"data":"  \"gpu_name\": \"NONE (CPU)\",\n"}
+,{"stream_name":"stdout","time":6.615420136,"data":"  \"eps_fp64\": 2.220446049250313e-16\n"}
+,{"stream_name":"stdout","time":6.61542297,"data":"}\n"}
+,{"stream_name":"stdout","time":12.508091023,"data":"[TASK1 STRICT SHAPE] pass=7/7\n"}
+,{"stream_name":"stdout","time":12.593497011,"data":"[TASK2 EXACT COMMIT] pass=8/8\n"}
+,{"stream_name":"stdout","time":12.712401975,"data":"[TASK3 GRAD-ACCUM FULL] pass=6/6\n"}
+,{"stream_name":"stdout","time":12.762558348,"data":"[TASK4 EXTRA BOUNDARIES] pass=6/6\n"}
+,{"stream_name":"stdout","time":12.762590506,"data":"[DONE] total_elapsed_sec=6.15\n"}
+,{"stream_name":"stderr","time":16.246863312,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16.246901029,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16.579315092,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16.579345868,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17.538527312,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":19.003194718,"data":"[NbConvertApp] Writing 495197 bytes to __results__.html\n"}
+]

@@ -1,0 +1,7 @@
+scenario,step_phase,all_A_B_exact,all_opt_state_keys_exact,grads_cleared,steps_after_fault,next_step_recovered,passed
+01_mb2_before_opt_step,PRE_OPT_STEP_ABORT,True,True,True,"[1, 1, 1, 1]",True,True
+02_after_opt_step_before_m5,POST_OPT_PRE_M5_ABORT,True,True,True,"[1, 1, 1, 1]",True,True
+03_first_mod_m5_fail,POST_OPT_M5,True,True,True,"[1, 2, 2, 2]",True,True
+04_mid_mod_m5_fail,POST_OPT_M5,True,True,True,"[2, 1, 2, 2]",True,True
+05_last_mod_m5_fail,POST_OPT_M5,True,True,True,"[2, 2, 2, 1]",True,True
+06_normal_2mb_baseline,POST_OPT_M5,True,True,True,"[2, 2, 2, 2]",True,True

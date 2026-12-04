@@ -1,0 +1,9 @@
+scenario,fail_exact,commit_A_exact_match,commit_B_exact_match,commit_opt_A_B_exact_match,grads_cleared,passed
+01_first_mod_fails,True,True,True,True,True,True
+02_mid_mod_fails,True,True,True,True,True,True
+03_last_mod_fails,True,True,True,True,True,True
+04_multi_consec_fails,True,True,True,True,True,True
+05_prev_commit_next_fail,True,True,True,True,True,True
+06_qp_exception,True,True,True,True,True,True
+07_svd_exception,True,True,True,True,True,True
+08_postcheck_exception,True,True,True,True,True,True

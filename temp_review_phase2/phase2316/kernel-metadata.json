@@ -1,0 +1,14 @@
+{
+  "id": "merivirrat/agso-lora-phase2316-strict-tx",
+  "title": "AGSO LoRA Phase2316 Strict Tx",
+  "code_file": "verify_phase2316.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
