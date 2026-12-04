@@ -1,0 +1,19 @@
+task,case,tx_state,exc_propagated,corrupted_state,corrupted_modules,failed_stage,grads_cleared,step_n1_behavior,verdict
+Task2_NewBoundary,T0_A_all_4_modules_rollback,CLEAN_POST_STEP_ROLLBACK,"NONE(comm=[],rb=[0, 1, 2, 3])",False,[],ALL_M5_QP_INFEASIBLE,True,"ALLOWED_COMMITTED_[2, 2, 2, 2]|param_exact=True|opt_exact=True",PASS
+Task2_NewBoundary,T0_B_single_module_rollback,CLEAN_POST_STEP_ROLLBACK,"NONE(comm=[],rb=[0])",False,[],ALL_M5_QP_INFEASIBLE,True,ALLOWED_COMMITTED_[2]|param_exact=True|opt_exact=True,PASS
+Task1_KB_Restore,T1_01_kb_after_B_before_A,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[0, 1, 2, 3]",RESTORE_A,True,REFUSED_CORRUPTED,FATAL
+Task1_KB_Restore,T1_02_kb_after_A_before_optB,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[0, 1, 2, 3]",RESTORE_OPT_B,True,REFUSED_CORRUPTED,FATAL
+Task1_KB_Restore,T1_03_kb_after_optB_before_optA,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[0, 1, 2, 3]",RESTORE_OPT_A,True,REFUSED_CORRUPTED,FATAL
+Task1_KB_Restore,T1_04_kb_multimod_mod0_ok_mod1_int,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[1, 2, 3]",RESTORE_OPT_B,True,REFUSED_CORRUPTED,FATAL
+Task2_SysExit_Restore,T2_01_sysexit_post_opt_global_restore,FATAL_ROLLBACK_FAILURE,SystemExit,True,"[1, 2, 3]",RESTORE_A,True,REFUSED_CORRUPTED,FATAL
+Task2_SysExit_Restore,T2_02_sysexit_m5_local_restore,FATAL_ROLLBACK_FAILURE,SystemExit,True,"[1, 2, 3]",RESTORE_OPT_A,True,REFUSED_CORRUPTED,FATAL
+Task3_PartialCommit,T3_01_runtime_err_mod2_after_0_1_commit,PARTIAL_COMMIT,"CAUGHT_RuntimeError(comm=[0, 1],rb=[2, 3])",False,[],M5_MOD_2,True,"ALLOWED_NEXT=[3, 3, 2, 2]",PASS
+Task3_PartialCommit,T3_02_runtime_err_mod3_after_0_1_2_commit,PARTIAL_COMMIT,"CAUGHT_RuntimeError(comm=[0, 1, 2],rb=[3])",False,[],M5_MOD_3,True,"ALLOWED_NEXT=[3, 3, 3, 2]",PASS
+Task4_BestEffort_Int,T4_01_best_effort_int_first_mod,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[0, 1, 2, 3]",BEST_EFFORT_LOOP,True,REFUSED_CORRUPTED,FATAL
+Task4_BestEffort_Int,T4_02_best_effort_mod0_ok_int_mod1,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[1, 2, 3]",BEST_EFFORT_LOOP,True,REFUSED_CORRUPTED,FATAL
+Task4_BestEffort_Int,T4_03_best_effort_mod0_exc_then_int_mod1,FATAL_ROLLBACK_FAILURE,KeyboardInterrupt,True,"[0, 1, 2, 3]",BEST_EFFORT_LOOP,True,REFUSED_CORRUPTED,FATAL
+Task5_StepN1_Isolation,T5_01_CLEAN_PRE_STEP_ABORT,CLEAN_PRE_STEP_ABORT,NONE,False,[],PRE_OPT,True,"ALLOWED_COMMITTED_[2,2,2,2]",PASS
+Task5_StepN1_Isolation,T5_02_CLEAN_POST_STEP_ROLLBACK,CLEAN_POST_STEP_ROLLBACK,NONE,False,[],POST_OPT_PRE_M5,True,"ALLOWED_COMMITTED_[2,2,2,2]",PASS
+Task5_StepN1_Isolation,T5_03_COMMITTED,COMMITTED,NONE,False,[],NONE,True,"ALLOWED_COMMITTED_[3,3,3,3]",PASS
+Task5_StepN1_Isolation,T5_04_PARTIAL_COMMIT,PARTIAL_COMMIT,NONE,False,[],M5_MOD_1_QP,True,"ALLOWED_COMMITTED_[3,2,3,3]",PASS
+Task5_StepN1_Isolation,T5_05_FATAL_ROLLBACK_FAILURE,FATAL_ROLLBACK_FAILURE,CriticalRollbackError,True,[2],RESTORE_OPT_A,True,REFUSED_CORRUPTED,FATAL

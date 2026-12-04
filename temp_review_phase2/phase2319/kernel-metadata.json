@@ -1,0 +1,14 @@
+{
+  "id": "merivirrat/agso-lora-phase2319-state-fix",
+  "title": "AGSO LoRA Phase2319 State Fix",
+  "code_file": "verify_phase2319.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
