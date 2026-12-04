@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":6.613817837,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":6.613878255,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":6.613885314,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":6.6138904929999995,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":6.613895202,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":6.613900047,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":6.613904627,"data":"  \"gpu_name\": \"NONE (CPU)\",\n"}
+,{"stream_name":"stdout","time":6.613909013,"data":"  \"eps_fp64\": 2.220446049250313e-16\n"}
+,{"stream_name":"stdout","time":6.613913568,"data":"}\n"}
+,{"stream_name":"stdout","time":13.73432389,"data":"[TASKS 1/2/3/5 COMPOUND \u0026 INTERRUPT] PASS=4 FATAL=3 FAIL=0\n"}
+,{"stream_name":"stdout","time":13.75650045,"data":"[TASK4 INF/NAN] PASS=4/4\n"}
+,{"stream_name":"stdout","time":13.756576219,"data":"[DONE] total_elapsed_sec=7.15\n"}
+,{"stream_name":"stderr","time":17.743754831,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17.743821055,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18.139021835,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18.139054337,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19.157124384,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":20.723781896,"data":"[NbConvertApp] Writing 465316 bytes to __results__.html\n"}
+]

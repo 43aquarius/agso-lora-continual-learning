@@ -1,0 +1,14 @@
+{
+  "id": "merivirrat/agso-lora-phase2317-fatal-int",
+  "title": "AGSO LoRA Phase2317 Fatal Int",
+  "code_file": "verify_phase2317.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

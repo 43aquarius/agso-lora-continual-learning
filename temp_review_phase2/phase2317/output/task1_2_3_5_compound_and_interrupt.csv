@@ -1,0 +1,8 @@
+scenario,classification,exception_behavior,grads_cleared,partial_commit,unrecovered_modules,next_step_policy,verdict
+A_Hall_fn_then_restore_fails,FATAL_ROLLBACK_FAILURE,CriticalRollbackError(failed=[1]),True,False,[1],REFUSED_CORRUPTED,FATAL
+B_post_step_hook_then_restore_fails,FATAL_ROLLBACK_FAILURE,CriticalRollbackError(failed=[2]),True,False,[2],REFUSED_CORRUPTED,FATAL
+C_mb2_KeyboardInterrupt_pre_opt,CLEAN_PRE_STEP_INTERRUPT,KeyboardInterrupt_PROPAGATED,True,False,[],STEP_N+1_RECOVERED,PASS
+D_post_opt_pre_m5_KeyboardInterrupt,GLOBAL_ROLLBACK_ON_INTERRUPT,KeyboardInterrupt_PROPAGATED,True,False,[],STEP_N+1_RECOVERED,PASS
+E_mid_m5_loop_KeyboardInterrupt,PARTIAL_COMMIT_INTERRUPTED,KeyboardInterrupt_PROPAGATED,True,True,"committed=[0,1];rolled_back=[2,3];steps=[2, 2, 1, 1]",NOT_GLOBALLY_ATOMIC_DOCUMENTED,PASS
+F_m5_rollback_restore_fails,FATAL_ROLLBACK_FAILURE,CriticalRollbackError(failed=[1]),True,True,[1],REFUSED_CORRUPTED,FATAL
+G_cleanup_failure_preserves_orig_exc,CLEANUP_CHAINED_PRESERVED,CleanupAfterExceptionError(__cause__=ValueError),False,False,[],N/A,PASS
