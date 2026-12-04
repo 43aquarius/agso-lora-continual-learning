@@ -1,0 +1,9 @@
+regime,B_rank,expected,actual,min_c_before,min_c_after,unrep_max,rollback,passed
+01_full_rank,8,PASS_FEASIBLE,PASS_FEASIBLE,-8.064e-02,-2.308e-17,0.0,False,True
+02_near_rank_def_1e11,8,PASS_FEASIBLE,PASS_FEASIBLE,-5.429e-02,1.870e-17,0.0,False,True
+03_exact_rank4,4,PASS_FEASIBLE,PASS_FEASIBLE,-7.259e-02,1.780e-17,0.0,False,True
+04_zero_B,0,FAIL_RANK_DEFICIENT,FAIL_RANK_DEFICIENT,-4.572e-02,-4.572e-02,1.0,True,True
+05_tiny_B_1e10,8,PASS_FEASIBLE,PASS_FEASIBLE,-1.319e-21,-1.319e-21,0.0,False,True
+06_huge_B_1e6,8,PASS_FEASIBLE,PASS_FEASIBLE,-1.448e+11,-2.742e-05,0.0,False,True
+07_nonuniform_cols_1e8,8,PASS_FEASIBLE,PASS_FEASIBLE,-1.368e+06,-1.114e-09,0.0,False,True
+08_high_cond_1e6,8,PASS_FEASIBLE,PASS_FEASIBLE,-2.055e-02,-3.166e-18,0.0,False,True

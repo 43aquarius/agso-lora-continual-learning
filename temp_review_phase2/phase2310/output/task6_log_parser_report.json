@@ -1,0 +1,10 @@
+{
+  "log_file": "task6_synthetic_training_log.jsonl",
+  "n_records": 80,
+  "schema_complete": true,
+  "n_pass_feasible": 80,
+  "n_activated": 61,
+  "n_rollbacks": 0,
+  "silent_violations": 0,
+  "parser_status": "PASS"
+}

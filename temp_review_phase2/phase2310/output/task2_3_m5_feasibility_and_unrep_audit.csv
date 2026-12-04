@@ -1,0 +1,7 @@
+scenario,expected,actual,min_c_before,min_c_after,unrep_max,rollback,rollback_atomic_exact,passed
+01_fully_representable,PASS_FEASIBLE,PASS_FEASIBLE,-2.103e-01,8.348e-17,0.03396,False,True,True
+02_partially_representable,PASS_FEASIBLE,PASS_FEASIBLE,-1.670e-01,1.301e-17,0.690102,False,True,True
+03_unrepresentable_counterexample,FAIL_INFEASIBLE,FAIL_INFEASIBLE,-1.971e-01,-1.971e-01,1.0,True,True,True
+04_two_opposing_representable,PASS_FEASIBLE,PASS_FEASIBLE,-2.103e-01,-8.348e-17,0.03396,False,True,True
+05_conflicting_with_unrep,FAIL_INFEASIBLE,FAIL_INFEASIBLE,-1.971e-01,-1.971e-01,1.0,True,True,True
+06_B_shift_changes_rep,PASS_FEASIBLE,PASS_FEASIBLE,-1.977e-01,3.170e-16,0.040218,False,True,True

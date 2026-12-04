@@ -1,0 +1,15 @@
+{
+  "id": "merivirrat/agso-lora-phase2310-m5-closure",
+  "title": "agso-lora-phase2310-m5-closure",
+  "code_file": "verify_phase2310.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
