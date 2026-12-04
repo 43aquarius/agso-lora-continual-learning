@@ -1,0 +1,100 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "blas": "scipy-openblas 0.3.27",
+    "lapack": "scipy-openblas 0.3.27"
+  },
+  "numpy_reference": {
+    "total_regular_tests": 110,
+    "total_regular_passed": 110,
+    "total_regular_failed": 0,
+    "category_stats": {
+      "standard": {
+        "n_tests": 22,
+        "passed": 22,
+        "failed": 0,
+        "max_P_frob_diff": 1.1175693681004948e-07,
+        "max_grad_rel_diff_A": 1.027059072539907e-07,
+        "max_grad_rel_diff_C": 1.328371989094572e-07,
+        "mask_mismatches_A": 0,
+        "mask_mismatches_C": 0
+      },
+      "sign_flip": {
+        "n_tests": 22,
+        "passed": 22,
+        "failed": 0,
+        "max_P_frob_diff": 1.0950077842957518e-07,
+        "max_grad_rel_diff_A": 9.597883889802208e-08,
+        "max_grad_rel_diff_C": 1.291247234449327e-07,
+        "mask_mismatches_A": 0,
+        "mask_mismatches_C": 0
+      },
+      "rotation": {
+        "n_tests": 22,
+        "passed": 22,
+        "failed": 0,
+        "max_P_frob_diff": 1.0918080672405127e-07,
+        "max_grad_rel_diff_A": 9.492589003188723e-08,
+        "max_grad_rel_diff_C": 1.2653415583362298e-07,
+        "mask_mismatches_A": 0,
+        "mask_mismatches_C": 0
+      },
+      "near_degenerate": {
+        "n_tests": 22,
+        "passed": 22,
+        "failed": 0,
+        "max_P_frob_diff": 1.0844014990821426e-07,
+        "max_grad_rel_diff_A": 9.500909733287433e-08,
+        "max_grad_rel_diff_C": 1.2550092086590416e-07,
+        "mask_mismatches_A": 0,
+        "mask_mismatches_C": 0
+      },
+      "ill_conditioned": {
+        "n_tests": 22,
+        "passed": 22,
+        "failed": 0,
+        "max_P_frob_diff": 1.0889246880253616e-07,
+        "max_grad_rel_diff_A": 9.660837359519285e-08,
+        "max_grad_rel_diff_C": 1.2225929993573388e-07,
+        "mask_mismatches_A": 0,
+        "mask_mismatches_C": 0
+      }
+    },
+    "edge_cases": {
+      "zero_grad": {
+        "finite_pt": true,
+        "max_abs_diff_agso": 0.0,
+        "max_abs_diff_geomC": 0.0,
+        "passed": true
+      },
+      "tiny_grad_1e12": {
+        "finite_pt": true,
+        "max_abs_diff_agso": 0.0,
+        "max_abs_diff_geomC": 0.0,
+        "passed": true
+      },
+      "nan_grad": {
+        "nonfinite_detected_pt": true,
+        "nonfinite_detected_np": true,
+        "consistent_propagation": true,
+        "passed": true
+      },
+      "inf_grad": {
+        "nonfinite_detected_pt": true,
+        "nonfinite_detected_np": true,
+        "consistent_propagation": true,
+        "passed": true
+      }
+    },
+    "failures_sample": [],
+    "status": "PASS"
+  }
+}
