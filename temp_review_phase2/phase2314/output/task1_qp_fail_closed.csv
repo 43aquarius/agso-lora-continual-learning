@@ -1,0 +1,8 @@
+scenario,expected_status,actual_status,qp_raw_status,rollback,bit_exact_no_partial_update,indep_committed_postcheck,passed
+01_feasible_qp,PASS_FEASIBLE,PASS_FEASIBLE,PASS_FEASIBLE,False,True,PASS_FEASIBLE,True
+02_infeasible_qp,FAIL_QP,FAIL_QP,FAIL_INFEASIBLE,True,True,PASS_FEASIBLE,True
+03_non_psd_qp,FAIL_QP,FAIL_QP,FAIL_NON_PSD,True,True,PASS_FEASIBLE,True
+04_nan_inf_lam,FAIL_QP,FAIL_QP,PASS_FEASIBLE_NONFINITE_LAM,True,True,PASS_FEASIBLE,True
+05_unknown_status,FAIL_QP,FAIL_QP,MYSTERY_STATUS,True,True,PASS_FEASIBLE,True
+06_zero_projection_violated,FAIL_QP,FAIL_QP,FAIL_INFEASIBLE_ZERO_PROJ,True,True,PASS_FEASIBLE,True
+07_multi_constraint_farkas,FAIL_QP,FAIL_QP,FAIL_INFEASIBLE,True,True,PASS_FEASIBLE,True

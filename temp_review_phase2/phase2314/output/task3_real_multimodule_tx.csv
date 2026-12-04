@@ -1,0 +1,13 @@
+amsgrad,scenario,n_failed,n_committed,fail_A_B_and_opt_exact,commit_A_B_and_opt_retained,indep_all_postcheck_pass,grads_cleared,passed
+False,01_first_module_fails,1,3,True,True,True,True,True
+False,02_middle_module_fails,1,3,True,True,True,True,True
+False,03_last_module_fails,1,3,True,True,True,True,True
+False,04_multi_consecutive_fail,2,2,True,True,True,True,True
+False,05_qp_fail,1,3,True,True,True,True,True
+False,06_postcheck_fail,1,3,True,True,True,True,True
+True,01_first_module_fails,1,3,True,True,True,True,True
+True,02_middle_module_fails,1,3,True,True,True,True,True
+True,03_last_module_fails,1,3,True,True,True,True,True
+True,04_multi_consecutive_fail,2,2,True,True,True,True,True
+True,05_qp_fail,1,3,True,True,True,True,True
+True,06_postcheck_fail,1,3,True,True,True,True,True

@@ -1,0 +1,9 @@
+scenario,expected,actual,min_c_abs_before,min_c_norm_before,min_c_abs_after_cand,min_c_norm_after_cand,rollback,rollback_bit_exact,indep_committed_postcheck,passed
+01_single_anchor_feasible,PASS_FEASIBLE,PASS_FEASIBLE,-2.431e-02,-0.83691,-4.337e-19,-2.728e-17,False,True,PASS_FEASIBLE,True
+02_multi_anchor_feasible,PASS_FEASIBLE,PASS_FEASIBLE,-2.431e-02,-0.83691,7.481e-18,6.469e-16,False,True,PASS_FEASIBLE,True
+03_single_anchor_infeasible,FAIL_QP,FAIL_QP,-8.470e-03,-0.50831,-8.470e-03,-5.083e-01,True,True,PASS_FEASIBLE,True
+04_multi_anchor_farkas_infeasible,FAIL_QP,FAIL_QP,-4.948e-02,-0.35147,-4.948e-02,-3.515e-01,True,True,PASS_FEASIBLE,True
+05_near_tol_boundary_violated,FAIL_POSTCHECK,FAIL_POSTCHECK,-2.431e-02,-0.83691,-2.431e-08,-1.529e-06,True,True,PASS_FEASIBLE,True
+06_tiny_scale_1e10,PASS_FEASIBLE,PASS_FEASIBLE,-4.674e-23,-0.54332,1.543e-38,2.136e-16,False,True,PASS_FEASIBLE,True
+07_huge_scale_1e10,PASS_FEASIBLE,PASS_FEASIBLE,-1.712e+18,-0.97934,6.260e+02,1.770e-15,False,True,PASS_FEASIBLE,True
+08_zero_corr_but_violated,FAIL_POSTCHECK,FAIL_POSTCHECK,-2.431e-02,-0.83691,-2.431e-02,-8.369e-01,True,True,PASS_FEASIBLE,True

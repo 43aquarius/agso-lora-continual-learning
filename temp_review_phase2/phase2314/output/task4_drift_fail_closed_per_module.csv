@@ -1,0 +1,5 @@
+module_id,n_steps,qp_fail_count,postcheck_fail_count,rollback_count,silent_violations,max_constraint_viol_abs,min_c_norm_after,init_A_norm,final_A_norm,init_B_norm,final_B_norm,final_AB_ratio,init_W_eff_norm,final_W_eff_norm,init_eval_loss,final_eval_loss,eval_delta
+layer_8.q_proj,200,0,0,0,0,3.227e-16,-7.669e-16,1.7432,31.1811,0.5,1.5853,19.669,0.4358,5.4264,0.42747,0.58467,0.1572
+layer_9.q_proj,200,0,0,0,0,2.515e-16,-1.130e-15,1.9706,9.8925,0.5,1.0005,9.888,0.4927,3.1636,0.446,0.43361,-0.01239
+layer_10.q_proj,200,0,0,0,0,1.566e-16,-8.160e-16,1.7963,8.3541,0.5,1.4393,5.804,0.4491,3.3397,0.43362,0.40375,-0.02986
+layer_11.q_proj,200,0,0,0,0,8.396e-16,-7.978e-16,1.817,61.0435,0.5,1.0047,60.76,0.4542,4.2034,0.49889,0.48826,-0.01063
