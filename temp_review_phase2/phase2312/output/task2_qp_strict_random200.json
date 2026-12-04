@@ -1,0 +1,10 @@
+{
+  "n_total": 200,
+  "n_singular_or_near": 30,
+  "ours_pass": 200,
+  "slsqp_pass": 200,
+  "lbfgsb_pass": 198,
+  "strict_and_pass": 198,
+  "max_mutual_ref_rel_diff": 1.4352263357864458e-07,
+  "max_ours_ref_rel_diff": 1.4352263357864458e-07
+}

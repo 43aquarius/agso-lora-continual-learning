@@ -1,0 +1,7 @@
+{
+  "selective_single_opt_mod1_param_exact": true,
+  "selective_single_opt_mod1_state_exact": true,
+  "other_modules_untouched_step2": true,
+  "grads_cleared_after_rollback": true,
+  "cpu_unit_test_pass": true
+}

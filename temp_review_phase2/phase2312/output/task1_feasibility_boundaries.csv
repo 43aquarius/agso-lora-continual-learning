@@ -1,0 +1,10 @@
+case,dims,min_BtH_rel,max_BtH_rel,min_c_abs_before,min_c_norm_before,expected_status,actual_status,rollback,committed_min_c_abs,indep_postcheck_committed,passed
+01_exact_opposite_B_changed,"B:(32, 8),A:(8, 32),m:1",2.94e-01,2.94e-01,-2.353e-01,-1.0000,PASS_FEASIBLE,PASS_FEASIBLE,False,-5.638e-17,PASS_FEASIBLE,True
+02_exact_opposite_B_unchanged_zero_out,"B:(32, 8),A:(8, 32),m:1",3.82e-01,3.82e-01,-1.145e-01,-1.0000,FAIL_NUMERICAL_UNDECIDABLE,FAIL_NUMERICAL_UNDECIDABLE,True,0.000e+00,PASS_FEASIBLE,True
+03_zero_projection_but_violated,"B:(32, 8),A:(8, 32),m:1",4.72e-16,4.72e-16,-8.920e-02,-0.6157,FAIL_INFEASIBLE,FAIL_INFEASIBLE,True,0.000e+00,PASS_FEASIBLE,True
+04_multi_constraint_farkas_infeasible,"B:(32, 8),A:(8, 32),m:2",3.37e-01,3.37e-01,-9.855e-02,-0.2229,FAIL_INFEASIBLE,FAIL_INFEASIBLE,True,0.000e+00,PASS_FEASIBLE,True
+05_zero_update,"B:(32, 8),A:(8, 32),m:1",3.77e-01,3.77e-01,0.000e+00,0.0000,PASS_FEASIBLE,PASS_FEASIBLE,False,0.000e+00,PASS_FEASIBLE,True
+06_zero_anchor,"B:(32, 8),A:(8, 32),m:1",0.00e+00,0.00e+00,0.000e+00,0.0000,PASS_FEASIBLE,PASS_FEASIBLE,False,0.000e+00,PASS_FEASIBLE,True
+07_both_zero,"B:(32, 8),A:(8, 32),m:1",0.00e+00,0.00e+00,0.000e+00,0.0000,PASS_FEASIBLE,PASS_FEASIBLE,False,0.000e+00,PASS_FEASIBLE,True
+08_subnormal_anchor_1e310,"B:(32, 8),A:(8, 32),m:1",0.00e+00,0.00e+00,-1.456e-311,nan,FAIL_NUMERICAL_UNDECIDABLE,FAIL_NUMERICAL_UNDECIDABLE,True,0.000e+00,PASS_FEASIBLE,True
+09_catastrophic_cancellation_1e13,"B:(32, 8),A:(8, 32),m:1",3.77e-01,3.77e-01,-1.107e-14,-0.8425,FAIL_NUMERICAL_UNDECIDABLE,FAIL_NUMERICAL_UNDECIDABLE,True,0.000e+00,PASS_FEASIBLE,True
