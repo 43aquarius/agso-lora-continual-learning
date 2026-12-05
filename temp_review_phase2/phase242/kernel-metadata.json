@@ -1,0 +1,14 @@
+{
+  "id": "merivirrat/agso-lora-phase242-peft-accept",
+  "title": "AGSO LoRA Phase242 Peft Accept",
+  "code_file": "verify_phase242.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

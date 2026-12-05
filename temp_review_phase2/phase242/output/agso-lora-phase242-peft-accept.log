@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":34.702695749,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":34.702765549,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":34.702772599,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":34.702775642,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":34.70277829,"data":"  \"scipy\": \"1.16.3\",\n"}
+,{"stream_name":"stdout","time":34.702780814,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":34.702783368,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":34.702785826,"data":"  \"peft\": \"0.21.2\",\n"}
+,{"stream_name":"stdout","time":34.702788339,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":34.702791093,"data":"  \"gpu_name\": \"NONE (CPU)\"\n"}
+,{"stream_name":"stdout","time":34.702793892,"data":"}\n"}
+,{"stream_name":"stdout","time":36.822816456,"data":"[GATES] {\n"}
+,{"stream_name":"stdout","time":36.822854535,"data":"  \"A_factored_m5_equiv_on_peft\": true,\n"}
+,{"stream_name":"stdout","time":36.82286077,"data":"  \"B_normal_peft_functional\": true,\n"}
+,{"stream_name":"stdout","time":36.822865196,"data":"  \"C_strict_single_module_rollback\": true,\n"}
+,{"stream_name":"stdout","time":36.822868052,"data":"  \"D_optimizer_state_bit_exact\": true,\n"}
+,{"stream_name":"stdout","time":36.822870872,"data":"  \"E_step_n1_recovered\": true,\n"}
+,{"stream_name":"stdout","time":36.822873647,"data":"  \"F_multitask_3task_anchor_persistence\": true,\n"}
+,{"stream_name":"stdout","time":36.822876412,"data":"  \"G_failure_diagnostics_recorded\": true\n"}
+,{"stream_name":"stdout","time":36.822879172,"data":"}\n"}
+,{"stream_name":"stdout","time":36.822881726,"data":"[SUMMARY] T2_normal=48/48 (act=22) | single_rb_count=1 | T3_joint2=32/32 (act=30) | all_cpu_gates_pass=True\n"}
+,{"stream_name":"stdout","time":36.822884782,"data":"[DONE] total_elapsed_sec=2.12\n"}
+,{"stream_name":"stderr","time":40.960501817,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":40.960537387,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41.230183184,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41.23020705,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":42.15443812,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":43.604638913,"data":"[NbConvertApp] Writing 516814 bytes to __results__.html\n"}
+]

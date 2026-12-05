@@ -1,0 +1,682 @@
+[
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.1.mlp.down_proj",
+    "sigma_max": 0.006129389318246718,
+    "singular_values": [
+      0.00612939,
+      0.00498677,
+      0.00431417,
+      0.00370987,
+      0.00331618,
+      0.003098,
+      0.00279282,
+      0.00271042,
+      0.00266277,
+      0.00226237,
+      0.00220091,
+      0.00193509,
+      0.00185069,
+      0.00163001,
+      0.00155791,
+      0.00135639
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 4.518887886263202,
+    "norm_W_old": 0.007099364588180181,
+    "norm_W_new": 0.008021004141300137,
+    "norm_dW_candidate": 0.002152491017548742,
+    "c_before": [
+      9.750342192338613e-08
+    ],
+    "c_after": [
+      9.750342192338613e-08
+    ],
+    "kappa_cancel": 7.024590860638947,
+    "tol_rel": 9.035167445506605e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.1.mlp.up_proj",
+    "sigma_max": 0.006542044415916887,
+    "singular_values": [
+      0.00654204,
+      0.00640672,
+      0.0057469,
+      0.00548316,
+      0.00543434,
+      0.00458697,
+      0.0043711,
+      0.00405974,
+      0.00390967,
+      0.00375102,
+      0.00323279,
+      0.00294101,
+      0.00271119,
+      0.00265156,
+      0.00247034,
+      0.00231834
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 2.8218690231498362,
+    "norm_W_old": 0.009744960672847509,
+    "norm_W_new": 0.011097662784425075,
+    "norm_dW_candidate": 0.003219289090610792,
+    "c_before": [
+      -9.235509031773291e-07
+    ],
+    "c_after": [
+      -1.3552527156068805e-20
+    ],
+    "kappa_cancel": 6.4099930860158585,
+    "tol_rel": 8.244659654302629e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.1.self_attn.q_proj",
+    "sigma_max": 0.005401502928029027,
+    "singular_values": [
+      0.0054015,
+      0.00505748,
+      0.00467829,
+      0.00424008,
+      0.00382078,
+      0.00317641,
+      0.0031372,
+      0.002747,
+      0.00241433,
+      0.00220762,
+      0.00212202,
+      0.00206805,
+      0.00181246,
+      0.00170232,
+      0.00165964,
+      0.00113772
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 4.747645668469117,
+    "norm_W_old": 0.0074449230811486225,
+    "norm_W_new": 0.008652860399484315,
+    "norm_dW_candidate": 0.0024445619737749192,
+    "c_before": [
+      9.481964037450386e-07
+    ],
+    "c_after": [
+      9.481964037450386e-07
+    ],
+    "kappa_cancel": 6.58514026370727,
+    "tol_rel": 5.989150180273346e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.1.self_attn.v_proj",
+    "sigma_max": 0.005997171170383776,
+    "singular_values": [
+      0.00599717,
+      0.00433304,
+      0.00330676,
+      0.00268431,
+      0.00226388,
+      0.00197252,
+      0.00162988,
+      0.00147541,
+      0.00127488,
+      0.00089687,
+      0.00086843,
+      0.00077492,
+      0.00071774,
+      0.00065335,
+      0.00049663,
+      0.000482
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 12.44227305459328,
+    "norm_W_old": 0.005155075716679705,
+    "norm_W_new": 0.005915447105812821,
+    "norm_dW_candidate": 0.0015614543583150938,
+    "c_before": [
+      6.520214714242478e-07
+    ],
+    "c_after": [
+      6.520214714242478e-07
+    ],
+    "kappa_cancel": 7.089879229283593,
+    "tol_rel": 4.559571317095181e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.2.mlp.down_proj",
+    "sigma_max": 0.00517192211302278,
+    "singular_values": [
+      0.00517192,
+      0.00485838,
+      0.00407396,
+      0.0038869,
+      0.00359632,
+      0.00337379,
+      0.0031584,
+      0.00290942,
+      0.00260884,
+      0.00235407,
+      0.00213843,
+      0.00199192,
+      0.00187019,
+      0.00174938,
+      0.00167187,
+      0.00136622
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 3.7855582817903546,
+    "norm_W_old": 0.006819532053358564,
+    "norm_W_new": 0.007771237435464582,
+    "norm_dW_candidate": 0.0021866503260853975,
+    "c_before": [
+      -1.1177638106716898e-07
+    ],
+    "c_after": [
+      0.0
+    ],
+    "kappa_cancel": 6.660017206340581,
+    "tol_rel": 8.566245613878911e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.2.mlp.up_proj",
+    "sigma_max": 0.007863374220585771,
+    "singular_values": [
+      0.00786337,
+      0.00705857,
+      0.00581493,
+      0.00512624,
+      0.00482028,
+      0.00469135,
+      0.00434059,
+      0.00410326,
+      0.00356771,
+      0.0031934,
+      0.00302837,
+      0.00295545,
+      0.00279235,
+      0.00265169,
+      0.0024023,
+      0.00208178
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 3.7772372398950824,
+    "norm_W_old": 0.010590933012167696,
+    "norm_W_new": 0.011962185417127975,
+    "norm_dW_candidate": 0.003463329914229862,
+    "c_before": [
+      -2.276927631500263e-06
+    ],
+    "c_after": [
+      1.3552527156068805e-20
+    ],
+    "kappa_cancel": 6.3768576923581675,
+    "tol_rel": 8.20204025681607e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.2.self_attn.q_proj",
+    "sigma_max": 0.005054190811473789,
+    "singular_values": [
+      0.00505419,
+      0.0043954,
+      0.00429313,
+      0.0040749,
+      0.00347564,
+      0.00327749,
+      0.00313848,
+      0.00269588,
+      0.00258971,
+      0.00251073,
+      0.00225828,
+      0.00221381,
+      0.00179702,
+      0.00171915,
+      0.00139168,
+      0.00137406
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 3.6782765166846563,
+    "norm_W_old": 0.006971669558547776,
+    "norm_W_new": 0.00789642446406675,
+    "norm_dW_candidate": 0.0023011419062532058,
+    "c_before": [
+      -7.30842813337934e-07
+    ],
+    "c_after": [
+      0.0
+    ],
+    "kappa_cancel": 6.379268936367167,
+    "tol_rel": 5.801911298810561e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.2.self_attn.v_proj",
+    "sigma_max": 0.005703791434203867,
+    "singular_values": [
+      0.00570379,
+      0.00334067,
+      0.0029553,
+      0.00279197,
+      0.00229436,
+      0.00202522,
+      0.00173916,
+      0.00159762,
+      0.00125595,
+      0.00112526,
+      0.00103799,
+      0.00092542,
+      0.00080834,
+      0.00072853,
+      0.00067199,
+      0.00043972
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 12.971369573931366,
+    "norm_W_old": 0.005046347511709667,
+    "norm_W_new": 0.005766521781126998,
+    "norm_dW_candidate": 0.0015920591345408575,
+    "c_before": [
+      5.5603277005752066e-08
+    ],
+    "c_after": [
+      5.5603277005752066e-08
+    ],
+    "kappa_cancel": 6.7917510463297255,
+    "tol_rel": 4.367842139791336e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.3.mlp.down_proj",
+    "sigma_max": 0.004878213685016279,
+    "singular_values": [
+      0.00487821,
+      0.00443971,
+      0.00406888,
+      0.00380544,
+      0.00358964,
+      0.00322289,
+      0.00306917,
+      0.00285151,
+      0.00274671,
+      0.00246591,
+      0.00223381,
+      0.00202591,
+      0.0019653,
+      0.00177406,
+      0.00153428,
+      0.00127147
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 3.8366733051774147,
+    "norm_W_old": 0.006662472581021016,
+    "norm_W_new": 0.007518273198762053,
+    "norm_dW_candidate": 0.002163394867069305,
+    "c_before": [
+      -8.645688241277238e-07
+    ],
+    "c_after": [
+      -6.776263578034403e-21
+    ],
+    "kappa_cancel": 6.456120984848327,
+    "tol_rel": 8.30399026844502e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.3.mlp.up_proj",
+    "sigma_max": 0.007879538808913173,
+    "singular_values": [
+      0.00787954,
+      0.00714306,
+      0.00633602,
+      0.00548762,
+      0.00478132,
+      0.00460199,
+      0.00423454,
+      0.00371271,
+      0.00355921,
+      0.00338669,
+      0.00298535,
+      0.00281542,
+      0.00257327,
+      0.00239573,
+      0.00214485,
+      0.00200676
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 3.9264889141258696,
+    "norm_W_old": 0.009889078803724005,
+    "norm_W_new": 0.011213360413129493,
+    "norm_dW_candidate": 0.0030653890655503602,
+    "c_before": [
+      1.3807837067333158e-07
+    ],
+    "c_after": [
+      1.3807837067333158e-07
+    ],
+    "kappa_cancel": 6.884098157068608,
+    "tol_rel": 8.85446295654588e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.3.self_attn.q_proj",
+    "sigma_max": 0.005457897968651768,
+    "singular_values": [
+      0.0054579,
+      0.00478265,
+      0.00447283,
+      0.00411577,
+      0.00353889,
+      0.00296479,
+      0.00278487,
+      0.00262461,
+      0.00228606,
+      0.0022256,
+      0.00203769,
+      0.00170403,
+      0.00169417,
+      0.00157942,
+      0.00138636,
+      0.00128981
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 4.231544880403639,
+    "norm_W_old": 0.00683378007316207,
+    "norm_W_new": 0.007827829804080885,
+    "norm_dW_candidate": 0.002188536414853231,
+    "c_before": [
+      2.6155834787057957e-07
+    ],
+    "c_after": [
+      2.6155834787057957e-07
+    ],
+    "kappa_cancel": 6.699276181898121,
+    "tol_rel": 6.092956193149913e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.3.self_attn.v_proj",
+    "sigma_max": 0.0053230777741178174,
+    "singular_values": [
+      0.00532308,
+      0.0039262,
+      0.00371304,
+      0.00292768,
+      0.00265895,
+      0.00184192,
+      0.00182052,
+      0.00151529,
+      0.00140437,
+      0.00117633,
+      0.00105734,
+      0.0008979,
+      0.00076075,
+      0.00070295,
+      0.0006265,
+      0.00047428
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 11.22353668659995,
+    "norm_W_old": 0.0050506777267046036,
+    "norm_W_new": 0.0058301449469584585,
+    "norm_dW_candidate": 0.00152818217561376,
+    "c_before": [
+      1.0485309116552835e-06
+    ],
+    "c_after": [
+      1.0485309116552835e-06
+    ],
+    "kappa_cancel": 7.120108353111123,
+    "tol_rel": 4.57901196502267e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.4.mlp.down_proj",
+    "sigma_max": 0.005356232978809606,
+    "singular_values": [
+      0.00535623,
+      0.00483494,
+      0.00429725,
+      0.00386566,
+      0.00365552,
+      0.0033207,
+      0.00318193,
+      0.00279023,
+      0.00269306,
+      0.00245045,
+      0.00224005,
+      0.00211588,
+      0.00185588,
+      0.0017486,
+      0.00136137,
+      0.00115955
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 4.619230642781576,
+    "norm_W_old": 0.006621552725461472,
+    "norm_W_new": 0.007595674145529543,
+    "norm_dW_candidate": 0.0021173253629136607,
+    "c_before": [
+      2.870899808959972e-07
+    ],
+    "c_after": [
+      2.870899808959972e-07
+    ],
+    "kappa_cancel": 6.714710511674326,
+    "tol_rel": 8.636593222962818e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.4.mlp.up_proj",
+    "sigma_max": 0.008088896077969171,
+    "singular_values": [
+      0.0080889,
+      0.006818,
+      0.00603763,
+      0.00541452,
+      0.00509722,
+      0.00433773,
+      0.00411505,
+      0.00365416,
+      0.0032914,
+      0.00296666,
+      0.00280757,
+      0.00266579,
+      0.00256822,
+      0.00242189,
+      0.00226356,
+      0.00215272
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 3.7575200963834616,
+    "norm_W_old": 0.010043531274826005,
+    "norm_W_new": 0.011319415874970873,
+    "norm_dW_candidate": 0.0033707715093988294,
+    "c_before": [
+      -2.342674937404047e-06
+    ],
+    "c_after": [
+      1.3552527156068805e-20
+    ],
+    "kappa_cancel": 6.1918199592134995,
+    "tol_rel": 7.964041071402021e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.4.self_attn.q_proj",
+    "sigma_max": 0.004976152066939591,
+    "singular_values": [
+      0.00497615,
+      0.00474814,
+      0.00417938,
+      0.00408804,
+      0.00355654,
+      0.00345331,
+      0.0028549,
+      0.00257092,
+      0.0025258,
+      0.00230123,
+      0.00208969,
+      0.00180988,
+      0.00168897,
+      0.0016268,
+      0.00126475,
+      0.00106986
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 4.651220419580198,
+    "norm_W_old": 0.006697124129575834,
+    "norm_W_new": 0.007553537637501555,
+    "norm_dW_candidate": 0.002136950279717719,
+    "c_before": [
+      -7.269999033806203e-07
+    ],
+    "c_after": [
+      -6.776263578034403e-21
+    ],
+    "kappa_cancel": 6.592742115774863,
+    "tol_rel": 5.996064024452483e-12,
+    "code_branch": "M5_CORRECTED_PASS",
+    "final_status": "PASS_FEASIBLE",
+    "activated": true
+  },
+  {
+    "phase": "Task2_Step3_Normal",
+    "module_id": "base_model.model.model.layers.4.self_attn.v_proj",
+    "sigma_max": 0.0049453223361385,
+    "singular_values": [
+      0.00494532,
+      0.00399876,
+      0.00338339,
+      0.00282492,
+      0.00248603,
+      0.00208178,
+      0.00205635,
+      0.00149709,
+      0.0013763,
+      0.00129748,
+      0.001139,
+      0.00101105,
+      0.00091237,
+      0.00079342,
+      0.00062495,
+      0.00043947
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 11.25293176423969,
+    "norm_W_old": 0.005099023512508826,
+    "norm_W_new": 0.00579842460336462,
+    "norm_dW_candidate": 0.0015661795292233299,
+    "c_before": [
+      5.553557198521039e-08
+    ],
+    "c_after": [
+      5.553557198521039e-08
+    ],
+    "kappa_cancel": 6.957981452661116,
+    "tol_rel": 4.4747465549761725e-12,
+    "code_branch": "PRECHECK_ALREADY_FEASIBLE",
+    "final_status": "PASS_FEASIBLE",
+    "activated": false
+  },
+  {
+    "phase": "Task2_Step5_InjectedFail",
+    "module_id": "base_model.model.model.layers.1.mlp.up_proj",
+    "sigma_max": 0.007886501540616772,
+    "singular_values": [
+      0.0078865,
+      0.00743789,
+      0.00704134,
+      0.00631636,
+      0.00610831,
+      0.00570293,
+      0.00504579,
+      0.0048877,
+      0.00447011,
+      0.00432085,
+      0.0038938,
+      0.00354229,
+      0.00326564,
+      0.00307644,
+      0.00294636,
+      0.00269255
+    ],
+    "rank_rtol": 1e-12,
+    "eff_rank": 16,
+    "cond_B": 2.929006948548764,
+    "norm_W_old": 0.012575943835961405,
+    "norm_W_new": 0.013460906348053713,
+    "norm_dW_candidate": 0.0016694441341893922,
+    "c_before": [
+      -1.5537455375191988e-06
+    ],
+    "c_after": [
+      -1.5537455375191988e-06
+    ],
+    "kappa_cancel": 15.596119481205312,
+    "tol_rel": 2.006003677771495e-11,
+    "code_branch": "ZERO_PROJECTION_UNREPRESENTABLE",
+    "final_status": "FAIL_INFEASIBLE",
+    "activated": false
+  }
+]
