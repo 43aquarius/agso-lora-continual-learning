@@ -1,0 +1,12 @@
+{
+  "dims": "d_out=48, d_in=32, r=6",
+  "naive_rank_r_rel_err": 0.624179,
+  "exact_2r_rel_err": 2.181749806059805e-16,
+  "exact_2r_width": 12,
+  "lossless_qr_svd_width": 12,
+  "lossless_qr_svd_trunc_err": 0.0,
+  "lossless_qr_svd_actual_rel_err": 2.572164069637458e-15,
+  "lossy_qr_svd_width": 8,
+  "lossy_qr_svd_reported_trunc_err": 0.222874,
+  "lossy_qr_svd_actual_rel_err": 0.222874
+}

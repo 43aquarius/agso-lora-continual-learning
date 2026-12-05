@@ -1,0 +1,13 @@
+regime,dense_status,factored_status,rollback_match,lam_max_diff,qp_obj_diff,kkt_res_factored,max_c_after_diff,rel_dW_final_diff,rel_delta_A_diff,passed
+01_random_full_rank_48x32,PASS_FEASIBLE,PASS_FEASIBLE,True,2.08e-17,6.51e-19,0.00e+00,1.80e-16,2.26e-16,5.79e-16,True
+02_rank_deficient_B_32x48,PASS_FEASIBLE,PASS_FEASIBLE,True,2.78e-17,3.47e-18,0.00e+00,5.55e-17,1.16e-16,5.57e-16,True
+03_ill_cond_B_1e4,PASS_FEASIBLE,PASS_FEASIBLE,True,1.39e-17,3.79e-19,0.00e+00,3.57e-14,4.24e-15,1.05e-15,True
+04_AB_scale_imbalance_1e4,PASS_FEASIBLE,PASS_FEASIBLE,True,4.72e-16,2.86e-17,0.00e+00,2.36e-16,6.86e-16,7.17e-15,True
+05_orthogonal_transform,PASS_FEASIBLE,PASS_FEASIBLE,True,1.02e-16,8.40e-19,0.00e+00,5.20e-17,3.33e-16,1.25e-14,True
+06_glr_reparam_cond100,PASS_FEASIBLE,PASS_FEASIBLE,True,5.59e-15,2.59e-16,0.00e+00,5.72e-16,1.03e-14,1.23e-13,True
+07_multi_task_3_anchors,PASS_FEASIBLE,PASS_FEASIBLE,True,2.91e-16,2.82e-18,5.55e-17,3.89e-16,5.37e-16,8.05e-15,True
+08_zero_hist_update,PASS_FEASIBLE,PASS_FEASIBLE,True,0.00e+00,0.00e+00,0.00e+00,0.00e+00,0.00e+00,0.00e+00,True
+09_near_zero_scale_1e7,PASS_FEASIBLE,PASS_FEASIBLE,True,2.78e-16,1.37e-17,0.00e+00,2.98e-23,4.88e-16,5.98e-15,True
+10_infeasible_zero_proj,FAIL_QP,FAIL_QP,True,0.00e+00,0.00e+00,N/A,0.00e+00,0.00e+00,0.00e+00,True
+11_compressed_factor_lossless,PASS_FEASIBLE,PASS_FEASIBLE,True,1.84e-16,1.78e-18,0.00e+00,2.64e-16,5.20e-16,1.91e-14,True
+12_fp32_vs_fp64_check,PASS_FEASIBLE,PASS_FEASIBLE,True,4.44e-16,2.41e-17,0.00e+00,6.83e-16,7.13e-16,8.78e-15,True

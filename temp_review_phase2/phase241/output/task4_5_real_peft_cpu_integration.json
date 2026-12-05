@@ -1,0 +1,24 @@
+{
+  "model_class": "Qwen2ForCausalLM",
+  "peft_class": "PeftModelForCausalLM",
+  "num_layers": 6,
+  "mid_layer_modules": 16,
+  "non_mid_layer_modules": 8,
+  "total_trainable_tensors": 48,
+  "sample_A_name": "base_model.model.model.layers.1.mlp.down_proj.lora_A.default.weight",
+  "sample_B_name": "base_model.model.model.layers.1.mlp.down_proj.lora_B.default.weight",
+  "all_lora_fp32": true,
+  "fresh_adamw_state_empty_verified": true,
+  "t2_step1_mid_pass": 0,
+  "t2_step1_mid_rollback": 16,
+  "t2_step1_statuses": {
+    "FAIL_POSTCHECK": 16
+  },
+  "selective_fail_mod_bit_exact": true,
+  "non_mid_layers_untouched": true,
+  "other_mid_opt_states_untouched": true,
+  "grads_cleared": true,
+  "step_n1_recovered": true,
+  "task3_fresh_opt_anchors_persisted": true,
+  "overall_peft_cpu_pass": true
+}
