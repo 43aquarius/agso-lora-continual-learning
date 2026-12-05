@@ -1,0 +1,14 @@
+{
+  "id": "merivirrat/agso-lora-phase243-fp32-adamw",
+  "title": "AGSO LoRA Phase243 FP32 AdamW",
+  "code_file": "verify_phase243.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

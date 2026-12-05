@@ -1,0 +1,157 @@
+[{"stream_name":"stdout","time":45.542969385,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":45.543062417,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":45.543069116,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":45.543072146,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":45.543074978,"data":"  \"scipy\": \"1.16.3\",\n"}
+,{"stream_name":"stdout","time":45.543077744,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":45.54308044,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":45.543083157,"data":"  \"peft\": \"0.21.2\",\n"}
+,{"stream_name":"stdout","time":45.543085916,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":45.543088588,"data":"  \"gpu_name\": \"NONE (CPU)\",\n"}
+,{"stream_name":"stdout","time":45.543091394,"data":"  \"eps_fp64\": 2.220446049250313e-16,\n"}
+,{"stream_name":"stdout","time":45.543094095,"data":"  \"eps_fp32\": 1.1920928955078125e-07,\n"}
+,{"stream_name":"stdout","time":45.543096755,"data":"  \"u_fp32_rn\": 5.960464477539063e-08\n"}
+,{"stream_name":"stdout","time":45.543099419,"data":"}\n"}
+,{"stream_name":"stdout","time":45.543102049,"data":"\n"}
+,{"stream_name":"stdout","time":45.54310462,"data":"[STEP 1] Running exp_avg_sq negative mathematical proof...\n"}
+,{"stream_name":"stdout","time":46.208272364,"data":"[NEG_PROOF] {\n"}
+,{"stream_name":"stdout","time":46.208314437,"data":"  \"isotropic_naive_min_entry\": 0.0010164915413755646,\n"}
+,{"stream_name":"stdout","time":46.208320126,"data":"  \"isotropic_naive_neg_entries\": 0,\n"}
+,{"stream_name":"stdout","time":46.208324703,"data":"  \"isotropic_naive_rel_err_vs_true\": 0.015044554879619717,\n"}
+,{"stream_name":"stdout","time":46.208329477,"data":"  \"diag_uncorr_approx_rel_err\": 0.010520539370085232,\n"}
+,{"stream_name":"stdout","time":46.208334244,"data":"  \"keep_unmodified_rel_err\": 0.010581566869921576,\n"}
+,{"stream_name":"stdout","time":46.208339154,"data":"  \"correlated_true_vs_keep_ratio_mean\": 0.11629263873633336,\n"}
+,{"stream_name":"stdout","time":46.208343651,"data":"  \"heterogeneous_naive_min_entry\": -0.0001989842845468723,\n"}
+,{"stream_name":"stdout","time":46.208348172,"data":"  \"heterogeneous_naive_neg_entries\": 384,\n"}
+,{"stream_name":"stdout","time":46.208352771,"data":"  \"heterogeneous_naive_total_entries\": 1024,\n"}
+,{"stream_name":"stdout","time":46.208356899,"data":"  \"heterogeneous_naive_sqrt_nans\": 384,\n"}
+,{"stream_name":"stdout","time":46.208361464,"data":"  \"real_peft_exp_avg_sq_min\": 7.758413731851113e-21,\n"}
+,{"stream_name":"stdout","time":46.208366114,"data":"  \"real_peft_exp_avg_sq_max\": 1.0156320229270932e-11,\n"}
+,{"stream_name":"stdout","time":46.208370489,"data":"  \"real_peft_naive_proj_min_entry\": -4.674122755272029e-14,\n"}
+,{"stream_name":"stdout","time":46.208374879,"data":"  \"real_peft_naive_proj_neg_entries\": 275,\n"}
+,{"stream_name":"stdout","time":46.208379061,"data":"  \"real_peft_naive_proj_total_entries\": 2048,\n"}
+,{"stream_name":"stdout","time":46.208383537,"data":"  \"real_peft_naive_proj_sqrt_nans\": 275,\n"}
+,{"stream_name":"stdout","time":46.208387658,"data":"  \"analytic_2d_counterexample_proj\": [\n"}
+,{"stream_name":"stdout","time":46.208391451,"data":"    0.5,\n"}
+,{"stream_name":"stdout","time":46.208395307,"data":"    -0.5\n"}
+,{"stream_name":"stdout","time":46.208399516,"data":"  ],\n"}
+,{"stream_name":"stdout","time":46.208403509,"data":"  \"proves_naive_proj_invalid\": true\n"}
+,{"stream_name":"stdout","time":46.208407681,"data":"}\n"}
+,{"stream_name":"stdout","time":46.20844659,"data":"\n"}
+,{"stream_name":"stdout","time":46.208450704,"data":"[STEP 2] Running Task A: FP32 commit-side verification (7 regimes x 2 solver modes)...\n"}
+,{"stream_name":"stdout","time":52.995056455,"data":"[TASK A DONE] 534 rows in 6.78s\n"}
+,{"stream_name":"stdout","time":52.995094663,"data":"[TASK A RAW] {\n"}
+,{"stream_name":"stdout","time":52.995099526,"data":"  \"total_cases\": 267,\n"}
+,{"stream_name":"stdout","time":52.995103632,"data":"  \"fp64_pass\": 266,\n"}
+,{"stream_name":"stdout","time":52.995108009,"data":"  \"fp64_active_pass\": 208,\n"}
+,{"stream_name":"stdout","time":52.99511202,"data":"  \"fp32_commit_pass_all\": 154,\n"}
+,{"stream_name":"stdout","time":52.995116091,"data":"  \"fp32_commit_pass_active\": 96,\n"}
+,{"stream_name":"stdout","time":52.995119998,"data":"  \"fail_postcast_active\": 112,\n"}
+,{"stream_name":"stdout","time":52.995124071,"data":"  \"fail_numerical_postcast\": 0,\n"}
+,{"stream_name":"stdout","time":52.995128014,"data":"  \"fp64_fail_total\": 1,\n"}
+,{"stream_name":"stdout","time":52.995132274,"data":"  \"active_commit_pass_rate\": 0.46153846153846156,\n"}
+,{"stream_name":"stdout","time":52.995136298,"data":"  \"max_det_bound_ratio\": 0.0697,\n"}
+,{"stream_name":"stdout","time":52.995140408,"data":"  \"det_bound_ever_exceeded\": false,\n"}
+,{"stream_name":"stdout","time":52.995144386,"data":"  \"c_norm_diff_dist_active\": {\n"}
+,{"stream_name":"stdout","time":52.995148402,"data":"    \"count\": 208,\n"}
+,{"stream_name":"stdout","time":52.995152322,"data":"    \"finite_count\": 208,\n"}
+,{"stream_name":"stdout","time":52.995156676,"data":"    \"min\": -0.0049252,\n"}
+,{"stream_name":"stdout","time":52.9951606,"data":"    \"p05\": -6.580819999999997e-06,\n"}
+,{"stream_name":"stdout","time":52.995164665,"data":"    \"p25\": -6.454425e-09,\n"}
+,{"stream_name":"stdout","time":52.995168474,"data":"    \"median\": -9.5788e-10,\n"}
+,{"stream_name":"stdout","time":52.995172504,"data":"    \"mean\": -3.5065683589853374e-05,\n"}
+,{"stream_name":"stdout","time":52.995176583,"data":"    \"p75\": 3.2157499999999998e-09,\n"}
+,{"stream_name":"stdout","time":52.995180488,"data":"    \"p95\": 2.032874999999958e-06,\n"}
+,{"stream_name":"stdout","time":52.99518444,"data":"    \"max\": 0.00040289,\n"}
+,{"stream_name":"stdout","time":52.995188361,"data":"    \"std\": 0.00037376724437531545,\n"}
+,{"stream_name":"stdout","time":52.995192311,"data":"    \"neg_count\": 122\n"}
+,{"stream_name":"stdout","time":52.995196217,"data":"  },\n"}
+,{"stream_name":"stdout","time":52.995200079,"data":"  \"c_actual_norm_dist_active\": {\n"}
+,{"stream_name":"stdout","time":52.995204045,"data":"    \"count\": 208,\n"}
+,{"stream_name":"stdout","time":52.995207901,"data":"    \"finite_count\": 208,\n"}
+,{"stream_name":"stdout","time":52.995211788,"data":"    \"min\": -0.0049252,\n"}
+,{"stream_name":"stdout","time":52.995215649,"data":"    \"p05\": -6.580819999999997e-06,\n"}
+,{"stream_name":"stdout","time":52.995219584,"data":"    \"p25\": -5.331475e-09,\n"}
+,{"stream_name":"stdout","time":52.99522344,"data":"    \"median\": -1.023765e-10,\n"}
+,{"stream_name":"stdout","time":52.995227346,"data":"    \"mean\": -3.506446670880144e-05,\n"}
+,{"stream_name":"stdout","time":52.995231391,"data":"    \"p75\": 4.86715e-09,\n"}
+,{"stream_name":"stdout","time":52.995235316,"data":"    \"p95\": 2.032874999999958e-06,\n"}
+,{"stream_name":"stdout","time":52.995239227,"data":"    \"max\": 0.00040289,\n"}
+,{"stream_name":"stdout","time":52.995243144,"data":"    \"std\": 0.0003737673584522973,\n"}
+,{"stream_name":"stdout","time":52.995263168,"data":"    \"neg_count\": 113\n"}
+,{"stream_name":"stdout","time":52.99526729,"data":"  }\n"}
+,{"stream_name":"stdout","time":52.995271026,"data":"}\n"}
+,{"stream_name":"stdout","time":52.995274739,"data":"[TASK A MARGIN2] {\n"}
+,{"stream_name":"stdout","time":52.995278541,"data":"  \"total_cases\": 267,\n"}
+,{"stream_name":"stdout","time":52.9952824,"data":"  \"fp64_pass\": 267,\n"}
+,{"stream_name":"stdout","time":52.995286253,"data":"  \"fp64_active_pass\": 215,\n"}
+,{"stream_name":"stdout","time":52.995290244,"data":"  \"fp32_commit_pass_all\": 267,\n"}
+,{"stream_name":"stdout","time":52.995294308,"data":"  \"fp32_commit_pass_active\": 215,\n"}
+,{"stream_name":"stdout","time":52.995298292,"data":"  \"fail_postcast_active\": 0,\n"}
+,{"stream_name":"stdout","time":52.995302189,"data":"  \"fail_numerical_postcast\": 0,\n"}
+,{"stream_name":"stdout","time":52.99530629,"data":"  \"fp64_fail_total\": 0,\n"}
+,{"stream_name":"stdout","time":52.995310724,"data":"  \"active_commit_pass_rate\": 1.0,\n"}
+,{"stream_name":"stdout","time":52.995314848,"data":"  \"max_det_bound_ratio\": 0.07225,\n"}
+,{"stream_name":"stdout","time":52.995318765,"data":"  \"det_bound_ever_exceeded\": false,\n"}
+,{"stream_name":"stdout","time":52.99532278,"data":"  \"c_norm_diff_dist_active\": {\n"}
+,{"stream_name":"stdout","time":52.995326655,"data":"    \"count\": 215,\n"}
+,{"stream_name":"stdout","time":52.995330743,"data":"    \"finite_count\": 215,\n"}
+,{"stream_name":"stdout","time":52.995334581,"data":"    \"min\": -0.0099529,\n"}
+,{"stream_name":"stdout","time":52.995338491,"data":"    \"p05\": -1.3625399999999997e-05,\n"}
+,{"stream_name":"stdout","time":52.995342397,"data":"    \"p25\": -6.72915e-09,\n"}
+,{"stream_name":"stdout","time":52.995346303,"data":"    \"median\": -3.5722e-10,\n"}
+,{"stream_name":"stdout","time":52.99535016,"data":"    \"mean\": -8.10002182047628e-05,\n"}
+,{"stream_name":"stdout","time":52.995354174,"data":"    \"p75\": 3.9982e-09,\n"}
+,{"stream_name":"stdout","time":52.995358561,"data":"    \"p95\": 7.411599999999977e-07,\n"}
+,{"stream_name":"stdout","time":52.995362771,"data":"    \"max\": 0.00068989,\n"}
+,{"stream_name":"stdout","time":52.995366653,"data":"    \"std\": 0.0007729596083269158,\n"}
+,{"stream_name":"stdout","time":52.995370544,"data":"    \"neg_count\": 116\n"}
+,{"stream_name":"stdout","time":52.995374406,"data":"  },\n"}
+,{"stream_name":"stdout","time":52.995378206,"data":"  \"c_actual_norm_dist_active\": {\n"}
+,{"stream_name":"stdout","time":52.995382097,"data":"    \"count\": 215,\n"}
+,{"stream_name":"stdout","time":52.995385928,"data":"    \"finite_count\": 215,\n"}
+,{"stream_name":"stdout","time":52.995389796,"data":"    \"min\": 2.6313e-08,\n"}
+,{"stream_name":"stdout","time":52.995393746,"data":"    \"p05\": 4.76719e-08,\n"}
+,{"stream_name":"stdout","time":52.995397814,"data":"    \"p25\": 3.51245e-07,\n"}
+,{"stream_name":"stdout","time":52.995401674,"data":"    \"median\": 8.5092e-07,\n"}
+,{"stream_name":"stdout","time":52.995405589,"data":"    \"mean\": 0.0054705205110186055,\n"}
+,{"stream_name":"stdout","time":52.995410876,"data":"    \"p75\": 8.13465e-06,\n"}
+,{"stream_name":"stdout","time":52.995414786,"data":"    \"p95\": 0.025071199999999988,\n"}
+,{"stream_name":"stdout","time":52.9954187,"data":"    \"max\": 0.23511,\n"}
+,{"stream_name":"stdout","time":52.995422571,"data":"    \"std\": 0.028715483317805605,\n"}
+,{"stream_name":"stdout","time":52.995426624,"data":"    \"neg_count\": 0\n"}
+,{"stream_name":"stdout","time":52.995433674,"data":"  }\n"}
+,{"stream_name":"stdout","time":52.995437467,"data":"}\n"}
+,{"stream_name":"stdout","time":52.995441175,"data":"\n"}
+,{"stream_name":"stdout","time":52.995444903,"data":"[STEP 3] Running Task B \u0026 C: 3-Task x 20-effective-step AdamW state consistency \u0026 rebound audit...\n"}
+,{"stream_name":"stdout","time":161.993212973,"data":"[TASK B/C DONE] 14 strat runs, 588 step-drift rows in 109.00s\n"}
+,{"stream_name":"stdout","time":161.993273655,"data":"\n"}
+,{"stream_name":"stdout","time":161.993280848,"data":"[STEP 4] Running Task D: 6 Fault Injection \u0026 Transaction Integrity scenarios...\n"}
+,{"stream_name":"stdout","time":165.72209594,"data":"[TASK D DONE] 121 manifest rows in 3.73s\n"}
+,{"stream_name":"stdout","time":165.722142254,"data":"  FI1_FP64_SOLVER_FAIL: pass=True | state=PARTIAL_COMMIT_CLEAN_ROLLBACK\n"}
+,{"stream_name":"stdout","time":165.722149005,"data":"  FI2_FP32_POSTCAST_FAIL: pass=True | state=PARTIAL_COMMIT_CLEAN_ROLLBACK\n"}
+,{"stream_name":"stdout","time":165.722154177,"data":"  FI3_POST_WRITE_EXCEPTION: pass=True | state=PARTIAL_COMMIT_CLEAN_ROLLBACK\n"}
+,{"stream_name":"stdout","time":165.722159218,"data":"  FI4_ADAMW_STATE_EXCEPTION: pass=True | state=PARTIAL_COMMIT_CLEAN_ROLLBACK\n"}
+,{"stream_name":"stdout","time":165.722164199,"data":"  FI5_MULTI_MODULE_MID_STEP_ABORT: pass=True | state=CLEAN_STEP_ROLLBACK\n"}
+,{"stream_name":"stdout","time":165.722169254,"data":"  FI6_ROLLBACK_EXCEPTION_FATAL: pass=True | state=FATAL_CORRUPTED\n"}
+,{"stream_name":"stdout","time":165.724109387,"data":"\n"}
+,{"stream_name":"stdout","time":165.724143466,"data":"[GATES] {\n"}
+,{"stream_name":"stdout","time":165.724150377,"data":"  \"A_fp64_fp32_commit_consistency_raw_p242\": false,\n"}
+,{"stream_name":"stdout","time":165.724156253,"data":"  \"A_diag_interior_margin2_real_peft_zero_postcast_fail\": true,\n"}
+,{"stream_name":"stdout","time":165.724168615,"data":"  \"A_diag_interior_margin2_all_stress_zero_postcast_fail\": true,\n"}
+,{"stream_name":"stdout","time":165.724172454,"data":"  \"B_fp32_fail_full_rollback\": true,\n"}
+,{"stream_name":"stdout","time":165.724175946,"data":"  \"C_adamw_strategy_math_grounded\": true,\n"}
+,{"stream_name":"stdout","time":165.72417934999999,"data":"  \"D_multistep_constraint_stability\": true,\n"}
+,{"stream_name":"stdout","time":165.724182947,"data":"  \"E_multitask_anchor_persistence\": true,\n"}
+,{"stream_name":"stdout","time":165.724186329,"data":"  \"F_fault_injection_tx_integrity\": true,\n"}
+,{"stream_name":"stdout","time":165.724189677,"data":"  \"G_compute_memory_cost_evaluated\": true\n"}
+,{"stream_name":"stdout","time":165.724193055,"data":"}\n"}
+,{"stream_name":"stdout","time":165.724197081,"data":"[VERDICT_CPU] HOLD\n"}
+,{"stream_name":"stdout","time":165.724202776,"data":"[DONE] total_elapsed_sec=120.19\n"}
+,{"stream_name":"stderr","time":170.378702148,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":170.378774853,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":170.747421864,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":170.747453563,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":171.824757545,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":174.024581588,"data":"[NbConvertApp] Writing 905117 bytes to __results__.html\n"}
+]

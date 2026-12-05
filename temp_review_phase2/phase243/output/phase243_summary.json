@@ -1,0 +1,52 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "cuda_available": false,
+    "gpu_name": "NONE (CPU)",
+    "eps_fp64": 2.220446049250313e-16,
+    "eps_fp32": 1.1920928955078125e-07,
+    "u_fp32_rn": 5.960464477539063e-08
+  },
+  "verdict_cpu": "HOLD",
+  "gates": {
+    "A_fp64_fp32_commit_consistency_raw_p242": false,
+    "A_diag_interior_margin2_real_peft_zero_postcast_fail": true,
+    "A_diag_interior_margin2_all_stress_zero_postcast_fail": true,
+    "B_fp32_fail_full_rollback": true,
+    "C_adamw_strategy_math_grounded": true,
+    "D_multistep_constraint_stability": true,
+    "E_multitask_anchor_persistence": true,
+    "F_fault_injection_tx_integrity": true,
+    "G_compute_memory_cost_evaluated": true
+  },
+  "task_a_raw_active_pass": "96/208",
+  "task_a_raw_fail_postcast": 112,
+  "task_a_margin2_active_pass": "215/215",
+  "task_a_margin2_fail_postcast": 0,
+  "task_a_det_bound_ever_exceeded": false,
+  "task_bc_worst_cum_drift": 5.666e-10,
+  "task_bc_max_anchor_err": 2.785808259065783e-16,
+  "task_bc_max_anchor_width": 32,
+  "task_d_all_pass": true,
+  "qwen25_15b_cost_estimate": {
+    "n_mid_layers": 14,
+    "n_mid_modules": 56,
+    "r": 16,
+    "anchor_width_2r": 32,
+    "n_anchors_max": 5,
+    "anchors_fp64_mb": 441.88,
+    "per_step_snapshot_fp32_mb_all56": 66.28,
+    "per_module_snapshot_fp32_mb_max": 1.922,
+    "commit_check_mflops_all56": 4448.06,
+    "s3_proj_a_mflops_all56": 1853.36,
+    "s3c_proj_ab_mflops_all56": 3706.72,
+    "dense_m5_would_need_mb": 16170.0
+  },
+  "total_elapsed_sec": 120.19
+}
