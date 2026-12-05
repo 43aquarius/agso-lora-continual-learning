@@ -1,0 +1,56 @@
+{
+  "phase": "2.5.1-R2",
+  "scope": "Targeted checkpoint identity, default immutable HF revision, RNG atomicity & canonical config hardening (NOT a full retraining phase)",
+  "overall_status": "CPU_CHECKPOINT_HARDENING_COMPLETE_AWAITING_REVIEW",
+  "gpu_pilot_approved": false,
+  "env": {
+    "python": "3.11.2",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "cpu_count": 2,
+    "torch_num_threads": 2,
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "peft": "0.22.0",
+    "cuda_available": false,
+    "execution_surface": "LOCAL_VM_CPU_ONLY (zero Kaggle Kernel, zero GPU, zero downloads)",
+    "checkpoint_schema_version": "1.2.0"
+  },
+  "suites_passed": 5,
+  "suites_total": 5,
+  "identity_and_revision_cases": {
+    "pass": true,
+    "total_cases": 52,
+    "allow_cases": 11,
+    "reject_cases": 41,
+    "all_rejects_zero_partial_write": true,
+    "all_rejects_rng_unchanged": true
+  },
+  "rng_atomicity_and_corruption_cases": {
+    "pass": true,
+    "total_cases": 26
+  },
+  "model_config_integrity_cases": {
+    "pass": true,
+    "total_cases": 12
+  },
+  "restore_28l_regression": {
+    "pass": true,
+    "t0_checkpoint_mib": 5.696,
+    "t1_checkpoint_mib": 9.751,
+    "t1_losses_bit_exact_12_of_12": true,
+    "naive_final_a_differing_modules": 56,
+    "task2_fatal_recovered": true
+  },
+  "csv_validation_all_pass": true,
+  "not_tested_in_r2": [
+    "CUDA RNG bit-exact state save/restore",
+    "Real CUDA torch.amp.GradScaler overflow/skip path",
+    "Real Qwen2.5-1.5B / SmolLM2-1.7B weights & live HF Hub commit SHA download",
+    "Tesla T4 16 GiB peak VRAM & PCIe D2H/H2D transfer latency",
+    "Cryptographic signature / untrusted pickle sandboxing (SHA-256 is accidental corruption check only)",
+    "Full 4-task x 50-step retraining matrix (previously executed fresh in Phase 2.5.1-R1 ab40a34; out of scope for targeted R2)"
+  ],
+  "total_elapsed_sec": 22.35
+}

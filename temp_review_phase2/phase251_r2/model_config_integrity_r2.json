@@ -1,0 +1,202 @@
+{
+  "pass": true,
+  "transformers_version": "5.26.0",
+  "canonical_strategy": "full config.to_dict() minus explicit NON_BEHAVIORAL_CONFIG_EXCLUDE_KEYS with strict Python type equality",
+  "excluded_non_behavioral_keys": [
+    "_attn_implementation",
+    "_attn_implementation_autoset",
+    "_attn_implementation_internal",
+    "_commit_hash",
+    "_name_or_path",
+    "auto_map",
+    "bad_words_ids",
+    "begin_suppress_tokens",
+    "dtype",
+    "finetuning_task",
+    "forced_bos_token_id",
+    "forced_eos_token_id",
+    "id2label",
+    "label2id",
+    "output_attentions",
+    "output_hidden_states",
+    "prefix",
+    "problem_type",
+    "pruned_heads",
+    "return_dict",
+    "sep_token_id",
+    "suppress_tokens",
+    "task_specific_params",
+    "tf_legacy_loss",
+    "tokenizer_class",
+    "torch_dtype",
+    "torchscript",
+    "transformers_version",
+    "use_bfloat16",
+    "use_cache"
+  ],
+  "live_qwen2_canonical_keys": [
+    "architectures",
+    "attention_dropout",
+    "bos_token_id",
+    "chunk_size_feed_forward",
+    "eos_token_id",
+    "hidden_act",
+    "hidden_size",
+    "initializer_range",
+    "intermediate_size",
+    "is_encoder_decoder",
+    "layer_types",
+    "max_position_embeddings",
+    "max_window_layers",
+    "model_type",
+    "num_attention_heads",
+    "num_hidden_layers",
+    "num_key_value_heads",
+    "pad_token_id",
+    "rms_norm_eps",
+    "rope_parameters",
+    "sliding_window",
+    "tie_word_embeddings",
+    "use_sliding_window",
+    "vocab_size"
+  ],
+  "live_llama_canonical_keys": [
+    "architectures",
+    "attention_bias",
+    "attention_dropout",
+    "bos_token_id",
+    "chunk_size_feed_forward",
+    "eos_token_id",
+    "head_dim",
+    "hidden_act",
+    "hidden_size",
+    "initializer_range",
+    "intermediate_size",
+    "is_encoder_decoder",
+    "max_position_embeddings",
+    "mlp_bias",
+    "model_type",
+    "num_attention_heads",
+    "num_hidden_layers",
+    "num_key_value_heads",
+    "pad_token_id",
+    "pretraining_tp",
+    "rms_norm_eps",
+    "rope_parameters",
+    "tie_word_embeddings",
+    "vocab_size"
+  ],
+  "total_cases": 12,
+  "strict_type_checks_passed": true,
+  "cases": {
+    "POS_01_exact_match_qwen2": {
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    "POS_02_non_behavioral_metadata_ignored": {
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "varied_metadata": [
+        "transformers_version",
+        "_name_or_path",
+        "use_cache",
+        "output_attentions",
+        "output_hidden_states",
+        "return_dict"
+      ],
+      "pass": true
+    },
+    "NEG_01_attention_dropout": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "attention_dropout"
+      ],
+      "zero_partial_adapter_write": true,
+      "rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'attention_dropout': {'ckpt': 0.0, 'ckpt_type': 'float', 'live': 0.1, 'live_type': 'float', 'reason': 'attention_dropout: float mismatch (0.0 vs 0",
+      "pass": true
+    },
+    "NEG_02_layer_types": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "layer_types"
+      ],
+      "zero_partial_adapter_write": true,
+      "rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'layer_types': {'ckpt': ['full_attention', 'full_attention', 'full_attention', 'full_attention'], 'ckpt_type': 'list', 'live': ['sliding_attention",
+      "pass": true
+    },
+    "NEG_03_rope_theta_in_rope_parameters": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "rope_parameters"
+      ],
+      "zero_partial_adapter_write": true,
+      "rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'rope_parameters': {'ckpt': {'rope_theta': 10000.0, 'rope_type': 'default'}, 'ckpt_type': 'dict', 'live': {'rope_theta': 500000.0, 'rope_type': 'd",
+      "pass": true
+    },
+    "NEG_04_num_key_value_heads_same_vproj_shape": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "num_attention_heads",
+        "num_key_value_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'num_attention_heads': {'ckpt': 4, 'ckpt_type': 'int', 'live': 8, 'live_type': 'int', 'reason': 'num_attention_heads: value mismatch (4 vs 8)'}, '",
+      "pass": true
+    },
+    "NEG_05_hidden_act": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "hidden_act"
+      ],
+      "zero_partial_adapter_write": true,
+      "rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'hidden_act': {'ckpt': 'silu', 'ckpt_type': 'str', 'live': 'gelu', 'live_type': 'str', 'reason': \"hidden_act: value mismatch ('silu' vs 'gelu')\"}}",
+      "pass": true
+    },
+    "NEG_06_top_level_rope_theta_mismatch": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "pass": true
+    },
+    "NEG_07_type_int_vs_float_attention_dropout": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "pass": true
+    },
+    "NEG_08_type_int_vs_bool_tie_word_embeddings": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "pass": true
+    },
+    "POS_03_exact_match_llama": {
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    "NEG_09_llama_attention_dropout": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "zero_partial_adapter_write": true,
+      "pass": true
+    }
+  }
+}
