@@ -1,0 +1,93 @@
+[{"stream_name":"stdout","time":44.361499651,"data":"[ENV] {\n"}
+,{"stream_name":"stdout","time":44.36165377,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":44.3616617,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":44.361666293,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":44.361670035,"data":"  \"scipy\": \"1.16.3\",\n"}
+,{"stream_name":"stdout","time":44.361673682,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":44.361677529,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":44.361681312,"data":"  \"peft\": \"0.21.2\",\n"}
+,{"stream_name":"stdout","time":44.361685028,"data":"  \"cuda_available\": false,\n"}
+,{"stream_name":"stdout","time":44.361688797,"data":"  \"gpu_name\": \"NONE (CPU)\",\n"}
+,{"stream_name":"stdout","time":44.361697352,"data":"  \"torch_num_threads\": 1,\n"}
+,{"stream_name":"stdout","time":44.361701226,"data":"  \"eps_fp64\": 2.220446049250313e-16,\n"}
+,{"stream_name":"stdout","time":44.361704932,"data":"  \"eps_fp32\": 1.1920928955078125e-07,\n"}
+,{"stream_name":"stdout","time":44.361708624,"data":"  \"u_fp32_rn\": 5.960464477539063e-08,\n"}
+,{"stream_name":"stdout","time":44.361712592,"data":"  \"default_max_margin_shift_ratio\": 0.05\n"}
+,{"stream_name":"stdout","time":44.36171643,"data":"}\n"}
+,{"stream_name":"stdout","time":44.361720094,"data":"\n"}
+,{"stream_name":"stdout","time":44.361724219,"data":"[STEP 1] Task A: Certified Fixed-Point Margin, Gamma Sweep \u0026 10-Seed Stress...\n"}
+,{"stream_name":"stdout","time":63.94189828,"data":"[TASK A DONE] 13 sweep rows in 19.58s\n"}
+,{"stream_name":"stdout","time":63.941958829,"data":"[TASK A SUMMARY] {\n"}
+,{"stream_name":"stdout","time":63.941963955,"data":"  \"n_seeds\": 10,\n"}
+,{"stream_name":"stdout","time":63.941968069,"data":"  \"n_cases_per_gamma\": 260,\n"}
+,{"stream_name":"stdout","time":63.941972227,"data":"  \"raw_gamma0_fail_postcast\": 115,\n"}
+,{"stream_name":"stdout","time":63.941976272,"data":"  \"all_positive_gamma_zero_postcast_fail\": true,\n"}
+,{"stream_name":"stdout","time":63.941980547,"data":"  \"all_bound_coverage_100pct\": true,\n"}
+,{"stream_name":"stdout","time":63.94198441,"data":"  \"recommended_gamma\": 1.5,\n"}
+,{"stream_name":"stdout","time":63.941988292,"data":"  \"recommended_max_margin_shift_ratio\": 0.05,\n"}
+,{"stream_name":"stdout","time":63.941992231,"data":"  \"nonconvergence_fail_closed_test\": {\n"}
+,{"stream_name":"stdout","time":63.94199661,"data":"    \"uncapped_status\": \"FAIL_INFEASIBLE\",\n"}
+,{"stream_name":"stdout","time":63.942000607,"data":"    \"uncapped_branch\": \"MARGIN_FIXPOINT_NONCONVERGENT\",\n"}
+,{"stream_name":"stdout","time":63.942004925,"data":"    \"uncapped_iters\": 4,\n"}
+,{"stream_name":"stdout","time":63.942008867,"data":"    \"capped_status\": \"FAIL_INFEASIBLE\",\n"}
+,{"stream_name":"stdout","time":63.942012857,"data":"    \"capped_branch\": \"MARGIN_EXCESS_PERTURBATION\",\n"}
+,{"stream_name":"stdout","time":63.942016932,"data":"    \"both_fail_closed\": true\n"}
+,{"stream_name":"stdout","time":63.942021122,"data":"  }\n"}
+,{"stream_name":"stdout","time":63.942024792,"data":"}\n"}
+,{"stream_name":"stdout","time":63.942028583,"data":"\n"}
+,{"stream_name":"stdout","time":63.94203234,"data":"[STEP 2] Task B \u0026 C: 10-Seed x 3-Task x 20-Effective-Step AdamW Update-Space Audit...\n"}
+,{"stream_name":"stdout","time":117.775631817,"data":"  [Task C] Seed 24401 (1/10) done in 53.8s\n"}
+,{"stream_name":"stdout","time":172.703591591,"data":"  [Task C] Seed 24402 (2/10) done in 54.9s\n"}
+,{"stream_name":"stdout","time":227.211087387,"data":"  [Task C] Seed 24403 (3/10) done in 54.5s\n"}
+,{"stream_name":"stdout","time":281.820103445,"data":"  [Task C] Seed 24404 (4/10) done in 54.6s\n"}
+,{"stream_name":"stdout","time":334.112628442,"data":"  [Task C] Seed 24405 (5/10) done in 52.3s\n"}
+,{"stream_name":"stdout","time":385.775611028,"data":"  [Task C] Seed 24406 (6/10) done in 51.7s\n"}
+,{"stream_name":"stdout","time":435.5098754,"data":"  [Task C] Seed 24407 (7/10) done in 49.7s\n"}
+,{"stream_name":"stdout","time":485.186122081,"data":"  [Task C] Seed 24408 (8/10) done in 49.7s\n"}
+,{"stream_name":"stdout","time":537.489192098,"data":"  [Task C] Seed 24409 (9/10) done in 52.3s\n"}
+,{"stream_name":"stdout","time":589.158092645,"data":"  [Task C] Seed 24410 (10/10) done in 51.7s\n"}
+,{"stream_name":"stdout","time":589.192333062,"data":"[TASK B/C DONE] 70 seed runs, 2940 drift rows in 525.25s\n"}
+,{"stream_name":"stdout","time":589.192366065,"data":"[TASK B/C SUMMARY] {\n"}
+,{"stream_name":"stdout","time":589.192372343,"data":"  \"n_seeds\": 10,\n"}
+,{"stream_name":"stdout","time":589.192377337,"data":"  \"gamma_used\": 1.5,\n"}
+,{"stream_name":"stdout","time":589.192382021,"data":"  \"total_active_fp64\": 25970,\n"}
+,{"stream_name":"stdout","time":589.192386836,"data":"  \"total_active_fp32_pass\": 25970,\n"}
+,{"stream_name":"stdout","time":589.192404743,"data":"  \"total_fp32_postcast_fail\": 0,\n"}
+,{"stream_name":"stdout","time":589.192410563,"data":"  \"max_anchor_dense_err\": 3.35526571370371e-16,\n"}
+,{"stream_name":"stdout","time":589.192416261,"data":"  \"max_anchor_width\": 32,\n"}
+,{"stream_name":"stdout","time":589.192421975,"data":"  \"all_finite\": true,\n"}
+,{"stream_name":"stdout","time":589.19242769,"data":"  \"all_exp_avg_sq_nonneg\": true,\n"}
+,{"stream_name":"stdout","time":589.192434158,"data":"  \"worst_cum_drift_all_seeds\": 1.7191757179222867e-07,\n"}
+,{"stream_name":"stdout","time":589.192439751,"data":"  \"worst_single_step_c_fp32\": 1.719175858857416e-07\n"}
+,{"stream_name":"stdout","time":589.192445015,"data":"}\n"}
+,{"stream_name":"stdout","time":589.192450145,"data":"\n"}
+,{"stream_name":"stdout","time":589.192455437,"data":"[STEP 3] Task D: 9 BaseException-Grade Transaction Safety Scenarios...\n"}
+,{"stream_name":"stdout","time":592.942477662,"data":"[TASK D DONE] 9 scenarios in 3.75s\n"}
+,{"stream_name":"stdout","time":592.942514546,"data":"  TX1_RUNTIME_ERROR_FP64_SOLVE: pass=True | exc=NONE | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_ok=True | n1_blk=False\n"}
+,{"stream_name":"stdout","time":592.942523932,"data":"  TX2_RUNTIME_ERROR_POST_WRITE: pass=True | exc=NONE | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_ok=True | n1_blk=False\n"}
+,{"stream_name":"stdout","time":592.94253084,"data":"  TX3_RUNTIME_ERROR_OPT_STATE_MUTATION: pass=True | exc=NONE | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_ok=True | n1_blk=False\n"}
+,{"stream_name":"stdout","time":592.942536711,"data":"  TX4_KEYBOARD_INTERRUPT_MID_STEP: pass=True | exc=KeyboardInterrupt | state=CLEAN_STEP_ROLLBACK | n1_ok=True | n1_blk=False\n"}
+,{"stream_name":"stdout","time":592.942542299,"data":"  TX5_SYSTEM_EXIT_MID_STEP: pass=True | exc=SystemExit | state=CLEAN_STEP_ROLLBACK | n1_ok=True | n1_blk=False\n"}
+,{"stream_name":"stdout","time":592.942547488,"data":"  TX6_MULTI_MODULE_MID_STEP_RUNTIME: pass=True | exc=NONE | state=CLEAN_STEP_ROLLBACK | n1_ok=True | n1_blk=False\n"}
+,{"stream_name":"stdout","time":592.942552817,"data":"  TX7_SINGLE_ROLLBACK_EXCEPTION_FATAL: pass=True | exc=FatalTransactionError | state=FATAL_CORRUPTED | n1_ok=False | n1_blk=True\n"}
+,{"stream_name":"stdout","time":592.942565514,"data":"  TX8_MULTI_MOD_PARTIAL_ROLLBACK_FAIL: pass=True | exc=FatalTransactionError | state=FATAL_CORRUPTED | n1_ok=False | n1_blk=True\n"}
+,{"stream_name":"stdout","time":592.942580404,"data":"  TX9_KEYBOARD_INTERRUPT_IN_ROLLBACK: pass=True | exc=KeyboardInterrupt | state=FATAL_CORRUPTED | n1_ok=False | n1_blk=True\n"}
+,{"stream_name":"stdout","time":592.943289698,"data":"\n"}
+,{"stream_name":"stdout","time":592.943309406,"data":"[GATES] {\n"}
+,{"stream_name":"stdout","time":592.943315504,"data":"  \"A_fp32_margin_math_and_numerical_reliability\": true,\n"}
+,{"stream_name":"stdout","time":592.943319748,"data":"  \"B_actual_fp32_commit_constraint_integrity\": true,\n"}
+,{"stream_name":"stdout","time":592.943325743,"data":"  \"C_adamw_update_space_math_consistency\": true,\n"}
+,{"stream_name":"stdout","time":592.943329872,"data":"  \"D_multiseed_rebound_documented_and_bounded\": true,\n"}
+,{"stream_name":"stdout","time":592.943334577,"data":"  \"E_historical_anchor_persistence\": true,\n"}
+,{"stream_name":"stdout","time":592.943339119,"data":"  \"F_base_exception_transaction_integrity\": true,\n"}
+,{"stream_name":"stdout","time":592.943343639,"data":"  \"G_compute_memory_and_correction_magnitude\": true\n"}
+,{"stream_name":"stdout","time":592.943348526,"data":"}\n"}
+,{"stream_name":"stdout","time":592.943352554,"data":"[VERDICT_CPU] READY_FOR_PRODUCTION_INTEGRATION_DESIGN_REVIEW\n"}
+,{"stream_name":"stdout","time":592.943357881,"data":"[DONE] total_elapsed_sec=548.59\n"}
+,{"stream_name":"stderr","time":597.384812848,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":597.384874247,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":597.703728125,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":597.703769583,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":598.721905495,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":600.817243437,"data":"[NbConvertApp] Writing 887230 bytes to __results__.html\n"}
+]

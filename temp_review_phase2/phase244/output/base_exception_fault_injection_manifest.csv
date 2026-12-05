@@ -1,0 +1,10 @@
+scenario,kind,raised_exc,tx_state_after_fault,manager_healthy,restored_of_24,non_corrupted_bit_exact,corrupted_module_ids,scheduler_restored,scaler_restored,grads_cleared,step_n1_succeeded,step_n1_rejected_by_manager,pass
+TX1_RUNTIME_ERROR_FP64_SOLVE,single_recoverable,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,True
+TX2_RUNTIME_ERROR_POST_WRITE,single_recoverable,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,True
+TX3_RUNTIME_ERROR_OPT_STATE_MUTATION,single_recoverable,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,True
+TX4_KEYBOARD_INTERRUPT_MID_STEP,whole_step_base_exc,KeyboardInterrupt,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,True
+TX5_SYSTEM_EXIT_MID_STEP,whole_step_base_exc,SystemExit,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,True
+TX6_MULTI_MODULE_MID_STEP_RUNTIME,whole_step_runtime,NONE,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,True
+TX7_SINGLE_ROLLBACK_EXCEPTION_FATAL,fatal_single,FatalTransactionError,FATAL_CORRUPTED,False,0,True,base_model.model.model.layers.1.mlp.up_proj,True,False,True,False,True,True
+TX8_MULTI_MOD_PARTIAL_ROLLBACK_FAIL,fatal_multi_partial,FatalTransactionError,FATAL_CORRUPTED,False,22,True,base_model.model.model.layers.1.self_attn.q_proj;base_model.model.model.layers.2.mlp.up_proj,True,True,True,False,True,True
+TX9_KEYBOARD_INTERRUPT_IN_ROLLBACK,fatal_base_exc_rb,KeyboardInterrupt,FATAL_CORRUPTED,False,23,True,base_model.model.model.layers.1.self_attn.v_proj,True,True,True,False,True,True
