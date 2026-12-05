@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "checks": {
+    "has_torch_cuda_synchronize": true,
+    "has_torch_cuda_get_rng_state_all": true,
+    "has_torch_cuda_set_rng_state_all": true,
+    "has_torch_cuda_manual_seed_all": true,
+    "has_torch_cuda_empty_cache": true,
+    "has_torch_amp_autocast": true,
+    "has_scheme_a_lock": true,
+    "has_grad_scaler_rejection": true,
+    "has_grad_isfinite_check_before_step": true,
+    "has_sticky_cuda_error_classifier": true,
+    "has_bfloat16_safe_fingerprint": true,
+    "has_inplace_opt_state_restore": true,
+    "has_redundant_to_device_dot_clone": false,
+    "has_scaler_scale_scheme_b": false,
+    "has_scaler_unscale_scheme_b": false,
+    "has_scaler_step_scheme_b": false,
+    "has_weights_only_true": false,
+    "has_pin_memory": false,
+    "has_non_blocking_copy": false,
+    "has_gradient_checkpointing": false
+  },
+  "prototype_files": {
+    "__init__.py": {
+      "lines": 102,
+      "sha256": "86bf130ad83c7ec453567ecf0d411ce82245e93f104cbef875c062e09f2a1deb"
+    },
+    "adamw_sync.py": {
+      "lines": 245,
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311"
+    },
+    "checkpoint.py": {
+      "lines": 1422,
+      "sha256": "7b4d0ba304540edbf0bc39b1139109926179685db0081ecef1f7bae9c5f28454"
+    },
+    "m5_math.py": {
+      "lines": 639,
+      "sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78"
+    },
+    "model_adapter.py": {
+      "lines": 330,
+      "sha256": "0c67646078be03b6b323ee727a8ec09f5863442c6dd5eb36d05b7824f88f981c"
+    },
+    "trainer.py": {
+      "lines": 846,
+      "sha256": "75bc57839093e31d248e9af3a44b822122e73eb2d6ac27f98c8cbe7477dd5ccc"
+    },
+    "tx_manager.py": {
+      "lines": 1284,
+      "sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36"
+    }
+  }
+}

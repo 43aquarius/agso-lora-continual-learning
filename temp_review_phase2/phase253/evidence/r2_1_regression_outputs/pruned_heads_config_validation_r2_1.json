@@ -1,0 +1,129 @@
+{
+  "pass": true,
+  "transformers_version": "5.26.0",
+  "pruned_heads_in_exclude_keys": false,
+  "excluded_non_behavioral_key_count": 29,
+  "pruned_heads_in_documented_behavioral_fields": true,
+  "physical_pruning_honesty_note": "In transformers 5.26.0, Qwen2Config(pruned_heads=...) and LlamaConfig(pruned_heads=...) persist `pruned_heads` into config.to_dict() (omitted by default), but Qwen2ForCausalLM and LlamaForCausalLM do NOT physically shrink attention projection tensors at __init__. Accordingly, these tests strictly validate config-level preservation & pre-write rejection through live PEFT load_task_checkpoint() calls without claiming physical head pruning.",
+  "total_cases": 11,
+  "all_negative_cases_zero_partial_write_and_rng_unchanged": true,
+  "cases": {
+    "PH_POS_01_identical_nonempty_pruned_heads": {
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pruned_heads": {
+        "0": [
+          1
+        ],
+        "2": [
+          0,
+          3
+        ]
+      },
+      "pass": true
+    },
+    "PH_POS_02_identical_default_omitted": {
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    "PH_POS_03_identical_empty_dict": {
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "pass": true
+    },
+    "PH_NEG_01_present_vs_default_omitted": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "pruned_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'pruned_heads': {'ckpt': {'0': [1], '2': [0, 3]}, 'live': '<MISSING>', 'reason': 'missing_in_live'}}",
+      "pass": true
+    },
+    "PH_NEG_02_different_head_index": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "pruned_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'pruned_heads': {'ckpt': {'0': [1], '2': [0, 3]}, 'ckpt_type': 'dict', 'live': {'0': [2], '2': [0, 3]}, 'live_type': 'dict', 'reason': 'pruned_hea",
+      "pass": true
+    },
+    "PH_NEG_03_different_layer_index": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "pruned_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'pruned_heads': {'ckpt': {'0': [1], '2': [0, 3]}, 'ckpt_type': 'dict', 'live': {'1': [1], '2': [0, 3]}, 'live_type': 'dict', 'reason': \"pruned_hea",
+      "pass": true
+    },
+    "PH_NEG_04_different_head_count": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "pruned_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'pruned_heads': {'ckpt': {'0': [1], '2': [0, 3]}, 'ckpt_type': 'dict', 'live': {'0': [1, 2], '2': [0, 3]}, 'live_type': 'dict', 'reason': 'pruned_",
+      "pass": true
+    },
+    "PH_NEG_05_nonempty_vs_empty_dict": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "pruned_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'pruned_heads': {'ckpt': {'0': [1], '2': [0, 3]}, 'ckpt_type': 'dict', 'live': {}, 'live_type': 'dict', 'reason': \"pruned_heads: dict keys differ ",
+      "pass": true
+    },
+    "PH_NEG_06_resigned_tampered_pruned_heads": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "resigned_valid_sha256": true,
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "pass": true
+    },
+    "PH_NEG_07_llama_pruned_heads_mismatch": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "lora_rank_names_shapes_identical": true,
+      "diff_keys": [
+        "pruned_heads"
+      ],
+      "zero_partial_adapter_write": true,
+      "python_rng_unchanged": true,
+      "torch_cpu_rng_unchanged": true,
+      "error_excerpt": "Canonical model_config mismatch: {'pruned_heads': {'ckpt': {'0': [1]}, 'live': '<MISSING>', 'reason': 'missing_in_live'}}",
+      "pass": true
+    },
+    "PH_DICT_08_canonicalizer_order_type_presence": {
+      "order_diff_detected": true,
+      "int_vs_float_head_index_detected": true,
+      "empty_dict_vs_omitted_detected": true,
+      "pass": true
+    }
+  }
+}
