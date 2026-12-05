@@ -1,0 +1,92 @@
+{
+  "phase251_csv_count": 4,
+  "all_phase251_csvs_pass": true,
+  "phase251_results": [
+    {
+      "file": "m5_cpu_integration_metrics.csv",
+      "header_cols": 22,
+      "data_rows": 848,
+      "bad_column_count_rows": 0,
+      "bad_row_samples": [],
+      "dictreader_extra_none_key_rows": 0,
+      "dictreader_missing_none_val_rows": 0,
+      "duplicate_headers": false,
+      "empty_headers": false,
+      "pass": true
+    },
+    {
+      "file": "production_training_callgraph.csv",
+      "header_cols": 9,
+      "data_rows": 21,
+      "bad_column_count_rows": 0,
+      "bad_row_samples": [],
+      "dictreader_extra_none_key_rows": 0,
+      "dictreader_missing_none_val_rows": 0,
+      "duplicate_headers": false,
+      "empty_headers": false,
+      "pass": true
+    },
+    {
+      "file": "test_execution_manifest.csv",
+      "header_cols": 5,
+      "data_rows": 8,
+      "bad_column_count_rows": 0,
+      "bad_row_samples": [],
+      "dictreader_extra_none_key_rows": 0,
+      "dictreader_missing_none_val_rows": 0,
+      "duplicate_headers": false,
+      "empty_headers": false,
+      "pass": true
+    },
+    {
+      "file": "tx1_tx9_fault_injection_results.csv",
+      "header_cols": 16,
+      "data_rows": 15,
+      "bad_column_count_rows": 0,
+      "bad_row_samples": [],
+      "dictreader_extra_none_key_rows": 0,
+      "dictreader_missing_none_val_rows": 0,
+      "duplicate_headers": false,
+      "empty_headers": false,
+      "pass": true
+    }
+  ],
+  "phase250_historical_callgraph_readonly_check": {
+    "file": "production_training_callgraph.csv",
+    "header_cols": 9,
+    "data_rows": 21,
+    "bad_column_count_rows": 10,
+    "bad_row_samples": [
+      {
+        "row_idx_1based": 4,
+        "got_cols": 16,
+        "expected_cols": 9
+      },
+      {
+        "row_idx_1based": 5,
+        "got_cols": 14,
+        "expected_cols": 9
+      },
+      {
+        "row_idx_1based": 7,
+        "got_cols": 12,
+        "expected_cols": 9
+      },
+      {
+        "row_idx_1based": 9,
+        "got_cols": 10,
+        "expected_cols": 9
+      },
+      {
+        "row_idx_1based": 10,
+        "got_cols": 13,
+        "expected_cols": 9
+      }
+    ],
+    "dictreader_extra_none_key_rows": 10,
+    "dictreader_missing_none_val_rows": 0,
+    "duplicate_headers": false,
+    "empty_headers": false,
+    "pass": false
+  }
+}

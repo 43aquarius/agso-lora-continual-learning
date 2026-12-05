@@ -1,0 +1,9 @@
+test_id,suite,status,elapsed_sec,details
+T1_ARCH_MAPPING,model_adapter,PASS,0.36,"Qwen2 28L (112/56, mid 8..21) & Llama 24L (96/48, mid 7..18) all 7 dynamic assertions PASS"
+T2_T3_QWEN28_4TASK_50STEP,trainer_m5_adamw,PASS,372.49,5 configs x 200 opt steps (50 T0 + 150 T1-T3) + 9 3-seed runs; 0 FAIL_POSTCAST; S3f pred_wd=0.0
+T4_LLAMA24_4TASK_TRAIN,trainer_cross_arch,PASS,14.01,"Llama 24L 4 tasks (48 opt steps), act=1063, 0 FAIL_POSTCAST, b_reg=96, agso=48, m5=48"
+T5_FAULT_INJECTION_TX1_TX15,tx_manager,PASS,3.63,"15/15 PASS incl. FIXED TX7 (23/24 bit-exact restored), KeyboardInterrupt, SystemExit, opt/sched faults, 56/56 sched rule"
+T6_PROD_LOOP_BUGS,trainer_fixes,PASS,0.20,NaN break leak fixed (24->0); 420-sample tail 4.0x scaling fixed; zero_grad default=True
+T7_CHECKPOINT_AND_FATAL_RECOVERY,checkpoint,PASS,20.64,"28L destroy+reload bit-exact (112 adapters, 56 anchors, 56 SubspaceBank bases, 112 prev_b); T1 12/12 bit-exact; T2 FATAL recovered; 4/4 corruptions rejected"
+T8_MEMORY_BUDGET_REVISED,memory_audit,PASS,0.00,Qwen2.5-1.5B core 3-item budget revised 397.68->419.78 MiB (+22.09 MiB task-start FP32); process RSS=638.98 MiB
+T9_CSV_SCHEMA_VALIDATION,csv_schema,PASS,0.01,Rebuilt RFC-4180 callgraph (21 rows x 9 cols); validated all CSVs via csv.reader + csv.DictReader

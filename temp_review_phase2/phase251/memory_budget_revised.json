@@ -1,0 +1,113 @@
+{
+  "unit": "MiB (1,048,576 bytes)",
+  "phase250_omission_correction": {
+    "old_phase250_qwen_mib": 397.68,
+    "omitted_item": "Mid-layer 56-module Task-start A/B endpoint snapshot (22.09 MiB in FP32, or 44.19 MiB if kept directly in FP64)",
+    "revised_qwen_core_3items_fp32_start_mib": 419.78,
+    "revised_qwen_core_3items_fp64_start_mib": 441.88,
+    "note": "Exact arithmetic: 265.125 + 132.5625 + 22.09375 = 419.78125 MiB (~419.77/419.78 MiB depending on intermediate 2-decimal rounding)."
+  },
+  "tiny_model_measured_cpu": {
+    "process_peak_rss_mib": 638.98,
+    "qwen2_28l_hidden64_bytes": {
+      "tiny_qwen28_adapter_fp32_bytes": 1089536,
+      "tiny_qwen28_anchor_bank_4tasks_fp64_bytes": 8716288,
+      "tiny_qwen28_subspace_bank_56mods_fp32_bytes": 255488,
+      "tiny_qwen28_prev_b_112mods_fp32_bytes": 516096,
+      "tiny_qwen28_last_step_snapshot_bytes": 3269504,
+      "tiny_qwen28_task_start_snapshot_fp64_bytes": 1089536,
+      "tiny_qwen28_tracemalloc_peak_mb": 1.874
+    },
+    "qwen2_28l_hidden64_mib": {
+      "tiny_qwen28_adapter_fp32_mib": 1.0391,
+      "tiny_qwen28_anchor_bank_4tasks_fp64_mib": 8.3125,
+      "tiny_qwen28_subspace_bank_56mods_fp32_mib": 0.2437,
+      "tiny_qwen28_prev_b_112mods_fp32_mib": 0.4922,
+      "tiny_qwen28_last_step_snapshot_mib": 3.118,
+      "tiny_qwen28_task_start_snapshot_fp64_mib": 1.0391,
+      "tiny_qwen28_tracemalloc_peak_mb": 1.874
+    },
+    "llama_24l_hidden64_anchor_bank_4tasks_mib": 7.5,
+    "llama_24l_hidden64_subspace_bank_48mods_mib": 0.2112
+  },
+  "real_model_arch_estimates": {
+    "qwen25_15b": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "layers": 28,
+      "mid_layers": "8..21 (14)",
+      "total_modules": 112,
+      "mid_modules": 56,
+      "all_lora_params": 11583488,
+      "mid_lora_params": 5791744,
+      "status_tag": "ESTIMATED_FROM_ARCH (no weights downloaded; confirm via live model.config)",
+      "resident_core_mib": {
+        "anchors_3tasks_2r_fp64_mib": 265.12,
+        "anchors_5tasks_2r_fp64_mib": 441.88,
+        "all_mods_param_fp32_snap_mib": 44.19,
+        "all_mods_adamw_mv_fp32_snap_mib": 88.38,
+        "all_mods_total_step_snap_fp32_mib": 132.56,
+        "mid_task_start_ab_fp32_mib": 22.09,
+        "mid_task_start_ab_fp64_mib": 44.19,
+        "core_3items_total_fp32_start_mib": 419.78,
+        "core_3items_total_fp64_start_mib": 441.88
+      },
+      "additional_resident_mib": {
+        "subspace_bank_bases_k48_fp32_mib": 34.78,
+        "subspace_bank_bases_k64_max_fp32_mib": 46.38,
+        "prev_b_snapshots_all_mods_fp32_mib": 21.0,
+        "full_resident_worst_k64_fp32_start_mib": 487.16
+      },
+      "transient_peak_mib": {
+        "m5_solver_single_mod_workspace_fp64_mib": 12.031,
+        "cpu_gpu_transfer_buf_single_mod_fp32_mib": 1.094,
+        "cpu_gpu_transfer_buf_all_mid_fp32_mib": 22.09,
+        "task_ckpt_payload_k48_mib": 344.09,
+        "task_ckpt_serialization_tmp_ram_peak_mib": 688.19,
+        "combined_steady_plus_ckpt_peak_mib": 1175.34
+      },
+      "t4_gpu_vram_status": "NOT_TESTED — requires real T4 GPU profiling (PyTorch caching allocator, PCIe sync, activations)."
+    },
+    "smollm2_17b": {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct (MHA d_kv=2048 assumed)",
+      "layers": 24,
+      "mid_layers": "7..18 (12)",
+      "total_modules": 96,
+      "mid_modules": 48,
+      "all_lora_params": 11010048,
+      "mid_lora_params": 5505024,
+      "status_tag": "ESTIMATED_FROM_ARCH (no weights downloaded; confirm via live model.config)",
+      "resident_core_mib": {
+        "anchors_3tasks_2r_fp64_mib": 252.0,
+        "anchors_5tasks_2r_fp64_mib": 420.0,
+        "all_mods_param_fp32_snap_mib": 42.0,
+        "all_mods_adamw_mv_fp32_snap_mib": 84.0,
+        "all_mods_total_step_snap_fp32_mib": 126.0,
+        "mid_task_start_ab_fp32_mib": 21.0,
+        "mid_task_start_ab_fp64_mib": 42.0,
+        "core_3items_total_fp32_start_mib": 399.0,
+        "core_3items_total_fp64_start_mib": 420.0
+      },
+      "additional_resident_mib": {
+        "subspace_bank_bases_k48_fp32_mib": 31.5,
+        "subspace_bank_bases_k64_max_fp32_mib": 42.0,
+        "prev_b_snapshots_all_mods_fp32_mib": 21.0,
+        "full_resident_worst_k64_fp32_start_mib": 462.0
+      },
+      "transient_peak_mib": {
+        "m5_solver_single_mod_workspace_fp64_mib": 11.0,
+        "cpu_gpu_transfer_buf_single_mod_fp32_mib": 1.0,
+        "cpu_gpu_transfer_buf_all_mid_fp32_mib": 21.0,
+        "task_ckpt_payload_k48_mib": 325.5,
+        "task_ckpt_serialization_tmp_ram_peak_mib": 651.0,
+        "combined_steady_plus_ckpt_peak_mib": 1113.0
+      },
+      "t4_gpu_vram_status": "NOT_TESTED — requires real T4 GPU profiling (PyTorch caching allocator, PCIe sync, activations)."
+    }
+  },
+  "unverified_gpu_items": [
+    "Real Tesla T4 16GB peak VRAM during FP16 autocast forward + backward",
+    "PyTorch CUDA caching allocator fragmentation",
+    "Actual PCIe 3.0 D2H/H2D transfer latency for FP32 LoRA weights & AdamW states",
+    "Actual wall-clock overhead on 8960x1536 CPU/GPU FP64 thin SVD and QR"
+  ]
+}

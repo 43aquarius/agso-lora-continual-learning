@@ -1,0 +1,16 @@
+scenario,fixture_modules,kind,raised_exc,tx_state_after_fault,manager_healthy,restored_count,non_corrupted_bit_exact,corrupted_module_ids,scheduler_restored,scaler_restored,grads_cleared,step_n1_succeeded,step_n1_rejected_by_manager,detail,pass
+TX1_SOLVER_RUNTIME_ERROR,24,single_rec,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,"target_status=EXCEPTION_ROLLED_BACK, branch=MODULE_EXCEPTION",True
+TX2_FP32_COPY_EXCEPTION,24,single_rec,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,"target_status=EXCEPTION_ROLLED_BACK, branch=MODULE_EXCEPTION",True
+TX3_ADAMW_STATE_SYNC_EXCEPTION,24,single_rec,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,"target_status=EXCEPTION_ROLLED_BACK, branch=MODULE_EXCEPTION",True
+TX4_KEYBOARD_INTERRUPT_MID_STEP,24,whole_base,KeyboardInterrupt,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,all 24 restored + sched/lr/scaler restored,True
+TX5_SYSTEM_EXIT_MID_STEP,24,whole_base,SystemExit,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,all 24 restored + sched/lr/scaler restored,True
+TX6_MID_LOOP_RUNTIME_ERROR,24,whole_rt,NONE,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,all 24 restored + sched/lr/scaler restored,True
+TX7_SINGLE_ROLLBACK_FAIL_FIXED,24,fatal_single_fixed,FatalTransactionError,FATAL_CORRUPTED,False,23,True,base_model.model.model.layers.1.mlp.down_proj,True,True,True,False,True,restored=23/23 non-corrupted; corrupted_not_marked_restored=True,True
+TX8_MULTI_MOD_PARTIAL_RB_FAIL,24,fatal_multi,FatalTransactionError,FATAL_CORRUPTED,False,22,True,base_model.model.model.layers.1.self_attn.q_proj;base_model.model.model.layers.2.mlp.up_proj,True,True,True,False,True,restored=22/22 non-corrupted; corrupted_not_marked_restored=True,True
+TX9_SIGINT_DURING_ROLLBACK,24,fatal_sigint_rb,KeyboardInterrupt,FATAL_CORRUPTED,False,23,True,base_model.model.model.layers.1.self_attn.v_proj,True,True,True,False,True,restored=23/23 non-corrupted; corrupted_not_marked_restored=True,True
+TX10_RANK_ZERO_FAIL_RANK,24,single_rec_rank0,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,"target_status=FAIL_RANK, branch=SVD_RANK_ZERO",True
+TX11_MARGIN_CAP_REJECTED,24,single_rec,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,"target_status=FAIL_INFEASIBLE, branch=MARGIN_EXCESS_PERTURBATION",True
+TX12_READBACK_FAIL_POSTCAST,24,single_rec,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,1,True,NONE,False,False,True,True,False,"target_status=FAIL_POSTCAST, branch=POSTCAST_CONSTRAINT_VIOLATED",True
+TX13_OPTIMIZER_STEP_EXCEPTION,24,whole_rt,NONE,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,all 24 restored + sched/lr/scaler restored,True
+TX14_SCHEDULER_STEP_EXCEPTION,24,whole_rt,NONE,CLEAN_STEP_ROLLBACK,True,24,True,NONE,True,True,True,True,False,all 24 restored + sched/lr/scaler restored,True
+TX15_ALL_56_MID_RB_SCHED_RULE,112,scheduler_rule_28l,NONE,PARTIAL_COMMIT_CLEAN_ROLLBACK,True,56,True,NONE,False,False,True,True,False,56/56 mid RB + 56 non-mid committed -> sched advanced once; all-restored -> sched held,True
