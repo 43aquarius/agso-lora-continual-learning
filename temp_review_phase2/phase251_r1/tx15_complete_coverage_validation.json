@@ -1,0 +1,96 @@
+{
+  "pass": true,
+  "scenario_a_56mid_rb_56nonmid_commit": {
+    "pass": true,
+    "optimizer_modules": 112,
+    "managed_modules": 112,
+    "mid_rolled_back": 56,
+    "non_mid_tensors_committed_changed": 112,
+    "mid_params_and_adamw_bit_exact_restored": true,
+    "tx_state": "PARTIAL_COMMIT_CLEAN_ROLLBACK",
+    "scheduler_advanced": true,
+    "sched_last_epoch_before_after": [
+      1,
+      2
+    ],
+    "step_n1_succeeded": true
+  },
+  "scenario_b_true_56only_full_rollback": {
+    "pass": true,
+    "optimizer_modules": 56,
+    "optimizer_param_tensors": 112,
+    "managed_modules": 56,
+    "trainable_param_tensors": 112,
+    "rolled_back_modules": 56,
+    "all_56_mid_params_and_adamw_bit_exact_restored": true,
+    "all_112_model_adapters_unchanged_bit_exact": true,
+    "scheduler_advanced": false,
+    "scheduler_and_lr_bit_exact": true,
+    "scaler_bit_exact": true,
+    "grads_cleared": true,
+    "tx_state": "CLEAN_STEP_ROLLBACK",
+    "step_n1_succeeded": true
+  },
+  "negative_coverage_rejections": {
+    "C1_opt112_train112_managed56_legacy_bug": {
+      "rejected_with_TransactionCoverageError": true,
+      "optimizer_step_called": false,
+      "zero_param_mutation": true,
+      "zero_adamw_state_mutation": true,
+      "scheduler_untouched": true,
+      "scaler_untouched": true,
+      "grads_untouched_pre_entry": true,
+      "manager_remains_healthy": true,
+      "error_message": "Transaction parameter coverage mismatch before optimizer.step(): managed_mods=56 (params=112), all_trainable=224, optimizer=224 | opt-managed=112, managed-opt=0, train-managed=112, managed-train=0, opt-train=0, train-opt=0",
+      "pass": true
+    },
+    "C2_opt112_train56_managed56": {
+      "rejected_with_TransactionCoverageError": true,
+      "optimizer_step_called": false,
+      "zero_param_mutation": true,
+      "zero_adamw_state_mutation": true,
+      "scheduler_untouched": true,
+      "scaler_untouched": true,
+      "grads_untouched_pre_entry": true,
+      "manager_remains_healthy": true,
+      "error_message": "Transaction parameter coverage mismatch before optimizer.step(): managed_mods=56 (params=112), all_trainable=112, optimizer=224 | opt-managed=112, managed-opt=0, train-managed=0, managed-train=0, opt-train=112, train-opt=0",
+      "pass": true
+    },
+    "C3_duplicate_module_id": {
+      "rejected_with_TransactionCoverageError": true,
+      "optimizer_step_called": false,
+      "zero_param_mutation": true,
+      "zero_adamw_state_mutation": true,
+      "scheduler_untouched": true,
+      "scaler_untouched": true,
+      "grads_untouched_pre_entry": true,
+      "manager_remains_healthy": true,
+      "error_message": "Duplicate module_ids in mid_mods + non_mid_mods: ['base_model.model.model.layers.10.mlp.down_proj']",
+      "pass": true
+    },
+    "C4_duplicate_param_in_trainable": {
+      "rejected_with_TransactionCoverageError": true,
+      "optimizer_step_called": false,
+      "zero_param_mutation": true,
+      "zero_adamw_state_mutation": true,
+      "scheduler_untouched": true,
+      "scaler_untouched": true,
+      "grads_untouched_pre_entry": true,
+      "manager_remains_healthy": true,
+      "error_message": "Duplicate parameter objects detected in all_trainable (count=1)",
+      "pass": true
+    },
+    "C5_extra_param_in_optimizer": {
+      "rejected_with_TransactionCoverageError": true,
+      "optimizer_step_called": false,
+      "zero_param_mutation": true,
+      "zero_adamw_state_mutation": true,
+      "scheduler_untouched": true,
+      "scaler_untouched": true,
+      "grads_untouched_pre_entry": true,
+      "manager_remains_healthy": true,
+      "error_message": "Transaction parameter coverage mismatch before optimizer.step(): managed_mods=112 (params=224), all_trainable=224, optimizer=225 | opt-managed=1, managed-opt=0, train-managed=0, managed-train=0, opt-train=1, train-opt=0",
+      "pass": true
+    }
+  }
+}

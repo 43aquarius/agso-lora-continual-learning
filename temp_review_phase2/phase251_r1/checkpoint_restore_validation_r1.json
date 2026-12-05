@@ -1,0 +1,44 @@
+{
+  "pass": true,
+  "schema_version": "1.1.0",
+  "model": "Qwen2ForCausalLM 28L (112 LoRA mods, 56 mid-layer)",
+  "t0_checkpoint_file_bytes": 5975661,
+  "t0_checkpoint_mib": 5.699,
+  "t1_checkpoint_file_bytes": 10227821,
+  "t1_checkpoint_mib": 9.754,
+  "post_destroy_reload_checks": {
+    "adapter_112mods_bit_exact": true,
+    "factored_anchor_bank_56mods_bit_exact": true,
+    "subspace_bank_56bases_bit_exact": true,
+    "prev_b_snapshots_112mods_rebuilt_bit_exact": true,
+    "metrics_all_keys_exact": true,
+    "rng_full_saved_restored": true,
+    "base_weight_fingerprint_verified": true
+  },
+  "task1_continuation_vs_uninterrupted": {
+    "rng_mode": "full_rng_saved",
+    "step_losses_bit_exact_12_of_12": true,
+    "final_adapters_bit_exact": true,
+    "final_subspace_bases_bit_exact": true,
+    "deterministic_task_reseed_claims_bit_exact": false
+  },
+  "proves_subspace_bases_not_rebuildable_from_final_A_alone": {
+    "modules_differing_after_t1": 56,
+    "total_mid_modules": 56
+  },
+  "task2_mid_fatal_recovery": {
+    "fatal_injected_at_step": 4,
+    "fatal_raised_and_latched": true,
+    "reloaded_from_task1_ckpt": true,
+    "task2_reexecuted_steps": 12,
+    "final_anchor_bank_tasks": 3,
+    "task2_fail_postcast": 0,
+    "recovered_manager_healthy": true
+  },
+  "corruption_rejection_tests": {
+    "truncated": true,
+    "bad_sha256": true,
+    "missing_subspace_bases": true,
+    "invalid_anchor_width_gt_2r": true
+  }
+}

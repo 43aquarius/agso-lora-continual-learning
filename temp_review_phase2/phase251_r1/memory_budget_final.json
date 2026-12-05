@@ -1,0 +1,156 @@
+{
+  "unit": "MiB (strictly binary mebibytes = 1,048,576 bytes; NO MB/MiB mixing)",
+  "code_dtype_alignment": {
+    "legacy_phase251_code_dtype": "float64 (.detach().cpu().double().numpy().copy())",
+    "r1_actual_code_dtype": "float32 (.detach().cpu().clone(), promoted to float64 per-module only inside FactoredAnchorBank.append_from_endpoints)",
+    "contradiction_resolved": true,
+    "fp32_vs_fp64_anchor_bit_exact_equivalence": {
+      "pass": true,
+      "architectures": {
+        "qwen2_28l": {
+          "mid_modules": 56,
+          "tasks_checked": 3,
+          "total_anchors_checked": 168,
+          "endpoints_bit_exact": true,
+          "anchors_bit_exact": true,
+          "step_losses_bit_exact": true,
+          "max_anchor_width": 32,
+          "width_le_2r": true,
+          "legacy_fp64_start_bytes": 1089536,
+          "r1_fp32_start_bytes": 544768,
+          "memory_reduction_factor": 2.0
+        },
+        "llama_24l": {
+          "mid_modules": 48,
+          "tasks_checked": 3,
+          "total_anchors_checked": 144,
+          "endpoints_bit_exact": true,
+          "anchors_bit_exact": true,
+          "step_losses_bit_exact": true,
+          "max_anchor_width": 32,
+          "width_le_2r": true,
+          "legacy_fp64_start_bytes": 983040,
+          "r1_fp32_start_bytes": 491520,
+          "memory_reduction_factor": 2.0
+        }
+      }
+    }
+  },
+  "tiny_model_measured_cpu_mib": {
+    "process_peak_rss_mib": 597.63,
+    "qwen2_28l_hidden64": {
+      "adapter_fp32_mib": 1.03906,
+      "anchor_bank_4tasks_fp64_mib": 8.3125,
+      "subspace_bank_56mods_fp32_mib": 0.24512,
+      "prev_b_112mods_fp32_mib": 0.49219,
+      "last_step_snapshot_fp32_mib": 3.11804,
+      "task_start_snapshot_actual_r1_fp32_mib": 0.51953,
+      "task_start_snapshot_legacy_251_fp64_mib": 1.03906,
+      "tracemalloc_step_peak_mib": 1.889
+    },
+    "qwen2_28l_hidden64_raw_bytes": {
+      "tiny_qwen28_adapter_fp32_bytes": 1089536,
+      "tiny_qwen28_anchor_bank_4tasks_fp64_bytes": 8716288,
+      "tiny_qwen28_subspace_bank_56mods_fp32_bytes": 257024,
+      "tiny_qwen28_prev_b_112mods_fp32_bytes": 516096,
+      "tiny_qwen28_last_step_snapshot_bytes": 3269504,
+      "tiny_qwen28_task_start_snapshot_fp32_bytes": 544768,
+      "tiny_qwen28_task_start_snapshot_legacy_fp64_bytes": 1089536,
+      "tiny_qwen28_tracemalloc_peak_mib": 1.889
+    },
+    "llama_24l_hidden64": {
+      "anchor_bank_4tasks_fp64_mib": 7.5,
+      "subspace_bank_48mods_fp32_mib": 0.21143,
+      "task_start_snapshot_actual_r1_fp32_mib": 0.46875
+    }
+  },
+  "real_model_arch_estimates_mib": {
+    "qwen25_15b": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "status_tag": "ESTIMATED_FROM_ARCH (no weights downloaded; confirm via live model.config)",
+      "layers": 28,
+      "mid_layers": "8..21 (14)",
+      "total_modules": 112,
+      "mid_modules": 56,
+      "all_lora_params": 11583488,
+      "mid_lora_params": 5791744,
+      "all_lora_b_params": 5505024,
+      "components_exact_mib": {
+        "anchors_3tasks_2r_fp64_mib": 265.125,
+        "anchors_5tasks_2r_fp64_mib": 441.875,
+        "all_112_param_fp32_snap_mib": 44.1875,
+        "all_112_adamw_mv_fp32_snap_mib": 88.375,
+        "all_112_total_step_snap_fp32_mib": 132.5625,
+        "mid_56_task_start_ab_fp32_r1_actual_mib": 22.09375,
+        "mid_56_task_start_ab_fp64_legacy_251_mib": 44.1875,
+        "subspace_bank_bases_k48_fp32_mib": 34.78125,
+        "subspace_bank_bases_k64_max_fp32_mib": 46.375,
+        "prev_b_snapshots_all_112_fp32_mib": 21.0,
+        "m5_solver_single_mod_workspace_fp64_mib": 12.03125,
+        "cpu_gpu_transfer_buf_single_mod_fp32_mib": 1.28125,
+        "cpu_gpu_transfer_buf_all_mid_fp32_mib": 22.09375,
+        "task_ckpt_payload_k48_mib": 344.09375,
+        "task_ckpt_payload_k64_max_mib": 355.6875,
+        "task_ckpt_serialization_tmp_peak_k48_mib": 688.1875,
+        "task_ckpt_serialization_tmp_peak_k64_mib": 711.375
+      },
+      "totals_r1_actual_fp32_start_mib": {
+        "core_3items_exact_mib": 419.78125,
+        "full_resident_k64_max_mib": 487.15625,
+        "steady_plus_solver_and_single_xfer_k64_mib": 500.46875,
+        "combined_steady_plus_ckpt_peak_k48_mib": 1163.75,
+        "combined_steady_plus_ckpt_peak_k64_mib": 1198.53125
+      },
+      "totals_legacy_251_fp64_start_mib": {
+        "core_3items_exact_mib": 441.875,
+        "full_resident_k64_max_mib": 509.25,
+        "combined_steady_plus_ckpt_peak_k48_mib": 1185.84375,
+        "combined_steady_plus_ckpt_peak_k64_mib": 1220.625
+      },
+      "t4_gpu_vram_status": "NOT_TESTED"
+    },
+    "smollm2_17b": {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct (MHA d_kv=2048 assumed)",
+      "status_tag": "ESTIMATED_FROM_ARCH (no weights downloaded; confirm via live model.config)",
+      "layers": 24,
+      "mid_layers": "7..18 (12)",
+      "total_modules": 96,
+      "mid_modules": 48,
+      "all_lora_params": 11010048,
+      "mid_lora_params": 5505024,
+      "all_lora_b_params": 5505024,
+      "components_exact_mib": {
+        "anchors_3tasks_2r_fp64_mib": 252.0,
+        "anchors_5tasks_2r_fp64_mib": 420.0,
+        "all_96_total_step_snap_fp32_mib": 126.0,
+        "mid_48_task_start_ab_fp32_r1_actual_mib": 21.0,
+        "mid_48_task_start_ab_fp64_legacy_251_mib": 42.0,
+        "subspace_bank_bases_k48_fp32_mib": 31.5,
+        "subspace_bank_bases_k64_max_fp32_mib": 42.0,
+        "prev_b_snapshots_all_96_fp32_mib": 21.0,
+        "m5_solver_single_mod_workspace_fp64_mib": 11.0,
+        "task_ckpt_payload_k48_mib": 325.5,
+        "task_ckpt_payload_k64_max_mib": 336.0
+      },
+      "totals_r1_actual_fp32_start_mib": {
+        "core_3items_exact_mib": 399.0,
+        "full_resident_k64_max_mib": 462.0,
+        "combined_steady_plus_ckpt_peak_k64_mib": 1134.0
+      },
+      "totals_legacy_251_fp64_start_mib": {
+        "core_3items_exact_mib": 420.0,
+        "full_resident_k64_max_mib": 483.0,
+        "combined_steady_plus_ckpt_peak_k64_mib": 1155.0
+      },
+      "t4_gpu_vram_status": "NOT_TESTED"
+    }
+  },
+  "unverified_t4_gpu_items": [
+    "Real Tesla T4 16 GiB peak VRAM during FP16 autocast forward + backward",
+    "PyTorch CUDA caching allocator fragmentation across Task AdamW rebuilds",
+    "Actual PCIe 3.0 D2H/H2D sync latency for FP32 LoRA weights & AdamW states",
+    "Actual wall-clock overhead on 8960x1536 FP64 thin SVD/QR",
+    "Live HuggingFace model.config verification (incl. SmolLM2-1.7B num_key_value_heads)",
+    "Real torch.amp.GradScaler overflow/skip interaction (if Scheme B ever used)"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "pass": true,
+  "schema_version": "1.1.0",
+  "total_cases": 18,
+  "all_negative_cases_zero_partial_write": true,
+  "base_weight_fingerprint_profile": {
+    "algorithm": "sha256_streaming_frozen_base_params",
+    "coverage": "all sorted named_parameters() excluding .lora_A. and .lora_B.",
+    "tiny_qwen28_tensor_count": 339,
+    "tiny_qwen28_total_bytes": 4223232,
+    "tiny_qwen28_elapsed_ms": 5.514,
+    "distinction_vs_revision": "model_revision verifies provenance via immutable HF 40-hex commit SHA at O(1) cost; base_weight_fingerprint hashes frozen non-LoRA tensor bytes in memory at O(model_bytes) cost."
+  },
+  "cases": {
+    "P1_valid_identity_and_base_fp": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "base_fp_verified": true,
+      "pass": true
+    },
+    "P2_valid_immutable_40hex_hf_sha": {
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    "N1_model_name_mismatch": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "model_name mismatch: checkpoint has 'synthetic/qwen2-28l-tiny', expected 'synthetic/DIFFERENT-model'",
+      "pass": true
+    },
+    "N2_model_revision_mismatch": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "model_revision mismatch: checkpoint has 'synthetic_random_init_no_download', expected 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'",
+      "pass": true
+    },
+    "N3_mutable_revision_main_load": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Mutable or empty model_revision 'main' is forbidden; use an immutable 40-hex commit SHA (or 'synthetic_random_init_no_download' for offline synthetic runs).",
+      "pass": true
+    },
+    "N3b_mutable_revision_main_save": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "pass": true
+    },
+    "N4_non_40hex_revision_in_hf_mode": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "model_revision 'v1.0.0' is not an immutable 40-hex HF commit SHA (aliases, tags, branches, and synthetic tokens are rejected in HF mode).",
+      "pass": true
+    },
+    "N5a_config_vocab_size_mismatch_same_lora_shape": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Normalized model_config mismatch: {'vocab_size': {'ckpt': 128, 'live': 160}}",
+      "pass": true
+    },
+    "N5b_config_rms_norm_eps_mismatch_same_lora_shape": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Normalized model_config mismatch: {'rms_norm_eps': {'ckpt': 1e-06, 'live': 1e-05}}",
+      "pass": true
+    },
+    "N5c_config_hidden_act_mismatch_same_lora_shape": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Normalized model_config mismatch: {'hidden_act': {'ckpt': 'silu', 'live': 'gelu'}}",
+      "pass": true
+    },
+    "N6_lora_alpha_mismatch_same_lora_shape": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Live PEFT LoRA config mismatch: ckpt={'lora_r': 16, 'lora_alpha': 32.0, 'lora_dropout': 0.05, 'target_modules': ['down_proj', 'q_proj', 'up_proj', 'v_proj']}, live={'lora_r': 16, '",
+      "pass": true
+    },
+    "N7_base_weight_fingerprint_mismatch": {
+      "expected": "REJECT(CheckpointIdentityError)",
+      "actual": "REJECT(CheckpointIdentityError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Frozen base-weight fingerprint mismatch: ckpt=490d114650894d37..., live=59ea1f71f3c387ac...",
+      "pass": true
+    },
+    "N8_adapter_key_mismatch": {
+      "expected": "REJECT(CheckpointCorruptionError)",
+      "actual": "REJECT(CheckpointCorruptionError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Adapter key mismatch: ckpt=224, model=224",
+      "pass": true
+    },
+    "N9_adapter_shape_mismatch": {
+      "expected": "REJECT(CheckpointCorruptionError)",
+      "actual": "REJECT(CheckpointCorruptionError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Shape mismatch on base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight: (128, 16) vs (16, 128)",
+      "pass": true
+    },
+    "C1_truncated_file": {
+      "expected": "REJECT(CheckpointCorruptionError)",
+      "actual": "REJECT(CheckpointCorruptionError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Failed to deserialize checkpoint envelope: PytorchStreamReader failed reading zip archive: failed finding central directory. This is an internal miniz error. If you are seeing this",
+      "pass": true
+    },
+    "C2_bad_sha256": {
+      "expected": "REJECT(CheckpointCorruptionError)",
+      "actual": "REJECT(CheckpointCorruptionError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "SHA-256 checksum mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, got f8fc11439fca62e25108dbd0ab0e10beb906bc8ca37ee42b4ac9e078e28a19f1",
+      "pass": true
+    },
+    "C3_missing_subspace_bases": {
+      "expected": "REJECT(CheckpointCorruptionError)",
+      "actual": "REJECT(CheckpointCorruptionError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Invalid bank state in checkpoint: Missing required SubspaceBank keys (bases, energy_threshold, max_basis_dim)",
+      "pass": true
+    },
+    "C4_invalid_anchor_width_gt_2r": {
+      "expected": "REJECT(CheckpointCorruptionError)",
+      "actual": "REJECT(CheckpointCorruptionError)",
+      "zero_partial_adapter_write": true,
+      "error_excerpt": "Invalid bank state in checkpoint: Anchor width 34 exceeds max_allowed_width 32",
+      "pass": true
+    }
+  }
+}

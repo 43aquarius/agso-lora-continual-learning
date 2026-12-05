@@ -1,0 +1,105 @@
+[ENV] {
+  "python": "3.11.2",
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "cpu_count": 2,
+  "torch_num_threads": 2,
+  "numpy": "2.1.3",
+  "scipy": "1.15.2",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0",
+  "peft": "0.22.0",
+  "cuda_available": false,
+  "execution_surface": "LOCAL_VM_CPU_ONLY (zero Kaggle Kernel, zero GPU, zero downloads)",
+  "margin_gamma": 1.5,
+  "max_margin_shift_ratio": 0.05,
+  "max_margin_iters": 8,
+  "eps_fp64": 2.220446049250313e-16,
+  "eps_fp32": 1.1920928955078125e-07,
+  "u_fp32_rn": 5.960464477539063e-08
+}
+
+=== [SUITE 1] Runtime Dynamic Module Mapping (Qwen2 28L & Llama 24L — Regression) ===
+  Qwen2 28L PASS: 112 mods, mid=8..21 (56), params=272,384
+  Llama 24L PASS: 96 mods, mid=7..18 (48), params=245,760
+
+=== [SUITE 4 — FIX 3] FP32 vs FP64 Task-Start Snapshot Bit-Exact Equivalence ===
+  qwen2_28l: 168 anchors bit-exact, max_w=32<=32, start_bytes 1089536->544768 (2.0x savings)
+  llama_24l: 144 anchors bit-exact, max_w=32<=32, start_bytes 983040->491520 (2.0x savings)
+
+=== [SUITE 5 — FIX 1] Transaction Parameter Coverage Integrity & Fixed TX15 ===
+  TX15-A (56 mid RB + 56 non-mid commit): PASS | sched 1->2 | non_mid_changed=112/112
+  TX15-B (TRUE 56-only opt full rollback): PASS | 56/56 bit-exact | sched HELD | Step N+1 OK
+  C1_opt112_train112_managed56_legacy_bug: REJECTED pre-step (opt.step called=False, 0 mutation) -> PASS
+  C2_opt112_train56_managed56: REJECTED pre-step (opt.step called=False, 0 mutation) -> PASS
+  C3_duplicate_module_id: REJECTED pre-step (opt.step called=False, 0 mutation) -> PASS
+  C4_duplicate_param_in_trainable: REJECTED pre-step (opt.step called=False, 0 mutation) -> PASS
+  C5_extra_param_in_optimizer: REJECTED pre-step (opt.step called=False, 0 mutation) -> PASS
+
+=== [SUITE 6 — FIX 6] Hardened TX13/TX14 Real Post- & Partial-Mutation Rollback ===
+  [TX13a_POST_FULL_REAL_OPT_STEP] PASS | mutated=48/48 -> bit-exact restored + Step N+1 OK
+  [TX13b_PARTIAL_24_OF_48_ADAMW_WRAPPER] PASS | half-mutated 24/48 -> 48/48 bit-exact restored
+  [TX13c_UNINITIALIZED_STEP0_EMPTY_OPT_STATE] PASS | opt.state 0->48->0 exact + Step N+1 step=1
+  [TX14a_POST_SCHED_STEP_WARMUP_INCREASE] PASS | ep 1->2->1, lr 5.000e-05->1.000e-04 restored bit-exact
+  [TX14b_POST_SCHED_STEP_COSINE_DECAY] PASS | ep 3->4->3, lr 1.951e-04->1.809e-04 restored bit-exact
+
+=== [SUITE 7] Full TX1-TX15 Regression (incl. TX7 fixed, post-mutation TX13/14, true TX15) ===
+  [TX1_SOLVER_RUNTIME_ERROR] PASS | rest=1/24 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+  [TX2_FP32_COPY_EXCEPTION] PASS | rest=1/24 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+  [TX3_ADAMW_STATE_SYNC_EXCEPTION] PASS | rest=1/24 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+  [TX10_RANK_ZERO_FAIL_RANK] PASS | rest=1/24 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+  [TX11_MARGIN_CAP_REJECTED] PASS | rest=1/24 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+  [TX12_READBACK_FAIL_POSTCAST] PASS | rest=1/24 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+  [TX4_KEYBOARD_INTERRUPT_MID_STEP] PASS | rest=24/24 | state=CLEAN_STEP_ROLLBACK | n1_blk=False
+  [TX5_SYSTEM_EXIT_MID_STEP] PASS | rest=24/24 | state=CLEAN_STEP_ROLLBACK | n1_blk=False
+  [TX6_MID_LOOP_RUNTIME_ERROR] PASS | rest=24/24 | state=CLEAN_STEP_ROLLBACK | n1_blk=False
+  [TX13_OPTIMIZER_STEP_POST_MUTATION] PASS | rest=24/24 | state=CLEAN_STEP_ROLLBACK | n1_blk=False
+  [TX14_SCHEDULER_STEP_POST_MUTATION] PASS | rest=24/24 | state=CLEAN_STEP_ROLLBACK | n1_blk=False
+  [TX7_SINGLE_ROLLBACK_FAIL_FIXED] PASS | rest=23/24 | state=FATAL_CORRUPTED | n1_blk=True
+  [TX8_MULTI_MOD_PARTIAL_RB_FAIL] PASS | rest=22/24 | state=FATAL_CORRUPTED | n1_blk=True
+  [TX9_SIGINT_DURING_ROLLBACK] PASS | rest=23/24 | state=FATAL_CORRUPTED | n1_blk=True
+  [TX15_COVERAGE_AND_SCHED_RULE_FIXED] PASS | rest=56/112 | state=PARTIAL_COMMIT_CLEAN_ROLLBACK | n1_blk=False
+
+=== [SUITE 8 — FIX 2] Checkpoint Model Identity, Revision, Config & Full 28L Recovery ===
+  [N1_model_name_mismatch] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N2_model_revision_mismatch] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N3_mutable_revision_main_load] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N4_non_40hex_revision_in_hf_mode] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N5a_config_vocab_size_mismatch_same_lora_shape] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N5b_config_rms_norm_eps_mismatch_same_lora_shape] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N5c_config_hidden_act_mismatch_same_lora_shape] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N6_lora_alpha_mismatch_same_lora_shape] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N7_base_weight_fingerprint_mismatch] REJECTED (CheckpointIdentityError) | zero_partial_write=True -> PASS
+  [N8_adapter_key_mismatch] REJECTED (CheckpointCorruptionError) | zero_partial_write=True -> PASS
+  [N9_adapter_shape_mismatch] REJECTED (CheckpointCorruptionError) | zero_partial_write=True -> PASS
+  [C1_truncated_file] REJECTED (CheckpointCorruptionError) | zero_partial_write=True -> PASS
+  [C2_bad_sha256] REJECTED (CheckpointCorruptionError) | zero_partial_write=True -> PASS
+  [C3_missing_subspace_bases] REJECTED (CheckpointCorruptionError) | zero_partial_write=True -> PASS
+  [C4_invalid_anchor_width_gt_2r] REJECTED (CheckpointCorruptionError) | zero_partial_write=True -> PASS
+  Checkpoint Identity (18/18 cases) & 28L Full Recovery PASS (ckpt0=5.699 MiB)
+
+=== [SUITE 9 — FIX 4 & 5] Real Trainer Failure Paths, NaN/Inf & 420-Sample Tail ===
+  [Fix4:opt_step_post_mutation_runtime_error] PASS | RecoverableStepAbort at step 3 (mb=16/48) -> T0 reload bit-exact!
+  [Fix4:sched_step_post_mutation_runtime_error] PASS | RecoverableStepAbort at step 3 (mb=16/48) -> T0 reload bit-exact!
+  [Fix5.1:nan_loss_injection] PASS | pre_nz_grads=48 -> 0 | stopped mb=15/48 | recovered!
+  [Fix5.1:inf_loss_injection] PASS | pre_nz_grads=48 -> 0 | stopped mb=15/48 | recovered!
+  [Fix5.2:420-sample tail] PASS | 105 mbs = 26x4 + 1x1 = 27 opt steps | ref_diff=0.00e+00 | ratio=4.000000
+
+=== [SUITE 3] Cross-Architecture 24L Llama 4-Task Training (Fresh R1, FP32 task-start) ===
+  Llama 24L PASS: 48 steps in 14.4s | act=1328 | pc_fail=0 | FP32 start=491520 B
+
+=== [SUITE 2] 28L Qwen2 Full 4-Task x 50-Step CPU Integration (Fresh R1, FP32 task-start) ===
+  Shared Task 0 (50 steps, FP32 start=544768 B) completed in 12.3s
+  [q28_pure_m5_s1] 150 steps in 53.4s | act=6793 | pc_fail=0 | reb=6423/6666 (96.4%) | pred_wd=None | mean_ms=345.73
+  [q28_breg_m5_s1] 150 steps in 57.6s | act=6150 | pc_fail=0 | reb=5663/6043 (93.7%) | pred_wd=None | mean_ms=373.46
+  [q28_agso_breg_m5_s1] 150 steps in 118.1s | act=6182 | pc_fail=0 | reb=5692/6076 (93.7%) | pred_wd=1.0 | mean_ms=759.31
+  [q28_agso_breg_m5_s3c] 150 steps in 59.3s | act=4330 | pc_fail=0 | reb=2578/4226 (61.0%) | pred_wd=0.2809 | mean_ms=373.95
+  [q28_agso_breg_m5_s3f] 150 steps in 60.6s | act=5557 | pc_fail=0 | reb=4607/5455 (84.5%) | pred_wd=0.0 | mean_ms=379.51
+  [3-Seed Invariant Check] 3 seeds x 3 strategies on 6L Qwen2...
+  [3-Seed Invariant Check] PASS (9/9, total_act=2042, 0 FAIL_POSTCAST)
+
+=== [SUITE 10 — FIX 3] Final MiB-Only Memory Budget (Strict Dtype Alignment) ===
+  Qwen2.5-1.5B exact core: R1 FP32=419.78125 MiB vs legacy FP64=441.87500 MiB | RSS=597.63 MiB
+
+=== [SUITE 11] CSV Schema Validation PASS (5/5 CSVs RFC-4180 clean) ===
+
+[FINAL] overall_status=CPU_AUDIT_REMEDIATION_COMPLETE_AWAITING_REVIEW | suites=11/11 | total_elapsed=449.77s

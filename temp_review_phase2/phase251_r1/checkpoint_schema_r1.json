@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.1.0",
+  "format": "torch.save envelope with SHA-256 payload digest, written via temp file + fsync + os.replace",
+  "envelope_keys": [
+    "schema_version",
+    "payload_sha256",
+    "payload_bytes"
+  ],
+  "required_payload_keys": [
+    "run_id",
+    "method",
+    "seed",
+    "data_seed",
+    "completed_task_idx",
+    "model_name",
+    "model_revision",
+    "model_config",
+    "canonical_model_config",
+    "hyperparams",
+    "adapter_state",
+    "factored_anchor_bank",
+    "subspace_bank",
+    "metrics",
+    "rng_mode",
+    "rng_state",
+    "optimizer_reset_note"
+  ],
+  "optional_payload_keys": [
+    "base_weight_fingerprint"
+  ],
+  "required_metric_keys": [
+    "zero_shot_acc",
+    "zero_shot_free",
+    "ho_init",
+    "ho_init_free",
+    "acc_matrix",
+    "free_matrix",
+    "task_losses",
+    "nan_detected"
+  ],
+  "required_hyperparam_keys": [
+    "lr",
+    "lora_r",
+    "lora_alpha",
+    "lora_dropout",
+    "target_modules",
+    "lambda_b",
+    "agso_tau",
+    "adamw_config",
+    "m5_config"
+  ],
+  "canonical_model_config_keys": [
+    "model_type",
+    "architectures",
+    "num_hidden_layers",
+    "hidden_size",
+    "intermediate_size",
+    "num_attention_heads",
+    "num_key_value_heads",
+    "head_dim",
+    "vocab_size",
+    "hidden_act",
+    "rms_norm_eps",
+    "rope_theta",
+    "rope_parameters",
+    "rope_scaling",
+    "max_position_embeddings",
+    "tie_word_embeddings",
+    "attention_bias",
+    "mlp_bias",
+    "sliding_window",
+    "use_sliding_window",
+    "max_window_layers",
+    "bos_token_id",
+    "eos_token_id",
+    "pad_token_id"
+  ],
+  "subspace_bank_keys": [
+    "energy_threshold",
+    "max_basis_dim",
+    "bases",
+    "conflict_ratios"
+  ],
+  "factored_anchor_bank_keys": [
+    "lora_r",
+    "anchors (module_id -> list of {B_tilde, A_tilde, orig_width, task_id})"
+  ],
+  "load_identity_contract": [
+    "1. Verify envelope schema_version & payload SHA-256",
+    "2. Verify model_name == expected_model_name (required arg)",
+    "3. Verify model_revision == expected_model_revision (required arg; reject mutable aliases)",
+    "4. Verify canonicalized model_config equality (even if LoRA shapes match)",
+    "5. Verify LoRA config (r, lora_alpha, lora_dropout, sorted target_modules)",
+    "6. Optionally verify streaming SHA-256 frozen base-weight fingerprint",
+    "7. Verify FactoredAnchorBank (width <= 2r) & SubspaceBank (bases, finite)",
+    "8. Verify exact adapter keys, float32 dtype, shapes, and finiteness BEFORE any write"
+  ],
+  "prev_b_snapshots_policy": "Reconstructed from restored FP32 lora_B weights and bit-exact verified against pre-save snapshots when available.",
+  "optimizer_scheduler_policy": "Not persisted across Task boundaries because train_loop4.py L410 & L436 construct fresh AdamW and cosine warmup scheduler at the start of every Task.",
+  "rng_modes": {
+    "full_rng_saved": "Saves Python random.getstate() + torch.get_rng_state(). Guarantees bit-exact CPU recovery.",
+    "deterministic_task_reseed": "Omits live RNG; relies on explicit task-level reseed. Guarantees state-exact & statistically consistent recovery, NOT bit-exact continuation of un-reseeded streams."
+  },
+  "model_revision_policy": "Offline synthetic prototype records 'synthetic_random_init_no_download'; real HF models MUST use an immutable 40-hex commit SHA (require_immutable_hf_revision=True). Mutable names (main/master/latest/head/default/dev/nightly) are ALWAYS rejected.",
+  "base_weight_fingerprint_note": "Optional streaming SHA-256 over sorted frozen base tensors; distinct from model_revision (verifies exact in-memory bytes at O(model_bytes) cost rather than provenance SHA at O(1) cost)."
+}

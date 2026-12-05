@@ -1,0 +1,85 @@
+{
+  "pytorch_zero_grad_default_set_to_none": true,
+  "fix4_clean_step_rollback_trainer_abort": {
+    "opt_step_post_mutation_runtime_error": {
+      "raised_RecoverableStepAbort": true,
+      "tx_state": "CLEAN_STEP_ROLLBACK",
+      "aborted_error": "RuntimeError: TRAINER_OPT_ERR",
+      "opt_steps_completed_not_incremented": 3,
+      "micro_batches_stopped_at": 16,
+      "total_task_micro_batches": 48,
+      "scheduler_last_epoch_held_at": 3,
+      "pre_fault_weights_restored_bit_exact": true,
+      "grads_cleared_all_none": true,
+      "anchor_bank_tasks_still_1": true,
+      "bogus_t1_checkpoint_created": false,
+      "recovered_from_t0_ckpt_bit_exact": true,
+      "pass": true
+    },
+    "sched_step_post_mutation_runtime_error": {
+      "raised_RecoverableStepAbort": true,
+      "tx_state": "CLEAN_STEP_ROLLBACK",
+      "aborted_error": "RuntimeError: TRAINER_SCHED_ERR",
+      "opt_steps_completed_not_incremented": 3,
+      "micro_batches_stopped_at": 16,
+      "total_task_micro_batches": 48,
+      "scheduler_last_epoch_held_at": 3,
+      "pre_fault_weights_restored_bit_exact": true,
+      "grads_cleared_all_none": true,
+      "anchor_bank_tasks_still_1": true,
+      "bogus_t1_checkpoint_created": false,
+      "recovered_from_t0_ckpt_bit_exact": true,
+      "pass": true
+    }
+  },
+  "fix5_1_real_trainer_nan_inf_paths": {
+    "nan_loss_injection": {
+      "entered_real_trainer_branch": true,
+      "raised_NonFiniteLossAbort": true,
+      "nonzero_accum_grad_tensors_before_fault": 48,
+      "total_grad_norm_before_fault": 0.607292,
+      "all_grads_none_after_abort": true,
+      "opt_steps_completed_held_at": 3,
+      "scheduler_last_epoch_held_at": 3,
+      "micro_batches_stopped_at": 15,
+      "optimizer_weights_unchanged_since_step3": true,
+      "bogus_t1_checkpoint_created": false,
+      "recovered_from_t0_ckpt_bit_exact": true,
+      "pass": true
+    },
+    "inf_loss_injection": {
+      "entered_real_trainer_branch": true,
+      "raised_NonFiniteLossAbort": true,
+      "nonzero_accum_grad_tensors_before_fault": 48,
+      "total_grad_norm_before_fault": 0.607292,
+      "all_grads_none_after_abort": true,
+      "opt_steps_completed_held_at": 3,
+      "scheduler_last_epoch_held_at": 3,
+      "micro_batches_stopped_at": 15,
+      "optimizer_weights_unchanged_since_step3": true,
+      "bogus_t1_checkpoint_created": false,
+      "recovered_from_t0_ckpt_bit_exact": true,
+      "pass": true
+    },
+    "unpatched_control_leaked_grad_tensors": 24
+  },
+  "fix5_2_real_trainer_420_sample_tail": {
+    "samples": 420,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "epochs": 1,
+    "micro_batches_processed": 105,
+    "full_windows_denom_4": 26,
+    "tail_windows_denom_1": 1,
+    "total_optimizer_steps": 27,
+    "tail_window_actual_len": 1,
+    "tail_window_fixed_denom": 1.0,
+    "tail_window_unpatched_prod_denom": 4.0,
+    "max_abs_diff_vs_independent_ref_div1": 0.0,
+    "max_abs_diff_unpatched_vs_ref_div4": 0.0,
+    "fixed_vs_prod_tail_grad_norm_ratio": 4.0,
+    "ratio_abs_err_from_4": 0.0,
+    "pass": true
+  },
+  "pass": true
+}
