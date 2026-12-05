@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "execution_mode": "CPU_ONLY_REVIEW_ONLY",
+  "gpu_runs_executed": 0,
+  "kaggle_kernels_executed": 0,
+  "weights_downloaded": false,
+  "required_md_count": 9,
+  "required_md_files": [
+    "BASELINE_VERIFICATION.md",
+    "GPU_MEMORY_BUDGET.md",
+    "CUDA_AMP_TRANSACTION_AUDIT.md",
+    "DEVICE_TRANSFER_AND_SNAPSHOT_AUDIT.md",
+    "MODEL_COMPATIBILITY_AUDIT.md",
+    "CUDA_FAILURE_RECOVERY_MATRIX.md",
+    "GPU_PILOT_MINIMAL_TEST_PLAN.md",
+    "BLOCKER_REGISTER.md",
+    "PHASE_2_5_2_FINAL_REPORT.md"
+  ],
+  "py_ast_checked": [
+    "compute_t4_audit.py",
+    "static_code_audit.py"
+  ],
+  "json_checked": [
+    "code_evidence_inventory.json",
+    "hf_public_config_metadata.json",
+    "t4_memory_and_pcie_budget.json"
+  ],
+  "csv_checked": {
+    "phase251_r2_1_integrity_sha256.csv": {
+      "columns": 3,
+      "data_rows": 26
+    },
+    "t4_sensitivity_matrix.csv": {
+      "columns": 10,
+      "data_rows": 40
+    },
+    "transfer_and_snapshot_sites.csv": {
+      "columns": 4,
+      "data_rows": 165
+    }
+  },
+  "pycache_files_found": 0,
+  "path_or_token_leaks_found": 0,
+  "production_file_actual_path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+  "production_file_sha256_verified": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "phase251_r2_1_files_verified": 26,
+  "verdict": "CONDITIONAL_READY"
+}

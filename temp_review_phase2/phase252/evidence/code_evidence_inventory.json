@@ -1,0 +1,117 @@
+{
+  "files_scanned": 8,
+  "total_pattern_hit_lines": 165,
+  "phase251_r2_1_file_count": 26,
+  "production_file_actual_path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+  "production_file_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "proto_negative_presence_checks": {
+    "has_torch_cuda_synchronize": false,
+    "has_torch_cuda_get_rng_state": false,
+    "has_torch_cuda_set_rng_state": false,
+    "has_scaler_scale": false,
+    "has_scaler_unscale": false,
+    "has_scaler_step": false,
+    "has_torch_amp_autocast": false,
+    "has_pin_memory": false,
+    "has_non_blocking_copy": false,
+    "has_gradient_checkpointing": false,
+    "has_weights_only_true": false,
+    "has_bfloat16_safe_fingerprint": false,
+    "has_grad_isfinite_check_before_step": false
+  },
+  "per_file_summary": {
+    "phase251_r2_1/cpu_prototype/__init__.py": {
+      "total_lines": 79,
+      "sha256": "945e6a6f9ee77bc4a110d2f93fc520482048ac338677bb89f510a42f1e3a485e",
+      "pattern_counts": {
+        "grad_scaler": 1
+      }
+    },
+    "phase251_r2_1/cpu_prototype/adamw_sync.py": {
+      "total_lines": 245,
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311",
+      "pattern_counts": {
+        "isfinite_check": 2,
+        "d2h_cpu_call": 12,
+        "double_fp64_cast": 12,
+        "numpy_conversion": 12,
+        "to_device_or_dtype": 1,
+        "inplace_copy": 1
+      }
+    },
+    "phase251_r2_1/cpu_prototype/checkpoint.py": {
+      "total_lines": 1207,
+      "sha256": "a75b91157011e21b20b56ed0c6fb61572d1fc07a7c3f1a5a11a864defeda439f",
+      "pattern_counts": {
+        "grad_scaler": 2,
+        "serialization": 11,
+        "isfinite_check": 6,
+        "d2h_cpu_call": 10,
+        "clone_call": 8,
+        "numpy_conversion": 1,
+        "rng_api": 13,
+        "to_device_or_dtype": 2,
+        "inplace_copy": 2
+      }
+    },
+    "phase251_r2_1/cpu_prototype/m5_math.py": {
+      "total_lines": 582,
+      "sha256": "abf3d887eca4efcc8c02e1ef49e16367efc30dd80ebbb74be8a02055df0652f6",
+      "pattern_counts": {
+        "isfinite_check": 12,
+        "d2h_cpu_call": 7,
+        "double_fp64_cast": 4,
+        "numpy_conversion": 4,
+        "to_device_or_dtype": 4,
+        "clone_call": 3
+      }
+    },
+    "phase251_r2_1/cpu_prototype/model_adapter.py": {
+      "total_lines": 245,
+      "sha256": "737ab5916c32bfb8a38a2e063f5fcb43ddbae593b104517dbd56d52930b3e682",
+      "pattern_counts": {}
+    },
+    "phase251_r2_1/cpu_prototype/trainer.py": {
+      "total_lines": 587,
+      "sha256": "e70be5a7938df20cd362edee1e8474a6b4178e86f2601edab210f6ecedd2518d",
+      "pattern_counts": {
+        "d2h_cpu_call": 6,
+        "clone_call": 4,
+        "double_fp64_cast": 2,
+        "numpy_conversion": 2,
+        "to_device_or_dtype": 1,
+        "isfinite_check": 6
+      }
+    },
+    "phase251_r2_1/cpu_prototype/tx_manager.py": {
+      "total_lines": 771,
+      "sha256": "9bccfed528bce38f4ce765c405f1f1e651b626a1ece40cecbe2bf1d39690fbe3",
+      "pattern_counts": {
+        "optimizer_step": 7,
+        "grad_scaler": 10,
+        "scheduler_step": 3,
+        "d2h_cpu_call": 10,
+        "clone_call": 4,
+        "to_device_or_dtype": 5,
+        "isfinite_check": 5,
+        "inplace_copy": 5,
+        "double_fp64_cast": 5,
+        "numpy_conversion": 5
+      }
+    },
+    "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py": {
+      "total_lines": 608,
+      "sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+      "pattern_counts": {
+        "cuda_sync_or_api": 10,
+        "to_device_or_dtype": 10,
+        "d2h_cpu_call": 2,
+        "amp_autocast": 1,
+        "isfinite_check": 1,
+        "optimizer_step": 1,
+        "scheduler_step": 1,
+        "clone_call": 1
+      }
+    }
+  }
+}
