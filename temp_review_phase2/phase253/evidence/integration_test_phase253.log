@@ -1,0 +1,115 @@
+[PHASE 2.5.3 ENV] {
+  "python": "3.11.2",
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "cpu_count": 2,
+  "torch": "2.15.0+cpu",
+  "torch_cuda": "None",
+  "cuda_available": false,
+  "transformers": "5.26.0",
+  "peft": "0.22.0",
+  "numpy": "2.1.3",
+  "scipy": "1.15.2",
+  "checkpoint_schema_version": "1.3.0",
+  "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+  "execution_surface": "LOCAL_VM_CPU_ONLY (GPU runs=0, Kaggle Kernels=0, weight downloads=0)"
+}
+
+=== [R2.1 SUITE 1 — FIX A] Post-Commit prev_b_snapshots Transaction Atomicity ===
+  [PC_01_runtime_error_hook_in_prev_b] PASS (RuntimeError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_02_monkeypatch_prev_b_runtime_error] PASS (RuntimeError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_03_monkeypatch_prev_b_keyboard_interrupt] PASS (KeyboardInterrupt) | ad=OK py_rng=OK torch_rng=OK
+  [PC_04_monkeypatch_prev_b_system_exit] PASS (SystemExit) | ad=OK py_rng=OK torch_rng=OK
+  [PC_05_double_fault_prev_b_and_rollback_FATAL] PASS (status=FATAL_CHECKPOINT_LOAD)
+  [PC_06a_prev_b_missing_key] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_06b_prev_b_wrong_dtype_fp64] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_06c_prev_b_wrong_shape] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_06d_prev_b_nonfinite_nan] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_06e_prev_b_bit_mismatch] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [PC_07_positive_load_prev_b_112_bit_exact] PASS (112/112 lora_B bit-exact)
+  [PC_08_ast_zero_failable_ops_after_try_except] PASS (trailing=['Return'], 0 calls)
+  PASS: 12/12 post-commit atomicity tests clean!
+
+=== [R2.1 SUITE 2 — FIX B] `pruned_heads` Canonical Config Integrity ===
+  [PH_POS_01_identical_nonempty_pruned_heads] ALLOW -> PASS
+  [PH_POS_02 & PH_POS_03 default/empty identical] ALLOW -> PASS
+  [PH_NEG_01_present_vs_default_omitted] REJECT (diff=['pruned_heads'], same LoRA shapes=True) | ad/py/tc unchanged -> PASS
+  [PH_NEG_02_different_head_index] REJECT (diff=['pruned_heads'], same LoRA shapes=True) | ad/py/tc unchanged -> PASS
+  [PH_NEG_03_different_layer_index] REJECT (diff=['pruned_heads'], same LoRA shapes=True) | ad/py/tc unchanged -> PASS
+  [PH_NEG_04_different_head_count] REJECT (diff=['pruned_heads'], same LoRA shapes=True) | ad/py/tc unchanged -> PASS
+  [PH_NEG_05_nonempty_vs_empty_dict] REJECT (diff=['pruned_heads'], same LoRA shapes=True) | ad/py/tc unchanged -> PASS
+  [PH_NEG_06_resigned_tampered_pruned_heads] REJECT | ad/py/tc unchanged -> PASS
+  [PH_NEG_07_llama_pruned_heads_mismatch] REJECT (diff=['pruned_heads'], same LoRA shapes=True) | ad/py/tc unchanged -> PASS
+  [PH_DICT_08_canonicalizer_order_type_presence] PASS
+  PASS: 11/11 pruned_heads config integrity tests clean!
+
+=== [R2 SUITE 1] Default Fail-Closed Immutable HF Revision & Missing PEFT Config ===
+  PASS: 52/52 identity, revision, trainer-inheritance & missing-PEFT-config tests clean!
+
+=== [R2 SUITE 2] Isolated Pre-Write RNG Validation & Transactional Atomicity ===
+  [R2_NEG_01_invalid_rng_mode] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_02_full_rng_state_none] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_03_missing_python_random] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_04_missing_torch_cpu] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_05a_invalid_py_rng_tuple_len] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_05b_invalid_py_rng_bad_version] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_05c_invalid_py_rng_bad_mt_cursor] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_06a_torch_rng_wrong_dtype_int64] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_06b_torch_rng_wrong_dtype_fp32] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_07a_torch_rng_wrong_len_short] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_07b_torch_rng_wrong_shape_2d] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_08a_det_reseed_state_none] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_08b_det_reseed_missing_key] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_08c_det_reseed_claims_bit_exact_true] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_08d_det_reseed_seed_mismatch] PASS (CheckpointRNGError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_09_mid_adapter_copy_exception] PASS (RuntimeError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_10a_rng_apply_fault_after_python_setstate] PASS (RuntimeError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_10b_rng_apply_fault_after_torch_setstate] PASS (RuntimeError) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_10c_keyboard_interrupt_during_rng_apply] PASS (KeyboardInterrupt) | ad=OK py_rng=OK torch_rng=OK
+  [R2_NEG_11_double_fault_raises_FATAL_CHECKPOINT_LOAD] PASS (status=FATAL_CHECKPOINT_LOAD)
+  [R2_POS_12_deterministic_task_reseed_valid] PASS (bit_exact=False, global RNG untouched)
+  [R2_POS_13_full_rng_saved_valid] PASS (adapters + py/torch CPU RNG bit-exact)
+  [LEGACY_C1_truncated] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [LEGACY_C2_bad_sha256] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [LEGACY_C3_missing_subspace_bases] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  [LEGACY_C4_invalid_anchor_width_gt_2r] PASS (CheckpointCorruptionError) | ad=OK py_rng=OK torch_rng=OK
+  PASS: 26/26 RNG atomicity, commit-rollback & corruption tests clean!
+
+=== [R2 SUITE 3] Canonical Model Config Integrity (attention_dropout, layer_types, etc.) ===
+  [POS_01_exact_match_qwen2] ALLOW -> PASS
+  [POS_02_non_behavioral_metadata_ignored] ALLOW -> PASS
+  [NEG_01_attention_dropout] REJECT (same LoRA shapes=True, diff=['attention_dropout']) | 0 partial write -> PASS
+  [NEG_02_layer_types] REJECT (same LoRA shapes=True, diff=['layer_types']) | 0 partial write -> PASS
+  [NEG_03_rope_theta_in_rope_parameters] REJECT (same LoRA shapes=True, diff=['rope_parameters']) | 0 partial write -> PASS
+  [NEG_04_num_key_value_heads_same_vproj_shape] REJECT (same LoRA shapes=True, diff=['num_attention_heads', 'num_key_value_heads']) | 0 partial write -> PASS
+  [NEG_05_hidden_act] REJECT (same LoRA shapes=True, diff=['hidden_act']) | 0 partial write -> PASS
+  [NEG_06_top_level_rope_theta_mismatch] REJECT | 0 partial write -> PASS
+  [NEG_07_type_int_vs_float_attention_dropout] REJECT | 0 partial write -> PASS
+  [NEG_08_type_int_vs_bool_tie_word_embeddings] REJECT | 0 partial write -> PASS
+  [POS_03 & NEG_09 Llama config checks] PASS
+  PASS: 12/12 canonical model_config integrity tests clean!
+
+=== [R2.1 SUITE 6] 28L Qwen2 Task Destroy/Reload Bit-Exact & Mid-Task 2 FATAL Recovery ===
+  PASS: 28L destroy/reload bit-exact (ckpt0=5.696 MiB), T1 12/12 exact, T2 FATAL recovered!
+
+=== [P253 SUITE B] BLK-01 Device Interface, Eval, Masking, b_reg & Autocast ===
+  PASS: 8/8 Suite B cases passed!
+
+=== [P253 SUITE C] BLK-02 Scheme A Lock & CPU Backward Gradient Safety ===
+  PASS: 13/13 Suite C cases passed!
+
+=== [P253 SUITE D] BLK-04 Transaction Rollback, Sync & CUDA Error Classification ===
+  PASS: 15/15 Suite D cases passed!
+
+=== [P253 SUITE E] BLK-03 CPU & CUDA RNG Recovery (CUDA via FakeCudaAdapter ONLY) ===
+  PASS: 13/13 Suite E cases passed!
+
+=== [P253 SUITE F] BLK-05.3 BF16 / FP16 / FP32 Raw-Byte Fingerprints ===
+  PASS: 6/6 Suite F cases passed!
+
+=== [P253 SUITE G] BLK-05 In-Place Rollback Allocation & Runtime Cache ===
+  PASS: 4/4 Suite G cases passed!
+
+=== [P253 SUITE H] Section 8 & 9 Model/Version Compat & Memory Formula Cross-Check ===
+  PASS: 4/4 Suite H cases passed!
+
+[FINAL] status=PASS_CPU_CANDIDATE_NOT_GPU_VERIFIED | exit_code=0 | suites=15/15 | cases=182 | elapsed=29.6s
