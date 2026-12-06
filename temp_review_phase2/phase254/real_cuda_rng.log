@@ -1,0 +1,4 @@
+[2026-12-06T03:27:17.862913Z] test_id=P2_REAL_CUDA_RNG
+[2026-12-06T03:27:17.862913Z] status=BLOCKED_NO_CUDA_DEVICE executed=False execution_surface=REAL_CUDA
+[2026-12-06T03:27:17.862913Z] reason=No NVIDIA CUDA GPU device is attached to this environment (torch.cuda.is_available()=False, device_count=0, nvidia-smi not found, /dev/nvidia* absent, libcuda.so.1 missing, torch=2.15.0+cpu). Kaggle Notebook execution and package installation are prohibited by Section 1.2. Per Section 2 eligibility rules, stopped immediately; NOT executed and NOT substituted with CPU or FakeCudaAdapter.
+[2026-12-06T03:27:17.862913Z] minimal_cuda_probe_error=AssertionError: Torch not compiled with CUDA enabled

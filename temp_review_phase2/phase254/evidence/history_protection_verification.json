@@ -1,0 +1,33 @@
+{
+  "phase251_r2_1": {
+    "reference_csv": "temp_review_phase2/phase252/evidence/phase251_r2_1_integrity_sha256.csv",
+    "entries_verified": 26,
+    "missing": [],
+    "mismatches": [],
+    "pass": true
+  },
+  "phase252": {
+    "manifest": "temp_review_phase2/phase252/evidence/SHA256SUMS.txt",
+    "manifest_sha256": "7ef7796c06b3f2478f38987d535d5f5f32ad715b8453feb746ea68c2ea557923",
+    "entries_verified": 18,
+    "missing": [],
+    "mismatches": [],
+    "pass": true
+  },
+  "phase253": {
+    "manifest": "temp_review_phase2/phase253/SHA256SUMS.txt",
+    "manifest_sha256": "6638295ab78c31a1c2eda8470573b6bf905e27194aff5af323664dae84fee6ae",
+    "entries_verified": 40,
+    "missing": [],
+    "mismatches": [],
+    "pass": true
+  },
+  "phase253_r1": {
+    "manifest": "temp_review_phase2/phase253_r1/SHA256SUMS.txt",
+    "manifest_sha256": "c3b71172f8e63ef3ba76d1951f447a72c74c041bff46dc848509e2ed4229e318",
+    "entries_verified": 39,
+    "missing": [],
+    "mismatches": [],
+    "pass": true
+  }
+}

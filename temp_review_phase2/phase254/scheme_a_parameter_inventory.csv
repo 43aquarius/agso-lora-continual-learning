@@ -1,0 +1,2 @@
+"status","executed","parameter_name","shape","dtype","device","requires_grad","is_lora_ab","is_frozen_base","contract_satisfied","note"
+"BLOCKED_NO_CUDA_DEVICE","false","N/A_NOT_EXECUTED","N/A","N/A","NONE","N/A","N/A","N/A","NOT_TESTED","No CUDA GPU attached; per-parameter CUDA inventory not executed (zero fabricated entries)."

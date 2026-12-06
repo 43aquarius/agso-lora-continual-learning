@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-12-06T03:27:17.806597Z",
+  "repository": "43aquarius/agso-lora-continual-learning",
+  "working_branch": "review/phase-2-2-temp",
+  "expected_start_head": "ccb39758572513dffb57b279cd8737275bc09818",
+  "actual_start_head": "ccb39758572513dffb57b279cd8737275bc09818",
+  "start_head_matches": true,
+  "expected_parent_head": "791a4a850da8e6cb41e57dcd1d1617662eb638f3",
+  "actual_parent_head": "791a4a850da8e6cb41e57dcd1d1617662eb638f3",
+  "parent_head_matches": true,
+  "expected_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "actual_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "main_head_matches": true,
+  "remote_verified_note": "Verified via git ls-remote prior to preflight: origin/main=58ffeba94d0aaae8f331a9e1c18ee2f022a5839f, origin/review/phase-2-2-temp=ccb39758572513dffb57b279cd8737275bc09818",
+  "production_script": {
+    "path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+    "expected_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "actual_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "blob_sha_matches": true,
+    "expected_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "actual_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "sha256_matches": true
+  },
+  "historical_phase_directories_all_pass": true,
+  "historical_phase_summary": {
+    "phase251_r2_1": {
+      "entries_verified": 26,
+      "pass": true
+    },
+    "phase252": {
+      "entries_verified": 18,
+      "pass": true
+    },
+    "phase253": {
+      "entries_verified": 40,
+      "pass": true
+    },
+    "phase253_r1": {
+      "entries_verified": 39,
+      "pass": true
+    }
+  },
+  "all_baseline_checks_pass": true
+}

@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-12-06T03:27:17.816153Z",
+  "eligibility_status": "BLOCKED_NO_CUDA_DEVICE",
+  "check_01_torch_cuda_is_available": false,
+  "check_02_torch_cuda_device_count": 0,
+  "check_03_gpu_devices": [],
+  "check_04_nvidia_driver": {
+    "nvidia_smi_path": null,
+    "nvidia_smi_exit_code": 127,
+    "nvidia_smi_stdout": "",
+    "nvidia_smi_stderr": "nvidia-smi: command not found",
+    "proc_driver_nvidia_version": null,
+    "libcuda_probe": {
+      "found": false,
+      "library": null,
+      "error": "libcuda.so: cannot open shared object file: No such file or directory"
+    }
+  },
+  "check_05_cuda_runtime_version": {
+    "nvcc_path": null,
+    "nvcc_exit_code": 127,
+    "nvcc_stdout": "",
+    "nvcc_stderr": "nvcc: command not found",
+    "torch_version_cuda": null
+  },
+  "check_06_pytorch_and_build_cuda": {
+    "torch_version": "2.15.0+cpu",
+    "torch_build_cuda": null,
+    "is_cpu_only_wheel": true
+  },
+  "check_07_transformers_and_peft": {
+    "transformers": "5.26.0",
+    "peft": "0.22.0"
+  },
+  "check_08_is_nvidia_t4": false,
+  "check_09_other_gpu_processes_vram": "UNAVAILABLE (no nvidia-smi / no NVIDIA GPU device)",
+  "check_10_minimal_cuda_tensor_compute_sync": {
+    "passed": false,
+    "error": "AssertionError: Torch not compiled with CUDA enabled"
+  },
+  "os_device_nodes": {
+    "dev_nvidia": [],
+    "dev_dri": [],
+    "lspci_available": false,
+    "lspci_exit_code": 127,
+    "lspci_stderr": "lspci: command not found"
+  },
+  "oom_occurred": false,
+  "cuda_sticky_error_occurred": false,
+  "real_gpu_tests_executed": 0
+}

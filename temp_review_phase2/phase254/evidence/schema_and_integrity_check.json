@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "final_phase_status": "BLOCKED_NO_CUDA_DEVICE",
+  "required_files_present": 21,
+  "json_files_validated": 10,
+  "json_files": [
+    "device_report.json",
+    "environment_report.json",
+    "evidence/history_protection_verification.json",
+    "git_baseline.json",
+    "real_cuda_checkpoint_report.json",
+    "real_cuda_fault_isolation.json",
+    "real_cuda_memory_report.json",
+    "real_cuda_rng_report.json",
+    "real_cuda_train_step.json",
+    "scheme_a_validation.json"
+  ],
+  "csv_files_validated": 3,
+  "csv_summary": {
+    "blocker_matrix.csv": {
+      "columns": 7,
+      "data_rows": 5
+    },
+    "scheme_a_parameter_inventory.csv": {
+      "columns": 11,
+      "data_rows": 1
+    },
+    "test_execution_manifest.csv": {
+      "columns": 11,
+      "data_rows": 9
+    }
+  },
+  "unexecuted_p0_p5_all_explicitly_blocked": true,
+  "pycache_found": 0,
+  "sensitive_leaks_found": 0
+}
