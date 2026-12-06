@@ -1,0 +1,65 @@
+{
+  "pass": true,
+  "checks": {
+    "has_torch_cuda_synchronize": true,
+    "has_torch_cuda_get_rng_state_all": true,
+    "has_torch_cuda_set_rng_state_all": true,
+    "has_torch_cuda_manual_seed_all": true,
+    "has_torch_cuda_empty_cache": true,
+    "has_torch_amp_autocast": true,
+    "has_scheme_a_lock": true,
+    "has_grad_scaler_rejection": true,
+    "has_grad_isfinite_check_before_step": true,
+    "has_sticky_cuda_error_classifier": true,
+    "has_bfloat16_safe_fingerprint": true,
+    "has_inplace_opt_state_restore": true,
+    "has_redundant_to_device_dot_clone": false,
+    "has_scaler_scale_scheme_b": false,
+    "has_scaler_unscale_scheme_b": false,
+    "has_scaler_step_scheme_b": false,
+    "has_weights_only_true": false,
+    "has_pin_memory": false,
+    "has_non_blocking_copy": false,
+    "has_gradient_checkpointing": false
+  },
+  "prototype_files": {
+    "__init__.py": {
+      "lines": 106,
+      "sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13"
+    },
+    "adamw_sync.py": {
+      "lines": 245,
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311"
+    },
+    "checkpoint.py": {
+      "lines": 1495,
+      "sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13"
+    },
+    "m5_math.py": {
+      "lines": 639,
+      "sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78"
+    },
+    "model_adapter.py": {
+      "lines": 643,
+      "sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe"
+    },
+    "trainer.py": {
+      "lines": 861,
+      "sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073"
+    },
+    "tx_manager.py": {
+      "lines": 1284,
+      "sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36"
+    }
+  },
+  "r1_checks": {
+    "has_prepare_model_for_scheme_a": true,
+    "has_validate_scheme_a_model": true,
+    "has_summarize_model_dtypes": true,
+    "has_scheme_a_precision_error": true,
+    "no_whole_model_dot_half": true,
+    "trainer_calls_validate_scheme_a_model": true,
+    "checkpoint_immediate_sticky_abort_in_rollback": true,
+    "eval_restores_mode_in_finally": true
+  }
+}

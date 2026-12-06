@@ -1,0 +1,63 @@
+{
+  "phase": "2.5.3-R1",
+  "verdict": "PASS_CPU_CANDIDATE_NOT_GPU_VERIFIED",
+  "exit_code": 0,
+  "gpu_runs_executed": 0,
+  "kaggle_kernels_executed": 0,
+  "weights_downloaded": false,
+  "suites_passed": 18,
+  "suites_total": 18,
+  "preserved_legacy_cases_passed": 182,
+  "new_r1_cases_passed": 43,
+  "total_cases_passed": 225,
+  "total_elapsed_sec": 32.32,
+  "env": {
+    "python": "3.11.2",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "cpu_count": 2,
+    "torch": "2.15.0+cpu",
+    "torch_cuda": "None",
+    "cuda_available": false,
+    "transformers": "5.26.0",
+    "peft": "0.22.0",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "checkpoint_schema_version": "1.3.0",
+    "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+    "execution_surface": "LOCAL_VM_CPU_ONLY (GPU runs=0, Kaggle Kernels=0, weight downloads=0)"
+  },
+  "csv_validation": {
+    "pass": true,
+    "csv_count": 4,
+    "results": [
+      {
+        "file": "BLOCKER_CLOSURE_MATRIX.csv",
+        "columns": 9,
+        "data_rows": 10,
+        "bad_rows": 0,
+        "pass": true
+      },
+      {
+        "file": "evidence/t4_sensitivity_matrix.csv",
+        "columns": 16,
+        "data_rows": 40,
+        "bad_rows": 0,
+        "pass": true
+      },
+      {
+        "file": "evidence/t4_uncertainty_sensitivity.csv",
+        "columns": 13,
+        "data_rows": 360,
+        "bad_rows": 0,
+        "pass": true
+      },
+      {
+        "file": "test_execution_manifest.csv",
+        "columns": 9,
+        "data_rows": 18,
+        "bad_rows": 0,
+        "pass": true
+      }
+    ]
+  }
+}
