@@ -1,0 +1,13 @@
+[2026-12-06T12:02:46.462293Z] === P1 START: 3 seeds x 3 AdamW updates on Tesla T4 (cuda:0) ===
+[2026-12-06T12:02:48.030252Z] seed=42 step=0: loss=4.87278, nz_grad(A=0,B=16), max_g=6.218e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:48.102086Z] seed=42 step=1: loss=4.86980, nz_grad(A=16,B=16), max_g=7.675e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:48.169629Z] seed=42 step=2: loss=4.87368, nz_grad(A=16,B=16), max_g=1.184e-01, changed(A=16,B=16), max_dA=4.304e-04, max_dB=5.017e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:48.190401Z] [PASS] P1_SEED_42_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.87602, mode_restored=True
+[2026-12-06T12:02:48.537819Z] seed=43 step=0: loss=4.83826, nz_grad(A=0,B=16), max_g=6.923e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:48.605795Z] seed=43 step=1: loss=4.84976, nz_grad(A=16,B=16), max_g=5.833e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:48.675120Z] seed=43 step=2: loss=4.89045, nz_grad(A=16,B=16), max_g=1.133e-01, changed(A=16,B=16), max_dA=4.304e-04, max_dB=5.017e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:48.696937Z] [PASS] P1_SEED_43_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.88677, mode_restored=True
+[2026-12-06T12:02:49.058113Z] seed=44 step=0: loss=4.84810, nz_grad(A=0,B=16), max_g=9.872e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:49.129102Z] seed=44 step=1: loss=4.87724, nz_grad(A=16,B=16), max_g=7.033e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:49.234190Z] seed=44 step=2: loss=4.84831, nz_grad(A=16,B=16), max_g=7.059e-02, changed(A=16,B=16), max_dA=4.302e-04, max_dB=5.017e-04, tx=COMMITTED_ALL
+[2026-12-06T12:02:49.256974Z] [PASS] P1_SEED_44_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.85569, mode_restored=True

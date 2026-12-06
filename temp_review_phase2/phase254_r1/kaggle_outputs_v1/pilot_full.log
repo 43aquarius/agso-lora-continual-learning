@@ -1,0 +1,100 @@
+[preflight.log] [2026-12-06T11:13:46.381734Z] === PHASE 2.5.4-R1 KAGGLE REAL CUDA MINIMAL PILOT START ===
+[preflight.log] [2026-12-06T11:13:46.382774Z] Account=merivirrat, Kernel=merivirrat/agso-lora-phase254-r1-minimal-cuda-pilot, OutputDir=/kaggle/working
+[preflight.log] [2026-12-06T11:13:46.384430Z] Extracted __init__.py: bytes=2876, sha256=c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13, match=True
+[preflight.log] [2026-12-06T11:13:46.385758Z] Extracted adamw_sync.py: bytes=10868, sha256=cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311, match=True
+[preflight.log] [2026-12-06T11:13:46.387454Z] Extracted checkpoint.py: bytes=69828, sha256=9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13, match=True
+[preflight.log] [2026-12-06T11:13:46.389012Z] Extracted m5_math.py: bytes=31805, sha256=41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78, match=True
+[preflight.log] [2026-12-06T11:13:46.390391Z] Extracted model_adapter.py: bytes=26780, sha256=1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe, match=True
+[preflight.log] [2026-12-06T11:13:46.391946Z] Extracted trainer.py: bytes=40789, sha256=343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073, match=True
+[preflight.log] [2026-12-06T11:13:46.393647Z] Extracted tx_manager.py: bytes=60708, sha256=cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36, match=True
+[preflight.log] [2026-12-06T11:13:46.395237Z] All 7 Phase 2.5.3-R1 source files verified bit-exact. Ready for CUDA preflight.
+[preflight.log] [2026-12-06T11:13:46.430574Z] === PREFLIGHT: EXECUTING REQUIRED SECTION 3 CUDA SNIPPET ===
+[preflight.log] [2026-12-06T11:13:58.543570Z] torch: 2.11.0+cu130
+[preflight.log] [2026-12-06T11:13:58.544812Z] torch CUDA: 13.0
+[preflight.log] [2026-12-06T11:13:58.545852Z] CUDA available: True
+[preflight.log] [2026-12-06T11:13:58.546998Z] CUDA device count: 2
+[preflight.log] [2026-12-06T11:14:00.683977Z] nvidia-smi output:
+Sun Dec  6 11:14:00 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   51C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   51C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[preflight.log] [2026-12-06T11:14:00.718367Z] nvidia-smi CSV query:
+index, name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], pci.bus_id
+0, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:04.0
+1, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:05.0
+[preflight.log] [2026-12-06T11:14:00.719569Z] Library torch: 2.11.0+cu130
+[preflight.log] [2026-12-06T11:14:22.717570Z] Library transformers: 5.20.2
+[preflight.log] [2026-12-06T11:14:37.738392Z] Library peft: 0.21.2
+[preflight.log] [2026-12-06T11:14:37.739551Z] Library accelerate: 1.15.0
+[preflight.log] [2026-12-06T11:14:37.740366Z] Library numpy: 2.1.3
+[preflight.log] [2026-12-06T11:14:37.741243Z] Library scipy: 1.16.3
+[preflight.log] [2026-12-06T11:14:37.953655Z] CUDA device 0: {"index": 0, "name": "Tesla T4", "total_memory": 15636037632, "total_memory_mib": 14911.69, "free_memory_bytes": 15526068224, "free_memory_mib": 14806.81, "compute_capability": [7, 5], "multi_processor_count": 40}
+[preflight.log] [2026-12-06T11:14:38.134702Z] CUDA device 1: {"index": 1, "name": "Tesla T4", "total_memory": 15636037632, "total_memory_mib": 14911.69, "free_memory_bytes": 15526068224, "free_memory_mib": 14806.81, "compute_capability": [7, 5], "multi_processor_count": 40}
+[preflight.log] [2026-12-06T11:14:38.717559Z] Required tensor probe output: tensor([2., 4.], device='cuda:0') on cuda:0 (ok=True)
+[preflight.log] [2026-12-06T11:14:38.835228Z] Imported verbatim cpu_prototype OK. runtime_env={'torch': '2.11.0+cu130', 'torch_cuda': '13.0', 'transformers': '5.20.2', 'peft': '0.21.2', 'numpy': '2.1.3', 'scipy': '1.16.3'}
+[scheme_a_test.log] [2026-12-06T11:14:38.892027Z] === P0 START on Tesla T4 (cuda:0) ===
+[scheme_a_test.log] [2026-12-06T11:14:39.106745Z] [PASS] P0_POS_01_QWEN2_POST_TO_CUDA: base_tensors=51 ({'torch.float16': 51}), lora_tensors=32 ({'torch.float32': 32}), devices={'cuda:0': 83}, unexpected_trainable=0
+[scheme_a_test.log] [2026-12-06T11:14:39.149127Z] [PASS] P0_POS_02_QWEN2_DIRECT_CUDA: base_mib=0.3146, lora_mib=0.0742, pairs=16
+[scheme_a_test.log] [2026-12-06T11:14:39.187219Z] [PASS] P0_POS_03_LLAMA_DIRECT_CUDA: base_tensors=39 ({'torch.float16': 39}), lora_tensors=32 ({'torch.float32': 32})
+[scheme_a_test.log] [2026-12-06T11:14:39.189936Z] [DIAGNOSTIC] Unindexed expected_device='cuda' rejected (expected indexed 'cuda:0'): Model device mismatch: actual=cuda:0, expected=cuda.
+[scheme_a_test.log] [2026-12-06T11:14:39.195300Z] [PASS] P0_NEG_01_BASE_FP32: Rejected base_model.model.model.layers.0.mlp.gate_proj.weight=fp32 | exc=Scheme A model validation FAILED (1 violation(s)): base_not_fp16:base_model.model.model.layers.0.mlp.gate_proj.weight=torch.float32(expected float16)
+[scheme_a_test.log] [2026-12-06T11:14:39.199544Z] [PASS] P0_NEG_02A_LORA_A_FP16: Rejected base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=fp16 | exc=Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=torch.float16(expected float32)
+[scheme_a_test.log] [2026-12-06T11:14:39.201427Z] [PASS] P0_NEG_02B_LORA_B_FP16: Rejected base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=fp16 | exc=Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=torch.float16(expected float32)
+[scheme_a_test.log] [2026-12-06T11:14:39.203153Z] [PASS] P0_NEG_03_FROZEN_BASE_UNFROZEN: Rejected unfrozen base_model.model.model.layers.0.self_attn.k_proj.weight | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.layers.0.self_attn.k_proj.weight
+[scheme_a_test.log] [2026-12-06T11:14:39.204955Z] [PASS] P0_NEG_04A_NON_LORA_NORM_TRAINABLE: Rejected trainable base_model.model.model.norm.weight | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.norm.weight
+[scheme_a_test.log] [2026-12-06T11:14:39.233079Z] [PASS] P0_NEG_04B_AUX_NON_LORA_PARAM_TRAINABLE: Rejected trainable _aux_non_lora_probe | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:_aux_non_lora_probe
+[scheme_a_test.log] [2026-12-06T11:14:39.234609Z] [PASS] P0_NEG_05A_WRONG_DEVICE_MIXED_CPU: Rejected mixed cpu/cuda:0 devices | exc=Mixed parameter devices detected: ['cpu', 'cuda:0']. All parameters must reside on one device.
+[scheme_a_test.log] [2026-12-06T11:14:39.242432Z] [PASS] P0_NEG_05B_WRONG_CUDA_INDEX: Rejected mixed cuda:0/cuda:1 | exc=Mixed parameter devices detected: ['cuda:0', 'cuda:1']. All parameters must reside on one device.
+[scheme_a_test.log] [2026-12-06T11:14:39.243906Z] [PASS] P0_NEG_05C_EXPECTED_DEVICE_MISMATCH: Rejected cuda:0 vs expected cpu | exc=Model device mismatch: actual=cuda:0, expected=cpu.
+[scheme_a_test.log] [2026-12-06T11:14:39.245218Z] [PASS] P0_NEG_06_FORBID_FP16_OPT_OUT_ON_CUDA: Rejected require_fp16_base=False on CUDA | exc=require_fp16_base=False is FORBIDDEN on CUDA devices under Scheme A; frozen base weights MUST be stored in torch.float16 to satisfy the T4 VRAM budget.
+[scheme_a_test.log] [2026-12-06T11:14:39.247533Z] [PASS] P0_POS_04_INVENTORY_AND_POST_NEG_CLEAN: inventory_rows=154, all_match=True
+[real_cuda_train_step.log] [2026-12-06T11:14:39.544298Z] === P1 START: 3 seeds x 3 AdamW updates on Tesla T4 (cuda:0) ===
+[real_cuda_train_step.log] [2026-12-06T11:14:41.104853Z] seed=42 step=0: loss=4.87278, nz_grad(A=0,B=16), max_g=6.218e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:41.176264Z] seed=42 step=1: loss=4.86980, nz_grad(A=16,B=16), max_g=7.675e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:41.245348Z] seed=42 step=2: loss=4.87368, nz_grad(A=16,B=16), max_g=1.184e-01, changed(A=16,B=16), max_dA=4.304e-04, max_dB=5.017e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:41.266107Z] [PASS] P1_SEED_42_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.87602, mode_restored=True
+[real_cuda_train_step.log] [2026-12-06T11:14:41.624068Z] seed=43 step=0: loss=4.83826, nz_grad(A=0,B=16), max_g=6.923e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:41.693771Z] seed=43 step=1: loss=4.84976, nz_grad(A=16,B=16), max_g=5.833e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:41.764345Z] seed=43 step=2: loss=4.89045, nz_grad(A=16,B=16), max_g=1.133e-01, changed(A=16,B=16), max_dA=4.304e-04, max_dB=5.017e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:41.788156Z] [PASS] P1_SEED_43_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.88677, mode_restored=True
+[real_cuda_train_step.log] [2026-12-06T11:14:42.157172Z] seed=44 step=0: loss=4.84810, nz_grad(A=0,B=16), max_g=9.872e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:42.227416Z] seed=44 step=1: loss=4.87724, nz_grad(A=16,B=16), max_g=7.033e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:42.301859Z] seed=44 step=2: loss=4.84831, nz_grad(A=16,B=16), max_g=7.059e-02, changed(A=16,B=16), max_dA=4.302e-04, max_dB=5.017e-04, tx=COMMITTED_ALL
+[real_cuda_train_step.log] [2026-12-06T11:14:42.323833Z] [PASS] P1_SEED_44_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.85569, mode_restored=True
+[real_cuda_rng.log] [2026-12-06T11:14:42.616930Z] === P2 START on ['Tesla T4', 'Tesla T4'] (device_count=2) ===
+[real_cuda_rng.log] [2026-12-06T11:14:42.668517Z] [PASS] P2_01_CUDA_RNG_ALL_DEVICES_BIT_EXACT: device_count=2, diverged_before_restore=True, shapes=[[16], [16]]
+[real_cuda_rng.log] [2026-12-06T11:14:42.671488Z] [PASS] P2_02_INDEPENDENT_CPU_VS_CUDA_RNG: cuda_untouched_by_cpu=True, cpu_restored=True, cpu_untouched_by_cuda=True, cuda_restored=True, cpu_still_mid=True
+[real_cuda_rng.log] [2026-12-06T11:14:42.674496Z] [PASS] P2_03_TX_MANAGER_CAPTURE_RESTORE_RNG: rb_ok=True, errs=[], py_eq=True, cpu_eq=True, cuda_eq=True
+[real_cuda_rng.log] [2026-12-06T11:14:42.676207Z] [PASS] P2_04_VALIDATE_RNG_ISOLATED_POSITIVE: has_cuda_rng=True, cnt=2, bit_exact_guaranteed=True, global_unmutated=True
+[real_cuda_rng.log] [2026-12-06T11:14:42.677490Z] [PASS] P2_05_DEVICE_COUNT_MISMATCH_FAIL_CLOSED: Rejected ckpt=3 vs live=2: CUDA device count mismatch: ckpt=3 vs live=2
+[real_cuda_rng.log] [2026-12-06T11:14:42.679106Z] [PASS] P2_06_CPU_CKPT_MISSING_CUDA_RNG_POLICY: rejected_default=True (CPU-only checkpoint has no torch_cuda_all RNG state; cannot claim deterministic ), opt_in_guaranteed=False
+[real_cuda_rng.log] [2026-12-06T11:14:42.680322Z] [PASS] P2_07_BAD_SHAPE_CUDA_RNG_REJECTED: rejected=True, global_unmutated=True, msg=Isolated CUDA RNG validation failed on device 0: CUDA RNG state[0] shape=(7,), expected (16,)
+[real_cuda_checkpoint.log] [2026-12-06T11:14:42.746660Z] === P3 START on Tesla T4 (cuda:0) ===
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.171329Z] [PASS] P3_01_SAVE_CUDA_CHECKPOINT: bytes=609197, sha256=3b35fc70e0be95ae..., cuda_rng_saved=True, devs=2
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.417340Z] Destroyed original model, optimizer, scheduler, and banks; cleared CUDA cache.
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.489040Z] [PASS] P3_02_BASE_FINGERPRINT_VERIFIED: digest=d3eca7fb272a3ab5..., per_tensor_eq=True (frozen base weights NOT stored in ckpt)
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.490322Z] [PASS] P3_03_LORA_AND_PREV_B_BIT_EXACT: restored=32/32 LoRA tensors, mismatches=0, prev_b_ok=True
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.491436Z] [PASS] P3_04_BANKS_RESTORED_BIT_EXACT: anchor_bank_ok=True (tasks=1), subspace_bank_ok=True (modules=12)
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.492732Z] [PASS] P3_05_RNG_CPU_AND_CUDA_BIT_EXACT: state_eq=(py=True,cpu=True,cuda=True), stream_eq=(py=True,cpu=True,cuda=True)
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.493964Z] [PASS] P3_06_EXPLICIT_UNCOVERED_OPT_AND_SCHED_AUDIT: Explicitly verified NOT saved (reset per task): opt.state 32->0, sched.last_epoch 2->0
+[real_cuda_checkpoint.log] [2026-12-06T11:14:43.574539Z] [FAIL] P3_07_CONTINUED_CUDA_STEP_WITH_M5_AND_AGSO: loss_t1=4.86470, tx=COMMITTED_ALL, changed_lora=0/32, m5_activated=0/12, rolled_back=0, agso_cache_hits=12, base_unchanged=True

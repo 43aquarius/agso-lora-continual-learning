@@ -1,0 +1,9 @@
+[2026-12-06T12:02:49.686982Z] === P3 START on Tesla T4 (cuda:0) ===
+[2026-12-06T12:02:50.148744Z] [PASS] P3_01_SAVE_CUDA_CHECKPOINT: bytes=605293, sha256=1dadb6cafad0b9fe..., cuda_rng_saved=True, devs=2
+[2026-12-06T12:02:50.386529Z] Destroyed original model, optimizer, scheduler, and banks; cleared CUDA cache.
+[2026-12-06T12:02:50.454117Z] [PASS] P3_02_BASE_FINGERPRINT_VERIFIED: digest=d3eca7fb272a3ab5..., per_tensor_eq=True (frozen base weights NOT stored in ckpt)
+[2026-12-06T12:02:50.455134Z] [PASS] P3_03_LORA_AND_PREV_B_BIT_EXACT: restored=32/32 LoRA tensors, mismatches=0, prev_b_ok=True
+[2026-12-06T12:02:50.456059Z] [PASS] P3_04_BANKS_RESTORED_BIT_EXACT: anchor_bank_ok=True (tasks=1), subspace_bank_ok=True (modules=12)
+[2026-12-06T12:02:50.457020Z] [PASS] P3_05_RNG_CPU_AND_CUDA_BIT_EXACT: state_eq=(py=True,cpu=True,cuda=True), stream_eq=(py=True,cpu=True,cuda=True)
+[2026-12-06T12:02:50.457950Z] [PASS] P3_06_EXPLICIT_UNCOVERED_OPT_AND_SCHED_AUDIT: Explicitly verified NOT saved (reset per task): opt.state 32->0, sched.last_epoch 2->0
+[2026-12-06T12:02:50.570930Z] [PASS] P3_07_CONTINUED_CUDA_STEP_WITH_M5_AND_AGSO: loss_t1=4.86479, tx=COMMITTED_ALL, changed_lora=32/32, m5_activated=6/12, rolled_back=0, agso_cache_hits=12, base_unchanged=True

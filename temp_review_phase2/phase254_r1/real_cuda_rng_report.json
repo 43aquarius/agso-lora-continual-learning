@@ -1,0 +1,134 @@
+{
+  "test_id": "P2_REAL_CUDA_RNG",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "all_gpu_models": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "cuda_device_count": 2,
+  "execution_environment": "kaggle_Tesla_T4_torch2.11.0+cu130",
+  "start_time_utc": "2026-12-06T12:02:49.541934Z",
+  "end_time_utc": "2026-12-06T12:02:49.622123Z",
+  "elapsed_sec": 0.08,
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "failure_reason": "",
+  "passed_subtests": 7,
+  "total_subtests": 7,
+  "subtests": [
+    {
+      "subtest_id": "P2_01_CUDA_RNG_ALL_DEVICES_BIT_EXACT",
+      "description": "Save/restore torch.cuda.get_rng_state_all across every visible CUDA device",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "device_count=2, diverged_before_restore=True, shapes=[[16], [16]]",
+      "extra": {
+        "cuda:0": {
+          "gpu_name": "Tesla T4",
+          "state_shape": [
+            16
+          ],
+          "randn_bit_exact": true,
+          "randint_bit_exact": true,
+          "randn_sha256": "fd264ed07b978bb9774aaa081a43c266d7b81fb19409ccffd28fa44abacd6327"
+        },
+        "cuda:1": {
+          "gpu_name": "Tesla T4",
+          "state_shape": [
+            16
+          ],
+          "randn_bit_exact": true,
+          "randint_bit_exact": true,
+          "randn_sha256": "fd264ed07b978bb9774aaa081a43c266d7b81fb19409ccffd28fa44abacd6327"
+        }
+      }
+    },
+    {
+      "subtest_id": "P2_02_INDEPENDENT_CPU_VS_CUDA_RNG",
+      "description": "Verify CPU RNG and CUDA RNG save/restore independently without cross-contamination",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "cuda_untouched_by_cpu=True, cpu_restored=True, cpu_untouched_by_cuda=True, cuda_restored=True, cpu_still_mid=True"
+    },
+    {
+      "subtest_id": "P2_03_TX_MANAGER_CAPTURE_RESTORE_RNG",
+      "description": "Phase 2.5.3-R1 capture_tx_rng_state / restore_tx_rng_state bit-exact round-trip on real CUDA",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "rb_ok=True, errs=[], py_eq=True, cpu_eq=True, cuda_eq=True"
+    },
+    {
+      "subtest_id": "P2_04_VALIDATE_RNG_ISOLATED_POSITIVE",
+      "description": "validate_rng_payload_isolated accepts real CUDA RNG state without mutating global CUDA RNG",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "has_cuda_rng=True, cnt=2, bit_exact_guaranteed=True, global_unmutated=True"
+    },
+    {
+      "subtest_id": "P2_05_DEVICE_COUNT_MISMATCH_FAIL_CLOSED",
+      "description": "Reject CUDA RNG state with wrong device_count",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "Rejected ckpt=3 vs live=2: CUDA device count mismatch: ckpt=3 vs live=2"
+    },
+    {
+      "subtest_id": "P2_06_CPU_CKPT_MISSING_CUDA_RNG_POLICY",
+      "description": "CPU checkpoint lacking CUDA RNG rejected by default on CUDA; explicit opt-in marks bit_exact_stream_guaranteed=False",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "rejected_default=True (CPU-only checkpoint has no torch_cuda_all RNG state; cannot claim deterministic ), opt_in_guaranteed=False"
+    },
+    {
+      "subtest_id": "P2_07_BAD_SHAPE_CUDA_RNG_REJECTED",
+      "description": "Corrupted CUDA RNG ByteTensor shape rejected on isolated CUDA Generator without mutating global RNG",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "all_gpu_models": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_device_count": 2,
+      "passed": true,
+      "detail": "rejected=True, global_unmutated=True, msg=Isolated CUDA RNG validation failed on device 0: CUDA RNG state[0] shape=(7,), expected (16,)"
+    }
+  ],
+  "raw_log": "real_cuda_rng.log"
+}

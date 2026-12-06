@@ -1,0 +1,2 @@
+"blocker_id","severity","stage","status","description","evidence_file"
+"OBS_01_UNINDEXED_CUDA_DEVICE_EQ","LOW_NON_BLOCKING_OBSERVATION","P0","DOCUMENTED","validate_scheme_a_model compares torch.device equality strictly: 'cuda' (index=None) != 'cuda:0'. Callers on CUDA must pass canonical indexed device (e.g. 'cuda:0' or get_model_device(model)).","scheme_a_validation.json"

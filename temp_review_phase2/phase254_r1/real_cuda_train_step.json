@@ -1,0 +1,355 @@
+{
+  "test_id": "P1_REAL_CUDA_TRAIN_STEP",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "execution_environment": "kaggle_Tesla_T4_torch2.11.0+cu130",
+  "start_time_utc": "2026-12-06T12:02:46.460053Z",
+  "end_time_utc": "2026-12-06T12:02:49.498797Z",
+  "elapsed_sec": 3.039,
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "failure_reason": "",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "updates_per_seed": 3,
+  "total_optimizer_updates": 9,
+  "amp_scheme": "SCHEME_A_FP16_AUTOCAST_NO_GRADSCALER",
+  "passed_subtests": 3,
+  "total_subtests": 3,
+  "subtests": [
+    {
+      "subtest_id": "P1_SEED_42_3_UPDATES",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.87602, mode_restored=True"
+    },
+    {
+      "subtest_id": "P1_SEED_43_3_UPDATES",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.88677, mode_restored=True"
+    },
+    {
+      "subtest_id": "P1_SEED_44_3_UPDATES",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.85569, mode_restored=True"
+    }
+  ],
+  "seed_records": [
+    {
+      "seed": 42,
+      "updates_executed": 3,
+      "base_tensor_count": 51,
+      "base_fingerprint_before": "9b38a8e7b67c5a1cebfa1e874f0b88c53d707a538012294ab37379ef1ad16ec0",
+      "base_fingerprint_after": "9b38a8e7b67c5a1cebfa1e874f0b88c53d707a538012294ab37379ef1ad16ec0",
+      "base_bit_exact_unchanged": true,
+      "base_mismatches": [],
+      "cumulative_changed_lora_A": 16,
+      "cumulative_changed_lora_B": 16,
+      "cuda_sync_events_count": 3,
+      "eval_nll_fp32": 4.87602,
+      "eval_training_mode_restored": true,
+      "post_train_scheme_a_valid": true,
+      "passed": true,
+      "steps": [
+        {
+          "seed": 42,
+          "update_idx": 0,
+          "mean_loss_fp32": 4.872777,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 0,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.0621795654296875,
+          "clip_total_norm": 0.4991386830806732,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 6.258487701416016e-07,
+          "max_abs_delta_lora_B": 0.0004999999073334038,
+          "all_lora_finite": true,
+          "step_passed": true
+        },
+        {
+          "seed": 42,
+          "update_idx": 1,
+          "mean_loss_fp32": 4.869802,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 16,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.076751708984375,
+          "clip_total_norm": 0.5769321918487549,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 0.00037266314029693604,
+          "max_abs_delta_lora_B": 0.0005006734863854945,
+          "all_lora_finite": true,
+          "step_passed": true
+        },
+        {
+          "seed": 42,
+          "update_idx": 2,
+          "mean_loss_fp32": 4.873677,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 16,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.118438720703125,
+          "clip_total_norm": 0.7489485144615173,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 0.00043035298585891724,
+          "max_abs_delta_lora_B": 0.0005017141811549664,
+          "all_lora_finite": true,
+          "step_passed": true
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "updates_executed": 3,
+      "base_tensor_count": 51,
+      "base_fingerprint_before": "515c52bad0acf1e296c81a9a8632ba130b5a27925ad56ee49cc50c6f9a67db4c",
+      "base_fingerprint_after": "515c52bad0acf1e296c81a9a8632ba130b5a27925ad56ee49cc50c6f9a67db4c",
+      "base_bit_exact_unchanged": true,
+      "base_mismatches": [],
+      "cumulative_changed_lora_A": 16,
+      "cumulative_changed_lora_B": 16,
+      "cuda_sync_events_count": 3,
+      "eval_nll_fp32": 4.88677,
+      "eval_training_mode_restored": true,
+      "post_train_scheme_a_valid": true,
+      "passed": true,
+      "steps": [
+        {
+          "seed": 43,
+          "update_idx": 0,
+          "mean_loss_fp32": 4.83826,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 0,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.0692291259765625,
+          "clip_total_norm": 0.43376100063323975,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 6.258487701416016e-07,
+          "max_abs_delta_lora_B": 0.0004999999655410647,
+          "all_lora_finite": true,
+          "step_passed": true
+        },
+        {
+          "seed": 43,
+          "update_idx": 1,
+          "mean_loss_fp32": 4.849755,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 16,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.0583343505859375,
+          "clip_total_norm": 0.5074296593666077,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 0.00037266314029693604,
+          "max_abs_delta_lora_B": 0.0005006754072383046,
+          "all_lora_finite": true,
+          "step_passed": true
+        },
+        {
+          "seed": 43,
+          "update_idx": 2,
+          "mean_loss_fp32": 4.890453,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 16,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.113311767578125,
+          "clip_total_norm": 0.5365976095199585,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 0.000430375337600708,
+          "max_abs_delta_lora_B": 0.0005017403746023774,
+          "all_lora_finite": true,
+          "step_passed": true
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "updates_executed": 3,
+      "base_tensor_count": 51,
+      "base_fingerprint_before": "837b04c7e259f1c3f92e24f33085f8cc2c9a2ed2ca16200e4b9f062e0b370863",
+      "base_fingerprint_after": "837b04c7e259f1c3f92e24f33085f8cc2c9a2ed2ca16200e4b9f062e0b370863",
+      "base_bit_exact_unchanged": true,
+      "base_mismatches": [],
+      "cumulative_changed_lora_A": 16,
+      "cumulative_changed_lora_B": 16,
+      "cuda_sync_events_count": 3,
+      "eval_nll_fp32": 4.85569,
+      "eval_training_mode_restored": true,
+      "post_train_scheme_a_valid": true,
+      "passed": true,
+      "steps": [
+        {
+          "seed": 44,
+          "update_idx": 0,
+          "mean_loss_fp32": 4.848099,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 0,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.098724365234375,
+          "clip_total_norm": 0.6011419296264648,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 6.258487701416016e-07,
+          "max_abs_delta_lora_B": 0.0004999999655410647,
+          "all_lora_finite": true,
+          "step_passed": true
+        },
+        {
+          "seed": 44,
+          "update_idx": 1,
+          "mean_loss_fp32": 4.877239,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 16,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.0703277587890625,
+          "clip_total_norm": 0.46981385350227356,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 0.00037266314029693604,
+          "max_abs_delta_lora_B": 0.0005006753490306437,
+          "all_lora_finite": true,
+          "step_passed": true
+        },
+        {
+          "seed": 44,
+          "update_idx": 2,
+          "mean_loss_fp32": 4.848311,
+          "autocast_info": {
+            "amp_scheme": "SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER",
+            "device": "cuda:0",
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.float16",
+            "grad_scaler_enabled": false
+          },
+          "grad_dtypes": [
+            "torch.float32"
+          ],
+          "grad_all_finite": true,
+          "checked_grads": 32,
+          "nonzero_lora_A_grads": 16,
+          "nonzero_lora_B_grads": 16,
+          "max_abs_grad": 0.070587158203125,
+          "clip_total_norm": 0.4987892508506775,
+          "tx_state": "COMMITTED_ALL",
+          "changed_lora_A_tensors": 16,
+          "changed_lora_B_tensors": 16,
+          "max_abs_delta_lora_A": 0.0004302486777305603,
+          "max_abs_delta_lora_B": 0.0005017463117837906,
+          "all_lora_finite": true,
+          "step_passed": true
+        }
+      ]
+    }
+  ],
+  "raw_log": "real_cuda_train_step.log"
+}

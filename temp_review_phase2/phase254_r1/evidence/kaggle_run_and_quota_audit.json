@@ -1,0 +1,55 @@
+{
+  "recorded_at_utc": "2026-12-06T12:04:26.797604Z",
+  "kaggle_account": "merivirrat",
+  "kernel_slug": "merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot",
+  "kernel_url": "https://www.kaggle.com/code/merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot",
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 1200,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "second_account_used": false,
+  "parallel_notebooks_used": false,
+  "runs": [
+    {
+      "version": 1,
+      "authorization": "Phase 2.5.4-R1 directive initial controlled pilot",
+      "pushed_utc": "2026-12-06T04:19:39Z",
+      "active_window_utc": "2026-12-06T11:13:46.381734Z .. 2026-12-06T11:14:43.831508Z",
+      "kaggle_status": "KernelWorkerStatus.ERROR",
+      "billed_gpu_seconds": 83.176,
+      "outcome_summary": "PRE/P0/P1/P2 100% PASS; P3 6/7 PASS (P3_07 failed solely due to test-harness warmup scheduler step-0 lr=0.0); P4/P5 not executed due to test-harness Cell 7 top-level nonlocal SyntaxError. Raw evidence preserved in kaggle_outputs_v1/.",
+      "candidate_code_modified": false,
+      "evidence_dir": "kaggle_outputs_v1"
+    },
+    {
+      "version": 2,
+      "authorization": "Explicit user authorization after reviewing v1 harness-only defects",
+      "pushed_utc": "2026-12-06T12:01:35Z",
+      "active_window_utc": "2026-12-06T12:01:52.624387Z .. 2026-12-06T12:02:52.481394Z",
+      "script_wall_seconds": 59.857,
+      "gpu_active_seconds": 7.784,
+      "kaggle_status": "KernelWorkerStatus.COMPLETE",
+      "billed_gpu_seconds": 85.068,
+      "harness_fixes_only": [
+        "P3/P5 cosine scheduler num_warmup_steps=1 -> 0 so single continued step executes at active lr=5e-4 instead of warmup lr=0.0",
+        "P4 Cell 7 top-level nonlocal replaced with mutable dict cum_peak",
+        "Exact kernel-metadata.json slug & nbformat 4.5 cell id fields"
+      ],
+      "candidate_code_modified": false,
+      "final_status": "PASS_REAL_CUDA_MINIMAL_PILOT",
+      "evidence_dir": "kaggle_outputs"
+    }
+  ],
+  "quota_snapshot_after_v2": {
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "total_billed_gpu_seconds_v1_plus_v2": 168.244,
+    "raw_api_timeUsed_field": "168.244.0s",
+    "timeReserved": "0s",
+    "totalTimeAllowed": "21600s",
+    "remaining_gpu_seconds": 21431.756,
+    "within_20min_budget": true
+  }
+}

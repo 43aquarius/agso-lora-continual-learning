@@ -1,0 +1,8 @@
+[2026-12-06T12:02:49.544155Z] === P2 START on ['Tesla T4', 'Tesla T4'] (device_count=2) ===
+[2026-12-06T12:02:49.609831Z] [PASS] P2_01_CUDA_RNG_ALL_DEVICES_BIT_EXACT: device_count=2, diverged_before_restore=True, shapes=[[16], [16]]
+[2026-12-06T12:02:49.612620Z] [PASS] P2_02_INDEPENDENT_CPU_VS_CUDA_RNG: cuda_untouched_by_cpu=True, cpu_restored=True, cpu_untouched_by_cuda=True, cuda_restored=True, cpu_still_mid=True
+[2026-12-06T12:02:49.615268Z] [PASS] P2_03_TX_MANAGER_CAPTURE_RESTORE_RNG: rb_ok=True, errs=[], py_eq=True, cpu_eq=True, cuda_eq=True
+[2026-12-06T12:02:49.616769Z] [PASS] P2_04_VALIDATE_RNG_ISOLATED_POSITIVE: has_cuda_rng=True, cnt=2, bit_exact_guaranteed=True, global_unmutated=True
+[2026-12-06T12:02:49.617978Z] [PASS] P2_05_DEVICE_COUNT_MISMATCH_FAIL_CLOSED: Rejected ckpt=3 vs live=2: CUDA device count mismatch: ckpt=3 vs live=2
+[2026-12-06T12:02:49.619606Z] [PASS] P2_06_CPU_CKPT_MISSING_CUDA_RNG_POLICY: rejected_default=True (CPU-only checkpoint has no torch_cuda_all RNG state; cannot claim deterministic ), opt_in_guaranteed=False
+[2026-12-06T12:02:49.620926Z] [PASS] P2_07_BAD_SHAPE_CUDA_RNG_REJECTED: rejected=True, global_unmutated=True, msg=Isolated CUDA RNG validation failed on device 0: CUDA RNG state[0] shape=(7,), expected (16,)

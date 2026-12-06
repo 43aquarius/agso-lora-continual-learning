@@ -1,0 +1,153 @@
+{
+  "test_id": "P0_SCHEME_A_DTYPE_CONTRACT",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "execution_environment": "kaggle_Tesla_T4_torch2.11.0+cu130",
+  "start_time_utc": "2026-12-06T11:14:38.889336Z",
+  "end_time_utc": "2026-12-06T11:14:39.496668Z",
+  "elapsed_sec": 0.607,
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "failure_reason": "",
+  "passed_subtests": 14,
+  "total_subtests": 14,
+  "inventory_csv": "scheme_a_parameter_inventory.csv",
+  "inventory_row_count": 154,
+  "diagnostics": {
+    "unindexed_cuda_device_arg": {
+      "accepted": false,
+      "message": "Model device mismatch: actual=cuda:0, expected=cuda.",
+      "note": "Non-blocking edge-case finding: torch.device('cuda') (index=None) != torch.device('cuda:0') in strict equality; callers on CUDA must pass canonical indexed device (e.g. 'cuda:0' or get_model_device(model))."
+    }
+  },
+  "subtests": [
+    {
+      "subtest_id": "P0_POS_01_QWEN2_POST_TO_CUDA",
+      "description": "Tiny Qwen2 prepared for Scheme A, migrated via .to('cuda'), re-validated on cuda:0",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "base_tensors=51 ({'torch.float16': 51}), lora_tensors=32 ({'torch.float32': 32}), devices={'cuda:0': 83}, unexpected_trainable=0",
+      "exception_observed": ""
+    },
+    {
+      "subtest_id": "P0_POS_02_QWEN2_DIRECT_CUDA",
+      "description": "build_tiny_qwen2_peft(enforce_scheme_a_fp16_base=True, device='cuda:0')",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "base_mib=0.3146, lora_mib=0.0742, pairs=16",
+      "exception_observed": ""
+    },
+    {
+      "subtest_id": "P0_POS_03_LLAMA_DIRECT_CUDA",
+      "description": "build_tiny_llama_peft(enforce_scheme_a_fp16_base=True, device='cuda:0')",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "base_tensors=39 ({'torch.float16': 39}), lora_tensors=32 ({'torch.float32': 32})",
+      "exception_observed": ""
+    },
+    {
+      "subtest_id": "P0_NEG_01_BASE_FP32",
+      "description": "Base param mistakenly kept in FP32",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected base_model.model.model.layers.0.mlp.gate_proj.weight=fp32",
+      "exception_observed": "Scheme A model validation FAILED (1 violation(s)): base_not_fp16:base_model.model.model.layers.0.mlp.gate_proj.weight=torch.float32(expected float16)"
+    },
+    {
+      "subtest_id": "P0_NEG_02A_LORA_A_FP16",
+      "description": "LoRA A param mistakenly cast to FP16",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=fp16",
+      "exception_observed": "Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=torch.float16(expected float32)"
+    },
+    {
+      "subtest_id": "P0_NEG_02B_LORA_B_FP16",
+      "description": "LoRA B param mistakenly cast to FP16",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=fp16",
+      "exception_observed": "Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=torch.float16(expected float32)"
+    },
+    {
+      "subtest_id": "P0_NEG_03_FROZEN_BASE_UNFROZEN",
+      "description": "Frozen base projection param requires_grad=True",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected unfrozen base_model.model.model.layers.0.self_attn.k_proj.weight",
+      "exception_observed": "Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.layers.0.self_attn.k_proj.weight"
+    },
+    {
+      "subtest_id": "P0_NEG_04A_NON_LORA_NORM_TRAINABLE",
+      "description": "Non-LoRA RMSNorm param requires_grad=True",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected trainable base_model.model.model.norm.weight",
+      "exception_observed": "Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.norm.weight"
+    },
+    {
+      "subtest_id": "P0_NEG_04B_AUX_NON_LORA_PARAM_TRAINABLE",
+      "description": "Extra non-LoRA nn.Parameter requires_grad=True",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected trainable _aux_non_lora_probe",
+      "exception_observed": "Scheme A model validation FAILED (1 violation(s)): unfrozen_base:_aux_non_lora_probe"
+    },
+    {
+      "subtest_id": "P0_NEG_05A_WRONG_DEVICE_MIXED_CPU",
+      "description": "Single param moved to CPU while model is on cuda:0",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected mixed cpu/cuda:0 devices",
+      "exception_observed": "Mixed parameter devices detected: ['cpu', 'cuda:0']. All parameters must reside on one device."
+    },
+    {
+      "subtest_id": "P0_NEG_05B_WRONG_CUDA_INDEX",
+      "description": "Single param moved to cuda:1 while model is on cuda:0",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected mixed cuda:0/cuda:1",
+      "exception_observed": "Mixed parameter devices detected: ['cuda:0', 'cuda:1']. All parameters must reside on one device."
+    },
+    {
+      "subtest_id": "P0_NEG_05C_EXPECTED_DEVICE_MISMATCH",
+      "description": "CUDA model checked against expected_device='cpu'",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected cuda:0 vs expected cpu",
+      "exception_observed": "Model device mismatch: actual=cuda:0, expected=cpu."
+    },
+    {
+      "subtest_id": "P0_NEG_06_FORBID_FP16_OPT_OUT_ON_CUDA",
+      "description": "require_fp16_base=False forbidden on CUDA",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "Rejected require_fp16_base=False on CUDA",
+      "exception_observed": "require_fp16_base=False is FORBIDDEN on CUDA devices under Scheme A; frozen base weights MUST be stored in torch.float16 to satisfy the T4 VRAM budget."
+    },
+    {
+      "subtest_id": "P0_POS_04_INVENTORY_AND_POST_NEG_CLEAN",
+      "description": "Per-parameter CSV inventory 100% contract-compliant and model cleanly restored after negative tests",
+      "execution_surface": "REAL_CUDA",
+      "gpu_model": "Tesla T4",
+      "passed": true,
+      "detail": "inventory_rows=154, all_match=True",
+      "exception_observed": ""
+    }
+  ],
+  "raw_log": "scheme_a_test.log"
+}

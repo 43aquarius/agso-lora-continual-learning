@@ -1,0 +1,15 @@
+{
+  "id": "merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot",
+  "title": "AGSO-LoRA Phase 2.5.4-R1 Minimal CUDA Pilot",
+  "code_file": "phase254_r1_kaggle_t4_pilot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

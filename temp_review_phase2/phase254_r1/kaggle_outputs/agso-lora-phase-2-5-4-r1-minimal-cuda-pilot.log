@@ -1,0 +1,238 @@
+[{"stream_name":"stderr","time":12.228328873,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.228371034,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.22837534,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.228377895,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.968635115,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.968665332,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.968670329,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.968674322,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.436143598,"data":"[2026-12-06T12:01:52.626951Z] === PHASE 2.5.4-R1 KAGGLE REAL CUDA MINIMAL PILOT START ===\n"}
+,{"stream_name":"stdout","time":14.436996054,"data":"[2026-12-06T12:01:52.628230Z] Account=merivirrat, Kernel=merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot, OutputDir=/kaggle/working\n"}
+,{"stream_name":"stdout","time":14.438643805,"data":"[2026-12-06T12:01:52.629855Z] Extracted __init__.py: bytes=2876, sha256=c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13, match=True\n"}
+,{"stream_name":"stdout","time":14.439756799,"data":"[2026-12-06T12:01:52.631128Z] Extracted adamw_sync.py: bytes=10868, sha256=cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311, match=True\n"}
+,{"stream_name":"stdout","time":14.441724438,"data":"[2026-12-06T12:01:52.633066Z] Extracted checkpoint.py: bytes=69828, sha256=9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13, match=True\n"}
+,{"stream_name":"stdout","time":14.443224828,"data":"[2026-12-06T12:01:52.634463Z] Extracted m5_math.py: bytes=31805, sha256=41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78, match=True\n"}
+,{"stream_name":"stdout","time":14.444681966,"data":"[2026-12-06T12:01:52.635938Z] Extracted model_adapter.py: bytes=26780, sha256=1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe, match=True\n"}
+,{"stream_name":"stdout","time":14.446132103,"data":"[2026-12-06T12:01:52.637552Z] Extracted trainer.py: bytes=40789, sha256=343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073, match=True\n"}
+,{"stream_name":"stdout","time":14.447662279,"data":"[2026-12-06T12:01:52.639152Z] Extracted tx_manager.py: bytes=60708, sha256=cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36, match=True\n"}
+,{"stream_name":"stdout","time":14.449270078,"data":"[2026-12-06T12:01:52.640786Z] All 7 Phase 2.5.3-R1 source files verified bit-exact. Ready for CUDA preflight.\n"}
+,{"stream_name":"stdout","time":14.486332725,"data":"[2026-12-06T12:01:52.677855Z] === PREFLIGHT: EXECUTING REQUIRED SECTION 3 CUDA SNIPPET ===\n"}
+,{"stream_name":"stdout","time":27.447873389,"data":"torch: 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":27.447911552,"data":"torch CUDA: 13.0\n"}
+,{"stream_name":"stdout","time":27.44791696,"data":"CUDA available: True\n"}
+,{"stream_name":"stdout","time":27.447922699,"data":"CUDA device count: 2\n"}
+,{"stream_name":"stdout","time":27.447926698,"data":"[2026-12-06T12:02:05.638433Z] torch: 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":27.448867185,"data":"[2026-12-06T12:02:05.639308Z] torch CUDA: 13.0\n"}
+,{"stream_name":"stdout","time":27.449811704,"data":"[2026-12-06T12:02:05.640452Z] CUDA available: True\n"}
+,{"stream_name":"stdout","time":27.450657689,"data":"[2026-12-06T12:02:05.641690Z] CUDA device count: 2\n"}
+,{"stream_name":"stdout","time":29.815886301,"data":"[2026-12-06T12:02:08.006431Z] nvidia-smi output:\n"}
+,{"stream_name":"stdout","time":29.815912771,"data":"Sun Dec  6 12:02:07 2026       \n"}
+,{"stream_name":"stdout","time":29.815917077,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":29.815921032,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":29.815924827,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":29.815928588,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":29.815932379,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":29.81593655,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":29.815940486,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":29.815944811,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":29.815948806,"data":"| N/A   46C    P8              9W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":29.815952302,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":29.815956618,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":29.815960985,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":29.815964645,"data":"| N/A   49C    P8              9W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":29.815968573,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":29.815973138,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":29.815977338,"data":"\n"}
+,{"stream_name":"stdout","time":29.815980609,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":29.815984243,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":29.815988348,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":29.81599245,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":29.815996451,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":29.816000081,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":29.816004413,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":29.84974836,"data":"[2026-12-06T12:02:08.040758Z] nvidia-smi CSV query:\n"}
+,{"stream_name":"stdout","time":29.849787945,"data":"index, name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], pci.bus_id\n"}
+,{"stream_name":"stdout","time":29.849793343,"data":"0, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:04.0\n"}
+,{"stream_name":"stdout","time":29.849797487,"data":"1, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:05.0\n"}
+,{"stream_name":"stdout","time":29.850605187,"data":"[2026-12-06T12:02:08.041732Z] Library torch: 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":51.960149302,"data":"[2026-12-06T12:02:30.145256Z] Library transformers: 5.20.2\n"}
+,{"stream_name":"stdout","time":66.502952274,"data":"[2026-12-06T12:02:44.693467Z] Library peft: 0.21.2\n"}
+,{"stream_name":"stdout","time":66.503939683,"data":"[2026-12-06T12:02:44.694628Z] Library accelerate: 1.15.0\n"}
+,{"stream_name":"stdout","time":66.504856674,"data":"[2026-12-06T12:02:44.695450Z] Library numpy: 2.1.3\n"}
+,{"stream_name":"stdout","time":66.505697561,"data":"[2026-12-06T12:02:44.696364Z] Library scipy: 1.16.3\n"}
+,{"stream_name":"stdout","time":66.716037007,"data":"{'index': 0, 'name': 'Tesla T4', 'total_memory': 15636037632, 'compute_capability': (7, 5)}\n"}
+,{"stream_name":"stdout","time":66.716066048,"data":"[2026-12-06T12:02:44.906207Z] CUDA device 0: {\"index\": 0, \"name\": \"Tesla T4\", \"total_memory\": 15636037632, \"total_memory_mib\": 14911.69, \"free_memory_bytes\": 15526068224, \"free_memory_mib\": 14806.81, \"compute_capability\": [7, 5], \"multi_processor_count\": 40}\n"}
+,{"stream_name":"stdout","time":66.887562368,"data":"{'index': 1, 'name': 'Tesla T4', 'total_memory': 15636037632, 'compute_capability': (7, 5)}\n"}
+,{"stream_name":"stdout","time":66.887585085,"data":"[2026-12-06T12:02:45.077847Z] CUDA device 1: {\"index\": 1, \"name\": \"Tesla T4\", \"total_memory\": 15636037632, \"total_memory_mib\": 14911.69, \"free_memory_bytes\": 15526068224, \"free_memory_mib\": 14806.81, \"compute_capability\": [7, 5], \"multi_processor_count\": 40}\n"}
+,{"stream_name":"stdout","time":67.442870571,"data":"tensor([2., 4.], device='cuda:0')\n"}
+,{"stream_name":"stdout","time":67.442895591,"data":"[2026-12-06T12:02:45.633904Z] Required tensor probe output: tensor([2., 4.], device='cuda:0') on cuda:0 (ok=True)\n"}
+,{"stream_name":"stdout","time":67.561265316,"data":"[2026-12-06T12:02:45.752259Z] Imported verbatim cpu_prototype OK. runtime_env={'torch': '2.11.0+cu130', 'torch_cuda': '13.0', 'transformers': '5.20.2', 'peft': '0.21.2', 'numpy': '2.1.3', 'scipy': '1.16.3'}\n"}
+,{"stream_name":"stdout","time":67.618078175,"data":"[2026-12-06T12:02:45.809288Z] === P0 START on Tesla T4 (cuda:0) ===\n"}
+,{"stream_name":"stdout","time":67.83494303,"data":"[2026-12-06T12:02:46.025778Z] [PASS] P0_POS_01_QWEN2_POST_TO_CUDA: base_tensors=51 ({'torch.float16': 51}), lora_tensors=32 ({'torch.float32': 32}), devices={'cuda:0': 83}, unexpected_trainable=0\n"}
+,{"stream_name":"stdout","time":67.880846541,"data":"[2026-12-06T12:02:46.071892Z] [PASS] P0_POS_02_QWEN2_DIRECT_CUDA: base_mib=0.3146, lora_mib=0.0742, pairs=16\n"}
+,{"stream_name":"stdout","time":67.917790571,"data":"[2026-12-06T12:02:46.108881Z] [PASS] P0_POS_03_LLAMA_DIRECT_CUDA: base_tensors=39 ({'torch.float16': 39}), lora_tensors=32 ({'torch.float32': 32})\n"}
+,{"stream_name":"stdout","time":67.920230298,"data":"[2026-12-06T12:02:46.111589Z] [DIAGNOSTIC] Unindexed expected_device='cuda' rejected (expected indexed 'cuda:0'): Model device mismatch: actual=cuda:0, expected=cuda.\n"}
+,{"stream_name":"stdout","time":67.925106701,"data":"[2026-12-06T12:02:46.116555Z] [PASS] P0_NEG_01_BASE_FP32: Rejected base_model.model.model.layers.0.mlp.gate_proj.weight=fp32 | exc=Scheme A model validation FAILED (1 violation(s)): base_not_fp16:base_model.model.model.layers.0.mlp.gate_proj.weight=torch.float32(expected float16)\n"}
+,{"stream_name":"stdout","time":67.929321341,"data":"[2026-12-06T12:02:46.120920Z] [PASS] P0_NEG_02A_LORA_A_FP16: Rejected base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=fp16 | exc=Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=torch.float16(expected float32)\n"}
+,{"stream_name":"stdout","time":67.931055642,"data":"[2026-12-06T12:02:46.122695Z] [PASS] P0_NEG_02B_LORA_B_FP16: Rejected base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=fp16 | exc=Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=torch.float16(expected float32)\n"}
+,{"stream_name":"stdout","time":67.932717502,"data":"[2026-12-06T12:02:46.124337Z] [PASS] P0_NEG_03_FROZEN_BASE_UNFROZEN: Rejected unfrozen base_model.model.model.layers.0.self_attn.k_proj.weight | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.layers.0.self_attn.k_proj.weight\n"}
+,{"stream_name":"stdout","time":67.934461703,"data":"[2026-12-06T12:02:46.125991Z] [PASS] P0_NEG_04A_NON_LORA_NORM_TRAINABLE: Rejected trainable base_model.model.model.norm.weight | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.norm.weight\n"}
+,{"stream_name":"stdout","time":67.963189434,"data":"[2026-12-06T12:02:46.154418Z] [PASS] P0_NEG_04B_AUX_NON_LORA_PARAM_TRAINABLE: Rejected trainable _aux_non_lora_probe | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:_aux_non_lora_probe\n"}
+,{"stream_name":"stdout","time":67.964406003,"data":"[2026-12-06T12:02:46.156009Z] [PASS] P0_NEG_05A_WRONG_DEVICE_MIXED_CPU: Rejected mixed cpu/cuda:0 devices | exc=Mixed parameter devices detected: ['cpu', 'cuda:0']. All parameters must reside on one device.\n"}
+,{"stream_name":"stdout","time":67.972010921,"data":"[2026-12-06T12:02:46.163486Z] [PASS] P0_NEG_05B_WRONG_CUDA_INDEX: Rejected mixed cuda:0/cuda:1 | exc=Mixed parameter devices detected: ['cuda:0', 'cuda:1']. All parameters must reside on one device.\n"}
+,{"stream_name":"stdout","time":67.973334346,"data":"[2026-12-06T12:02:46.164901Z] [PASS] P0_NEG_05C_EXPECTED_DEVICE_MISMATCH: Rejected cuda:0 vs expected cpu | exc=Model device mismatch: actual=cuda:0, expected=cpu.\n"}
+,{"stream_name":"stdout","time":67.974702573,"data":"[2026-12-06T12:02:46.166208Z] [PASS] P0_NEG_06_FORBID_FP16_OPT_OUT_ON_CUDA: Rejected require_fp16_base=False on CUDA | exc=require_fp16_base=False is FORBIDDEN on CUDA devices under Scheme A; frozen base weights MUST be stored in torch.float16 to satisfy the T4 VRAM budget.\n"}
+,{"stream_name":"stdout","time":67.976998338,"data":"[2026-12-06T12:02:46.168545Z] [PASS] P0_POS_04_INVENTORY_AND_POST_NEG_CLEAN: inventory_rows=154, all_match=True\n"}
+,{"stream_name":"stdout","time":68.27091282,"data":"[2026-12-06T12:02:46.462293Z] === P1 START: 3 seeds x 3 AdamW updates on Tesla T4 (cuda:0) ===\n"}
+,{"stream_name":"stdout","time":69.839369441,"data":"[2026-12-06T12:02:48.030252Z] seed=42 step=0: loss=4.87278, nz_grad(A=0,B=16), max_g=6.218e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":69.911049683,"data":"[2026-12-06T12:02:48.102086Z] seed=42 step=1: loss=4.86980, nz_grad(A=16,B=16), max_g=7.675e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":69.978347794,"data":"[2026-12-06T12:02:48.169629Z] seed=42 step=2: loss=4.87368, nz_grad(A=16,B=16), max_g=1.184e-01, changed(A=16,B=16), max_dA=4.304e-04, max_dB=5.017e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":69.998973831,"data":"[2026-12-06T12:02:48.190401Z] [PASS] P1_SEED_42_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.87602, mode_restored=True\n"}
+,{"stream_name":"stdout","time":70.346748768,"data":"[2026-12-06T12:02:48.537819Z] seed=43 step=0: loss=4.83826, nz_grad(A=0,B=16), max_g=6.923e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":70.41474157,"data":"[2026-12-06T12:02:48.605795Z] seed=43 step=1: loss=4.84976, nz_grad(A=16,B=16), max_g=5.833e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":70.483888661,"data":"[2026-12-06T12:02:48.675120Z] seed=43 step=2: loss=4.89045, nz_grad(A=16,B=16), max_g=1.133e-01, changed(A=16,B=16), max_dA=4.304e-04, max_dB=5.017e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":70.505660811,"data":"[2026-12-06T12:02:48.696937Z] [PASS] P1_SEED_43_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.88677, mode_restored=True\n"}
+,{"stream_name":"stdout","time":70.867916116,"data":"[2026-12-06T12:02:49.058113Z] seed=44 step=0: loss=4.84810, nz_grad(A=0,B=16), max_g=9.872e-02, changed(A=16,B=16), max_dA=6.258e-07, max_dB=5.000e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":70.938096358,"data":"[2026-12-06T12:02:49.129102Z] seed=44 step=1: loss=4.87724, nz_grad(A=16,B=16), max_g=7.033e-02, changed(A=16,B=16), max_dA=3.727e-04, max_dB=5.007e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":71.043580583,"data":"[2026-12-06T12:02:49.234190Z] seed=44 step=2: loss=4.84831, nz_grad(A=16,B=16), max_g=7.059e-02, changed(A=16,B=16), max_dA=4.302e-04, max_dB=5.017e-04, tx=COMMITTED_ALL\n"}
+,{"stream_name":"stdout","time":71.066266333,"data":"[2026-12-06T12:02:49.256974Z] [PASS] P1_SEED_44_3_UPDATES: cum_changed(A=16/16, B=16/16), base_unchanged=True, sync_events=3, eval_nll=4.85569, mode_restored=True\n"}
+,{"stream_name":"stdout","time":71.352837828,"data":"[2026-12-06T12:02:49.544155Z] === P2 START on ['Tesla T4', 'Tesla T4'] (device_count=2) ===\n"}
+,{"stream_name":"stdout","time":71.418412221,"data":"[2026-12-06T12:02:49.609831Z] [PASS] P2_01_CUDA_RNG_ALL_DEVICES_BIT_EXACT: device_count=2, diverged_before_restore=True, shapes=[[16], [16]]\n"}
+,{"stream_name":"stdout","time":71.4211498,"data":"[2026-12-06T12:02:49.612620Z] [PASS] P2_02_INDEPENDENT_CPU_VS_CUDA_RNG: cuda_untouched_by_cpu=True, cpu_restored=True, cpu_untouched_by_cuda=True, cuda_restored=True, cpu_still_mid=True\n"}
+,{"stream_name":"stdout","time":71.42375043,"data":"[2026-12-06T12:02:49.615268Z] [PASS] P2_03_TX_MANAGER_CAPTURE_RESTORE_RNG: rb_ok=True, errs=[], py_eq=True, cpu_eq=True, cuda_eq=True\n"}
+,{"stream_name":"stdout","time":71.425330247,"data":"[2026-12-06T12:02:49.616769Z] [PASS] P2_04_VALIDATE_RNG_ISOLATED_POSITIVE: has_cuda_rng=True, cnt=2, bit_exact_guaranteed=True, global_unmutated=True\n"}
+,{"stream_name":"stdout","time":71.426415341,"data":"[2026-12-06T12:02:49.617978Z] [PASS] P2_05_DEVICE_COUNT_MISMATCH_FAIL_CLOSED: Rejected ckpt=3 vs live=2: CUDA device count mismatch: ckpt=3 vs live=2\n"}
+,{"stream_name":"stdout","time":71.428025707,"data":"[2026-12-06T12:02:49.619606Z] [PASS] P2_06_CPU_CKPT_MISSING_CUDA_RNG_POLICY: rejected_default=True (CPU-only checkpoint has no torch_cuda_all RNG state; cannot claim deterministic ), opt_in_guaranteed=False\n"}
+,{"stream_name":"stdout","time":71.429290797,"data":"[2026-12-06T12:02:49.620926Z] [PASS] P2_07_BAD_SHAPE_CUDA_RNG_REJECTED: rejected=True, global_unmutated=True, msg=Isolated CUDA RNG validation failed on device 0: CUDA RNG state[0] shape=(7,), expected (16,)\n"}
+,{"stream_name":"stdout","time":71.4957608,"data":"[2026-12-06T12:02:49.686982Z] === P3 START on Tesla T4 (cuda:0) ===\n"}
+,{"stream_name":"stdout","time":71.958216223,"data":"[2026-12-06T12:02:50.148744Z] [PASS] P3_01_SAVE_CUDA_CHECKPOINT: bytes=605293, sha256=1dadb6cafad0b9fe..., cuda_rng_saved=True, devs=2\n"}
+,{"stream_name":"stdout","time":72.195756216,"data":"[2026-12-06T12:02:50.386529Z] Destroyed original model, optimizer, scheduler, and banks; cleared CUDA cache.\n"}
+,{"stream_name":"stdout","time":72.26335114,"data":"[2026-12-06T12:02:50.454117Z] [PASS] P3_02_BASE_FINGERPRINT_VERIFIED: digest=d3eca7fb272a3ab5..., per_tensor_eq=True (frozen base weights NOT stored in ckpt)\n"}
+,{"stream_name":"stdout","time":72.264367789,"data":"[2026-12-06T12:02:50.455134Z] [PASS] P3_03_LORA_AND_PREV_B_BIT_EXACT: restored=32/32 LoRA tensors, mismatches=0, prev_b_ok=True\n"}
+,{"stream_name":"stdout","time":72.265289097,"data":"[2026-12-06T12:02:50.456059Z] [PASS] P3_04_BANKS_RESTORED_BIT_EXACT: anchor_bank_ok=True (tasks=1), subspace_bank_ok=True (modules=12)\n"}
+,{"stream_name":"stdout","time":72.266108472,"data":"[2026-12-06T12:02:50.457020Z] [PASS] P3_05_RNG_CPU_AND_CUDA_BIT_EXACT: state_eq=(py=True,cpu=True,cuda=True), stream_eq=(py=True,cpu=True,cuda=True)\n"}
+,{"stream_name":"stdout","time":72.266906555,"data":"[2026-12-06T12:02:50.457950Z] [PASS] P3_06_EXPLICIT_UNCOVERED_OPT_AND_SCHED_AUDIT: Explicitly verified NOT saved (reset per task): opt.state 32-\u003e0, sched.last_epoch 2-\u003e0\n"}
+,{"stream_name":"stdout","time":72.380046542,"data":"[2026-12-06T12:02:50.570930Z] [PASS] P3_07_CONTINUED_CUDA_STEP_WITH_M5_AND_AGSO: loss_t1=4.86479, tx=COMMITTED_ALL, changed_lora=32/32, m5_activated=6/12, rolled_back=0, agso_cache_hits=12, base_unchanged=True\n"}
+,{"stream_name":"stdout","time":72.657604134,"data":"[2026-12-06T12:02:50.848340Z] === P4 START on Tesla T4 (cuda:0) — TINY MODEL ONLY ===\n"}
+,{"stream_name":"stdout","time":72.893420336,"data":"[2026-12-06T12:02:51.084368Z] Stage 1 [01_cuda_init_baseline]: alloc=17.5405 MiB, res=24.0000 MiB, phase_peak_alloc=17.5405 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=17.5405 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":72.934531558,"data":"[2026-12-06T12:02:51.125664Z] Stage 2 [02_post_model_load]: alloc=17.9385 MiB, res=24.0000 MiB, phase_peak_alloc=17.9385 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=17.9385 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":72.950711306,"data":"[2026-12-06T12:02:51.141619Z] Stage 3 [03_forward_peak]: alloc=19.7803 MiB, res=24.0000 MiB, phase_peak_alloc=19.8887 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.8887 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":72.96483049,"data":"[2026-12-06T12:02:51.156200Z] Stage 4 [04_backward_peak]: alloc=18.0464 MiB, res=24.0000 MiB, phase_peak_alloc=19.9043 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":72.975929433,"data":"[2026-12-06T12:02:51.167442Z] Stage 5 [05_post_optimizer_update_peak]: alloc=18.0889 MiB, res=24.0000 MiB, phase_peak_alloc=18.2378 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":73.000092677,"data":"[2026-12-06T12:02:51.191459Z] Stage 6 [06_checkpoint_save_peak]: alloc=18.0889 MiB, res=24.0000 MiB, phase_peak_alloc=18.0889 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":73.24081757,"data":"[2026-12-06T12:02:51.431571Z] Stage 7 [07_post_cleanup]: alloc=17.5405 MiB, res=24.0000 MiB, phase_peak_alloc=17.5405 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB\n"}
+,{"stream_name":"stdout","time":73.303627473,"data":"[2026-12-06T12:02:51.494564Z] === P5 START (SAFE RECOVERABLE FAULTS ONLY; ZERO STICKY CUDA ERRORS) on Tesla T4 ===\n"}
+,{"stream_name":"stdout","time":73.475716902,"data":"[2026-12-06T12:02:51.666399Z] [PASS] P5_01_PYTHON_EXCEPTION_TX_ROLLBACK: pre_rb_mutated=True, tx=CLEAN_STEP_ROLLBACK, cmp={'lora': True, 'base': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True}, healthy=True | exc=RuntimeError: safe_injected_python_fault_p5_01\n"}
+,{"stream_name":"stdout","time":73.852254607,"data":"[2026-12-06T12:02:52.042525Z] [PASS] P5_02_CONTROLLED_CUDA_OOM_RECOVERY: oom_type=OutOfMemoryError, cls=RECOVERABLE_CUDA_OOM, tx=CLEAN_STEP_ROLLBACK, rb_flags=(grads=True,gc=True,cache=True,probe=True), cmp={'lora': True, 'base': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True}, post_probe=True | exc=CUDA out of memory. Tried to allocate 128.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 14.39 GiB is free. Including non-PyTorch memory, this process\n"}
+,{"stream_name":"stdout","time":73.919544242,"data":"[2026-12-06T12:02:52.110321Z] [PASS] P5_03_CORRUPTED_CHECKPOINT_REJECTION: trunc_rej=True, sha_flip_rej=True, cfg_tamper_rej=True, live_state_unchanged={'lora': True, 'base': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True}\n"}
+,{"stream_name":"stdout","time":73.948457957,"data":"[2026-12-06T12:02:52.139385Z] [PASS] P5_04_CHECKPOINT_COMMIT_FAULT_ROLLBACK: caught=True, cmp={'lora': True, 'base': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True} | exc=safe_mid_commit_copy_fault\n"}
+,{"stream_name":"stdout","time":73.976273795,"data":"[2026-12-06T12:02:52.167531Z] [PASS] P5_05_REAL_CUDA_GRADSCALER_FORBIDDEN: rejected=True, manager_still_healthy=True | exc=GradScaler (GradScaler) is forbidden under locked SCHEME_A_FP16_BASE_FP32_LORA_NO_GRADSCALER. Scheme B (scale/unscale_/step/overflow-skip) i\n"}
+,{"stream_name":"stdout","time":74.01837296,"data":"[2026-12-06T12:02:52.209405Z] [PASS] P5_06_ORDINARY_ROLLBACK_FAIL_FATAL_LATCH: fatal=True, relock=True, state=FATAL_CORRUPTED, poisoned=False | exc=Whole-step rollback failed on ['base_model.model.model.layers.1.mlp.down_proj'] during RuntimeError: safe_step_err\n"}
+,{"stream_name":"stdout","time":74.258086879,"data":"[2026-12-06T12:02:52.448668Z] [PASS] P5_07_NORMAL_RESOURCE_CLEANUP: residual_alloc_bytes=18470912 (17.6152 MiB), final_probe_ok=True\n"}
+,{"stream_name":"stdout","time":74.293380301,"data":"[2026-12-06T12:02:52.484941Z] === PILOT COMPLETE | FINAL_STATUS=PASS_REAL_CUDA_MINIMAL_PILOT | WALL=59.857s | GPU_ACTIVE=7.784s ===\n"}
+,{"stream_name":"stdout","time":74.297921481,"data":"FINAL_STATUS: PASS_REAL_CUDA_MINIMAL_PILOT\n"}
+,{"stream_name":"stdout","time":74.297939191,"data":"{\n"}
+,{"stream_name":"stdout","time":74.297943238,"data":"  \"phase\": \"Phase 2.5.4-R1\",\n"}
+,{"stream_name":"stdout","time":74.297946931,"data":"  \"final_status\": \"PASS_REAL_CUDA_MINIMAL_PILOT\",\n"}
+,{"stream_name":"stdout","time":74.297950572,"data":"  \"allowed_statuses\": [\n"}
+,{"stream_name":"stdout","time":74.297954121,"data":"    \"BLOCKED_NO_CUDA_DEVICE\",\n"}
+,{"stream_name":"stdout","time":74.2979575,"data":"    \"BLOCKED_ENVIRONMENT\",\n"}
+,{"stream_name":"stdout","time":74.297961366,"data":"    \"FAIL_REAL_CUDA_PILOT\",\n"}
+,{"stream_name":"stdout","time":74.297965103,"data":"    \"PARTIAL_REAL_CUDA_PILOT\",\n"}
+,{"stream_name":"stdout","time":74.297973685,"data":"    \"PASS_REAL_CUDA_MINIMAL_PILOT\"\n"}
+,{"stream_name":"stdout","time":74.297977646,"data":"  ],\n"}
+,{"stream_name":"stdout","time":74.297980819,"data":"  \"kaggle_account\": \"merivirrat\",\n"}
+,{"stream_name":"stdout","time":74.297984277,"data":"  \"kernel_slug\": \"merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot\",\n"}
+,{"stream_name":"stdout","time":74.297987948,"data":"  \"pilot_start_utc\": \"2026-12-06T12:01:52.624387Z\",\n"}
+,{"stream_name":"stdout","time":74.29799133,"data":"  \"pilot_end_utc\": \"2026-12-06T12:02:52.481394Z\",\n"}
+,{"stream_name":"stdout","time":74.298004458,"data":"  \"total_wall_sec\": 59.857,\n"}
+,{"stream_name":"stdout","time":74.298007941,"data":"  \"gpu_active_sec\": 7.784,\n"}
+,{"stream_name":"stdout","time":74.298011416,"data":"  \"within_20min_budget\": true,\n"}
+,{"stream_name":"stdout","time":74.298014788,"data":"  \"primary_gpu_model\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":74.298018218,"data":"  \"all_gpu_models\": [\n"}
+,{"stream_name":"stdout","time":74.298021435,"data":"    \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":74.298024765,"data":"    \"Tesla T4\"\n"}
+,{"stream_name":"stdout","time":74.298027908,"data":"  ],\n"}
+,{"stream_name":"stdout","time":74.298031215,"data":"  \"cuda_device_count\": 2,\n"}
+,{"stream_name":"stdout","time":74.29803600299999,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":74.298043261,"data":"  \"torch_is_cuda_build\": true,\n"}
+,{"stream_name":"stdout","time":74.298045547,"data":"  \"internet_enabled\": false,\n"}
+,{"stream_name":"stdout","time":74.298047889,"data":"  \"packages_installed_or_upgraded\": false,\n"}
+,{"stream_name":"stdout","time":74.29805015,"data":"  \"weights_or_datasets_downloaded\": false,\n"}
+,{"stream_name":"stdout","time":74.29805236,"data":"  \"accidental_oom_or_cuda_error\": false,\n"}
+,{"stream_name":"stdout","time":74.298054596,"data":"  \"controlled_p5_oom_tested\": true,\n"}
+,{"stream_name":"stdout","time":74.298056886,"data":"  \"sticky_cuda_errors_executed\": false,\n"}
+,{"stream_name":"stdout","time":74.298059111,"data":"  \"stop_triggered\": false,\n"}
+,{"stream_name":"stdout","time":74.298061295,"data":"  \"stop_condition_id\": null,\n"}
+,{"stream_name":"stdout","time":74.298063488,"data":"  \"stop_reason\": null,\n"}
+,{"stream_name":"stdout","time":74.29806575,"data":"  \"stage_results\": {\n"}
+,{"stream_name":"stdout","time":74.298067931,"data":"    \"Preflight\": {\n"}
+,{"stream_name":"stdout","time":74.298070117,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.298072336,"data":"      \"gpu_model\": \"Tesla T4\"\n"}
+,{"stream_name":"stdout","time":74.298074666,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.298076824,"data":"    \"P0\": {\n"}
+,{"stream_name":"stdout","time":74.298078988,"data":"      \"executed\": true,\n"}
+,{"stream_name":"stdout","time":74.298081196,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.29808337,"data":"      \"passed_subtests\": 14,\n"}
+,{"stream_name":"stdout","time":74.298085619,"data":"      \"total_subtests\": 14\n"}
+,{"stream_name":"stdout","time":74.298087848,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.298089972,"data":"    \"P1\": {\n"}
+,{"stream_name":"stdout","time":74.298092143,"data":"      \"executed\": true,\n"}
+,{"stream_name":"stdout","time":74.298094335,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.298096494,"data":"      \"passed_subtests\": 3,\n"}
+,{"stream_name":"stdout","time":74.298098721,"data":"      \"total_subtests\": 3\n"}
+,{"stream_name":"stdout","time":74.298100918,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.298103023,"data":"    \"P2\": {\n"}
+,{"stream_name":"stdout","time":74.298105175,"data":"      \"executed\": true,\n"}
+,{"stream_name":"stdout","time":74.298107373,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.298109641,"data":"      \"passed_subtests\": 7,\n"}
+,{"stream_name":"stdout","time":74.29811183,"data":"      \"total_subtests\": 7\n"}
+,{"stream_name":"stdout","time":74.298114013,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.298118512,"data":"    \"P3\": {\n"}
+,{"stream_name":"stdout","time":74.298120771,"data":"      \"executed\": true,\n"}
+,{"stream_name":"stdout","time":74.298122976,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.298125131,"data":"      \"passed_subtests\": 7,\n"}
+,{"stream_name":"stdout","time":74.298127318,"data":"      \"total_subtests\": 7\n"}
+,{"stream_name":"stdout","time":74.298129505,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.29813162,"data":"    \"P4\": {\n"}
+,{"stream_name":"stdout","time":74.298133748,"data":"      \"executed\": true,\n"}
+,{"stream_name":"stdout","time":74.298135915,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.298138094,"data":"      \"passed_subtests\": 7,\n"}
+,{"stream_name":"stdout","time":74.298140285,"data":"      \"total_subtests\": 7\n"}
+,{"stream_name":"stdout","time":74.298142463,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.298144564,"data":"    \"P5\": {\n"}
+,{"stream_name":"stdout","time":74.298146691,"data":"      \"executed\": true,\n"}
+,{"stream_name":"stdout","time":74.29814896,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":74.298151171,"data":"      \"passed_subtests\": 7,\n"}
+,{"stream_name":"stdout","time":74.298153351,"data":"      \"total_subtests\": 7\n"}
+,{"stream_name":"stdout","time":74.298155523,"data":"    }\n"}
+,{"stream_name":"stdout","time":74.298157643,"data":"  },\n"}
+,{"stream_name":"stdout","time":74.298159731,"data":"  \"p_stages_executed\": {\n"}
+,{"stream_name":"stdout","time":74.298161923,"data":"    \"P0\": true,\n"}
+,{"stream_name":"stdout","time":74.298164101,"data":"    \"P1\": true,\n"}
+,{"stream_name":"stdout","time":74.298166243,"data":"    \"P2\": true,\n"}
+,{"stream_name":"stdout","time":74.298168405,"data":"    \"P3\": true,\n"}
+,{"stream_name":"stdout","time":74.298170535,"data":"    \"P4\": true,\n"}
+,{"stream_name":"stdout","time":74.29817267,"data":"    \"P5\": true\n"}
+,{"stream_name":"stdout","time":74.298174859,"data":"  },\n"}
+,{"stream_name":"stdout","time":74.298177487,"data":"  \"p_stages_passed\": {\n"}
+,{"stream_name":"stdout","time":74.298179696,"data":"    \"P0\": true,\n"}
+,{"stream_name":"stdout","time":74.298181845,"data":"    \"P1\": true,\n"}
+,{"stream_name":"stdout","time":74.298183994,"data":"    \"P2\": true,\n"}
+,{"stream_name":"stdout","time":74.298186128,"data":"    \"P3\": true,\n"}
+,{"stream_name":"stdout","time":74.298188256,"data":"    \"P4\": true,\n"}
+,{"stream_name":"stdout","time":74.298190403,"data":"    \"P5\": true\n"}
+,{"stream_name":"stdout","time":74.298192558,"data":"  },\n"}
+,{"stream_name":"stdout","time":74.298194652,"data":"  \"any_required_p_stage_skipped\": false,\n"}
+,{"stream_name":"stdout","time":74.298196894,"data":"  \"blocker_count\": 1\n"}
+,{"stream_name":"stdout","time":74.298199082,"data":"}\n"}
+,{"stream_name":"stdout","time":74.298201227,"data":"Wrote kaggle_outputs_sha256.txt with 23 entries.\n"}
+,{"stream_name":"stderr","time":79.891475351,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":79.891506258,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":80.086739271,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":80.086764601,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":80.912401956,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":81.027518591,"data":"[NbConvertApp] Writing 271144 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":83.512195574,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":84.49421177,"data":"[NbConvertApp] Writing 947709 bytes to __results__.html\n"}
+]

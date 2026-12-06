@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-12-06T12:01:52.676203Z",
+  "torch_version": "2.11.0+cu130",
+  "torch_cuda_version": "13.0",
+  "cuda_available": true,
+  "cuda_device_count": 2,
+  "cuda_runtime_version": "13000",
+  "cudnn_version": 92700,
+  "nvidia_smi_ok": true,
+  "nvidia_smi_driver_version": "580.178.04",
+  "nvidia_smi_cuda_version": "13.0",
+  "nvidia_smi_raw": "Sun Dec  6 12:02:07 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   46C    P8              9W /   70W |       3MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n| N/A   49C    P8              9W /   70W |       3MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "nvidia_smi_query_csv": "index, name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], pci.bus_id\n0, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:04.0\n1, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:05.0",
+  "devices": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "total_memory": 15636037632,
+      "total_memory_mib": 14911.69,
+      "free_memory_bytes": 15526068224,
+      "free_memory_mib": 14806.81,
+      "compute_capability": [
+        7,
+        5
+      ],
+      "multi_processor_count": 40
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "total_memory": 15636037632,
+      "total_memory_mib": 14911.69,
+      "free_memory_bytes": 15526068224,
+      "free_memory_mib": 14806.81,
+      "compute_capability": [
+        7,
+        5
+      ],
+      "multi_processor_count": 40
+    }
+  ],
+  "required_snippet_probe_ok": true,
+  "required_snippet_probe_output": {
+    "tensor_str": "tensor([2., 4.], device='cuda:0')",
+    "values": [
+      2.0,
+      4.0
+    ],
+    "device": "cuda:0"
+  },
+  "required_snippet_probe_error": null,
+  "is_real_nvidia_cuda_gpu": true
+}

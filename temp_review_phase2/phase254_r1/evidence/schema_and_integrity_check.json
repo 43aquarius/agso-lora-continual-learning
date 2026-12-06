@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-12-06T12:06:51.290694Z",
+  "json_files_validated_strict": 33,
+  "csv_files_validated_rfc4180": 9,
+  "csv_stats": {
+    "blocker_matrix.csv": {
+      "rows_incl_header": 2,
+      "cols": 6
+    },
+    "kaggle_outputs/blocker_matrix.csv": {
+      "rows_incl_header": 2,
+      "cols": 6
+    },
+    "kaggle_outputs/real_cuda_memory.csv": {
+      "rows_incl_header": 8,
+      "cols": 22
+    },
+    "kaggle_outputs/scheme_a_parameter_inventory.csv": {
+      "rows_incl_header": 155,
+      "cols": 13
+    },
+    "kaggle_outputs/test_execution_manifest.csv": {
+      "rows_incl_header": 10,
+      "cols": 16
+    },
+    "kaggle_outputs_v1/scheme_a_parameter_inventory.csv": {
+      "rows_incl_header": 155,
+      "cols": 13
+    },
+    "real_cuda_memory.csv": {
+      "rows_incl_header": 8,
+      "cols": 22
+    },
+    "scheme_a_parameter_inventory.csv": {
+      "rows_incl_header": 155,
+      "cols": 13
+    },
+    "test_execution_manifest.csv": {
+      "rows_incl_header": 10,
+      "cols": 16
+    }
+  },
+  "pycache_or_pyc_count": 0,
+  "secret_or_sandbox_path_leaks": 0,
+  "mandatory_18_questions_present": true,
+  "main_head_verified": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "start_branch_head_verified": "7e932eb6d1740a9b66f062af2c2ad2ef50c49281",
+  "production_script_blob_sha_verified": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "production_script_sha256_verified": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "protected_paths_git_dirty": false,
+  "all_checks_passed": true
+}

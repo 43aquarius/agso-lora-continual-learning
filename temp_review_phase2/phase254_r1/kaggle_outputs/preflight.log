@@ -1,0 +1,55 @@
+[2026-12-06T12:01:52.626951Z] === PHASE 2.5.4-R1 KAGGLE REAL CUDA MINIMAL PILOT START ===
+[2026-12-06T12:01:52.628230Z] Account=merivirrat, Kernel=merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot, OutputDir=/kaggle/working
+[2026-12-06T12:01:52.629855Z] Extracted __init__.py: bytes=2876, sha256=c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13, match=True
+[2026-12-06T12:01:52.631128Z] Extracted adamw_sync.py: bytes=10868, sha256=cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311, match=True
+[2026-12-06T12:01:52.633066Z] Extracted checkpoint.py: bytes=69828, sha256=9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13, match=True
+[2026-12-06T12:01:52.634463Z] Extracted m5_math.py: bytes=31805, sha256=41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78, match=True
+[2026-12-06T12:01:52.635938Z] Extracted model_adapter.py: bytes=26780, sha256=1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe, match=True
+[2026-12-06T12:01:52.637552Z] Extracted trainer.py: bytes=40789, sha256=343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073, match=True
+[2026-12-06T12:01:52.639152Z] Extracted tx_manager.py: bytes=60708, sha256=cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36, match=True
+[2026-12-06T12:01:52.640786Z] All 7 Phase 2.5.3-R1 source files verified bit-exact. Ready for CUDA preflight.
+[2026-12-06T12:01:52.677855Z] === PREFLIGHT: EXECUTING REQUIRED SECTION 3 CUDA SNIPPET ===
+[2026-12-06T12:02:05.638433Z] torch: 2.11.0+cu130
+[2026-12-06T12:02:05.639308Z] torch CUDA: 13.0
+[2026-12-06T12:02:05.640452Z] CUDA available: True
+[2026-12-06T12:02:05.641690Z] CUDA device count: 2
+[2026-12-06T12:02:08.006431Z] nvidia-smi output:
+Sun Dec  6 12:02:07 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   46C    P8              9W /   70W |       3MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   49C    P8              9W /   70W |       3MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[2026-12-06T12:02:08.040758Z] nvidia-smi CSV query:
+index, name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], pci.bus_id
+0, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:04.0
+1, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:05.0
+[2026-12-06T12:02:08.041732Z] Library torch: 2.11.0+cu130
+[2026-12-06T12:02:30.145256Z] Library transformers: 5.20.2
+[2026-12-06T12:02:44.693467Z] Library peft: 0.21.2
+[2026-12-06T12:02:44.694628Z] Library accelerate: 1.15.0
+[2026-12-06T12:02:44.695450Z] Library numpy: 2.1.3
+[2026-12-06T12:02:44.696364Z] Library scipy: 1.16.3
+[2026-12-06T12:02:44.906207Z] CUDA device 0: {"index": 0, "name": "Tesla T4", "total_memory": 15636037632, "total_memory_mib": 14911.69, "free_memory_bytes": 15526068224, "free_memory_mib": 14806.81, "compute_capability": [7, 5], "multi_processor_count": 40}
+[2026-12-06T12:02:45.077847Z] CUDA device 1: {"index": 1, "name": "Tesla T4", "total_memory": 15636037632, "total_memory_mib": 14911.69, "free_memory_bytes": 15526068224, "free_memory_mib": 14806.81, "compute_capability": [7, 5], "multi_processor_count": 40}
+[2026-12-06T12:02:45.633904Z] Required tensor probe output: tensor([2., 4.], device='cuda:0') on cuda:0 (ok=True)
+[2026-12-06T12:02:45.752259Z] Imported verbatim cpu_prototype OK. runtime_env={'torch': '2.11.0+cu130', 'torch_cuda': '13.0', 'transformers': '5.20.2', 'peft': '0.21.2', 'numpy': '2.1.3', 'scipy': '1.16.3'}
+[2026-12-06T12:02:52.484941Z] === PILOT COMPLETE | FINAL_STATUS=PASS_REAL_CUDA_MINIMAL_PILOT | WALL=59.857s | GPU_ACTIVE=7.784s ===

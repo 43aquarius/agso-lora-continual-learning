@@ -1,0 +1,8 @@
+[2026-12-06T12:02:50.848340Z] === P4 START on Tesla T4 (cuda:0) — TINY MODEL ONLY ===
+[2026-12-06T12:02:51.084368Z] Stage 1 [01_cuda_init_baseline]: alloc=17.5405 MiB, res=24.0000 MiB, phase_peak_alloc=17.5405 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=17.5405 MiB, cum_peak_res=24.0000 MiB
+[2026-12-06T12:02:51.125664Z] Stage 2 [02_post_model_load]: alloc=17.9385 MiB, res=24.0000 MiB, phase_peak_alloc=17.9385 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=17.9385 MiB, cum_peak_res=24.0000 MiB
+[2026-12-06T12:02:51.141619Z] Stage 3 [03_forward_peak]: alloc=19.7803 MiB, res=24.0000 MiB, phase_peak_alloc=19.8887 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.8887 MiB, cum_peak_res=24.0000 MiB
+[2026-12-06T12:02:51.156200Z] Stage 4 [04_backward_peak]: alloc=18.0464 MiB, res=24.0000 MiB, phase_peak_alloc=19.9043 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB
+[2026-12-06T12:02:51.167442Z] Stage 5 [05_post_optimizer_update_peak]: alloc=18.0889 MiB, res=24.0000 MiB, phase_peak_alloc=18.2378 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB
+[2026-12-06T12:02:51.191459Z] Stage 6 [06_checkpoint_save_peak]: alloc=18.0889 MiB, res=24.0000 MiB, phase_peak_alloc=18.0889 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB
+[2026-12-06T12:02:51.431571Z] Stage 7 [07_post_cleanup]: alloc=17.5405 MiB, res=24.0000 MiB, phase_peak_alloc=17.5405 MiB, phase_peak_res=24.0000 MiB, cum_peak_alloc=19.9043 MiB, cum_peak_res=24.0000 MiB

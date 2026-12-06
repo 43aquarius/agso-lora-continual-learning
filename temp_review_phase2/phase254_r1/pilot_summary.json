@@ -1,0 +1,95 @@
+{
+  "phase": "Phase 2.5.4-R1",
+  "final_status": "PASS_REAL_CUDA_MINIMAL_PILOT",
+  "allowed_statuses": [
+    "BLOCKED_NO_CUDA_DEVICE",
+    "BLOCKED_ENVIRONMENT",
+    "FAIL_REAL_CUDA_PILOT",
+    "PARTIAL_REAL_CUDA_PILOT",
+    "PASS_REAL_CUDA_MINIMAL_PILOT"
+  ],
+  "kaggle_account": "merivirrat",
+  "kernel_slug": "merivirrat/agso-lora-phase-2-5-4-r1-minimal-cuda-pilot",
+  "pilot_start_utc": "2026-12-06T12:01:52.624387Z",
+  "pilot_end_utc": "2026-12-06T12:02:52.481394Z",
+  "total_wall_sec": 59.857,
+  "gpu_active_sec": 7.784,
+  "within_20min_budget": true,
+  "primary_gpu_model": "Tesla T4",
+  "all_gpu_models": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "cuda_device_count": 2,
+  "cuda_available": true,
+  "torch_is_cuda_build": true,
+  "internet_enabled": false,
+  "packages_installed_or_upgraded": false,
+  "weights_or_datasets_downloaded": false,
+  "accidental_oom_or_cuda_error": false,
+  "controlled_p5_oom_tested": true,
+  "sticky_cuda_errors_executed": false,
+  "stop_triggered": false,
+  "stop_condition_id": null,
+  "stop_reason": null,
+  "stage_results": {
+    "Preflight": {
+      "passed": true,
+      "gpu_model": "Tesla T4"
+    },
+    "P0": {
+      "executed": true,
+      "passed": true,
+      "passed_subtests": 14,
+      "total_subtests": 14
+    },
+    "P1": {
+      "executed": true,
+      "passed": true,
+      "passed_subtests": 3,
+      "total_subtests": 3
+    },
+    "P2": {
+      "executed": true,
+      "passed": true,
+      "passed_subtests": 7,
+      "total_subtests": 7
+    },
+    "P3": {
+      "executed": true,
+      "passed": true,
+      "passed_subtests": 7,
+      "total_subtests": 7
+    },
+    "P4": {
+      "executed": true,
+      "passed": true,
+      "passed_subtests": 7,
+      "total_subtests": 7
+    },
+    "P5": {
+      "executed": true,
+      "passed": true,
+      "passed_subtests": 7,
+      "total_subtests": 7
+    }
+  },
+  "p_stages_executed": {
+    "P0": true,
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true
+  },
+  "p_stages_passed": {
+    "P0": true,
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true
+  },
+  "any_required_p_stage_skipped": false,
+  "blocker_count": 1
+}

@@ -1,0 +1,16 @@
+[2026-12-06T11:14:38.892027Z] === P0 START on Tesla T4 (cuda:0) ===
+[2026-12-06T11:14:39.106745Z] [PASS] P0_POS_01_QWEN2_POST_TO_CUDA: base_tensors=51 ({'torch.float16': 51}), lora_tensors=32 ({'torch.float32': 32}), devices={'cuda:0': 83}, unexpected_trainable=0
+[2026-12-06T11:14:39.149127Z] [PASS] P0_POS_02_QWEN2_DIRECT_CUDA: base_mib=0.3146, lora_mib=0.0742, pairs=16
+[2026-12-06T11:14:39.187219Z] [PASS] P0_POS_03_LLAMA_DIRECT_CUDA: base_tensors=39 ({'torch.float16': 39}), lora_tensors=32 ({'torch.float32': 32})
+[2026-12-06T11:14:39.189936Z] [DIAGNOSTIC] Unindexed expected_device='cuda' rejected (expected indexed 'cuda:0'): Model device mismatch: actual=cuda:0, expected=cuda.
+[2026-12-06T11:14:39.195300Z] [PASS] P0_NEG_01_BASE_FP32: Rejected base_model.model.model.layers.0.mlp.gate_proj.weight=fp32 | exc=Scheme A model validation FAILED (1 violation(s)): base_not_fp16:base_model.model.model.layers.0.mlp.gate_proj.weight=torch.float32(expected float16)
+[2026-12-06T11:14:39.199544Z] [PASS] P0_NEG_02A_LORA_A_FP16: Rejected base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=fp16 | exc=Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight=torch.float16(expected float32)
+[2026-12-06T11:14:39.201427Z] [PASS] P0_NEG_02B_LORA_B_FP16: Rejected base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=fp16 | exc=Scheme A model validation FAILED (1 violation(s)): lora_wrong_dtype:base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight=torch.float16(expected float32)
+[2026-12-06T11:14:39.203153Z] [PASS] P0_NEG_03_FROZEN_BASE_UNFROZEN: Rejected unfrozen base_model.model.model.layers.0.self_attn.k_proj.weight | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.layers.0.self_attn.k_proj.weight
+[2026-12-06T11:14:39.204955Z] [PASS] P0_NEG_04A_NON_LORA_NORM_TRAINABLE: Rejected trainable base_model.model.model.norm.weight | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:base_model.model.model.norm.weight
+[2026-12-06T11:14:39.233079Z] [PASS] P0_NEG_04B_AUX_NON_LORA_PARAM_TRAINABLE: Rejected trainable _aux_non_lora_probe | exc=Scheme A model validation FAILED (1 violation(s)): unfrozen_base:_aux_non_lora_probe
+[2026-12-06T11:14:39.234609Z] [PASS] P0_NEG_05A_WRONG_DEVICE_MIXED_CPU: Rejected mixed cpu/cuda:0 devices | exc=Mixed parameter devices detected: ['cpu', 'cuda:0']. All parameters must reside on one device.
+[2026-12-06T11:14:39.242432Z] [PASS] P0_NEG_05B_WRONG_CUDA_INDEX: Rejected mixed cuda:0/cuda:1 | exc=Mixed parameter devices detected: ['cuda:0', 'cuda:1']. All parameters must reside on one device.
+[2026-12-06T11:14:39.243906Z] [PASS] P0_NEG_05C_EXPECTED_DEVICE_MISMATCH: Rejected cuda:0 vs expected cpu | exc=Model device mismatch: actual=cuda:0, expected=cpu.
+[2026-12-06T11:14:39.245218Z] [PASS] P0_NEG_06_FORBID_FP16_OPT_OUT_ON_CUDA: Rejected require_fp16_base=False on CUDA | exc=require_fp16_base=False is FORBIDDEN on CUDA devices under Scheme A; frozen base weights MUST be stored in torch.float16 to satisfy the T4 VRAM budget.
+[2026-12-06T11:14:39.247533Z] [PASS] P0_POS_04_INVENTORY_AND_POST_NEG_CLEAN: inventory_rows=154, all_match=True
