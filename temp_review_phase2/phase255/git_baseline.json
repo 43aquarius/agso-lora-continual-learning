@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-06T12:43:21.845788Z",
+  "repository": "43aquarius/agso-lora-continual-learning",
+  "branch": "review/phase-2-2-temp",
+  "start_head_commit": "19897f90590d5f96dff14a219743b9980a8fe849",
+  "expected_start_head_commit": "19897f90590d5f96dff14a219743b9980a8fe849",
+  "phase253_r1_commit": "ccb39758572513dffb57b279cd8737275bc09818",
+  "protected_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "expected_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "main_untouched": true,
+  "protected_production_script": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+  "production_script_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "expected_production_script_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "production_script_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "expected_production_script_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "production_script_untouched": true
+}

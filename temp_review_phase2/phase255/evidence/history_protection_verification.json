@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-06T12:43:21.855818Z",
+  "all_historical_dirs_intact": true,
+  "directories": {
+    "temp_review_phase2/phase251_r2_1": {
+      "exists": true,
+      "has_sha256sums": false,
+      "file_count": 26,
+      "all_intact": true
+    },
+    "temp_review_phase2/phase252": {
+      "exists": true,
+      "has_sha256sums": false,
+      "file_count": 19,
+      "all_intact": true
+    },
+    "temp_review_phase2/phase253": {
+      "exists": true,
+      "has_sha256sums": true,
+      "sha256sums_sha256": "6638295ab78c31a1c2eda8470573b6bf905e27194aff5af323664dae84fee6ae",
+      "entries_verified": 40,
+      "mismatches": [],
+      "all_intact": true
+    },
+    "temp_review_phase2/phase253_r1": {
+      "exists": true,
+      "has_sha256sums": true,
+      "sha256sums_sha256": "c3b71172f8e63ef3ba76d1951f447a72c74c041bff46dc848509e2ed4229e318",
+      "entries_verified": 39,
+      "mismatches": [],
+      "all_intact": true
+    },
+    "temp_review_phase2/phase254": {
+      "exists": true,
+      "has_sha256sums": true,
+      "sha256sums_sha256": "e71f0413bd44be36ff720efe7446a84ef905894680d29ea0175a5d8a2f7043ef",
+      "entries_verified": 24,
+      "mismatches": [],
+      "all_intact": true
+    },
+    "temp_review_phase2/phase254_r1": {
+      "exists": true,
+      "has_sha256sums": true,
+      "sha256sums_sha256": "2625589d5254a9e8fd7695a366af2e18075929cbc9d55235693fd42e778aaefa",
+      "entries_verified": 75,
+      "mismatches": [],
+      "all_intact": true
+    }
+  }
+}

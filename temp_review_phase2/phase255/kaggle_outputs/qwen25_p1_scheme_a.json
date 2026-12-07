@@ -1,0 +1,93 @@
+{
+  "test_id": "QWEN25_P1_SCHEME_A_CONTRACT",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "pretrained_first_param_stats": {
+    "first_param_shape": [
+      151936,
+      1536
+    ],
+    "mean": -4e-05,
+    "std": 0.02609,
+    "max_abs": 0.318359,
+    "all_finite": true
+  },
+  "dtype_summary": {
+    "total_tensors": 562,
+    "total_numel": 1555297792,
+    "base_tensors": 338,
+    "base_numel": 1543714304,
+    "base_bytes": 3087428608,
+    "base_mib": 2944.4014,
+    "base_fp16_budget_mib": 2944.4014,
+    "extra_mib_if_base_fp32_vs_fp16": 2944.4014,
+    "base_excess_over_fp16_mib": 0.0,
+    "base_dtypes": {
+      "torch.float16": 338
+    },
+    "lora_tensors": 224,
+    "lora_numel": 11583488,
+    "lora_bytes": 46333952,
+    "lora_mib": 44.1875,
+    "lora_dtypes": {
+      "torch.float32": 224
+    },
+    "unexpected_trainable_non_lora": 0,
+    "devices": {
+      "cuda:0": 562
+    },
+    "valid": true,
+    "device": "cuda:0",
+    "lora_pairs": 112,
+    "require_fp16_base": true,
+    "fp16_base_verified": true,
+    "lora_fp32_verified": true,
+    "fp16_budget_assumption_satisfied": true
+  },
+  "lora_pair_report": {
+    "model_type": "qwen2",
+    "num_layers": 28,
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "lora_r": 16,
+    "total_lora_modules": 112,
+    "mid_layer_range": "8..21",
+    "mid_layer_count": 14,
+    "mid_lora_modules": 56,
+    "non_mid_lora_modules": 56,
+    "total_trainable_tensors": 224,
+    "total_lora_params": 11583488,
+    "mid_lora_params": 5791744,
+    "all_fp32": true,
+    "all_shapes_match_config": true
+  },
+  "base_weight_fingerprint": {
+    "algorithm": "sha256_streaming_frozen_base_params_raw_uint8_bytes",
+    "coverage": "all sorted named_parameters() excluding .lora_A. and .lora_B.",
+    "tensor_count": 338,
+    "total_bytes": 3087428608,
+    "elapsed_ms": 11261.646,
+    "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6"
+  },
+  "inventory_csv": "qwen25_parameter_inventory.csv",
+  "inventory_row_count": 562,
+  "all_inventory_rows_match_contract": true,
+  "negative_checks": {
+    "forbid_fp16_opt_out_on_cuda": true,
+    "forbid_real_gradscaler": true,
+    "forbid_mixed_cpu_cuda": true,
+    "forbid_unfrozen_non_lora": true,
+    "forbid_base_fp32": true,
+    "forbid_lora_fp16": true
+  },
+  "passed_subtests": 7,
+  "total_subtests": 7,
+  "elapsed_sec": 16.276
+}

@@ -1,0 +1,47 @@
+{
+  "recorded_at_utc": "2026-12-07T05:26:08.210818Z",
+  "kaggle_account": "merivirrat",
+  "kernel_slug": "merivirrat/agso-lora-phase-2-5-5-real-model-vram-pilot",
+  "kernel_url": "https://www.kaggle.com/code/merivirrat/agso-lora-phase-2-5-5-real-model-vram-pilot",
+  "machine_shape": "NvidiaTeslaT4",
+  "single_gpu_enforced": true,
+  "cuda_visible_devices": "0",
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "internet_authorization": "Explicitly authorized by user solely to download pinned official Qwen/Qwen2.5-1.5B-Instruct & HuggingFaceTB/SmolLM2-1.7B-Instruct weights (zero training datasets, zero pip installs).",
+  "is_private": true,
+  "session_timeout_seconds": 1800,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "runs": [
+    {
+      "version": 1,
+      "kaggle_status": "KernelWorkerStatus.ERROR",
+      "billed_gpu_seconds": 18.106,
+      "summary": "Failed at Cell 1 line 233 (FileNotFoundError creating __init__.py before PKG_DIR.mkdir); zero weights downloaded, zero PyTorch executed. Raw log preserved in kaggle_outputs_v1/.",
+      "evidence_dir": "kaggle_outputs_v1"
+    },
+    {
+      "version": 2,
+      "kaggle_status": "KernelWorkerStatus.COMPLETE",
+      "active_window_utc": "2026-12-06T22:04:06.294243Z .. 2026-12-06T22:07:14.673865Z",
+      "script_wall_seconds": 188.377,
+      "billed_gpu_seconds": 208.067,
+      "overall_status": "FAIL_REAL_MODEL_COMPATIBILITY",
+      "per_model_verdicts": {
+        "Qwen/Qwen2.5-1.5B-Instruct": "FAIL_REAL_MODEL_COMPATIBILITY",
+        "HuggingFaceTB/SmolLM2-1.7B-Instruct": "FAIL_REAL_MODEL_COMPATIBILITY"
+      },
+      "evidence_dir": "kaggle_outputs"
+    }
+  ],
+  "quota_snapshot_after_v2": {
+    "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+    "cumulative_account_time_used_seconds": 394.417,
+    "raw_api_timeUsed_field": "394.417.0s",
+    "timeReserved": "0s",
+    "totalTimeAllowed": "21600s",
+    "remaining_gpu_seconds": 21205.583,
+    "within_30min_budget": true
+  }
+}

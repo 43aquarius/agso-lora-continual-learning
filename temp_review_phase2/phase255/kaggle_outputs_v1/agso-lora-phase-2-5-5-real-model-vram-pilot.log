@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":8.111481429,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.111532665,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.111539916,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.11154455,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.759567048,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.759595307,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.759600963,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.759604929,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.966881149,"data":"[2026-12-06T12:43:00.567592Z] === PHASE 2.5.5 REAL-MODEL COMPATIBILITY \u0026 VRAM PILOT START ===\n"}
+,{"stream_name":"stdout","time":9.967931501,"data":"[2026-12-06T12:43:00.568809Z] CUDA_VISIBLE_DEVICES=0 (strict single Tesla T4 enforcement)\n"}
+,{"stream_name":"stderr","time":10.211894203,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":10.212621549,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":10.21264243,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)\n"}
+,{"stream_name":"stderr","time":10.212647946,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":10.212651084,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":10.212653832,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":10.212656393,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":10.212659083,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":10.212694795,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":10.212699494,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":10.212704077,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":10.212708545,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":10.212713548,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":10.212718029,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":10.212722492,"data":"/tmp/ipykernel_23/1133007916.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":10.212726788,"data":"    231     if not ok:\n"}
+,{"stream_name":"stderr","time":10.212730581,"data":"    232         all_ok = False\n"}
+,{"stream_name":"stderr","time":10.212734374,"data":"--\u003e 233     (PKG_DIR / fname).write_bytes(raw)\n"}
+,{"stream_name":"stderr","time":10.212738462,"data":"    234     sha_recs.append({\"file\": f\"temp_review_phase2/phase253_r1/cpu_prototype/{fname}\", \"expected_sha256\": meta[\"expected_sha256\"], \"actual_sha256\": act, \"bytes\": len(raw), \"match\": ok})\n"}
+,{"stream_name":"stderr","time":10.212760185,"data":"    235     pre_log.log(f\"Extracted {fname}: {len(raw)} B, sha256={act}, match={ok}\")\n"}
+,{"stream_name":"stderr","time":10.212763744,"data":"\n"}
+,{"stream_name":"stderr","time":10.21276629,"data":"/usr/lib/python3.13/pathlib/_abc.py in write_bytes(self, data)\n"}
+,{"stream_name":"stderr","time":10.212768958,"data":"    639         # type-check for the buffer interface before truncating the file\n"}
+,{"stream_name":"stderr","time":10.21277177,"data":"    640         view = memoryview(data)\n"}
+,{"stream_name":"stderr","time":10.212774405,"data":"--\u003e 641         with self.open(mode='wb') as f:\n"}
+,{"stream_name":"stderr","time":10.21277717,"data":"    642             return f.write(view)\n"}
+,{"stream_name":"stderr","time":10.212779835,"data":"    643 \n"}
+,{"stream_name":"stderr","time":10.212783072,"data":"\n"}
+,{"stream_name":"stderr","time":10.212801119,"data":"/usr/lib/python3.13/pathlib/_local.py in open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":10.212806233,"data":"    535         if \"b\" not in mode:\n"}
+,{"stream_name":"stderr","time":10.212810849,"data":"    536             encoding = io.text_encoding(encoding)\n"}
+,{"stream_name":"stderr","time":10.212816652,"data":"--\u003e 537         return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":10.212821373,"data":"    538 \n"}
+,{"stream_name":"stderr","time":10.212825075,"data":"    539     def read_text(self, encoding=None, errors=None, newline=None):\n"}
+,{"stream_name":"stderr","time":10.212829075,"data":"\n"}
+,{"stream_name":"stderr","time":10.21283277,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/agso_phase253_r1_src/cpu_prototype/__init__.py'\n"}
+,{"stream_name":"stderr","time":10.212836882,"data":"\n"}
+,{"stream_name":"stderr","time":12.626497947,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12.62652801,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12.783801636,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12.783827188,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13.610596822,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13.695516608,"data":"[NbConvertApp] Writing 226704 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16.404214119,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17.40845004,"data":"[NbConvertApp] Writing 859024 bytes to __results__.html\n"}
+]

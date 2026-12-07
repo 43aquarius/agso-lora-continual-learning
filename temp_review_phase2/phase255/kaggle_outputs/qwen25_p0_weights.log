@@ -1,0 +1,14 @@
+[2026-12-06T22:04:37.455861Z] Downloading Qwen/Qwen2.5-1.5B-Instruct @ revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (excluding onnx/ & runs/; zero datasets)
+[2026-12-06T22:04:44.540081Z] snapshot_download complete in 7.083s -> /tmp/agso_p255_models/qwen25
+[2026-12-06T22:04:44.544261Z]   file .gitattributes: 1519 B, sha256=11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+[2026-12-06T22:04:44.545473Z]   file LICENSE: 11343 B, sha256=832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e
+[2026-12-06T22:04:44.546632Z]   file README.md: 4917 B, sha256=2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada
+[2026-12-06T22:04:44.547961Z]   file config.json: 660 B, sha256=98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670
+[2026-12-06T22:04:44.549165Z]   file generation_config.json: 242 B, sha256=e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6
+[2026-12-06T22:04:44.555663Z]   file merges.txt: 1671839 B, sha256=599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3
+[2026-12-06T22:04:53.869627Z]   file model.safetensors: 3087467144 B, sha256=dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+[2026-12-06T22:04:57.470539Z]   file tokenizer.json: 7031645 B, sha256=c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+[2026-12-06T22:04:57.535716Z]   file tokenizer_config.json: 7305 B, sha256=5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+[2026-12-06T22:04:57.546537Z]   file vocab.json: 2776833 B, sha256=ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
+[2026-12-06T22:04:57.547866Z] [PASS] Official model.safetensors SHA-256 verified bit-exact (dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee)
+[2026-12-06T22:04:58.067242Z] [PASS] P0 complete: Qwen/Qwen2.5-1.5B-Instruct, 10 files, 2.886 GiB, dims={'num_hidden_layers': 28, 'hidden_size': 1536, 'intermediate_size': 8960, 'num_attention_heads': 12, 'num_key_value_heads': 2, 'vocab_size': 151936}

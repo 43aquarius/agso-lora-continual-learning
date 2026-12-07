@@ -1,0 +1,13 @@
+[2026-12-06T22:04:37.168165Z] ================ START MODEL PILOT: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ================
+[2026-12-06T22:04:37.169347Z] /tmp free before download: 2513.033 GiB
+[2026-12-06T22:04:37.454370Z] [MEM 1:01_cuda_clean_baseline] alloc=0.00 MiB, res=0.00 MiB (cache_gap=0.00 MiB), phase_peak_alloc=0.00 MiB, phase_peak_res=0.00 MiB, dev_used=120.88 MiB, smi_used=121.0 MiB
+[2026-12-06T22:05:02.663025Z] [MEM 2:02_post_base_model_load_fp16] alloc=2945.28 MiB, res=3134.00 MiB (cache_gap=188.72 MiB), phase_peak_alloc=2945.28 MiB, phase_peak_res=3134.00 MiB, dev_used=3254.88 MiB, smi_used=3255.0 MiB
+[2026-12-06T22:05:03.044039Z] [MEM 3:03_post_lora_inject_scheme_a] alloc=2989.46 MiB, res=3174.00 MiB (cache_gap=184.54 MiB), phase_peak_alloc=2989.46 MiB, phase_peak_res=3174.00 MiB, dev_used=3294.88 MiB, smi_used=3295.0 MiB
+[2026-12-06T22:05:16.410283Z] [MEM 4:04_forward_peak] alloc=4238.97 MiB, res=4470.00 MiB (cache_gap=231.03 MiB), phase_peak_alloc=4388.19 MiB, phase_peak_res=4470.00 MiB, dev_used=4612.88 MiB, smi_used=4613.0 MiB
+[2026-12-06T22:05:16.615746Z] [MEM 5:05_backward_peak] alloc=3125.10 MiB, res=4620.00 MiB (cache_gap=1494.90 MiB), phase_peak_alloc=4535.71 MiB, phase_peak_res=4620.00 MiB, dev_used=4762.88 MiB, smi_used=4763.0 MiB
+[2026-12-06T22:05:26.686408Z] [MEM 6:06_post_adamw_update_peak] alloc=3096.09 MiB, res=4678.00 MiB (cache_gap=1581.91 MiB), phase_peak_alloc=3184.47 MiB, phase_peak_res=4678.00 MiB, dev_used=4820.88 MiB, smi_used=4821.0 MiB
+[2026-12-06T22:05:42.312829Z] [MEM 7:07_m5_activation_peak] alloc=3107.68 MiB, res=4750.00 MiB (cache_gap=1642.32 MiB), phase_peak_alloc=3196.06 MiB, phase_peak_res=4750.00 MiB, dev_used=4904.88 MiB, smi_used=4905.0 MiB
+[2026-12-06T22:05:56.990000Z] [STOP:P3] QWEN25_P3_FAIL: tot_act=0, tot_tx_fail=0, rb_ok=True
+[2026-12-06T22:05:57.476916Z] [MEM 9:09_post_cleanup] alloc=150.92 MiB, res=260.00 MiB (cache_gap=109.08 MiB), phase_peak_alloc=150.92 MiB, phase_peak_res=260.00 MiB, dev_used=414.88 MiB, smi_used=415.0 MiB
+[2026-12-06T22:05:57.621019Z] Removed temporary model cache /tmp/agso_p255_models/qwen25 to free disk space for sequential run.
+[2026-12-06T22:05:57.622898Z] ================ END Qwen/Qwen2.5-1.5B-Instruct | VERDICT=FAIL_REAL_MODEL_COMPATIBILITY | ELAPSED=80.455s ================

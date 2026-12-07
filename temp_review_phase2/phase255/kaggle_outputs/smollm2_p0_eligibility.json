@@ -1,0 +1,164 @@
+{
+  "test_id": "SMOLLM2_P0_WEIGHTS_AND_ELIGIBILITY",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "directive_base_name": "HuggingFaceTB/SmolLM2-1.7B",
+  "variant_alignment_note": "User explicitly authorized -Instruct variant aligned with production train_loop4.py (L50, L575-580).",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "immutable_40hex_revision_verified": true,
+  "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674",
+  "download_elapsed_sec": 11.851,
+  "loaded_from_pretrained_weights": true,
+  "not_random_init": true,
+  "total_files": 16,
+  "total_disk_bytes": 3426273358,
+  "total_disk_gib": 3.191,
+  "safetensors_bytes": 3422777952,
+  "safetensors_sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+  "safetensors_matches_official_hf_lfs": true,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "model_type": "llama",
+  "tie_word_embeddings": true,
+  "config_dtype": "torch.bfloat16",
+  "rope_theta": null,
+  "max_position_embeddings": 8192,
+  "dims": {
+    "num_hidden_layers": 24,
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 32,
+    "vocab_size": 49152
+  },
+  "dims_match_expected": true,
+  "tokenizer": {
+    "tokenizer_class": "GPT2Tokenizer",
+    "vocab_size": 49152,
+    "model_max_length": 8192,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "pad_token_id": 2,
+    "chat_template_present": true
+  },
+  "weight_files": [
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": ".gitattributes",
+      "size_bytes": "1638",
+      "sha256": "11766e5171641f6c68b9f14099fdb4e7b3d610f0a69451893e356c8334812257"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "README.md",
+      "size_bytes": "14928",
+      "sha256": "b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "all_results.json",
+      "size_bytes": "785",
+      "sha256": "1908cf6a24c3d69aff2ab1d2a9c0366dc882a1fe7f91e0555f8e9df6612fac39"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "config.json",
+      "size_bytes": "908",
+      "sha256": "994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "eval_results.json",
+      "size_bytes": "587",
+      "sha256": "fb82804b504f34c680f766dcb2b22da23cc7f93cd37f23186900559c8ee33109"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "generation_config.json",
+      "size_bytes": "132",
+      "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "instructions_function_calling.md",
+      "size_bytes": "7279",
+      "sha256": "dd266c8ca7f329682d17c1bfb72e2b870ac849f17a79a0bc23ccc897e4917134"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "merges.txt",
+      "size_bytes": "466391",
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "model.safetensors",
+      "size_bytes": "3422777952",
+      "sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "special_tokens_map.json",
+      "size_bytes": "655",
+      "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "tokenizer.json",
+      "size_bytes": "2104556",
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "tokenizer_config.json",
+      "size_bytes": "3764",
+      "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "train_results.json",
+      "size_bytes": "232",
+      "sha256": "0a1575a24263963c53c634f6f40a3e8127e69f05c97039461f590e4ee2a91324"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "trainer_state.json",
+      "size_bytes": "86369",
+      "sha256": "e33c4af76d28551752fc40189bff99ea69dba5234b1bf4857e4db136ecdd04a1"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "training_args.bin",
+      "size_bytes": "6520",
+      "sha256": "7649586c424c337f6c403fdb617ac9d954daf9a7192f3afe5b6318f37e9bb19e"
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "relative_path": "vocab.json",
+      "size_bytes": "800662",
+      "sha256": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+    }
+  ],
+  "execution_surface": "CPU_REAL",
+  "gpu_model": "Tesla T4",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 22.247
+}

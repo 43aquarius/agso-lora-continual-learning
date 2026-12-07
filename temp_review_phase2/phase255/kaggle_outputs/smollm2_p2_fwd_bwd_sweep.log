@@ -1,0 +1,12 @@
+[2026-12-06T22:06:34.738559Z] [PASS] b1_s128_nogc (B=1,S=128,gc=False): loss=11.3833, nz_g(A=0,B=96), max_g=5.603e-02, peak_alloc=3795.6 MiB, peak_res=3816.0 MiB, dev_used=3970.9 MiB, t=0.27s
+[2026-12-06T22:06:35.577138Z] [PASS] b1_s256_nogc (B=1,S=256,gc=False): loss=11.0403, nz_g(A=0,B=96), max_g=3.168e-02, peak_alloc=4245.9 MiB, peak_res=4282.0 MiB, dev_used=4436.9 MiB, t=0.34s
+[2026-12-06T22:06:36.367731Z] [PASS] b1_s384_nogc (B=1,S=384,gc=False): loss=11.0343, nz_g(A=0,B=96), max_g=2.159e-02, peak_alloc=4754.5 MiB, peak_res=4794.0 MiB, dev_used=4948.9 MiB, t=0.28s
+[2026-12-06T22:06:37.246066Z] [PASS] b1_s512_nogc (B=1,S=512,gc=False): loss=10.9967, nz_g(A=0,B=96), max_g=2.187e-02, peak_alloc=5146.5 MiB, peak_res=5216.0 MiB, dev_used=5370.9 MiB, t=0.34s
+[2026-12-06T22:06:38.277547Z] [PASS] b1_s768_nogc (B=1,S=768,gc=False): loss=10.9492, nz_g(A=0,B=96), max_g=2.484e-02, peak_alloc=6106.0 MiB, peak_res=6202.0 MiB, dev_used=6356.9 MiB, t=0.48s
+[2026-12-06T22:06:39.466910Z] [PASS] b1_s1024_nogc (B=1,S=1024,gc=False): loss=10.8125, nz_g(A=0,B=96), max_g=6.415e-02, peak_alloc=6947.8 MiB, peak_res=7062.0 MiB, dev_used=7216.9 MiB, t=0.61s
+[2026-12-06T22:06:40.489506Z] [PASS] b2_s384_nogc (B=2,S=384,gc=False): loss=11.0889, nz_g(A=0,B=96), max_g=2.298e-02, peak_alloc=6105.9 MiB, peak_res=6202.0 MiB, dev_used=6356.9 MiB, t=0.47s
+[2026-12-06T22:06:41.939346Z] [PASS] b4_s384_nogc (B=4,S=384,gc=False): loss=11.0232, nz_g(A=0,B=96), max_g=3.076e-02, peak_alloc=8797.5 MiB, peak_res=8976.0 MiB, dev_used=9130.9 MiB, t=0.82s
+[2026-12-06T22:06:43.614532Z] [PASS] b4_s384_gc (B=4,S=384,gc=True): loss=11.0232, nz_g(A=0,B=96), max_g=2.969e-02, peak_alloc=4488.6 MiB, peak_res=4926.0 MiB, dev_used=5080.9 MiB, t=1.16s
+[2026-12-06T22:06:43.946129Z] AdamW step 0: loss=10.72916, nz_g(A=0,B=96), norm=0.5834, tx=COMMITTED_ALL
+[2026-12-06T22:06:44.211997Z] AdamW step 1: loss=10.57570, nz_g(A=96,B=96), norm=0.5913, tx=COMMITTED_ALL
+[2026-12-06T22:06:54.446611Z] [PASS] P2 complete: changed(A=96,B=96), base_unchanged=True, max_b1_seq=1024, max_s384_bsz=4

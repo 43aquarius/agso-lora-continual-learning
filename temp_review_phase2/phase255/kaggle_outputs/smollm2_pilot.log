@@ -1,0 +1,13 @@
+[2026-12-06T22:05:57.650186Z] ================ START MODEL PILOT: HuggingFaceTB/SmolLM2-1.7B-Instruct @ 31b70e2e869a7173562077fd711b654946d38674 ================
+[2026-12-06T22:05:57.651282Z] /tmp free before download: 2513.032 GiB
+[2026-12-06T22:05:57.959144Z] [MEM 1:01_cuda_clean_baseline] alloc=18.25 MiB, res=44.00 MiB (cache_gap=25.75 MiB), phase_peak_alloc=18.25 MiB, phase_peak_res=44.00 MiB, dev_used=198.88 MiB, smi_used=199.0 MiB
+[2026-12-06T22:06:23.457533Z] [MEM 2:02_post_base_model_load_fp16] alloc=3282.44 MiB, res=3480.00 MiB (cache_gap=197.56 MiB), phase_peak_alloc=3282.44 MiB, phase_peak_res=3480.00 MiB, dev_used=3634.88 MiB, smi_used=3635.0 MiB
+[2026-12-06T22:06:23.770808Z] [MEM 3:03_post_lora_inject_scheme_a] alloc=3324.44 MiB, res=3522.00 MiB (cache_gap=197.56 MiB), phase_peak_alloc=3324.44 MiB, phase_peak_res=3522.00 MiB, dev_used=3676.88 MiB, smi_used=3677.0 MiB
+[2026-12-06T22:06:35.101421Z] [MEM 4:04_forward_peak] alloc=4149.94 MiB, res=4234.00 MiB (cache_gap=84.06 MiB), phase_peak_alloc=4199.06 MiB, phase_peak_res=4234.00 MiB, dev_used=4388.88 MiB, smi_used=4389.0 MiB
+[2026-12-06T22:06:35.265568Z] [MEM 5:05_backward_peak] alloc=3390.45 MiB, res=4282.00 MiB (cache_gap=891.55 MiB), phase_peak_alloc=4245.93 MiB, phase_peak_res=4282.00 MiB, dev_used=4436.88 MiB, smi_used=4437.0 MiB
+[2026-12-06T22:06:43.944212Z] [MEM 6:06_post_adamw_update_peak] alloc=3408.44 MiB, res=4282.00 MiB (cache_gap=873.56 MiB), phase_peak_alloc=3492.44 MiB, phase_peak_res=4282.00 MiB, dev_used=4436.88 MiB, smi_used=4437.0 MiB
+[2026-12-06T22:06:57.503375Z] [MEM 7:07_m5_activation_peak] alloc=3418.94 MiB, res=4398.00 MiB (cache_gap=979.06 MiB), phase_peak_alloc=3502.94 MiB, phase_peak_res=4398.00 MiB, dev_used=4552.88 MiB, smi_used=4553.0 MiB
+[2026-12-06T22:07:13.998775Z] [STOP:P3] SMOLLM2_P3_FAIL: tot_act=0, tot_tx_fail=0, rb_ok=True
+[2026-12-06T22:07:14.480907Z] [MEM 9:09_post_cleanup] alloc=144.35 MiB, res=186.00 MiB (cache_gap=41.65 MiB), phase_peak_alloc=144.35 MiB, phase_peak_res=186.00 MiB, dev_used=340.88 MiB, smi_used=341.0 MiB
+[2026-12-06T22:07:14.630264Z] Removed temporary model cache /tmp/agso_p255_models/smollm2 to free disk space for sequential run.
+[2026-12-06T22:07:14.632018Z] ================ END HuggingFaceTB/SmolLM2-1.7B-Instruct | VERDICT=FAIL_REAL_MODEL_COMPATIBILITY | ELAPSED=76.983s ================

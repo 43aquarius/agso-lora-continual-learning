@@ -1,0 +1,41 @@
+{
+  "test_id": "SMOLLM2_P2_FWD_BWD_AND_ADAMW",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "required_b1_128_256_512_passed": true,
+  "max_stable_b1_seq_len_nogc": 1024,
+  "max_stable_bsz_at_s384_nogc": 4,
+  "oom_boundary_observed": null,
+  "adamw_steps": [
+    {
+      "step_idx": 0,
+      "loss_fp32": 10.729159,
+      "nz_lora_A_grads": 0,
+      "nz_lora_B_grads": 96,
+      "total_norm": 0.58335,
+      "tx_state": "COMMITTED_ALL"
+    },
+    {
+      "step_idx": 1,
+      "loss_fp32": 10.575695,
+      "nz_lora_A_grads": 96,
+      "nz_lora_B_grads": 96,
+      "total_norm": 0.59134,
+      "tx_state": "COMMITTED_ALL"
+    }
+  ],
+  "changed_lora_A": 96,
+  "changed_lora_B": 96,
+  "base_sha256_before": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+  "base_sha256_after": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+  "base_bit_exact_unchanged": true,
+  "sweep_count": 9,
+  "passed_subtests": 11,
+  "total_subtests": 11,
+  "elapsed_sec": 20.495
+}

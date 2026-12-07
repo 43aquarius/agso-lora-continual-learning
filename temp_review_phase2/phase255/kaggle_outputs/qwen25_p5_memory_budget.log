@@ -1,0 +1,1 @@
+[2026-12-06T22:05:57.478695Z] [FAIL] P5: milestones=8, cleanup_delta=150.9248 MiB, health=True, prod_nogc_res=12592.0, prod_gc_res=6738.0

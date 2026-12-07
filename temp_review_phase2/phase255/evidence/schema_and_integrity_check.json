@@ -1,0 +1,64 @@
+{
+  "timestamp_utc": "2026-12-07T05:26:29.423454Z",
+  "json_files_validated_strict": 21,
+  "csv_files_validated_rfc4180": 12,
+  "csv_stats": {
+    "kaggle_outputs/blocker_matrix.csv": {
+      "rows_incl_header": 3,
+      "cols": 7
+    },
+    "kaggle_outputs/qwen25_fwd_bwd_sweep.csv": {
+      "rows_incl_header": 10,
+      "cols": 25
+    },
+    "kaggle_outputs/qwen25_memory_milestones.csv": {
+      "rows_incl_header": 9,
+      "cols": 21
+    },
+    "kaggle_outputs/qwen25_parameter_inventory.csv": {
+      "rows_incl_header": 563,
+      "cols": 13
+    },
+    "kaggle_outputs/qwen25_weight_files_sha256.csv": {
+      "rows_incl_header": 11,
+      "cols": 5
+    },
+    "kaggle_outputs/real_model_fwd_bwd_sweep_all.csv": {
+      "rows_incl_header": 19,
+      "cols": 25
+    },
+    "kaggle_outputs/real_model_memory_milestones_all.csv": {
+      "rows_incl_header": 17,
+      "cols": 21
+    },
+    "kaggle_outputs/smollm2_fwd_bwd_sweep.csv": {
+      "rows_incl_header": 10,
+      "cols": 25
+    },
+    "kaggle_outputs/smollm2_memory_milestones.csv": {
+      "rows_incl_header": 9,
+      "cols": 21
+    },
+    "kaggle_outputs/smollm2_parameter_inventory.csv": {
+      "rows_incl_header": 411,
+      "cols": 13
+    },
+    "kaggle_outputs/smollm2_weight_files_sha256.csv": {
+      "rows_incl_header": 17,
+      "cols": 5
+    },
+    "kaggle_outputs/test_execution_manifest.csv": {
+      "rows_incl_header": 16,
+      "cols": 16
+    }
+  },
+  "kaggle_outputs_sha256_verified": "44/44 OK",
+  "forbidden_weight_or_cache_files": 0,
+  "secret_or_sandbox_path_leaks": 0,
+  "main_head_verified": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "start_branch_head_verified": "19897f90590d5f96dff14a219743b9980a8fe849",
+  "production_script_blob_sha_verified": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "production_script_sha256_verified": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "protected_paths_git_dirty": false,
+  "all_checks_passed": true
+}

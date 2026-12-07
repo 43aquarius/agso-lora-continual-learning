@@ -1,0 +1,4 @@
+[2026-12-06T22:06:54.597469Z] Built Task-0 FactoredAnchorBank (84.00 MiB CPU) & SubspaceBank (10.50 MiB CPU) in 130.6 ms
+[2026-12-06T22:06:57.504260Z] M5 step 0: tx=COMMITTED_ALL, checked=48, activated=0, not_activated=48, rolled_back=0, solve_ms=1516.17, chk_ms=1032.92, snap_cpu=126.00 MiB
+[2026-12-06T22:07:00.160103Z] M5 step 1: tx=COMMITTED_ALL, checked=48, activated=0, not_activated=48, rolled_back=0, solve_ms=1191.58, chk_ms=1119.75, snap_cpu=126.00 MiB
+[2026-12-06T22:07:13.997271Z] [FAIL] P3: tot_act=0, tot_not_act=96, tot_rb=0, rb_ok=True, rb_cmp={'lora': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True, 'base': True}

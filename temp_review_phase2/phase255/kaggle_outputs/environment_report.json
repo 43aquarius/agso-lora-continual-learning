@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-12-06T22:04:06.336006Z",
+  "kaggle_account": "merivirrat",
+  "kernel_slug": "merivirrat/agso-lora-phase-2-5-5-real-model-vram-pilot",
+  "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cuda_visible_devices_env": "0",
+  "internet_enabled_setting": true,
+  "internet_authorization_note": "Explicitly authorized by user exclusively for downloading pinned official Qwen/Qwen2.5-1.5B-Instruct & HuggingFaceTB/SmolLM2-1.7B-Instruct weights (zero training datasets, zero pip installs).",
+  "packages_installed_or_upgraded": false,
+  "training_datasets_downloaded": false,
+  "libraries": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "1.33.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3"
+  },
+  "system_memory": {
+    "MemTotal": "32869296 kB",
+    "MemFree": "26834120 kB",
+    "MemAvailable": "31580024 kB"
+  },
+  "disk_usage_working_dir": {
+    "total_gib": 19.518,
+    "used_gib": 0.001,
+    "free_gib": 19.502
+  },
+  "disk_usage_tmp_dir": {
+    "total_gib": 8156.882,
+    "used_gib": 5643.789,
+    "free_gib": 2513.077
+  },
+  "kaggle_input_contents": [],
+  "cpu_prototype_import_ok": true,
+  "cpu_prototype_runtime_env": {
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3"
+  }
+}

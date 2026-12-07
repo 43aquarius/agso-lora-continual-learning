@@ -1,0 +1,94 @@
+{
+  "test_id": "SMOLLM2_P3_M5_AND_TX",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "executed": true,
+  "passed": false,
+  "status": "FAIL",
+  "thresholds_modified": false,
+  "anchor_bank_cpu_mib": 84.0,
+  "subspace_bank_cpu_mib": 10.5,
+  "anchor_build_ms": 130.6,
+  "agso_cache_stats": {
+    "cache_enabled": true,
+    "cache_device": "cuda:0",
+    "cached_modules": 48,
+    "canonical_cpu_modules": 48,
+    "cache_hits": 96,
+    "h2d_transfers": 48
+  },
+  "m5_steps": [
+    {
+      "step_idx": 0,
+      "loss_fp32": 12.322872,
+      "tx_state": "COMMITTED_ALL",
+      "tx_wall_ms": 2660.43,
+      "snapshot_bytes_cpu_mib": 126.0007,
+      "mid_modules_checked": 48,
+      "m5_activated_committed": 0,
+      "checked_not_activated_committed": 48,
+      "rolled_back_count": 0,
+      "tx_failed_count": 0,
+      "fp64_solve_ms_total": 1516.17,
+      "fp32_readback_check_ms_total": 1032.92,
+      "c_act_norm_min": 0.6590922279947605
+    },
+    {
+      "step_idx": 1,
+      "loss_fp32": 12.08693,
+      "tx_state": "COMMITTED_ALL",
+      "tx_wall_ms": 2421.89,
+      "snapshot_bytes_cpu_mib": 126.0007,
+      "mid_modules_checked": 48,
+      "m5_activated_committed": 0,
+      "checked_not_activated_committed": 48,
+      "rolled_back_count": 0,
+      "tx_failed_count": 0,
+      "fp64_solve_ms_total": 1191.58,
+      "fp32_readback_check_ms_total": 1119.75,
+      "c_act_norm_min": 0.4786090176622829
+    }
+  ],
+  "totals": {
+    "mid_modules_checked_per_step": 48,
+    "total_m5_activated_committed": 0,
+    "total_checked_not_activated_committed": 96,
+    "total_module_rollbacks": 0,
+    "total_tx_failures": 0
+  },
+  "exception_rollback_test": {
+    "pre_rollback_mutation_observed": true,
+    "tx_state": "CLEAN_STEP_ROLLBACK",
+    "manager_healthy_after": true,
+    "cuda_context_poisoned": false,
+    "rollback_stats": {
+      "error_class": "RECOVERABLE_EXCEPTION",
+      "grads_cleared_before_rollback": true,
+      "gc_collected": false,
+      "empty_cache_called": false,
+      "context_probe_passed": null,
+      "rollback_attempted": true,
+      "inplace_reused": 384,
+      "allocated_new": 192,
+      "deleted_states": 0,
+      "deleted_keys": 0,
+      "double_clone_eliminated": true,
+      "rng_restored": true
+    },
+    "state_bit_exact_comparison": {
+      "lora": true,
+      "opt": true,
+      "sched": true,
+      "py_rng": true,
+      "cpu_rng": true,
+      "cuda_rng": true,
+      "base": true
+    },
+    "passed": true
+  },
+  "passed_subtests": 2,
+  "total_subtests": 3,
+  "elapsed_sec": 19.549
+}

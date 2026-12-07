@@ -1,0 +1,20 @@
+[2026-12-06T22:05:57.960502Z] Downloading HuggingFaceTB/SmolLM2-1.7B-Instruct @ revision=31b70e2e869a7173562077fd711b654946d38674 (excluding onnx/ & runs/; zero datasets)
+[2026-12-06T22:06:09.812572Z] snapshot_download complete in 11.851s -> /tmp/agso_p255_models/smollm2
+[2026-12-06T22:06:09.816284Z]   file .gitattributes: 1638 B, sha256=11766e5171641f6c68b9f14099fdb4e7b3d610f0a69451893e356c8334812257
+[2026-12-06T22:06:09.817527Z]   file README.md: 14928 B, sha256=b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0
+[2026-12-06T22:06:09.818344Z]   file all_results.json: 785 B, sha256=1908cf6a24c3d69aff2ab1d2a9c0366dc882a1fe7f91e0555f8e9df6612fac39
+[2026-12-06T22:06:09.819390Z]   file config.json: 908 B, sha256=994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea
+[2026-12-06T22:06:09.820586Z]   file eval_results.json: 587 B, sha256=fb82804b504f34c680f766dcb2b22da23cc7f93cd37f23186900559c8ee33109
+[2026-12-06T22:06:09.822100Z]   file generation_config.json: 132 B, sha256=87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013
+[2026-12-06T22:06:09.823085Z]   file instructions_function_calling.md: 7279 B, sha256=dd266c8ca7f329682d17c1bfb72e2b870ac849f17a79a0bc23ccc897e4917134
+[2026-12-06T22:06:09.826957Z]   file merges.txt: 466391 B, sha256=0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510
+[2026-12-06T22:06:19.774284Z]   file model.safetensors: 3422777952 B, sha256=f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8
+[2026-12-06T22:06:19.775961Z]   file special_tokens_map.json: 655 B, sha256=2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52
+[2026-12-06T22:06:19.782836Z]   file tokenizer.json: 2104556 B, sha256=9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c
+[2026-12-06T22:06:19.783810Z]   file tokenizer_config.json: 3764 B, sha256=4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df
+[2026-12-06T22:06:19.784912Z]   file train_results.json: 232 B, sha256=0a1575a24263963c53c634f6f40a3e8127e69f05c97039461f590e4ee2a91324
+[2026-12-06T22:06:19.786186Z]   file trainer_state.json: 86369 B, sha256=e33c4af76d28551752fc40189bff99ea69dba5234b1bf4857e4db136ecdd04a1
+[2026-12-06T22:06:19.787276Z]   file training_args.bin: 6520 B, sha256=7649586c424c337f6c403fdb617ac9d954daf9a7192f3afe5b6318f37e9bb19e
+[2026-12-06T22:06:19.790654Z]   file vocab.json: 800662 B, sha256=82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79
+[2026-12-06T22:06:19.791727Z] [PASS] Official model.safetensors SHA-256 verified bit-exact (f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8)
+[2026-12-06T22:06:19.910636Z] [PASS] P0 complete: HuggingFaceTB/SmolLM2-1.7B-Instruct, 16 files, 3.191 GiB, dims={'num_hidden_layers': 24, 'hidden_size': 2048, 'intermediate_size': 8192, 'num_attention_heads': 32, 'num_key_value_heads': 32, 'vocab_size': 49152}

@@ -1,0 +1,122 @@
+[preflight.log] [2026-12-06T22:04:06.297650Z] === PHASE 2.5.5 REAL-MODEL COMPATIBILITY & VRAM PILOT START ===
+[preflight.log] [2026-12-06T22:04:06.298782Z] CUDA_VISIBLE_DEVICES=0 (strict single Tesla T4 enforcement)
+[preflight.log] [2026-12-06T22:04:06.300492Z] Extracted __init__.py: 2876 B, sha256=c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13, match=True
+[preflight.log] [2026-12-06T22:04:06.301774Z] Extracted adamw_sync.py: 10868 B, sha256=cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311, match=True
+[preflight.log] [2026-12-06T22:04:06.303682Z] Extracted checkpoint.py: 69828 B, sha256=9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13, match=True
+[preflight.log] [2026-12-06T22:04:06.304900Z] Extracted m5_math.py: 31805 B, sha256=41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78, match=True
+[preflight.log] [2026-12-06T22:04:06.306182Z] Extracted model_adapter.py: 26780 B, sha256=1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe, match=True
+[preflight.log] [2026-12-06T22:04:06.307517Z] Extracted trainer.py: 40789 B, sha256=343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073, match=True
+[preflight.log] [2026-12-06T22:04:06.309433Z] Extracted tx_manager.py: 60708 B, sha256=cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36, match=True
+[preflight.log] [2026-12-06T22:04:11.930556Z] Library torch: 2.11.0+cu130
+[preflight.log] [2026-12-06T22:04:23.792141Z] Library transformers: 5.20.2
+[preflight.log] [2026-12-06T22:04:35.207988Z] Library peft: 0.21.2
+[preflight.log] [2026-12-06T22:04:35.209165Z] Library accelerate: 1.15.0
+[preflight.log] [2026-12-06T22:04:35.210090Z] Library huggingface_hub: 1.33.0
+[preflight.log] [2026-12-06T22:04:35.210996Z] Library safetensors: 0.8.0
+[preflight.log] [2026-12-06T22:04:35.211941Z] Library numpy: 2.1.3
+[preflight.log] [2026-12-06T22:04:35.212824Z] Library scipy: 1.16.3
+[preflight.log] [2026-12-06T22:04:36.165139Z] torch=2.11.0+cu130, cuda=13.0, avail=True, visible_count=1
+[preflight.log] [2026-12-06T22:04:36.591405Z] nvidia-smi CSV:
+index, name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], pci.bus_id
+0, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:04.0
+1, Tesla T4, 580.178.04, 15360 MiB, 14912 MiB, 0 MiB, 00000000:00:05.0
+[preflight.log] [2026-12-06T22:04:36.970999Z] Imported cpu_prototype OK; GPU=Tesla T4, free=14806.81 MiB, /tmp free=2513.077 GiB, /kaggle/working free=19.502 GiB
+[qwen25_pilot.log] [2026-12-06T22:04:37.168165Z] ================ START MODEL PILOT: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ================
+[qwen25_pilot.log] [2026-12-06T22:04:37.169347Z] /tmp free before download: 2513.033 GiB
+[qwen25_pilot.log] [2026-12-06T22:04:37.454370Z] [MEM 1:01_cuda_clean_baseline] alloc=0.00 MiB, res=0.00 MiB (cache_gap=0.00 MiB), phase_peak_alloc=0.00 MiB, phase_peak_res=0.00 MiB, dev_used=120.88 MiB, smi_used=121.0 MiB
+[qwen25_p0_weights.log] [2026-12-06T22:04:37.455861Z] Downloading Qwen/Qwen2.5-1.5B-Instruct @ revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (excluding onnx/ & runs/; zero datasets)
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.540081Z] snapshot_download complete in 7.083s -> /tmp/agso_p255_models/qwen25
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.544261Z]   file .gitattributes: 1519 B, sha256=11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.545473Z]   file LICENSE: 11343 B, sha256=832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.546632Z]   file README.md: 4917 B, sha256=2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.547961Z]   file config.json: 660 B, sha256=98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.549165Z]   file generation_config.json: 242 B, sha256=e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6
+[qwen25_p0_weights.log] [2026-12-06T22:04:44.555663Z]   file merges.txt: 1671839 B, sha256=599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3
+[qwen25_p0_weights.log] [2026-12-06T22:04:53.869627Z]   file model.safetensors: 3087467144 B, sha256=dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+[qwen25_p0_weights.log] [2026-12-06T22:04:57.470539Z]   file tokenizer.json: 7031645 B, sha256=c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+[qwen25_p0_weights.log] [2026-12-06T22:04:57.535716Z]   file tokenizer_config.json: 7305 B, sha256=5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+[qwen25_p0_weights.log] [2026-12-06T22:04:57.546537Z]   file vocab.json: 2776833 B, sha256=ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
+[qwen25_p0_weights.log] [2026-12-06T22:04:57.547866Z] [PASS] Official model.safetensors SHA-256 verified bit-exact (dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee)
+[qwen25_p0_weights.log] [2026-12-06T22:04:58.067242Z] [PASS] P0 complete: Qwen/Qwen2.5-1.5B-Instruct, 10 files, 2.886 GiB, dims={'num_hidden_layers': 28, 'hidden_size': 1536, 'intermediate_size': 8960, 'num_attention_heads': 12, 'num_key_value_heads': 2, 'vocab_size': 151936}
+[qwen25_pilot.log] [2026-12-06T22:05:02.663025Z] [MEM 2:02_post_base_model_load_fp16] alloc=2945.28 MiB, res=3134.00 MiB (cache_gap=188.72 MiB), phase_peak_alloc=2945.28 MiB, phase_peak_res=3134.00 MiB, dev_used=3254.88 MiB, smi_used=3255.0 MiB
+[qwen25_pilot.log] [2026-12-06T22:05:03.044039Z] [MEM 3:03_post_lora_inject_scheme_a] alloc=2989.46 MiB, res=3174.00 MiB (cache_gap=184.54 MiB), phase_peak_alloc=2989.46 MiB, phase_peak_res=3174.00 MiB, dev_used=3294.88 MiB, smi_used=3295.0 MiB
+[qwen25_p1_scheme_a.log] [2026-12-06T22:05:14.344440Z] Base weight SHA-256 fingerprint: 52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6 (338 tensors, 3087428608 B, 11261.646 ms)
+[qwen25_p1_scheme_a.log] [2026-12-06T22:05:14.345695Z] [PASS] P1: base=338 FP16 (2944.4014 MiB), lora=224 FP32 (44.1875 MiB), inv=562, neg={'forbid_fp16_opt_out_on_cuda': True, 'forbid_real_gradscaler': True, 'forbid_mixed_cpu_cuda': True, 'forbid_unfrozen_non_lora': True, 'forbid_base_fp32': True, 'forbid_lora_fp16': True}
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:16.004185Z] [PASS] b1_s128_nogc (B=1,S=128,gc=False): loss=12.2200, nz_g(A=0,B=112), max_g=2.478e-01, peak_alloc=3752.5 MiB, peak_res=3922.0 MiB, dev_used=4064.9 MiB, t=1.08s
+[qwen25_pilot.log] [2026-12-06T22:05:16.410283Z] [MEM 4:04_forward_peak] alloc=4238.97 MiB, res=4470.00 MiB (cache_gap=231.03 MiB), phase_peak_alloc=4388.19 MiB, phase_peak_res=4470.00 MiB, dev_used=4612.88 MiB, smi_used=4613.0 MiB
+[qwen25_pilot.log] [2026-12-06T22:05:16.615746Z] [MEM 5:05_backward_peak] alloc=3125.10 MiB, res=4620.00 MiB (cache_gap=1494.90 MiB), phase_peak_alloc=4535.71 MiB, phase_peak_res=4620.00 MiB, dev_used=4762.88 MiB, smi_used=4763.0 MiB
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:16.975761Z] [PASS] b1_s256_nogc (B=1,S=256,gc=False): loss=11.8388, nz_g(A=0,B=112), max_g=2.527e-01, peak_alloc=4535.7 MiB, peak_res=4620.0 MiB, dev_used=4762.9 MiB, t=0.42s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:17.856033Z] [PASS] b1_s384_nogc (B=1,S=384,gc=False): loss=11.5788, nz_g(A=0,B=112), max_g=2.090e-01, peak_alloc=5370.7 MiB, peak_res=5498.0 MiB, dev_used=5640.9 MiB, t=0.32s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:18.827888Z] [PASS] b1_s512_nogc (B=1,S=512,gc=False): loss=11.6462, nz_g(A=0,B=112), max_g=2.795e-01, peak_alloc=6165.2 MiB, peak_res=6406.0 MiB, dev_used=6548.9 MiB, t=0.39s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:20.015701Z] [PASS] b1_s768_nogc (B=1,S=768,gc=False): loss=11.5717, nz_g(A=0,B=112), max_g=2.297e-01, peak_alloc=8028.3 MiB, peak_res=8280.0 MiB, dev_used=8422.9 MiB, t=0.57s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:21.451051Z] [PASS] b1_s1024_nogc (B=1,S=1024,gc=False): loss=11.5142, nz_g(A=0,B=112), max_g=2.419e-01, peak_alloc=9922.0 MiB, peak_res=10152.0 MiB, dev_used=10294.9 MiB, t=0.76s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:22.597654Z] [PASS] b2_s384_nogc (B=2,S=384,gc=False): loss=11.6257, nz_g(A=0,B=112), max_g=2.211e-01, peak_alloc=7694.2 MiB, peak_res=7856.0 MiB, dev_used=7998.9 MiB, t=0.51s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:24.205501Z] [PASS] b4_s384_nogc (B=4,S=384,gc=False): loss=11.7369, nz_g(A=0,B=112), max_g=2.542e-01, peak_alloc=12084.8 MiB, peak_res=12592.0 MiB, dev_used=12734.9 MiB, t=0.92s
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:25.999873Z] [PASS] b4_s384_gc (B=4,S=384,gc=True): loss=11.7369, nz_g(A=0,B=112), max_g=2.529e-01, peak_alloc=6260.7 MiB, peak_res=6738.0 MiB, dev_used=6880.9 MiB, t=1.26s
+[qwen25_pilot.log] [2026-12-06T22:05:26.686408Z] [MEM 6:06_post_adamw_update_peak] alloc=3096.09 MiB, res=4678.00 MiB (cache_gap=1581.91 MiB), phase_peak_alloc=3184.47 MiB, phase_peak_res=4678.00 MiB, dev_used=4820.88 MiB, smi_used=4821.0 MiB
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:26.688448Z] AdamW step 0: loss=11.28790, nz_g(A=0,B=112), norm=2.0812, tx=COMMITTED_ALL
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:27.087327Z] AdamW step 1: loss=11.06408, nz_g(A=112,B=112), norm=2.1298, tx=COMMITTED_ALL
+[qwen25_p2_fwd_bwd_sweep.log] [2026-12-06T22:05:38.737586Z] [PASS] P2 complete: changed(A=112,B=112), base_unchanged=True, max_b1_seq=1024, max_s384_bsz=4
+[qwen25_p3_m5_tx.log] [2026-12-06T22:05:39.077345Z] Built Task-0 FactoredAnchorBank (88.38 MiB CPU) & SubspaceBank (11.59 MiB CPU) in 314.67 ms
+[qwen25_pilot.log] [2026-12-06T22:05:42.312829Z] [MEM 7:07_m5_activation_peak] alloc=3107.68 MiB, res=4750.00 MiB (cache_gap=1642.32 MiB), phase_peak_alloc=3196.06 MiB, phase_peak_res=4750.00 MiB, dev_used=4904.88 MiB, smi_used=4905.0 MiB
+[qwen25_p3_m5_tx.log] [2026-12-06T22:05:42.313691Z] M5 step 0: tx=COMMITTED_ALL, checked=56, activated=0, not_activated=56, rolled_back=0, solve_ms=1629.53, chk_ms=1116.87, snap_cpu=132.56 MiB
+[qwen25_p3_m5_tx.log] [2026-12-06T22:05:45.174789Z] M5 step 1: tx=COMMITTED_ALL, checked=56, activated=0, not_activated=56, rolled_back=0, solve_ms=1290.1, chk_ms=1204.09, snap_cpu=132.56 MiB
+[qwen25_p3_m5_tx.log] [2026-12-06T22:05:56.988836Z] [FAIL] P3: tot_act=0, tot_not_act=112, tot_rb=0, rb_ok=True, rb_cmp={'lora': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True, 'base': True}
+[qwen25_pilot.log] [2026-12-06T22:05:56.990000Z] [STOP:P3] QWEN25_P3_FAIL: tot_act=0, tot_tx_fail=0, rb_ok=True
+[qwen25_pilot.log] [2026-12-06T22:05:57.476916Z] [MEM 9:09_post_cleanup] alloc=150.92 MiB, res=260.00 MiB (cache_gap=109.08 MiB), phase_peak_alloc=150.92 MiB, phase_peak_res=260.00 MiB, dev_used=414.88 MiB, smi_used=415.0 MiB
+[qwen25_p5_memory_budget.log] [2026-12-06T22:05:57.478695Z] [FAIL] P5: milestones=8, cleanup_delta=150.9248 MiB, health=True, prod_nogc_res=12592.0, prod_gc_res=6738.0
+[qwen25_pilot.log] [2026-12-06T22:05:57.621019Z] Removed temporary model cache /tmp/agso_p255_models/qwen25 to free disk space for sequential run.
+[qwen25_pilot.log] [2026-12-06T22:05:57.622898Z] ================ END Qwen/Qwen2.5-1.5B-Instruct | VERDICT=FAIL_REAL_MODEL_COMPATIBILITY | ELAPSED=80.455s ================
+[smollm2_pilot.log] [2026-12-06T22:05:57.650186Z] ================ START MODEL PILOT: HuggingFaceTB/SmolLM2-1.7B-Instruct @ 31b70e2e869a7173562077fd711b654946d38674 ================
+[smollm2_pilot.log] [2026-12-06T22:05:57.651282Z] /tmp free before download: 2513.032 GiB
+[smollm2_pilot.log] [2026-12-06T22:05:57.959144Z] [MEM 1:01_cuda_clean_baseline] alloc=18.25 MiB, res=44.00 MiB (cache_gap=25.75 MiB), phase_peak_alloc=18.25 MiB, phase_peak_res=44.00 MiB, dev_used=198.88 MiB, smi_used=199.0 MiB
+[smollm2_p0_weights.log] [2026-12-06T22:05:57.960502Z] Downloading HuggingFaceTB/SmolLM2-1.7B-Instruct @ revision=31b70e2e869a7173562077fd711b654946d38674 (excluding onnx/ & runs/; zero datasets)
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.812572Z] snapshot_download complete in 11.851s -> /tmp/agso_p255_models/smollm2
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.816284Z]   file .gitattributes: 1638 B, sha256=11766e5171641f6c68b9f14099fdb4e7b3d610f0a69451893e356c8334812257
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.817527Z]   file README.md: 14928 B, sha256=b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.818344Z]   file all_results.json: 785 B, sha256=1908cf6a24c3d69aff2ab1d2a9c0366dc882a1fe7f91e0555f8e9df6612fac39
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.819390Z]   file config.json: 908 B, sha256=994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.820586Z]   file eval_results.json: 587 B, sha256=fb82804b504f34c680f766dcb2b22da23cc7f93cd37f23186900559c8ee33109
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.822100Z]   file generation_config.json: 132 B, sha256=87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.823085Z]   file instructions_function_calling.md: 7279 B, sha256=dd266c8ca7f329682d17c1bfb72e2b870ac849f17a79a0bc23ccc897e4917134
+[smollm2_p0_weights.log] [2026-12-06T22:06:09.826957Z]   file merges.txt: 466391 B, sha256=0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.774284Z]   file model.safetensors: 3422777952 B, sha256=f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.775961Z]   file special_tokens_map.json: 655 B, sha256=2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.782836Z]   file tokenizer.json: 2104556 B, sha256=9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.783810Z]   file tokenizer_config.json: 3764 B, sha256=4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.784912Z]   file train_results.json: 232 B, sha256=0a1575a24263963c53c634f6f40a3e8127e69f05c97039461f590e4ee2a91324
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.786186Z]   file trainer_state.json: 86369 B, sha256=e33c4af76d28551752fc40189bff99ea69dba5234b1bf4857e4db136ecdd04a1
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.787276Z]   file training_args.bin: 6520 B, sha256=7649586c424c337f6c403fdb617ac9d954daf9a7192f3afe5b6318f37e9bb19e
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.790654Z]   file vocab.json: 800662 B, sha256=82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.791727Z] [PASS] Official model.safetensors SHA-256 verified bit-exact (f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8)
+[smollm2_p0_weights.log] [2026-12-06T22:06:19.910636Z] [PASS] P0 complete: HuggingFaceTB/SmolLM2-1.7B-Instruct, 16 files, 3.191 GiB, dims={'num_hidden_layers': 24, 'hidden_size': 2048, 'intermediate_size': 8192, 'num_attention_heads': 32, 'num_key_value_heads': 32, 'vocab_size': 49152}
+[smollm2_pilot.log] [2026-12-06T22:06:23.457533Z] [MEM 2:02_post_base_model_load_fp16] alloc=3282.44 MiB, res=3480.00 MiB (cache_gap=197.56 MiB), phase_peak_alloc=3282.44 MiB, phase_peak_res=3480.00 MiB, dev_used=3634.88 MiB, smi_used=3635.0 MiB
+[smollm2_pilot.log] [2026-12-06T22:06:23.770808Z] [MEM 3:03_post_lora_inject_scheme_a] alloc=3324.44 MiB, res=3522.00 MiB (cache_gap=197.56 MiB), phase_peak_alloc=3324.44 MiB, phase_peak_res=3522.00 MiB, dev_used=3676.88 MiB, smi_used=3677.0 MiB
+[smollm2_p1_scheme_a.log] [2026-12-06T22:06:33.944478Z] Base weight SHA-256 fingerprint: 1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b (218 tensors, 3422752768 B, 10143.076 ms)
+[smollm2_p1_scheme_a.log] [2026-12-06T22:06:33.945831Z] [PASS] P1: base=218 FP16 (3264.1914 MiB), lora=192 FP32 (42.0 MiB), inv=410, neg={'forbid_fp16_opt_out_on_cuda': True, 'forbid_real_gradscaler': True, 'forbid_mixed_cpu_cuda': True, 'forbid_unfrozen_non_lora': True, 'forbid_base_fp32': True, 'forbid_lora_fp16': True}
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:34.738559Z] [PASS] b1_s128_nogc (B=1,S=128,gc=False): loss=11.3833, nz_g(A=0,B=96), max_g=5.603e-02, peak_alloc=3795.6 MiB, peak_res=3816.0 MiB, dev_used=3970.9 MiB, t=0.27s
+[smollm2_pilot.log] [2026-12-06T22:06:35.101421Z] [MEM 4:04_forward_peak] alloc=4149.94 MiB, res=4234.00 MiB (cache_gap=84.06 MiB), phase_peak_alloc=4199.06 MiB, phase_peak_res=4234.00 MiB, dev_used=4388.88 MiB, smi_used=4389.0 MiB
+[smollm2_pilot.log] [2026-12-06T22:06:35.265568Z] [MEM 5:05_backward_peak] alloc=3390.45 MiB, res=4282.00 MiB (cache_gap=891.55 MiB), phase_peak_alloc=4245.93 MiB, phase_peak_res=4282.00 MiB, dev_used=4436.88 MiB, smi_used=4437.0 MiB
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:35.577138Z] [PASS] b1_s256_nogc (B=1,S=256,gc=False): loss=11.0403, nz_g(A=0,B=96), max_g=3.168e-02, peak_alloc=4245.9 MiB, peak_res=4282.0 MiB, dev_used=4436.9 MiB, t=0.34s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:36.367731Z] [PASS] b1_s384_nogc (B=1,S=384,gc=False): loss=11.0343, nz_g(A=0,B=96), max_g=2.159e-02, peak_alloc=4754.5 MiB, peak_res=4794.0 MiB, dev_used=4948.9 MiB, t=0.28s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:37.246066Z] [PASS] b1_s512_nogc (B=1,S=512,gc=False): loss=10.9967, nz_g(A=0,B=96), max_g=2.187e-02, peak_alloc=5146.5 MiB, peak_res=5216.0 MiB, dev_used=5370.9 MiB, t=0.34s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:38.277547Z] [PASS] b1_s768_nogc (B=1,S=768,gc=False): loss=10.9492, nz_g(A=0,B=96), max_g=2.484e-02, peak_alloc=6106.0 MiB, peak_res=6202.0 MiB, dev_used=6356.9 MiB, t=0.48s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:39.466910Z] [PASS] b1_s1024_nogc (B=1,S=1024,gc=False): loss=10.8125, nz_g(A=0,B=96), max_g=6.415e-02, peak_alloc=6947.8 MiB, peak_res=7062.0 MiB, dev_used=7216.9 MiB, t=0.61s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:40.489506Z] [PASS] b2_s384_nogc (B=2,S=384,gc=False): loss=11.0889, nz_g(A=0,B=96), max_g=2.298e-02, peak_alloc=6105.9 MiB, peak_res=6202.0 MiB, dev_used=6356.9 MiB, t=0.47s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:41.939346Z] [PASS] b4_s384_nogc (B=4,S=384,gc=False): loss=11.0232, nz_g(A=0,B=96), max_g=3.076e-02, peak_alloc=8797.5 MiB, peak_res=8976.0 MiB, dev_used=9130.9 MiB, t=0.82s
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:43.614532Z] [PASS] b4_s384_gc (B=4,S=384,gc=True): loss=11.0232, nz_g(A=0,B=96), max_g=2.969e-02, peak_alloc=4488.6 MiB, peak_res=4926.0 MiB, dev_used=5080.9 MiB, t=1.16s
+[smollm2_pilot.log] [2026-12-06T22:06:43.944212Z] [MEM 6:06_post_adamw_update_peak] alloc=3408.44 MiB, res=4282.00 MiB (cache_gap=873.56 MiB), phase_peak_alloc=3492.44 MiB, phase_peak_res=4282.00 MiB, dev_used=4436.88 MiB, smi_used=4437.0 MiB
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:43.946129Z] AdamW step 0: loss=10.72916, nz_g(A=0,B=96), norm=0.5834, tx=COMMITTED_ALL
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:44.211997Z] AdamW step 1: loss=10.57570, nz_g(A=96,B=96), norm=0.5913, tx=COMMITTED_ALL
+[smollm2_p2_fwd_bwd_sweep.log] [2026-12-06T22:06:54.446611Z] [PASS] P2 complete: changed(A=96,B=96), base_unchanged=True, max_b1_seq=1024, max_s384_bsz=4
+[smollm2_p3_m5_tx.log] [2026-12-06T22:06:54.597469Z] Built Task-0 FactoredAnchorBank (84.00 MiB CPU) & SubspaceBank (10.50 MiB CPU) in 130.6 ms
+[smollm2_pilot.log] [2026-12-06T22:06:57.503375Z] [MEM 7:07_m5_activation_peak] alloc=3418.94 MiB, res=4398.00 MiB (cache_gap=979.06 MiB), phase_peak_alloc=3502.94 MiB, phase_peak_res=4398.00 MiB, dev_used=4552.88 MiB, smi_used=4553.0 MiB
+[smollm2_p3_m5_tx.log] [2026-12-06T22:06:57.504260Z] M5 step 0: tx=COMMITTED_ALL, checked=48, activated=0, not_activated=48, rolled_back=0, solve_ms=1516.17, chk_ms=1032.92, snap_cpu=126.00 MiB
+[smollm2_p3_m5_tx.log] [2026-12-06T22:07:00.160103Z] M5 step 1: tx=COMMITTED_ALL, checked=48, activated=0, not_activated=48, rolled_back=0, solve_ms=1191.58, chk_ms=1119.75, snap_cpu=126.00 MiB
+[smollm2_p3_m5_tx.log] [2026-12-06T22:07:13.997271Z] [FAIL] P3: tot_act=0, tot_not_act=96, tot_rb=0, rb_ok=True, rb_cmp={'lora': True, 'opt': True, 'sched': True, 'py_rng': True, 'cpu_rng': True, 'cuda_rng': True, 'base': True}
+[smollm2_pilot.log] [2026-12-06T22:07:13.998775Z] [STOP:P3] SMOLLM2_P3_FAIL: tot_act=0, tot_tx_fail=0, rb_ok=True
+[smollm2_pilot.log] [2026-12-06T22:07:14.480907Z] [MEM 9:09_post_cleanup] alloc=144.35 MiB, res=186.00 MiB (cache_gap=41.65 MiB), phase_peak_alloc=144.35 MiB, phase_peak_res=186.00 MiB, dev_used=340.88 MiB, smi_used=341.0 MiB
+[smollm2_p5_memory_budget.log] [2026-12-06T22:07:14.482407Z] [FAIL] P5: milestones=8, cleanup_delta=126.0977 MiB, health=True, prod_nogc_res=8976.0, prod_gc_res=4926.0
+[smollm2_pilot.log] [2026-12-06T22:07:14.630264Z] Removed temporary model cache /tmp/agso_p255_models/smollm2 to free disk space for sequential run.
+[smollm2_pilot.log] [2026-12-06T22:07:14.632018Z] ================ END HuggingFaceTB/SmolLM2-1.7B-Instruct | VERDICT=FAIL_REAL_MODEL_COMPATIBILITY | ELAPSED=76.983s ================
+[preflight.log] [2026-12-06T22:07:14.674231Z] === PHASE 2.5.5 COMPLETE | OVERALL=FAIL_REAL_MODEL_COMPATIBILITY | PER_MODEL={'Qwen/Qwen2.5-1.5B-Instruct': 'FAIL_REAL_MODEL_COMPATIBILITY', 'HuggingFaceTB/SmolLM2-1.7B-Instruct': 'FAIL_REAL_MODEL_COMPATIBILITY'} | WALL=188.377s ===

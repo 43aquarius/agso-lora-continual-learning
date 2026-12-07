@@ -1,0 +1,3 @@
+"blocker_id","model","severity","stage","status","description","evidence_file"
+"QWEN25_P3_FAIL","Qwen/Qwen2.5-1.5B-Instruct","CRITICAL","P3","OPEN","tot_act=0, tot_tx_fail=0, rb_ok=True","qwen25_p3_m5_tx.json"
+"SMOLLM2_P3_FAIL","HuggingFaceTB/SmolLM2-1.7B-Instruct","CRITICAL","P3","OPEN","tot_act=0, tot_tx_fail=0, rb_ok=True","smollm2_p3_m5_tx.json"

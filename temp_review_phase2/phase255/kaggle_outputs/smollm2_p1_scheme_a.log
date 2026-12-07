@@ -1,0 +1,2 @@
+[2026-12-06T22:06:33.944478Z] Base weight SHA-256 fingerprint: 1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b (218 tensors, 3422752768 B, 10143.076 ms)
+[2026-12-06T22:06:33.945831Z] [PASS] P1: base=218 FP16 (3264.1914 MiB), lora=192 FP32 (42.0 MiB), inv=410, neg={'forbid_fp16_opt_out_on_cuda': True, 'forbid_real_gradscaler': True, 'forbid_mixed_cpu_cuda': True, 'forbid_unfrozen_non_lora': True, 'forbid_base_fp32': True, 'forbid_lora_fp16': True}
