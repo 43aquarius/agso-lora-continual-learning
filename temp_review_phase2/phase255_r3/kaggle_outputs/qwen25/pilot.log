@@ -1,0 +1,8 @@
+[2026-12-08T12:28:40.610300Z] [PID=73] === START R3 ISOLATED PROCESS: Qwen/Qwen2.5-1.5B-Instruct | GPU=Tesla T4 | clear_api_exists=True | env={'CUDA_VISIBLE_DEVICES': '0', 'CUBLAS_WORKSPACE_CONFIG': '<UNSET>', 'CUBLASLT_WORKSPACE_SIZE': '<UNSET>', 'TORCH_CUBLASLT_UNIFIED_WORKSPACE': '<UNSET>', 'PYTORCH_CUDA_ALLOC_CONF': '<UNSET>', 'PYTORCH_ALLOC_CONF': '<UNSET>'} ===
+[2026-12-08T12:28:40.912689Z] [PID=73] Cold-start baseline S0: alloc=0 B, res=0 B, dev_used=104.875 MiB
+[2026-12-08T12:30:31.054958Z] [PID=73] [PASS] Stage A model pipeline complete (P0/P1/P3-A/P3-B/P4): P4=True, base_ok=True
+[2026-12-08T12:30:31.065802Z] [PID=73] [INNER_FINALLY] Released refs: ['mb', 'mid_b', 'non_mid_b', 'tr_b', 'opt_b', 'sched_b', 'ld', 'anc_b', 'sub_b', 'tx_b']
+[2026-12-08T12:30:36.084860Z] [PID=73] [P5-A CONTROL] alloc=18743296 B (17.875 MiB), ws_bytes=18743296, unexplained=0, tensors=0, weakref_all=True
+[2026-12-08T12:30:37.737765Z] [PID=73] [STAGE B FIRST CLEAR] status=PASS, clear_ms=0.1162, before=18743296B -> after_clear=0B -> after_empty_alloc=0B, after_empty_res=0.0 MiB, health=True
+[2026-12-08T12:30:41.955244Z] [PID=73] [STAGE C RECREATION] C1=True, C2=PASS (True), C3=True, C4=True, C5=True
+[2026-12-08T12:30:48.569057Z] [PID=73] === END R3 Qwen/Qwen2.5-1.5B-Instruct | VERDICT=PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP | ELAPSED=128.126s | P5A=17.875 MiB -> FINAL=0.0 MiB ===

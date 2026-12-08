@@ -1,0 +1,11 @@
+{
+  "test_classification": "NATURAL_TRAINING_CONTROL",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "total_m5_activated_committed": 0,
+  "natural_m5_triggered": false,
+  "base_unchanged": true,
+  "executed": true,
+  "passed": true,
+  "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+  "elapsed_sec": 17.291
+}

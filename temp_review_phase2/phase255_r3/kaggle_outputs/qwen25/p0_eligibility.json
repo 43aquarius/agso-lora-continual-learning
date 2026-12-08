@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "safetensors_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "safetensors_matches_official_hf_lfs": true,
+  "total_disk_gib": 2.8861,
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 23.173
+}

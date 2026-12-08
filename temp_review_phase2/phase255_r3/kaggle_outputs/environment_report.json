@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-12-08T12:28:32.441620Z",
+  "phase": "Phase 2.5.5-R3",
+  "parent_pid": 23,
+  "parent_imported_torch": false,
+  "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "parent_env_vars": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "CUBLAS_WORKSPACE_CONFIG": "<UNSET>",
+    "CUBLASLT_WORKSPACE_SIZE": "<UNSET>",
+    "TORCH_CUBLASLT_UNIFIED_WORKSPACE": "<UNSET>",
+    "PYTORCH_CUDA_ALLOC_CONF": "<UNSET>",
+    "PYTORCH_ALLOC_CONF": "<UNSET>"
+  },
+  "libraries": {
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0",
+    "cuda_available": true,
+    "device_count": 1,
+    "gpu_name": "Tesla T4",
+    "has_clear_cublas_api": true,
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "1.33.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3"
+  },
+  "packages_installed_or_upgraded": false,
+  "training_datasets_downloaded": false
+}

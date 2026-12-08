@@ -1,0 +1,71 @@
+{
+  "stage": "P5-D_FINAL_AFTER_WORKSPACE_CLEAR",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "pid": 281,
+  "gpu_model": "Tesla T4",
+  "env_vars_recorded": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "CUBLAS_WORKSPACE_CONFIG": "<UNSET>",
+    "CUBLASLT_WORKSPACE_SIZE": "<UNSET>",
+    "TORCH_CUBLASLT_UNIFIED_WORKSPACE": "<UNSET>",
+    "PYTORCH_CUDA_ALLOC_CONF": "<UNSET>",
+    "PYTORCH_ALLOC_CONF": "<UNSET>"
+  },
+  "cold_start_baseline_bytes": 0,
+  "final_stats": {
+    "timestamp_utc": "2026-12-08T12:33:09.605527Z",
+    "pid": 281,
+    "device": "cuda:0",
+    "allocated_bytes": 0,
+    "allocated_mib": 0.0,
+    "reserved_bytes": 0,
+    "reserved_mib": 0.0,
+    "device_used_bytes": 170786816,
+    "device_used_mib": 162.875,
+    "mem_free_mib": 14748.8125,
+    "mem_total_mib": 14911.6875,
+    "nvidia_smi": {
+      "ok": true,
+      "pid": 281,
+      "gpu_name": "Tesla T4",
+      "driver_version": "580.178.04",
+      "gpu_util_pct": 0.0,
+      "gpu_mem_used_mib": 163.0,
+      "gpu_mem_free_mib": 14749.0,
+      "gpu_mem_total_mib": 15360.0,
+      "pid_found_in_nvidia_smi": true,
+      "pid_mem_used_mib": 160.0,
+      "active_compute_apps": [
+        {
+          "pid": 281,
+          "process_name": "/usr/bin/python3",
+          "used_memory_mib": 160.0
+        }
+      ]
+    }
+  },
+  "final_8mib_acceptance": {
+    "threshold_mib": 8.0,
+    "threshold_modified": false,
+    "cold_start_baseline_bytes": 0,
+    "final_allocated_bytes": 0,
+    "cleanup_delta_bytes": 0,
+    "cleanup_delta_mib": 0.0,
+    "within_8mib": true,
+    "workspace_clear_succeeded": true,
+    "live_gpu_tensors_zero": true,
+    "orphan_storages_zero": true,
+    "weakref_all_released": true,
+    "health_probe_ok": true,
+    "unexplained_active_zero": true,
+    "passed": true
+  },
+  "first_clear_succeeded": true,
+  "recreation_all_passed": true,
+  "c2_cublaslt_status": "PASS",
+  "second_clear_and_idempotency_passed": true,
+  "health_probe_ok": true,
+  "health_probe_error": "",
+  "passed": true
+}

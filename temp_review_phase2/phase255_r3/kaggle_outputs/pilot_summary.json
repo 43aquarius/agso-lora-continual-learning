@@ -1,0 +1,223 @@
+{
+  "phase": "Phase 2.5.5-R3",
+  "overall_status": "PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP",
+  "per_model_verdicts": {
+    "Qwen/Qwen2.5-1.5B-Instruct": "PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": "PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP"
+  },
+  "m1_m5_formal_experiments_authorized": false,
+  "production_integration_approved": false,
+  "pilot_start_utc": "2026-12-08T12:28:03.604069Z",
+  "pilot_end_utc": "2026-12-08T12:33:20.101109Z",
+  "total_wall_sec": 316.495,
+  "within_30min_budget": true,
+  "all_3_pids_distinct": true,
+  "post_exit_gpu_zero_all": true,
+  "pids": {
+    "parent": 23,
+    "qwen25": 73,
+    "smollm2": 281
+  },
+  "process_runs": {
+    "qwen25": {
+      "mode": "qwen25",
+      "returncode": 0,
+      "start_time_utc": "2026-12-08T12:28:32.524814Z",
+      "end_time_utc": "2026-12-08T12:30:53.097491Z",
+      "wall_sec": 137.503,
+      "pre_launch_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T12:28:32.454193Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "post_exit_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T12:30:53.028336Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      }
+    },
+    "smollm2": {
+      "mode": "smollm2",
+      "returncode": 0,
+      "start_time_utc": "2026-12-08T12:30:53.174998Z",
+      "end_time_utc": "2026-12-08T12:33:20.075230Z",
+      "wall_sec": 143.828,
+      "pre_launch_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T12:30:53.109625Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "post_exit_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T12:33:20.003256Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      }
+    }
+  },
+  "qwen25": {
+    "mode": "qwen25",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "pid": 73,
+    "gpu_model": "Tesla T4",
+    "verdict": "PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP",
+    "start_time_utc": "2026-12-08T12:28:40.442448Z",
+    "end_time_utc": "2026-12-08T12:30:48.568823Z",
+    "elapsed_sec": 128.126,
+    "within_15min_budget": true,
+    "env_vars_recorded": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "CUBLAS_WORKSPACE_CONFIG": "<UNSET>",
+      "CUBLASLT_WORKSPACE_SIZE": "<UNSET>",
+      "TORCH_CUBLASLT_UNIFIED_WORKSPACE": "<UNSET>",
+      "PYTORCH_CUDA_ALLOC_CONF": "<UNSET>",
+      "PYTORCH_ALLOC_CONF": "<UNSET>"
+    },
+    "clear_api_capability": {
+      "torch_version": "2.11.0+cu130",
+      "torch_cuda_version": "13.0",
+      "cuda_available": true,
+      "api_name": "torch._C._cuda_clearCublasWorkspaces",
+      "api_exists": true,
+      "api_callable": true,
+      "is_private_internal_api": true
+    },
+    "stage_passed": {
+      "P0": true,
+      "P1": true,
+      "P3-A": true,
+      "P3-B": true,
+      "P4": true,
+      "P5_final": true,
+      "recreation_all": true
+    },
+    "base_weight_bit_exact_all_stages": true,
+    "m5_defaults_verified": {
+      "DEFAULT_MARGIN_GAMMA": 1.5,
+      "DEFAULT_MAX_MARGIN_ITERS": 8,
+      "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05
+    },
+    "p5a_before_clear_allocated_bytes": 18743296,
+    "p5a_before_clear_allocated_mib": 17.875,
+    "first_clear_after_allocated_bytes": 0,
+    "final_after_second_clear_allocated_bytes": 0,
+    "final_8mib_passed": true,
+    "c1_gemm_passed": true,
+    "c2_cublaslt_status": "PASS",
+    "c3_autograd_passed": true,
+    "c4_thread_passed": true,
+    "c5_second_clear_passed": true,
+    "perf_summary": {
+      "scope_disclaimer": "Micro-benchmark overhead comparison only (single-op latencies on Kaggle Tesla T4); cannot be extrapolated directly to full multi-hour training throughput.",
+      "model_train_and_orig_cleanup_sec": 115.641,
+      "first_workspace_clear_call_ms": 0.1162,
+      "first_workspace_empty_cache_ms": 189.2993,
+      "second_workspace_clear_call_ms": 0.0822,
+      "idempotent_repeat_clear_call_ms": 0.0073,
+      "no_clear_warm_gemm_median_ms": 0.2029,
+      "post_clear_first_gemm_ms": 0.2832,
+      "post_clear_steady_gemm_median_ms": 0.13,
+      "post_clear_gemm_first_vs_steady_extra_ms": 0.1532,
+      "no_clear_warm_addmm_median_ms": 0.1882,
+      "post_clear_first_addmm_ms": 0.5487,
+      "post_clear_steady_addmm_median_ms": 0.1512,
+      "post_clear_addmm_first_vs_steady_extra_ms": 0.3975,
+      "post_clear_autograd_fwd_bwd_ms": 3.8488
+    },
+    "cuda_poisoned": false,
+    "fatal_error": ""
+  },
+  "smollm2": {
+    "mode": "smollm2",
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "pid": 281,
+    "gpu_model": "Tesla T4",
+    "verdict": "PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP",
+    "start_time_utc": "2026-12-08T12:31:00.871199Z",
+    "end_time_utc": "2026-12-08T12:33:15.580796Z",
+    "elapsed_sec": 134.71,
+    "within_15min_budget": true,
+    "env_vars_recorded": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "CUBLAS_WORKSPACE_CONFIG": "<UNSET>",
+      "CUBLASLT_WORKSPACE_SIZE": "<UNSET>",
+      "TORCH_CUBLASLT_UNIFIED_WORKSPACE": "<UNSET>",
+      "PYTORCH_CUDA_ALLOC_CONF": "<UNSET>",
+      "PYTORCH_ALLOC_CONF": "<UNSET>"
+    },
+    "clear_api_capability": {
+      "torch_version": "2.11.0+cu130",
+      "torch_cuda_version": "13.0",
+      "cuda_available": true,
+      "api_name": "torch._C._cuda_clearCublasWorkspaces",
+      "api_exists": true,
+      "api_callable": true,
+      "is_private_internal_api": true
+    },
+    "stage_passed": {
+      "P0": true,
+      "P1": true,
+      "P3-A": true,
+      "P3-B": true,
+      "P4": true,
+      "P5_final": true,
+      "recreation_all": true
+    },
+    "base_weight_bit_exact_all_stages": true,
+    "m5_defaults_verified": {
+      "DEFAULT_MARGIN_GAMMA": 1.5,
+      "DEFAULT_MAX_MARGIN_ITERS": 8,
+      "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05
+    },
+    "p5a_before_clear_allocated_bytes": 17039360,
+    "p5a_before_clear_allocated_mib": 16.25,
+    "first_clear_after_allocated_bytes": 0,
+    "final_after_second_clear_allocated_bytes": 0,
+    "final_8mib_passed": true,
+    "c1_gemm_passed": true,
+    "c2_cublaslt_status": "PASS",
+    "c3_autograd_passed": true,
+    "c4_thread_passed": true,
+    "c5_second_clear_passed": true,
+    "perf_summary": {
+      "scope_disclaimer": "Micro-benchmark overhead comparison only (single-op latencies on Kaggle Tesla T4); cannot be extrapolated directly to full multi-hour training throughput.",
+      "model_train_and_orig_cleanup_sec": 122.364,
+      "first_workspace_clear_call_ms": 0.0965,
+      "first_workspace_empty_cache_ms": 192.5132,
+      "second_workspace_clear_call_ms": 0.0653,
+      "idempotent_repeat_clear_call_ms": 0.0068,
+      "no_clear_warm_gemm_median_ms": 0.1913,
+      "post_clear_first_gemm_ms": 0.3455,
+      "post_clear_steady_gemm_median_ms": 0.1953,
+      "post_clear_gemm_first_vs_steady_extra_ms": 0.1502,
+      "no_clear_warm_addmm_median_ms": 0.1841,
+      "post_clear_first_addmm_ms": 0.5354,
+      "post_clear_steady_addmm_median_ms": 0.1846,
+      "post_clear_addmm_first_vs_steady_extra_ms": 0.3508,
+      "post_clear_autograd_fwd_bwd_ms": 2.7519
+    },
+    "cuda_poisoned": false,
+    "fatal_error": ""
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "safetensors_sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+  "safetensors_matches_official_hf_lfs": true,
+  "total_disk_gib": 3.191,
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 20.435
+}

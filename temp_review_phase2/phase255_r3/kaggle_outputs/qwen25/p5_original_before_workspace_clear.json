@@ -1,0 +1,256 @@
+{
+  "stage": "P5-A_ORIGINAL_WITHOUT_WORKSPACE_CLEAR",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "pid": 73,
+  "cold_start_baseline_bytes": 0,
+  "post_orig_cleanup_stats": {
+    "timestamp_utc": "2026-12-08T12:30:31.824826Z",
+    "pid": 73,
+    "device": "cuda:0",
+    "allocated_bytes": 18743296,
+    "allocated_mib": 17.875,
+    "reserved_bytes": 44040192,
+    "reserved_mib": 42.0,
+    "device_used_bytes": 206438400,
+    "device_used_mib": 196.875,
+    "mem_free_mib": 14714.8125,
+    "mem_total_mib": 14911.6875,
+    "nvidia_smi": {
+      "ok": true,
+      "pid": 73,
+      "gpu_name": "Tesla T4",
+      "driver_version": "580.178.04",
+      "gpu_util_pct": 84.0,
+      "gpu_mem_used_mib": 197.0,
+      "gpu_mem_free_mib": 14715.0,
+      "gpu_mem_total_mib": 15360.0,
+      "pid_found_in_nvidia_smi": true,
+      "pid_mem_used_mib": 194.0,
+      "active_compute_apps": [
+        {
+          "pid": 73,
+          "process_name": "/usr/bin/python3",
+          "used_memory_mib": 194.0
+        }
+      ]
+    }
+  },
+  "original_8mib_acceptance": {
+    "threshold_mib": 8.0,
+    "threshold_modified": false,
+    "cold_start_baseline_bytes": 0,
+    "final_allocated_bytes": 18743296,
+    "cleanup_delta_bytes": 18743296,
+    "cleanup_delta_mib": 17.875,
+    "within_8mib": false,
+    "workspace_clear_succeeded": true,
+    "live_gpu_tensors_zero": true,
+    "orphan_storages_zero": true,
+    "weakref_all_released": true,
+    "health_probe_ok": true,
+    "unexplained_active_zero": true,
+    "passed": false
+  },
+  "tensor_inventory": {
+    "live_gpu_tensor_count": 0,
+    "unique_tensor_storage_bytes": 0,
+    "orphan_cuda_storage_count": 0,
+    "orphan_cuda_storage_bytes": 0,
+    "tensors": []
+  },
+  "weakref_audit": {
+    "stage": "P5A_before_workspace_clear",
+    "tracked_count": 17,
+    "alive_count": 0,
+    "alive_labels": [],
+    "all_released": true,
+    "entries": [
+      {
+        "label": "orig_anc",
+        "type": "cpu_prototype.m5_math.FactoredAnchorBank",
+        "alive": false
+      },
+      {
+        "label": "orig_base_model",
+        "type": "transformers.models.qwen2.modeling_qwen2.Qwen2ForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "orig_grad",
+        "type": "torch.Tensor",
+        "alive": false
+      },
+      {
+        "label": "orig_lora_A",
+        "type": "torch.nn.parameter.Parameter",
+        "alive": false
+      },
+      {
+        "label": "orig_lora_B",
+        "type": "torch.nn.parameter.Parameter",
+        "alive": false
+      },
+      {
+        "label": "orig_opt",
+        "type": "torch.optim.adamw.AdamW",
+        "alive": false
+      },
+      {
+        "label": "orig_peft_model",
+        "type": "peft.peft_model.PeftModelForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "orig_sched",
+        "type": "torch.optim.lr_scheduler.LambdaLR",
+        "alive": false
+      },
+      {
+        "label": "orig_sub",
+        "type": "cpu_prototype.m5_math.SubspaceBank",
+        "alive": false
+      },
+      {
+        "label": "orig_tx",
+        "type": "cpu_prototype.tx_manager.M5TransactionalStepManager",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_anc",
+        "type": "cpu_prototype.m5_math.FactoredAnchorBank",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_base",
+        "type": "transformers.models.qwen2.modeling_qwen2.Qwen2ForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_opt",
+        "type": "torch.optim.adamw.AdamW",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_peft",
+        "type": "peft.peft_model.PeftModelForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_sched",
+        "type": "torch.optim.lr_scheduler.LambdaLR",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_sub",
+        "type": "cpu_prototype.m5_math.SubspaceBank",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_tx",
+        "type": "cpu_prototype.tx_manager.M5TransactionalStepManager",
+        "alive": false
+      }
+    ]
+  },
+  "health_probe_ok": true,
+  "health_probe_error": "",
+  "snapshot_summary": {
+    "snapshot_valid": true,
+    "device_index": 0,
+    "total_segment_bytes": 44040192,
+    "total_segment_mib": 42.0,
+    "total_allocated_bytes": 18743296,
+    "total_allocated_mib": 17.875,
+    "active_block_count": 3,
+    "active_block_bytes_sum": 18743296,
+    "active_block_mib_sum": 17.875,
+    "workspace_total_bytes": 18743296,
+    "workspace_total_mib": 17.875,
+    "unexplained_bytes": 0,
+    "unexplained_mib": 0.0,
+    "has_cublas_workspace": true,
+    "has_cublaslt_workspace": true,
+    "category_counts": {
+      "cublas_workspace": 1,
+      "cublas_via_cublaslt_workspace": 1,
+      "cublaslt_workspace": 1,
+      "other_unexplained": 0
+    },
+    "category_bytes": {
+      "cublas_workspace": 9175040,
+      "cublas_via_cublaslt_workspace": 8519680,
+      "cublaslt_workspace": 1048576,
+      "other_unexplained": 0
+    },
+    "active_blocks": [
+      {
+        "state": "active_allocated",
+        "category": "cublas_workspace",
+        "size_bytes": 9175040,
+        "size_mib": 8.75,
+        "requested_size_bytes": 8519680,
+        "frame_count": 27,
+        "top_frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()",
+          ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+          "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+          "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+          "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+        ]
+      },
+      {
+        "state": "active_allocated",
+        "category": "cublas_via_cublaslt_workspace",
+        "size_bytes": 8519680,
+        "size_mib": 8.125,
+        "requested_size_bytes": 8519680,
+        "frame_count": 150,
+        "top_frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()",
+          "??:0:at::cuda::getCUDABlasLtWorkspace()",
+          ":0:bool at::cuda::blas::gemm_and_bias<c10::Half, c10::Half>(bool, bool, long, long, long, at::OpMathType<c10::Half>::type, c10::Half const*, long, c10::Half const*, long, c10::Half const*, c10::Half*, long, at::cuda::blas::GEMMAndBiasActivationEpilogue)",
+          "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+          "??:0:at::native::structured_addmm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::Tensor const&)"
+        ]
+      },
+      {
+        "state": "active_allocated",
+        "category": "cublaslt_workspace",
+        "size_bytes": 1048576,
+        "size_mib": 1.0,
+        "requested_size_bytes": 1048576,
+        "frame_count": 148,
+        "top_frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          "??:0:at::cuda::getCUDABlasLtWorkspace()",
+          ":0:bool at::cuda::blas::gemm_and_bias<c10::Half, c10::Half>(bool, bool, long, long, long, at::OpMathType<c10::Half>::type, c10::Half const*, long, c10::Half const*, long, c10::Half const*, c10::Half*, long, at::cuda::blas::GEMMAndBiasActivationEpilogue)",
+          "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+          "??:0:at::native::structured_addmm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::Tensor const&)",
+          "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&), &at::(anonymous namespace)::wrapper_CUDA_addmm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&> >, at::Tensor (at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&)",
+          "??:0:at::_ops::addmm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&)"
+        ]
+      }
+    ]
+  },
+  "snapshot_error": null
+}

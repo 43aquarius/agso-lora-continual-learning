@@ -1,0 +1,17 @@
+{
+  "scope_disclaimer": "Micro-benchmark overhead comparison only (single-op latencies on Kaggle Tesla T4); cannot be extrapolated directly to full multi-hour training throughput.",
+  "model_train_and_orig_cleanup_sec": 122.364,
+  "first_workspace_clear_call_ms": 0.0965,
+  "first_workspace_empty_cache_ms": 192.5132,
+  "second_workspace_clear_call_ms": 0.0653,
+  "idempotent_repeat_clear_call_ms": 0.0068,
+  "no_clear_warm_gemm_median_ms": 0.1913,
+  "post_clear_first_gemm_ms": 0.3455,
+  "post_clear_steady_gemm_median_ms": 0.1953,
+  "post_clear_gemm_first_vs_steady_extra_ms": 0.1502,
+  "no_clear_warm_addmm_median_ms": 0.1841,
+  "post_clear_first_addmm_ms": 0.5354,
+  "post_clear_steady_addmm_median_ms": 0.1846,
+  "post_clear_addmm_first_vs_steady_extra_ms": 0.3508,
+  "post_clear_autograd_fwd_bwd_ms": 2.7519
+}

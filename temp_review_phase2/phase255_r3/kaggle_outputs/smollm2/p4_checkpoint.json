@@ -1,0 +1,18 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "file_mib": 209.281,
+  "lora_mismatches": 0,
+  "rng_ok": true,
+  "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK",
+  "continued_step": {
+    "loss_fp32": 10.54062,
+    "tx_state": "COMMITTED_ALL",
+    "changed_lora_tensors": 192,
+    "base_unchanged": true
+  },
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 49.508
+}

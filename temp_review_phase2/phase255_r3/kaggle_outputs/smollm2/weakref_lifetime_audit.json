@@ -1,0 +1,190 @@
+{
+  "before_clear": {
+    "stage": "P5A_before_workspace_clear",
+    "tracked_count": 17,
+    "alive_count": 0,
+    "alive_labels": [],
+    "all_released": true,
+    "entries": [
+      {
+        "label": "orig_anc",
+        "type": "cpu_prototype.m5_math.FactoredAnchorBank",
+        "alive": false
+      },
+      {
+        "label": "orig_base_model",
+        "type": "transformers.models.llama.modeling_llama.LlamaForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "orig_grad",
+        "type": "torch.Tensor",
+        "alive": false
+      },
+      {
+        "label": "orig_lora_A",
+        "type": "torch.nn.parameter.Parameter",
+        "alive": false
+      },
+      {
+        "label": "orig_lora_B",
+        "type": "torch.nn.parameter.Parameter",
+        "alive": false
+      },
+      {
+        "label": "orig_opt",
+        "type": "torch.optim.adamw.AdamW",
+        "alive": false
+      },
+      {
+        "label": "orig_peft_model",
+        "type": "peft.peft_model.PeftModelForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "orig_sched",
+        "type": "torch.optim.lr_scheduler.LambdaLR",
+        "alive": false
+      },
+      {
+        "label": "orig_sub",
+        "type": "cpu_prototype.m5_math.SubspaceBank",
+        "alive": false
+      },
+      {
+        "label": "orig_tx",
+        "type": "cpu_prototype.tx_manager.M5TransactionalStepManager",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_anc",
+        "type": "cpu_prototype.m5_math.FactoredAnchorBank",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_base",
+        "type": "transformers.models.llama.modeling_llama.LlamaForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_opt",
+        "type": "torch.optim.adamw.AdamW",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_peft",
+        "type": "peft.peft_model.PeftModelForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_sched",
+        "type": "torch.optim.lr_scheduler.LambdaLR",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_sub",
+        "type": "cpu_prototype.m5_math.SubspaceBank",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_tx",
+        "type": "cpu_prototype.tx_manager.M5TransactionalStepManager",
+        "alive": false
+      }
+    ]
+  },
+  "after_final_clear": {
+    "stage": "P5D_final_after_workspace_clear",
+    "tracked_count": 17,
+    "alive_count": 0,
+    "alive_labels": [],
+    "all_released": true,
+    "entries": [
+      {
+        "label": "orig_anc",
+        "type": "cpu_prototype.m5_math.FactoredAnchorBank",
+        "alive": false
+      },
+      {
+        "label": "orig_base_model",
+        "type": "transformers.models.llama.modeling_llama.LlamaForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "orig_grad",
+        "type": "torch.Tensor",
+        "alive": false
+      },
+      {
+        "label": "orig_lora_A",
+        "type": "torch.nn.parameter.Parameter",
+        "alive": false
+      },
+      {
+        "label": "orig_lora_B",
+        "type": "torch.nn.parameter.Parameter",
+        "alive": false
+      },
+      {
+        "label": "orig_opt",
+        "type": "torch.optim.adamw.AdamW",
+        "alive": false
+      },
+      {
+        "label": "orig_peft_model",
+        "type": "peft.peft_model.PeftModelForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "orig_sched",
+        "type": "torch.optim.lr_scheduler.LambdaLR",
+        "alive": false
+      },
+      {
+        "label": "orig_sub",
+        "type": "cpu_prototype.m5_math.SubspaceBank",
+        "alive": false
+      },
+      {
+        "label": "orig_tx",
+        "type": "cpu_prototype.tx_manager.M5TransactionalStepManager",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_anc",
+        "type": "cpu_prototype.m5_math.FactoredAnchorBank",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_base",
+        "type": "transformers.models.llama.modeling_llama.LlamaForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_opt",
+        "type": "torch.optim.adamw.AdamW",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_peft",
+        "type": "peft.peft_model.PeftModelForCausalLM",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_sched",
+        "type": "torch.optim.lr_scheduler.LambdaLR",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_sub",
+        "type": "cpu_prototype.m5_math.SubspaceBank",
+        "alive": false
+      },
+      {
+        "label": "rebuilt_tx",
+        "type": "cpu_prototype.tx_manager.M5TransactionalStepManager",
+        "alive": false
+      }
+    ]
+  }
+}

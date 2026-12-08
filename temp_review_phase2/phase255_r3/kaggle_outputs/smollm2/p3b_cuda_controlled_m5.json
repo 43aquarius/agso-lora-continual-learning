@@ -1,0 +1,18 @@
+{
+  "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "activated": true,
+  "branch": "M5_CORRECTED_PASS",
+  "commit_status": "FP32_COMMIT_PASS",
+  "c_before_norm": [
+    -0.007812505532539598
+  ],
+  "c_act_norm_min": 2.4932185878709364e-07,
+  "margin_shift_ratio": 3.571533839452948e-07,
+  "base_unchanged": true,
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 14.12
+}

@@ -1,0 +1,81 @@
+{
+  "source_commit": "86f8973faaa4d88c9e4d8d5af28012d27c9724ef",
+  "all_files_match": true,
+  "cpu_prototype_files": [
+    {
+      "file": "cpu_prototype/__init__.py",
+      "sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13",
+      "bytes": 2876,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/adamw_sync.py",
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311",
+      "bytes": 10868,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/checkpoint.py",
+      "sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13",
+      "bytes": 69828,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/m5_math.py",
+      "sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78",
+      "bytes": 31805,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/model_adapter.py",
+      "sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe",
+      "bytes": 26780,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/trainer.py",
+      "sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073",
+      "bytes": 40789,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/tx_manager.py",
+      "sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36",
+      "bytes": 60708,
+      "match": true
+    }
+  ],
+  "diagnostics_files": [
+    {
+      "file": "diagnostics/__init__.py",
+      "sha256": "51a8d2f1677f7a5d689956f914e082aa11693c25cd1a01a518136ad5d7494d61",
+      "bytes": 1216,
+      "match": true
+    },
+    {
+      "file": "diagnostics/workspace_clear_adapter.py",
+      "sha256": "e2f1cbef49f77b0af55d3848c71f93fe845bb348a1bfb2207f3b20910a5ffbd8",
+      "bytes": 9033,
+      "match": true
+    },
+    {
+      "file": "diagnostics/workspace_performance_benchmark.py",
+      "sha256": "14fdd893a6628a7f19da1cfc6003f86bc0412112f091e4af4290bcc4e79a4658",
+      "bytes": 3354,
+      "match": true
+    },
+    {
+      "file": "diagnostics/workspace_recreation_tests.py",
+      "sha256": "c95398d364af8e8b79a689c5a31d3046dbdf47b3efb91339b33e5442be63851e",
+      "bytes": 12848,
+      "match": true
+    },
+    {
+      "file": "diagnostics/workspace_snapshot_audit.py",
+      "sha256": "6568d66d5fe61298507a270875d820bc78edb5d2eb20b59da2fa752027a78fe9",
+      "bytes": 10371,
+      "match": true
+    }
+  ],
+  "worker_sha256": "3004454306e1c2d7a619e02bd74c420accdd6414068f05d9fd59f27556cbd3df"
+}

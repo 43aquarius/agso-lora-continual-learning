@@ -1,0 +1,3 @@
+"test_id","model","pid","verdict","clear_api_exists","p5a_before_clear_bytes","after_first_clear_bytes","final_after_second_clear_bytes","c1_gemm","c2_cublaslt","c3_autograd","c4_thread","c5_second_clear","final_8mib_passed","base_unchanged","wall_sec","post_exit_gpu_used_mib"
+"R3_QWEN25_WORKSPACE_CLEANUP","Qwen/Qwen2.5-1.5B-Instruct","73","PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP","True","18743296","0","0","True","PASS","True","True","True","True","True","137.503","0.0"
+"R3_SMOLLM2_WORKSPACE_CLEANUP","HuggingFaceTB/SmolLM2-1.7B-Instruct","281","PASS_PHASE_2_5_5_R3_MEMORY_CLEANUP","True","17039360","0","0","True","PASS","True","True","True","True","True","143.828","0.0"

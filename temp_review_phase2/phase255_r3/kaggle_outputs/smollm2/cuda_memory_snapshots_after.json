@@ -1,0 +1,35 @@
+{
+  "stage": "P5-D_final_after_workspace_clear",
+  "pid": 281,
+  "snapshot": {
+    "snapshot_valid": true,
+    "device_index": 0,
+    "total_segment_bytes": 0,
+    "total_segment_mib": 0.0,
+    "total_allocated_bytes": 0,
+    "total_allocated_mib": 0.0,
+    "active_block_count": 0,
+    "active_block_bytes_sum": 0,
+    "active_block_mib_sum": 0.0,
+    "workspace_total_bytes": 0,
+    "workspace_total_mib": 0.0,
+    "unexplained_bytes": 0,
+    "unexplained_mib": 0.0,
+    "has_cublas_workspace": false,
+    "has_cublaslt_workspace": false,
+    "category_counts": {
+      "cublas_workspace": 0,
+      "cublas_via_cublaslt_workspace": 0,
+      "cublaslt_workspace": 0,
+      "other_unexplained": 0
+    },
+    "category_bytes": {
+      "cublas_workspace": 0,
+      "cublas_via_cublaslt_workspace": 0,
+      "cublaslt_workspace": 0,
+      "other_unexplained": 0
+    },
+    "active_blocks": []
+  },
+  "error": null
+}

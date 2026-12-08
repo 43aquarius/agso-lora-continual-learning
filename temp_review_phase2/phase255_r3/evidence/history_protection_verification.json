@@ -1,0 +1,34 @@
+{
+  "recorded_at_utc": "2026-12-08T13:50:04.135827+00:00",
+  "phase": "Phase 2.5.5-R3",
+  "working_branch": "review/phase-2-2-temp",
+  "parent_commit_sha": "86f8973faaa4d88c9e4d8d5af28012d27c9724ef",
+  "expected_parent_commit_sha": "86f8973faaa4d88c9e4d8d5af28012d27c9724ef",
+  "parent_matches": true,
+  "main_branch_sha": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "expected_main_branch_sha": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "main_unmodified": true,
+  "github_branch_protection_enabled": false,
+  "github_branch_protection_note": "GitHub Branch Protection is NOT enabled on main; protection is enforced strictly by local & remote verification.",
+  "production_script": {
+    "path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+    "git_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "expected_git_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "expected_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "unmodified": true
+  },
+  "protected_historical_directories": [
+    "temp_review_phase2/phase251_r2_1",
+    "temp_review_phase2/phase252",
+    "temp_review_phase2/phase253",
+    "temp_review_phase2/phase253_r1",
+    "temp_review_phase2/phase254",
+    "temp_review_phase2/phase254_r1",
+    "temp_review_phase2/phase255",
+    "temp_review_phase2/phase255_r1",
+    "temp_review_phase2/phase255_r2"
+  ],
+  "modified_or_deleted_outside_phase255_r3": [],
+  "all_historical_and_protected_assets_intact": true
+}

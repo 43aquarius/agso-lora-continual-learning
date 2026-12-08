@@ -1,0 +1,90 @@
+{
+  "phase": "2.5.5-R3",
+  "generated_at_utc": "2026-12-08T12:27:51.085751+00:00",
+  "r2_verification": {
+    "r2_sha256sums_verified": true,
+    "r2_sha256sums_count": 65,
+    "r2_kaggle_outputs_sha256_verified": true,
+    "r2_kaggle_outputs_sha256_count": 46
+  },
+  "cpu_preflight_tests": {
+    "command": "python3 -m unittest discover -s temp_review_phase2/phase255_r3/tests -v",
+    "tests_run": 9,
+    "tests_passed": 9,
+    "status": "PASS"
+  },
+  "embedded_cpu_prototype_files": {
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/__init__.py": {
+      "sha256": "945e6a6f9ee77bc4a110d2f93fc520482048ac338677bb89f510a42f1e3a485e",
+      "size_bytes": 2125
+    },
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/adamw_sync.py": {
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311",
+      "size_bytes": 10868
+    },
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/checkpoint.py": {
+      "sha256": "a75b91157011e21b20b56ed0c6fb61572d1fc07a7c3f1a5a11a864defeda439f",
+      "size_bytes": 54057
+    },
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/m5_math.py": {
+      "sha256": "abf3d887eca4efcc8c02e1ef49e16367efc30dd80ebbb74be8a02055df0652f6",
+      "size_bytes": 29251
+    },
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/model_adapter.py": {
+      "sha256": "737ab5916c32bfb8a38a2e063f5fcb43ddbae593b104517dbd56d52930b3e682",
+      "size_bytes": 9592
+    },
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/trainer.py": {
+      "sha256": "e70be5a7938df20cd362edee1e8474a6b4178e86f2601edab210f6ecedd2518d",
+      "size_bytes": 27185
+    },
+    "temp_review_phase2/phase251_r2_1/cpu_prototype/tx_manager.py": {
+      "sha256": "9bccfed528bce38f4ce765c405f1f1e651b626a1ece40cecbe2bf1d39690fbe3",
+      "size_bytes": 37177
+    }
+  },
+  "r3_diagnostics_files": {
+    "temp_review_phase2/phase255_r3/diagnostics/__init__.py": {
+      "sha256": "51a8d2f1677f7a5d689956f914e082aa11693c25cd1a01a518136ad5d7494d61",
+      "size_bytes": 1216
+    },
+    "temp_review_phase2/phase255_r3/diagnostics/workspace_clear_adapter.py": {
+      "sha256": "e2f1cbef49f77b0af55d3848c71f93fe845bb348a1bfb2207f3b20910a5ffbd8",
+      "size_bytes": 9033
+    },
+    "temp_review_phase2/phase255_r3/diagnostics/workspace_performance_benchmark.py": {
+      "sha256": "14fdd893a6628a7f19da1cfc6003f86bc0412112f091e4af4290bcc4e79a4658",
+      "size_bytes": 3354
+    },
+    "temp_review_phase2/phase255_r3/diagnostics/workspace_recreation_tests.py": {
+      "sha256": "c95398d364af8e8b79a689c5a31d3046dbdf47b3efb91339b33e5442be63851e",
+      "size_bytes": 12848
+    },
+    "temp_review_phase2/phase255_r3/diagnostics/workspace_snapshot_audit.py": {
+      "sha256": "6568d66d5fe61298507a270875d820bc78edb5d2eb20b59da2fa752027a78fe9",
+      "size_bytes": 10371
+    }
+  },
+  "r3_test_files": {
+    "temp_review_phase2/phase255_r3/tests/test_workspace_clear_cpu.py": {
+      "sha256": "44816ae526bfe2f8889f75e4f201aea2b9958fa58422bf405fd2f38de389c051",
+      "size_bytes": 6528
+    }
+  },
+  "r3_notebook_files": {
+    "temp_review_phase2/phase255_r3/notebook/phase255_r3_workspace_cleanup_validation.ipynb": {
+      "sha256": "aebebb9c4ce2917a53d3e96ec08364521e2013ac81ddd042c66df1d95cc0a01a",
+      "size_bytes": 129544
+    },
+    "temp_review_phase2/phase255_r3/notebook/kernel-metadata.json": {
+      "sha256": "044cdd39638786568df84732108f8d01ec16b1137b328827eb57127874872598",
+      "size_bytes": 446
+    }
+  },
+  "protected_production_script": {
+    "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py": {
+      "git_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+      "sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "validation_summary": {
+    "total_tensors": 562,
+    "total_numel": 1555297792,
+    "base_tensors": 338,
+    "base_numel": 1543714304,
+    "base_bytes": 3087428608,
+    "base_mib": 2944.4014,
+    "base_fp16_budget_mib": 2944.4014,
+    "extra_mib_if_base_fp32_vs_fp16": 2944.4014,
+    "base_excess_over_fp16_mib": 0.0,
+    "base_dtypes": {
+      "torch.float16": 338
+    },
+    "lora_tensors": 224,
+    "lora_numel": 11583488,
+    "lora_bytes": 46333952,
+    "lora_mib": 44.1875,
+    "lora_dtypes": {
+      "torch.float32": 224
+    },
+    "unexpected_trainable_non_lora": 0,
+    "devices": {
+      "cuda:0": 562
+    },
+    "valid": true,
+    "device": "cuda:0",
+    "lora_pairs": 112,
+    "require_fp16_base": true,
+    "fp16_base_verified": true,
+    "lora_fp32_verified": true,
+    "fp16_budget_assumption_satisfied": true
+  },
+  "base_weight_sha256": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 14.04
+}

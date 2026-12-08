@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "file_mib": 221.1589,
+  "lora_mismatches": 0,
+  "rng_ok": true,
+  "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK",
+  "continued_step": {
+    "loss_fp32": 10.849455,
+    "tx_state": "COMMITTED_ALL",
+    "changed_lora_tensors": 224,
+    "base_unchanged": true
+  },
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 43.392
+}

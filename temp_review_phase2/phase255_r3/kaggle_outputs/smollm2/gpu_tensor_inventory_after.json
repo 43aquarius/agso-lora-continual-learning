@@ -1,0 +1,7 @@
+{
+  "live_gpu_tensor_count": 0,
+  "unique_tensor_storage_bytes": 0,
+  "orphan_cuda_storage_count": 0,
+  "orphan_cuda_storage_bytes": 0,
+  "tensors": []
+}
