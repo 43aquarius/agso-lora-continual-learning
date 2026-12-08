@@ -1,0 +1,16 @@
+{
+  "test_id": "SMOLLM2_P3A_NATURAL_CONTROL",
+  "test_classification": "NATURAL_TRAINING_CONTROL",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "total_m5_activated_committed": 0,
+  "natural_m5_triggered": false,
+  "last_loss_fp32": 12.087935,
+  "base_bit_exact_unchanged": true,
+  "start_time_utc": "2026-12-08T10:46:12.639219Z",
+  "end_time_utc": "2026-12-08T10:46:33.025614Z",
+  "executed": true,
+  "passed": true,
+  "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+  "elapsed_sec": 20.386
+}

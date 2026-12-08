@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-12-08T10:59:05.465386Z",
+  "phase": "Phase 2.5.5-R2",
+  "json_files_validated_strict": 40,
+  "csv_files_validated_rfc4180": 8,
+  "csv_stats": {
+    "kaggle_outputs/qwen25/memory_milestones.csv": {
+      "rows_incl_header": 10,
+      "cols": 22
+    },
+    "kaggle_outputs/qwen25/process_memory_timeline.csv": {
+      "rows_incl_header": 10,
+      "cols": 12
+    },
+    "kaggle_outputs/qwen25/weight_files_sha256.csv": {
+      "rows_incl_header": 11,
+      "cols": 5
+    },
+    "kaggle_outputs/smollm2/memory_milestones.csv": {
+      "rows_incl_header": 10,
+      "cols": 22
+    },
+    "kaggle_outputs/smollm2/process_memory_timeline.csv": {
+      "rows_incl_header": 10,
+      "cols": 12
+    },
+    "kaggle_outputs/smollm2/weight_files_sha256.csv": {
+      "rows_incl_header": 17,
+      "cols": 5
+    },
+    "kaggle_outputs/test_execution_manifest.csv": {
+      "rows_incl_header": 4,
+      "cols": 15
+    },
+    "kaggle_outputs/warmup_control/process_memory_timeline.csv": {
+      "rows_incl_header": 7,
+      "cols": 12
+    }
+  },
+  "kaggle_outputs_sha256_verified": "46/46 OK",
+  "forbidden_weight_or_cache_files": 0,
+  "secret_or_sandbox_path_leaks": 0,
+  "main_head_verified": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "start_branch_head_verified": "6839c6afd72f0f005398885dbf87d642ab0e56af",
+  "production_script_blob_sha_verified": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "all_historical_dirs_clean": true
+}

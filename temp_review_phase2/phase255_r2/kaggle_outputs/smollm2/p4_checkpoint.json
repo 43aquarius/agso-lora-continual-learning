@@ -1,0 +1,25 @@
+{
+  "test_id": "SMOLLM2_P4_REAL_CHECKPOINT",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "post_destroy_allocated_bytes": 17305600,
+  "post_destroy_allocated_mib": 16.503906,
+  "file_mib": 209.281,
+  "lora_mismatches": 0,
+  "anc_ok": true,
+  "sub_ok": true,
+  "rng_ok": true,
+  "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK",
+  "continued_step": {
+    "loss_fp32": 10.54062,
+    "tx_state": "COMMITTED_ALL",
+    "changed_lora_tensors": 192,
+    "base_unchanged": true
+  },
+  "start_time_utc": "2026-12-08T10:46:46.321513Z",
+  "end_time_utc": "2026-12-08T10:47:35.648713Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 49.327
+}

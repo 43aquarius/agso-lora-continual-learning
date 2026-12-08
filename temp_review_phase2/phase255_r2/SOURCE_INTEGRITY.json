@@ -1,0 +1,94 @@
+{
+  "recorded_at_utc": "2026-12-08T04:57:10.288671Z",
+  "phase": "Phase 2.5.5-R2",
+  "start_commit": "6839c6afd72f0f005398885dbf87d642ab0e56af",
+  "production_script": {
+    "path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+    "blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "expected_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "expected_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "match": true
+  },
+  "cpu_prototype_files": [
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/__init__.py",
+      "size_bytes": 2876,
+      "blob_sha": "16a62fd3e6f6379c5e03060948974edc65148622",
+      "sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/adamw_sync.py",
+      "size_bytes": 10868,
+      "blob_sha": "ae1042e2fda422a2ad2a11cc30b0fe14e6f8de25",
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/checkpoint.py",
+      "size_bytes": 69828,
+      "blob_sha": "6eec7f50def42661d6349d948e4de38a4d32b496",
+      "sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/m5_math.py",
+      "size_bytes": 31805,
+      "blob_sha": "b72590615477515c14dea73f27e3b0e5c5da841e",
+      "sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/model_adapter.py",
+      "size_bytes": 26780,
+      "blob_sha": "241d0e5b1a65ad5b1b5827feb261ae754de7042d",
+      "sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/trainer.py",
+      "size_bytes": 40789,
+      "blob_sha": "fdf8395947e87e04c9d6f93c707a04eadb79e419",
+      "sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/tx_manager.py",
+      "size_bytes": 60708,
+      "blob_sha": "e91b82c72252b22b90a0a082efd62c91667fc3c9",
+      "sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36"
+    }
+  ],
+  "diagnostics_files": [
+    {
+      "path": "temp_review_phase2/phase255_r2/diagnostics/__init__.py",
+      "size_bytes": 687,
+      "sha256": "a85541096f29ea91de7256092dcfd2e568e5ef808a23216fbe7410e6e27cc229"
+    },
+    {
+      "path": "temp_review_phase2/phase255_r2/diagnostics/cuda_memory_forensics.py",
+      "size_bytes": 14040,
+      "sha256": "80cf3df51aaa9059580bb992ae59a01ad59395a9f4f4d6ad5b4d5c2ba6b532aa"
+    },
+    {
+      "path": "temp_review_phase2/phase255_r2/diagnostics/gpu_tensor_inventory.py",
+      "size_bytes": 6268,
+      "sha256": "02a6eaedacd5e0898f9874cf2cbf64a0356132cc1567e055ff78d933f22e54ed"
+    },
+    {
+      "path": "temp_review_phase2/phase255_r2/diagnostics/memory_snapshot_parser.py",
+      "size_bytes": 6616,
+      "sha256": "6a7fa0fde13c7b052892b646c39a12883c44ec46270e9223a0325fd38ec26fde"
+    },
+    {
+      "path": "temp_review_phase2/phase255_r2/diagnostics/reference_lifetime_audit.py",
+      "size_bytes": 7244,
+      "sha256": "d981ca1454e4242d7251bc539d0bfc9ed905400717f8b099b9d8091b0e653c6c"
+    }
+  ],
+  "pushed_notebook": {
+    "path": "temp_review_phase2/phase255_r2/notebook/phase255_r2_cuda_memory_forensics.ipynb",
+    "size_bytes": 135376,
+    "sha256": "b7097be557a3da93265dc94193d33f081a5eb2e5f7222bd2d3a4e6025ffa86f8"
+  },
+  "pushed_kernel_metadata": {
+    "path": "temp_review_phase2/phase255_r2/notebook/kernel-metadata.json",
+    "size_bytes": 447,
+    "sha256": "6c9ce969e331ad2d43db4059246e9ef6105ff075e092323520343a0ab3e7d50f"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "source_commit": "6839c6afd72f0f005398885dbf87d642ab0e56af",
+  "all_files_match": true,
+  "cpu_prototype_files": [
+    {
+      "file": "cpu_prototype/__init__.py",
+      "sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13",
+      "bytes": 2876,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/adamw_sync.py",
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311",
+      "bytes": 10868,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/checkpoint.py",
+      "sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13",
+      "bytes": 69828,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/m5_math.py",
+      "sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78",
+      "bytes": 31805,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/model_adapter.py",
+      "sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe",
+      "bytes": 26780,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/trainer.py",
+      "sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073",
+      "bytes": 40789,
+      "match": true
+    },
+    {
+      "file": "cpu_prototype/tx_manager.py",
+      "sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36",
+      "bytes": 60708,
+      "match": true
+    }
+  ],
+  "diagnostics_files": [
+    {
+      "file": "diagnostics/__init__.py",
+      "sha256": "a85541096f29ea91de7256092dcfd2e568e5ef808a23216fbe7410e6e27cc229",
+      "bytes": 687,
+      "match": true
+    },
+    {
+      "file": "diagnostics/cuda_memory_forensics.py",
+      "sha256": "80cf3df51aaa9059580bb992ae59a01ad59395a9f4f4d6ad5b4d5c2ba6b532aa",
+      "bytes": 14040,
+      "match": true
+    },
+    {
+      "file": "diagnostics/gpu_tensor_inventory.py",
+      "sha256": "02a6eaedacd5e0898f9874cf2cbf64a0356132cc1567e055ff78d933f22e54ed",
+      "bytes": 6268,
+      "match": true
+    },
+    {
+      "file": "diagnostics/memory_snapshot_parser.py",
+      "sha256": "6a7fa0fde13c7b052892b646c39a12883c44ec46270e9223a0325fd38ec26fde",
+      "bytes": 6616,
+      "match": true
+    },
+    {
+      "file": "diagnostics/reference_lifetime_audit.py",
+      "sha256": "d981ca1454e4242d7251bc539d0bfc9ed905400717f8b099b9d8091b0e653c6c",
+      "bytes": 7244,
+      "match": true
+    }
+  ],
+  "worker_sha256": "1d808008732d776f7d608f1e0046fa206dd1cf585ccc29546f30f6983470a637"
+}

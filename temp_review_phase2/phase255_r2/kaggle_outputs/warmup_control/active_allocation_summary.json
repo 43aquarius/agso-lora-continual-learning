@@ -1,0 +1,232 @@
+{
+  "S0": {
+    "allocated_bytes": 0,
+    "allocated_mib": 0.0,
+    "reserved_bytes": 0,
+    "reserved_mib": 0.0,
+    "device_used_mib": 104.875,
+    "nvidia_smi_pid_used_mib": 0.0,
+    "snapshot_valid": true,
+    "active_block_count": 0,
+    "active_block_bytes_sum": 0,
+    "active_block_mib_sum": 0.0,
+    "unique_active_stack_count": 0,
+    "active_stacks_top": [],
+    "active_blocks_top": [],
+    "snapshot_error": null
+  },
+  "S1": {
+    "allocated_bytes": 0,
+    "allocated_mib": 0.0,
+    "reserved_bytes": 0,
+    "reserved_mib": 0.0,
+    "device_used_mib": 120.875,
+    "nvidia_smi_pid_used_mib": 118.0,
+    "snapshot_valid": true,
+    "active_block_count": 0,
+    "active_block_bytes_sum": 0,
+    "active_block_mib_sum": 0.0,
+    "unique_active_stack_count": 0,
+    "active_stacks_top": [],
+    "active_blocks_top": [],
+    "snapshot_error": null
+  },
+  "S1b_post_fp16_gemm": {
+    "allocated_bytes": 8519680,
+    "allocated_mib": 8.125,
+    "reserved_bytes": 20971520,
+    "reserved_mib": 20.0,
+    "device_used_mib": 152.875,
+    "nvidia_smi_pid_used_mib": 150.0,
+    "snapshot_valid": true,
+    "active_block_count": 1,
+    "active_block_bytes_sum": 8519680,
+    "active_block_mib_sum": 8.125,
+    "unique_active_stack_count": 1,
+    "active_stacks_top": [
+      {
+        "stack_key": "??:0:torch::unwind::unwind() <- ??:0:torch::CapturedTraceback::gather(bool, bool, bool) <- memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp() <- CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long) <- :0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream) <- ??:0:at::cuda::getCurrentCUDABlasHandle() <- :0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long) <- Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0] <- ??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) <- RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()",
+          ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+          "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+          "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+          "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+        ],
+        "block_count": 1,
+        "total_size_bytes": 8519680,
+        "total_requested_bytes": 8519680,
+        "states": {
+          "active_allocated": 1
+        },
+        "sample_sizes_bytes": [
+          8519680
+        ],
+        "total_size_mib": 8.125,
+        "total_requested_mib": 8.125
+      }
+    ],
+    "active_blocks_top": [
+      {
+        "state": "active_allocated",
+        "size_bytes": 8519680,
+        "size_mib": 8.125,
+        "requested_size_bytes": 8519680,
+        "requested_size_mib": 8.125,
+        "address": "0x7de610480000",
+        "stream": 0,
+        "frame_count": 39,
+        "top_frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()"
+        ]
+      }
+    ],
+    "snapshot_error": null
+  },
+  "S8": {
+    "allocated_bytes": 8519680,
+    "allocated_mib": 8.125,
+    "reserved_bytes": 20971520,
+    "reserved_mib": 20.0,
+    "device_used_mib": 152.875,
+    "nvidia_smi_pid_used_mib": 150.0,
+    "snapshot_valid": true,
+    "active_block_count": 1,
+    "active_block_bytes_sum": 8519680,
+    "active_block_mib_sum": 8.125,
+    "unique_active_stack_count": 1,
+    "active_stacks_top": [
+      {
+        "stack_key": "??:0:torch::unwind::unwind() <- ??:0:torch::CapturedTraceback::gather(bool, bool, bool) <- memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp() <- CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long) <- :0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream) <- ??:0:at::cuda::getCurrentCUDABlasHandle() <- :0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long) <- Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0] <- ??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) <- RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()",
+          ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+          "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+          "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+          "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+        ],
+        "block_count": 1,
+        "total_size_bytes": 8519680,
+        "total_requested_bytes": 8519680,
+        "states": {
+          "active_allocated": 1
+        },
+        "sample_sizes_bytes": [
+          8519680
+        ],
+        "total_size_mib": 8.125,
+        "total_requested_mib": 8.125
+      }
+    ],
+    "active_blocks_top": [
+      {
+        "state": "active_allocated",
+        "size_bytes": 8519680,
+        "size_mib": 8.125,
+        "requested_size_bytes": 8519680,
+        "requested_size_mib": 8.125,
+        "address": "0x7de610480000",
+        "stream": 0,
+        "frame_count": 39,
+        "top_frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()"
+        ]
+      }
+    ],
+    "snapshot_error": null
+  },
+  "S9": {
+    "allocated_bytes": 8519680,
+    "allocated_mib": 8.125,
+    "reserved_bytes": 20971520,
+    "reserved_mib": 20.0,
+    "device_used_mib": 152.875,
+    "nvidia_smi_pid_used_mib": 150.0,
+    "snapshot_valid": true,
+    "active_block_count": 1,
+    "active_block_bytes_sum": 8519680,
+    "active_block_mib_sum": 8.125,
+    "unique_active_stack_count": 1,
+    "active_stacks_top": [
+      {
+        "stack_key": "??:0:torch::unwind::unwind() <- ??:0:torch::CapturedTraceback::gather(bool, bool, bool) <- memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp() <- CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long) <- :0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream) <- ??:0:at::cuda::getCurrentCUDABlasHandle() <- :0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long) <- Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0] <- ??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) <- RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()",
+          ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+          "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+          "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+          "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+        ],
+        "block_count": 1,
+        "total_size_bytes": 8519680,
+        "total_requested_bytes": 8519680,
+        "states": {
+          "active_allocated": 1
+        },
+        "sample_sizes_bytes": [
+          8519680
+        ],
+        "total_size_mib": 8.125,
+        "total_requested_mib": 8.125
+      }
+    ],
+    "active_blocks_top": [
+      {
+        "state": "active_allocated",
+        "size_bytes": 8519680,
+        "size_mib": 8.125,
+        "requested_size_bytes": 8519680,
+        "requested_size_mib": 8.125,
+        "address": "0x7de610480000",
+        "stream": 0,
+        "frame_count": 39,
+        "top_frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+          ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+          "??:0:at::cuda::getCurrentCUDABlasHandle()"
+        ]
+      }
+    ],
+    "snapshot_error": null
+  }
+}

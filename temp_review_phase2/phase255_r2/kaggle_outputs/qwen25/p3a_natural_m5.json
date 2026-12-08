@@ -1,0 +1,16 @@
+{
+  "test_id": "QWEN25_P3A_NATURAL_CONTROL",
+  "test_classification": "NATURAL_TRAINING_CONTROL",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "total_m5_activated_committed": 0,
+  "natural_m5_triggered": false,
+  "last_loss_fp32": 12.850923,
+  "base_bit_exact_unchanged": true,
+  "start_time_utc": "2026-12-08T10:43:52.044279Z",
+  "end_time_utc": "2026-12-08T10:44:13.695005Z",
+  "executed": true,
+  "passed": true,
+  "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+  "elapsed_sec": 21.651
+}

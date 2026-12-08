@@ -1,0 +1,10 @@
+[2026-12-08T10:43:13.995953Z] [PID=148] ================ START ISOLATED PROCESS: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | GPU=Tesla T4 ================
+[2026-12-08T10:43:13.997642Z] [PID=148] CUDA memory history recording: {'enabled': True, 'kwargs_used': {'enabled': 'all', 'context': 'all', 'stacks': 'all', 'max_entries': '50000', 'device': 'cuda:0'}, 'error': None}
+[2026-12-08T10:43:37.689127Z] [PID=148] [PASS] P0: 10 files, 2.8861 GiB, sha256=dd924a11b4c220f3..
+[2026-12-08T10:43:52.042965Z] [PID=148] [PASS] P1: mid=56, base_sha=52e393048ab0f35c..
+[2026-12-08T10:44:13.695098Z] [PID=148] [CONTROL_OBSERVED_ZERO_ACTIVATION] P3-A: tot_act=0, base_ok=True
+[2026-12-08T10:44:24.627339Z] [PID=148] [PASS] P3-B CUDA: act=True, m_shift=3.561e-07, base_ok=True
+[2026-12-08T10:44:39.324633Z] [PID=148] P4 post-destroy allocated = 18861056 B (17.9873 MiB)
+[2026-12-08T10:45:08.829860Z] [PID=148] [PASS] P4: file=221.1589 MiB, cont_chg=224, base_ok=True
+[2026-12-08T10:45:09.148328Z] [PID=148] [INNER_FINALLY] Released refs: ['model_b', 'mid_b', 'non_mid_b', 'tr_b', 'opt_b', 'sched_b', 'ld_info', 'anc_b', 'sub_b', 'tx_b']
+[2026-12-08T10:45:19.896579Z] [PID=148] ================ END ISOLATED PROCESS Qwen/Qwen2.5-1.5B-Instruct (126.078s) ================

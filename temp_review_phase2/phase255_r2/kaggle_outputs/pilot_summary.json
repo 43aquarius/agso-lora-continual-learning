@@ -1,0 +1,391 @@
+{
+  "phase": "Phase 2.5.5-R2",
+  "pilot_start_utc": "2026-12-08T10:42:00.483780Z",
+  "pilot_end_utc": "2026-12-08T10:47:51.140648Z",
+  "total_wall_sec": 350.654,
+  "within_30min_budget": true,
+  "parent_pid": 23,
+  "all_4_pids_distinct": true,
+  "pids": {
+    "parent": 23,
+    "warmup_control": 73,
+    "qwen25": 148,
+    "smollm2": 346
+  },
+  "process_runs": {
+    "warmup_control": {
+      "mode": "warmup_control",
+      "returncode": 0,
+      "start_time_utc": "2026-12-08T10:42:41.739539Z",
+      "end_time_utc": "2026-12-08T10:43:05.640498Z",
+      "wall_sec": 20.828,
+      "pre_launch_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T10:42:41.659481Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "post_exit_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T10:43:05.567938Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "process_exit_gpu_used_delta_mib": 0.0
+    },
+    "qwen25": {
+      "mode": "qwen25",
+      "returncode": 0,
+      "start_time_utc": "2026-12-08T10:43:05.722514Z",
+      "end_time_utc": "2026-12-08T10:45:24.476747Z",
+      "wall_sec": 135.683,
+      "pre_launch_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T10:43:05.653305Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "post_exit_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T10:45:24.405824Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "process_exit_gpu_used_delta_mib": 0.0
+    },
+    "smollm2": {
+      "mode": "smollm2",
+      "returncode": 0,
+      "start_time_utc": "2026-12-08T10:45:24.558230Z",
+      "end_time_utc": "2026-12-08T10:47:51.112691Z",
+      "wall_sec": 143.483,
+      "pre_launch_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T10:45:24.489367Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "post_exit_nvidia_smi": {
+        "ok": true,
+        "timestamp_utc": "2026-12-08T10:47:51.041147Z",
+        "gpu_name": "Tesla T4",
+        "driver_version": "580.178.04",
+        "gpu_used_mib": 0.0,
+        "gpu_free_mib": 14912.0,
+        "gpu_total_mib": 15360.0,
+        "active_compute_apps": []
+      },
+      "process_exit_gpu_used_delta_mib": 0.0
+    }
+  },
+  "warmup_control": {
+    "mode": "warmup_control",
+    "pid": 73,
+    "gpu_model": "Tesla T4",
+    "start_time_utc": "2026-12-08T10:42:49.889324Z",
+    "end_time_utc": "2026-12-08T10:43:01.086986Z",
+    "elapsed_sec": 11.198,
+    "probe_ok": true,
+    "post_cleanup_health_ok": true,
+    "post_cleanup_health_err": "",
+    "s0_cold_alloc_bytes": 0,
+    "s1_probe_alloc_bytes": 0,
+    "s1b_gemm_alloc_bytes": 8519680,
+    "s8_post_cleanup_alloc_bytes": 8519680,
+    "s8_post_cleanup_alloc_mib": 8.125,
+    "s8_post_cleanup_reserved_mib": 20.0,
+    "s8_device_used_mib": 152.875,
+    "s9_post_probe_alloc_bytes": 8519680,
+    "live_gpu_tensors_before": 0,
+    "live_gpu_tensors_after": 0,
+    "global_ref_audit": {
+      "caller_global_cuda_holders": [],
+      "module_global_cuda_holders": [],
+      "sys_exc_traceback_active": false,
+      "sys_last_traceback_active": false
+    },
+    "m5_defaults_verified": {
+      "DEFAULT_MARGIN_GAMMA": 1.5,
+      "DEFAULT_MAX_MARGIN_ITERS": 8,
+      "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05
+    }
+  },
+  "qwen25": {
+    "mode": "qwen25",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "pid": 148,
+    "isolated_fresh_process": true,
+    "gpu_model": "Tesla T4",
+    "start_time_utc": "2026-12-08T10:43:13.818405Z",
+    "end_time_utc": "2026-12-08T10:45:19.896232Z",
+    "elapsed_sec": 126.078,
+    "within_15min_budget": true,
+    "stage_passed": {
+      "P0": true,
+      "P1": true,
+      "P3-A": true,
+      "P3-B": true,
+      "P4": true,
+      "P5": false
+    },
+    "base_weight_bit_exact_all_stages": true,
+    "base_weight_fingerprint_checks": {
+      "P1_init": {
+        "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+        "matches_init": true
+      },
+      "P3A_post": {
+        "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+        "matches_init": true
+      },
+      "P3B_post": {
+        "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+        "matches_init": true
+      },
+      "P4_post_continued_step": {
+        "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+        "matches_init": true
+      }
+    },
+    "m5_defaults_verified": {
+      "DEFAULT_MARGIN_GAMMA": 1.5,
+      "DEFAULT_MAX_MARGIN_ITERS": 8,
+      "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05
+    },
+    "p5_summary": {
+      "test_id": "QWEN25_P5_MEMORY_CLEANUP_R2",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "pid": 148,
+      "gpu_model": "Tesla T4",
+      "isolated_fresh_process": true,
+      "cleanup_threshold_mib": 8.0,
+      "threshold_modified": false,
+      "baselines": {
+        "baseline_1_cold_start_S0": {
+          "allocated_bytes": 0,
+          "allocated_mib": 0.0,
+          "reserved_mib": 0.0,
+          "device_used_mib": 104.875
+        },
+        "baseline_2_cuda_warmup_S1": {
+          "allocated_bytes": 0,
+          "allocated_mib": 0.0,
+          "reserved_mib": 0.0,
+          "device_used_mib": 120.875
+        },
+        "baseline_3_original_r1_M1": {
+          "allocated_bytes": 0,
+          "allocated_mib": 0.0,
+          "reserved_mib": 0.0,
+          "device_used_mib": 120.88
+        }
+      },
+      "post_cleanup_S8": {
+        "allocated_bytes": 18743296,
+        "allocated_mib": 17.875,
+        "reserved_bytes": 44040192,
+        "reserved_mib": 42.0,
+        "device_used_mib": 196.875,
+        "nvidia_smi_gpu_used_mib": 197.0,
+        "nvidia_smi_pid_used_mib": 194.0
+      },
+      "deltas_mib": {
+        "original_r1_cleanup_delta_mib": 17.875,
+        "cold_start_delta_mib": 17.875,
+        "warmup_delta_mib": 0.0,
+        "model_run_incremental_delta_mib": 17.875,
+        "post_cleanup_probe_delta_mib": 0.0
+      },
+      "original_8mib_threshold_passed": false,
+      "post_cleanup_cuda_health_probe_ok": true,
+      "live_gpu_tensors_before": 0,
+      "live_gpu_tensors_after": 0,
+      "unique_gpu_storage_bytes_after": 0,
+      "weakref_all_released": true,
+      "weakref_alive_labels": [],
+      "s8_snapshot_active_block_count": 3,
+      "s8_snapshot_active_block_bytes": 18743296,
+      "milestone_counts": {
+        "total_expected": 9,
+        "executed": 9,
+        "passed": 8,
+        "failed": 1,
+        "not_executed": 0
+      },
+      "gc_collected_counts": [
+        0,
+        0
+      ],
+      "released_ref_keys": [
+        "model_b",
+        "mid_b",
+        "non_mid_b",
+        "tr_b",
+        "opt_b",
+        "sched_b",
+        "ld_info",
+        "anc_b",
+        "sub_b",
+        "tx_b"
+      ],
+      "start_time_utc": "2026-12-08T10:45:09.434863Z",
+      "end_time_utc": "2026-12-08T10:45:19.895877Z",
+      "executed": true,
+      "passed": false,
+      "status": "FAIL_MEMORY_CLEANUP",
+      "elapsed_sec": 10.461
+    },
+    "unhandled_error": ""
+  },
+  "smollm2": {
+    "mode": "smollm2",
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "pid": 346,
+    "isolated_fresh_process": true,
+    "gpu_model": "Tesla T4",
+    "start_time_utc": "2026-12-08T10:45:32.466587Z",
+    "end_time_utc": "2026-12-08T10:47:46.617334Z",
+    "elapsed_sec": 134.151,
+    "within_15min_budget": true,
+    "stage_passed": {
+      "P0": true,
+      "P1": true,
+      "P3-A": true,
+      "P3-B": true,
+      "P4": true,
+      "P5": false
+    },
+    "base_weight_bit_exact_all_stages": true,
+    "base_weight_fingerprint_checks": {
+      "P1_init": {
+        "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+        "matches_init": true
+      },
+      "P3A_post": {
+        "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+        "matches_init": true
+      },
+      "P3B_post": {
+        "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+        "matches_init": true
+      },
+      "P4_post_continued_step": {
+        "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+        "matches_init": true
+      }
+    },
+    "m5_defaults_verified": {
+      "DEFAULT_MARGIN_GAMMA": 1.5,
+      "DEFAULT_MAX_MARGIN_ITERS": 8,
+      "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05
+    },
+    "p5_summary": {
+      "test_id": "SMOLLM2_P5_MEMORY_CLEANUP_R2",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "pid": 346,
+      "gpu_model": "Tesla T4",
+      "isolated_fresh_process": true,
+      "cleanup_threshold_mib": 8.0,
+      "threshold_modified": false,
+      "baselines": {
+        "baseline_1_cold_start_S0": {
+          "allocated_bytes": 0,
+          "allocated_mib": 0.0,
+          "reserved_mib": 0.0,
+          "device_used_mib": 104.875
+        },
+        "baseline_2_cuda_warmup_S1": {
+          "allocated_bytes": 0,
+          "allocated_mib": 0.0,
+          "reserved_mib": 0.0,
+          "device_used_mib": 120.875
+        },
+        "baseline_3_original_r1_M1": {
+          "allocated_bytes": 0,
+          "allocated_mib": 0.0,
+          "reserved_mib": 0.0,
+          "device_used_mib": 120.88
+        }
+      },
+      "post_cleanup_S8": {
+        "allocated_bytes": 17039360,
+        "allocated_mib": 16.25,
+        "reserved_bytes": 41943040,
+        "reserved_mib": 40.0,
+        "device_used_mib": 194.875,
+        "nvidia_smi_gpu_used_mib": 195.0,
+        "nvidia_smi_pid_used_mib": 192.0
+      },
+      "deltas_mib": {
+        "original_r1_cleanup_delta_mib": 16.25,
+        "cold_start_delta_mib": 16.25,
+        "warmup_delta_mib": 0.0,
+        "model_run_incremental_delta_mib": 16.25,
+        "post_cleanup_probe_delta_mib": 0.0
+      },
+      "original_8mib_threshold_passed": false,
+      "post_cleanup_cuda_health_probe_ok": true,
+      "live_gpu_tensors_before": 0,
+      "live_gpu_tensors_after": 0,
+      "unique_gpu_storage_bytes_after": 0,
+      "weakref_all_released": true,
+      "weakref_alive_labels": [],
+      "s8_snapshot_active_block_count": 2,
+      "s8_snapshot_active_block_bytes": 17039360,
+      "milestone_counts": {
+        "total_expected": 9,
+        "executed": 9,
+        "passed": 8,
+        "failed": 1,
+        "not_executed": 0
+      },
+      "gc_collected_counts": [
+        0,
+        0
+      ],
+      "released_ref_keys": [
+        "model_b",
+        "mid_b",
+        "non_mid_b",
+        "tr_b",
+        "opt_b",
+        "sched_b",
+        "ld_info",
+        "anc_b",
+        "sub_b",
+        "tx_b"
+      ],
+      "start_time_utc": "2026-12-08T10:47:36.237819Z",
+      "end_time_utc": "2026-12-08T10:47:46.616970Z",
+      "executed": true,
+      "passed": false,
+      "status": "FAIL_MEMORY_CLEANUP",
+      "elapsed_sec": 10.379
+    },
+    "unhandled_error": ""
+  }
+}

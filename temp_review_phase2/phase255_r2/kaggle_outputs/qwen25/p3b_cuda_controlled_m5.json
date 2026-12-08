@@ -1,0 +1,24 @@
+{
+  "test_id": "QWEN25_P3B_CUDA_CONTROLLED_M5",
+  "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "tx_state": "COMMITTED_ALL",
+  "activated": true,
+  "branch": "M5_CORRECTED_PASS",
+  "commit_status": "FP32_COMMIT_PASS",
+  "c_before_norm": [
+    -0.010416672701119152
+  ],
+  "c_act_norm_min": 2.482771594053018e-07,
+  "margin_shift_ratio": 3.560765766142868e-07,
+  "dW_corr_ratio": 0.014781643254899194,
+  "base_bit_exact_unchanged": true,
+  "start_time_utc": "2026-12-08T10:44:13.727739Z",
+  "end_time_utc": "2026-12-08T10:44:24.627122Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 10.899
+}

@@ -1,0 +1,24 @@
+{
+  "test_id": "SMOLLM2_P3B_CUDA_CONTROLLED_M5",
+  "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "tx_state": "COMMITTED_ALL",
+  "activated": true,
+  "branch": "M5_CORRECTED_PASS",
+  "commit_status": "FP32_COMMIT_PASS",
+  "c_before_norm": [
+    -0.007812505532539598
+  ],
+  "c_act_norm_min": 2.4932185878709364e-07,
+  "margin_shift_ratio": 3.571533839452948e-07,
+  "dW_corr_ratio": 0.011070985170045965,
+  "base_bit_exact_unchanged": true,
+  "start_time_utc": "2026-12-08T10:46:33.052863Z",
+  "end_time_utc": "2026-12-08T10:46:46.012522Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 12.96
+}

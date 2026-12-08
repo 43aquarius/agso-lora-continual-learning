@@ -1,0 +1,84 @@
+{
+  "test_id": "SMOLLM2_P5_MEMORY_CLEANUP_R2",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "pid": 346,
+  "gpu_model": "Tesla T4",
+  "isolated_fresh_process": true,
+  "cleanup_threshold_mib": 8.0,
+  "threshold_modified": false,
+  "baselines": {
+    "baseline_1_cold_start_S0": {
+      "allocated_bytes": 0,
+      "allocated_mib": 0.0,
+      "reserved_mib": 0.0,
+      "device_used_mib": 104.875
+    },
+    "baseline_2_cuda_warmup_S1": {
+      "allocated_bytes": 0,
+      "allocated_mib": 0.0,
+      "reserved_mib": 0.0,
+      "device_used_mib": 120.875
+    },
+    "baseline_3_original_r1_M1": {
+      "allocated_bytes": 0,
+      "allocated_mib": 0.0,
+      "reserved_mib": 0.0,
+      "device_used_mib": 120.88
+    }
+  },
+  "post_cleanup_S8": {
+    "allocated_bytes": 17039360,
+    "allocated_mib": 16.25,
+    "reserved_bytes": 41943040,
+    "reserved_mib": 40.0,
+    "device_used_mib": 194.875,
+    "nvidia_smi_gpu_used_mib": 195.0,
+    "nvidia_smi_pid_used_mib": 192.0
+  },
+  "deltas_mib": {
+    "original_r1_cleanup_delta_mib": 16.25,
+    "cold_start_delta_mib": 16.25,
+    "warmup_delta_mib": 0.0,
+    "model_run_incremental_delta_mib": 16.25,
+    "post_cleanup_probe_delta_mib": 0.0
+  },
+  "original_8mib_threshold_passed": false,
+  "post_cleanup_cuda_health_probe_ok": true,
+  "live_gpu_tensors_before": 0,
+  "live_gpu_tensors_after": 0,
+  "unique_gpu_storage_bytes_after": 0,
+  "weakref_all_released": true,
+  "weakref_alive_labels": [],
+  "s8_snapshot_active_block_count": 2,
+  "s8_snapshot_active_block_bytes": 17039360,
+  "milestone_counts": {
+    "total_expected": 9,
+    "executed": 9,
+    "passed": 8,
+    "failed": 1,
+    "not_executed": 0
+  },
+  "gc_collected_counts": [
+    0,
+    0
+  ],
+  "released_ref_keys": [
+    "model_b",
+    "mid_b",
+    "non_mid_b",
+    "tr_b",
+    "opt_b",
+    "sched_b",
+    "ld_info",
+    "anc_b",
+    "sub_b",
+    "tx_b"
+  ],
+  "start_time_utc": "2026-12-08T10:47:36.237819Z",
+  "end_time_utc": "2026-12-08T10:47:46.616970Z",
+  "executed": true,
+  "passed": false,
+  "status": "FAIL_MEMORY_CLEANUP",
+  "elapsed_sec": 10.379
+}

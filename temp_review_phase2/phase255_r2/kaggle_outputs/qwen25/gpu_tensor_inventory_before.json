@@ -1,0 +1,16 @@
+{
+  "device_index": 0,
+  "live_gpu_tensor_count": 0,
+  "total_tensor_bytes_naive": 0,
+  "total_tensor_mib_naive": 0.0,
+  "unique_tensor_storage_count": 0,
+  "unique_tensor_storage_bytes": 0,
+  "unique_tensor_storage_mib": 0.0,
+  "raw_cuda_storage_object_count": 0,
+  "orphan_cuda_storage_count": 0,
+  "orphan_cuda_storage_bytes": 0,
+  "orphan_cuda_storage_mib": 0.0,
+  "tensors": [],
+  "tensors_truncated": false,
+  "orphan_storages": []
+}

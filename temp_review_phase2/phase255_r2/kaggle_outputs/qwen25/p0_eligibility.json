@@ -1,0 +1,26 @@
+{
+  "test_id": "QWEN25_P0_WEIGHTS_ELIGIBILITY",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "download_elapsed_sec": 8.643,
+  "total_files": 10,
+  "total_disk_bytes": 3098973447,
+  "total_disk_gib": 2.8861,
+  "safetensors_bytes": 3087467144,
+  "safetensors_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "safetensors_matches_official_hf_lfs": true,
+  "dims": {
+    "num_hidden_layers": 28,
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936
+  },
+  "start_time_utc": "2026-12-08T10:43:15.119979Z",
+  "end_time_utc": "2026-12-08T10:43:37.689075Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 22.569
+}

@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-12-08T04:57:10.288671Z",
+  "phase": "Phase 2.5.5-R2",
+  "repository": "43aquarius/agso-lora-continual-learning",
+  "target_branch": "review/phase-2-2-temp",
+  "start_commit_head": "6839c6afd72f0f005398885dbf87d642ab0e56af",
+  "expected_start_commit_head": "6839c6afd72f0f005398885dbf87d642ab0e56af",
+  "start_commit_parent": "8082c3c658bc114544c8c8e6c131ee67770ec3f3",
+  "protected_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "expected_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "protected_production_script": {
+    "path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+    "blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "expected_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "expected_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "match": true
+  },
+  "protected_historical_dirs": [
+    "temp_review_phase2/phase251_r2_1",
+    "temp_review_phase2/phase252",
+    "temp_review_phase2/phase253",
+    "temp_review_phase2/phase253_r1",
+    "temp_review_phase2/phase254",
+    "temp_review_phase2/phase254_r1",
+    "temp_review_phase2/phase255",
+    "temp_review_phase2/phase255_r1"
+  ],
+  "allowed_output_prefix": "temp_review_phase2/phase255_r2/"
+}

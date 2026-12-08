@@ -1,0 +1,3 @@
+[2026-12-08T10:42:49.889347Z] [PID=73] === START WARMUP-ONLY CONTROL (ISOLATED FRESH PROCESS) ===
+[2026-12-08T10:42:50.112137Z] [PID=73] GPU=Tesla T4, history_recording={'enabled': True, 'kwargs_used': {'enabled': 'all', 'context': 'all', 'stacks': 'all', 'max_entries': '50000', 'device': 'cuda:0'}, 'error': None}
+[2026-12-08T10:43:01.087249Z] [PID=73] === WARMUP_CONTROL DONE: S0=0B, S1=0B, S1b_gemm=8519680B, S8=8519680B (8.1250 MiB), tensors_after=0 ===

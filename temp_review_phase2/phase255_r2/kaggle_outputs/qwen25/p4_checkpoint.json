@@ -1,0 +1,25 @@
+{
+  "test_id": "QWEN25_P4_REAL_CHECKPOINT",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "post_destroy_allocated_bytes": 18861056,
+  "post_destroy_allocated_mib": 17.987305,
+  "file_mib": 221.1589,
+  "lora_mismatches": 0,
+  "anc_ok": true,
+  "sub_ok": true,
+  "rng_ok": true,
+  "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK",
+  "continued_step": {
+    "loss_fp32": 10.849455,
+    "tx_state": "COMMITTED_ALL",
+    "changed_lora_tensors": 224,
+    "base_unchanged": true
+  },
+  "start_time_utc": "2026-12-08T10:44:24.958428Z",
+  "end_time_utc": "2026-12-08T10:45:08.829552Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 43.871
+}

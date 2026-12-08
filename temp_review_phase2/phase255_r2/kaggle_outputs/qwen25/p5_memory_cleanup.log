@@ -1,0 +1,1 @@
+[2026-12-08T10:45:19.896144Z] [PID=148] [FAIL_MEMORY_CLEANUP] P5 R2: S0=0.0000, S1=0.0000, M1=0.0000, S8=17.875 MiB (18743296 B), orig_delta=17.875 MiB (<=8.0), live_tensors_after=0, weakref_all_released=True, snap_active_blocks=3 (18743296 B), health=True

@@ -1,0 +1,4 @@
+"test_id","model","stage","pid","isolated_process","executed","passed","status","orig_8mib_passed","s8_alloc_bytes","s8_alloc_mib","live_tensors_after","weakref_all_released","wall_sec","post_exit_gpu_used_mib"
+"R2_WARMUP_CONTROL","WARMUP_ONLY_CONTROL","WarmupControl","73","true","true","true","PASS","N/A","8519680","8.125","0","N/A","20.828","0.0"
+"R2_QWEN25_ISOLATED_FORENSICS","Qwen/Qwen2.5-1.5B-Instruct","P0_P1_P3A_P3B_P4_P5","148","true","true","false","FAIL_MEMORY_CLEANUP","false","18743296","17.875","0","True","135.683","0.0"
+"R2_SMOLLM2_ISOLATED_FORENSICS","HuggingFaceTB/SmolLM2-1.7B-Instruct","P0_P1_P3A_P3B_P4_P5","346","true","true","false","FAIL_MEMORY_CLEANUP","false","17039360","16.25","0","True","143.483","0.0"

@@ -1,0 +1,32 @@
+{
+  "mode": "warmup_control",
+  "pid": 73,
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-08T10:42:49.889324Z",
+  "end_time_utc": "2026-12-08T10:43:01.086986Z",
+  "elapsed_sec": 11.198,
+  "probe_ok": true,
+  "post_cleanup_health_ok": true,
+  "post_cleanup_health_err": "",
+  "s0_cold_alloc_bytes": 0,
+  "s1_probe_alloc_bytes": 0,
+  "s1b_gemm_alloc_bytes": 8519680,
+  "s8_post_cleanup_alloc_bytes": 8519680,
+  "s8_post_cleanup_alloc_mib": 8.125,
+  "s8_post_cleanup_reserved_mib": 20.0,
+  "s8_device_used_mib": 152.875,
+  "s9_post_probe_alloc_bytes": 8519680,
+  "live_gpu_tensors_before": 0,
+  "live_gpu_tensors_after": 0,
+  "global_ref_audit": {
+    "caller_global_cuda_holders": [],
+    "module_global_cuda_holders": [],
+    "sys_exc_traceback_active": false,
+    "sys_last_traceback_active": false
+  },
+  "m5_defaults_verified": {
+    "DEFAULT_MARGIN_GAMMA": 1.5,
+    "DEFAULT_MAX_MARGIN_ITERS": 8,
+    "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05
+  }
+}

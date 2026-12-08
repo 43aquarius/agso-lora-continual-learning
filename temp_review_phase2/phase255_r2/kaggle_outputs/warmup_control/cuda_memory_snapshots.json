@@ -1,0 +1,687 @@
+{
+  "mode": "warmup_control",
+  "pid": 73,
+  "gpu_model": "Tesla T4",
+  "api_info": {
+    "torch_version": "2.11.0+cu130",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true,
+    "python_version": "3.13.16",
+    "apis": {
+      "_record_memory_history": {
+        "available": true,
+        "signature": "(enabled: str | None = 'all', context: str | None = 'all', stacks: str = 'all', max_entries: int = 9223372036854775807, device: 'Device' = None, clear_history: bool = False, compile_context: bool = False, global_record_annotations: bool = False, skip_actions: list[str] | None = None)",
+        "params": [
+          "enabled",
+          "context",
+          "stacks",
+          "max_entries",
+          "device",
+          "clear_history",
+          "compile_context",
+          "global_record_annotations",
+          "skip_actions"
+        ]
+      },
+      "_snapshot": {
+        "available": true,
+        "signature": "(device: 'Device' = None, augment_with_fx_traces=False)",
+        "params": [
+          "device",
+          "augment_with_fx_traces"
+        ]
+      },
+      "_dump_snapshot": {
+        "available": true,
+        "signature": "(filename='dump_snapshot.pickle', augment_with_fx_traces=False)",
+        "params": [
+          "filename",
+          "augment_with_fx_traces"
+        ]
+      },
+      "memory_stats": {
+        "available": true,
+        "signature": "(device: 'Device' = None) -> dict[str, typing.Any]",
+        "params": [
+          "device"
+        ]
+      },
+      "memory_summary": {
+        "available": true,
+        "signature": "(device: 'Device' = None, abbreviated: bool = False) -> str",
+        "params": [
+          "device",
+          "abbreviated"
+        ]
+      }
+    }
+  },
+  "history_recording": {
+    "enabled": true,
+    "kwargs_used": {
+      "enabled": "all",
+      "context": "all",
+      "stacks": "all",
+      "max_entries": "50000",
+      "device": "cuda:0"
+    },
+    "error": null
+  },
+  "stages": [
+    {
+      "stage_id": "S0",
+      "notes": "Cold-start baseline right after CUDA device init",
+      "basic": {
+        "timestamp_utc": "2026-12-08T10:42:50.112315Z",
+        "pid": 73,
+        "device": "cuda:0",
+        "cuda_available": true,
+        "nvidia_smi": {
+          "ok": true,
+          "pid": 73,
+          "gpu_name": "Tesla T4",
+          "driver_version": "580.178.04",
+          "gpu_util_pct": 0.0,
+          "mem_util_pct": 0.0,
+          "gpu_mem_used_mib": 3.0,
+          "gpu_mem_free_mib": 14909.0,
+          "gpu_mem_total_mib": 15360.0,
+          "gpu_mem_used_bytes": 3145728,
+          "gpu_mem_free_bytes": 15633219584,
+          "gpu_mem_total_bytes": 16106127360,
+          "pid_found_in_nvidia_smi": false,
+          "pid_mem_used_mib": 0.0,
+          "pid_mem_used_bytes": 0,
+          "active_compute_apps": []
+        },
+        "allocated_bytes": 0,
+        "allocated_mib": 0.0,
+        "reserved_bytes": 0,
+        "reserved_mib": 0.0,
+        "reserved_minus_allocated_bytes": 0,
+        "reserved_minus_allocated_mib": 0.0,
+        "max_allocated_bytes": 0,
+        "max_allocated_mib": 0.0,
+        "max_reserved_bytes": 0,
+        "max_reserved_mib": 0.0,
+        "mem_free_bytes": 15526068224,
+        "mem_free_mib": 14806.8125,
+        "mem_total_bytes": 15636037632,
+        "mem_total_mib": 14911.6875,
+        "device_used_bytes": 109969408,
+        "device_used_mib": 104.875,
+        "allocator_key_stats": {
+          "allocated_bytes.all.current": 0,
+          "active_bytes.all.current": 0,
+          "reserved_bytes.all.current": 0,
+          "inactive_split_bytes.all.current": 0,
+          "allocation.all.current": 0,
+          "active.all.current": 0,
+          "segment.all.current": 0,
+          "num_alloc_retries": 0,
+          "num_ooms": 0
+        }
+      },
+      "snapshot_parsed": {
+        "snapshot_valid": true,
+        "device_index": 0,
+        "segment_count": 0,
+        "total_segment_bytes": 0,
+        "total_segment_mib": 0.0,
+        "total_allocated_bytes": 0,
+        "total_allocated_mib": 0.0,
+        "total_active_bytes": 0,
+        "total_active_mib": 0.0,
+        "total_inactive_bytes": 0,
+        "total_inactive_mib": 0.0,
+        "block_state_counts": {},
+        "block_state_bytes": {},
+        "active_block_count": 0,
+        "active_block_bytes_sum": 0,
+        "active_block_mib_sum": 0.0,
+        "unique_active_stack_count": 0,
+        "active_stacks_top": [],
+        "active_blocks_top": [],
+        "trace_event_count": 0,
+        "trace_action_counts": {}
+      },
+      "snapshot_error": null
+    },
+    {
+      "stage_id": "S1",
+      "notes": "After R1 lightweight CUDA probe + empty_cache",
+      "basic": {
+        "timestamp_utc": "2026-12-08T10:42:50.912776Z",
+        "pid": 73,
+        "device": "cuda:0",
+        "cuda_available": true,
+        "nvidia_smi": {
+          "ok": true,
+          "pid": 73,
+          "gpu_name": "Tesla T4",
+          "driver_version": "580.178.04",
+          "gpu_util_pct": 1.0,
+          "mem_util_pct": 0.0,
+          "gpu_mem_used_mib": 121.0,
+          "gpu_mem_free_mib": 14791.0,
+          "gpu_mem_total_mib": 15360.0,
+          "gpu_mem_used_bytes": 126877696,
+          "gpu_mem_free_bytes": 15509487616,
+          "gpu_mem_total_bytes": 16106127360,
+          "pid_found_in_nvidia_smi": true,
+          "pid_mem_used_mib": 118.0,
+          "pid_mem_used_bytes": 123731968,
+          "active_compute_apps": [
+            {
+              "pid": 73,
+              "process_name": "/usr/bin/python3",
+              "used_memory_mib": 118.0
+            }
+          ]
+        },
+        "allocated_bytes": 0,
+        "allocated_mib": 0.0,
+        "reserved_bytes": 0,
+        "reserved_mib": 0.0,
+        "reserved_minus_allocated_bytes": 0,
+        "reserved_minus_allocated_mib": 0.0,
+        "max_allocated_bytes": 1024,
+        "max_allocated_mib": 0.000977,
+        "max_reserved_bytes": 2097152,
+        "max_reserved_mib": 2.0,
+        "mem_free_bytes": 15509291008,
+        "mem_free_mib": 14790.8125,
+        "mem_total_bytes": 15636037632,
+        "mem_total_mib": 14911.6875,
+        "device_used_bytes": 126746624,
+        "device_used_mib": 120.875,
+        "allocator_key_stats": {
+          "allocated_bytes.all.current": 0,
+          "active_bytes.all.current": 0,
+          "reserved_bytes.all.current": 0,
+          "inactive_split_bytes.all.current": 0,
+          "allocation.all.current": 0,
+          "active.all.current": 0,
+          "segment.all.current": 0,
+          "num_alloc_retries": 0,
+          "num_ooms": 0
+        }
+      },
+      "snapshot_parsed": {
+        "snapshot_valid": true,
+        "device_index": 0,
+        "segment_count": 0,
+        "total_segment_bytes": 0,
+        "total_segment_mib": 0.0,
+        "total_allocated_bytes": 0,
+        "total_allocated_mib": 0.0,
+        "total_active_bytes": 0,
+        "total_active_mib": 0.0,
+        "total_inactive_bytes": 0,
+        "total_inactive_mib": 0.0,
+        "block_state_counts": {},
+        "block_state_bytes": {},
+        "active_block_count": 0,
+        "active_block_bytes_sum": 0,
+        "active_block_mib_sum": 0.0,
+        "unique_active_stack_count": 0,
+        "active_stacks_top": [],
+        "active_blocks_top": [],
+        "trace_event_count": 9,
+        "trace_action_counts": {
+          "snapshot": 1,
+          "segment_alloc": 1,
+          "alloc": 2,
+          "free_requested": 2,
+          "free_completed": 2,
+          "segment_free": 1
+        }
+      },
+      "snapshot_error": null
+    },
+    {
+      "stage_id": "S1b_post_fp16_gemm",
+      "notes": "After isolated FP16 GEMM (1536x1536) + gc + empty_cache",
+      "basic": {
+        "timestamp_utc": "2026-12-08T10:42:52.320844Z",
+        "pid": 73,
+        "device": "cuda:0",
+        "cuda_available": true,
+        "nvidia_smi": {
+          "ok": true,
+          "pid": 73,
+          "gpu_name": "Tesla T4",
+          "driver_version": "580.178.04",
+          "gpu_util_pct": 0.0,
+          "mem_util_pct": 0.0,
+          "gpu_mem_used_mib": 153.0,
+          "gpu_mem_free_mib": 14759.0,
+          "gpu_mem_total_mib": 15360.0,
+          "gpu_mem_used_bytes": 160432128,
+          "gpu_mem_free_bytes": 15475933184,
+          "gpu_mem_total_bytes": 16106127360,
+          "pid_found_in_nvidia_smi": true,
+          "pid_mem_used_mib": 150.0,
+          "pid_mem_used_bytes": 157286400,
+          "active_compute_apps": [
+            {
+              "pid": 73,
+              "process_name": "/usr/bin/python3",
+              "used_memory_mib": 150.0
+            }
+          ]
+        },
+        "allocated_bytes": 8519680,
+        "allocated_mib": 8.125,
+        "reserved_bytes": 20971520,
+        "reserved_mib": 20.0,
+        "reserved_minus_allocated_bytes": 12451840,
+        "reserved_minus_allocated_mib": 11.875,
+        "max_allocated_bytes": 13262848,
+        "max_allocated_mib": 12.648438,
+        "max_reserved_bytes": 23068672,
+        "max_reserved_mib": 22.0,
+        "mem_free_bytes": 15475736576,
+        "mem_free_mib": 14758.8125,
+        "mem_total_bytes": 15636037632,
+        "mem_total_mib": 14911.6875,
+        "device_used_bytes": 160301056,
+        "device_used_mib": 152.875,
+        "allocator_key_stats": {
+          "allocated_bytes.all.current": 8519680,
+          "active_bytes.all.current": 8519680,
+          "reserved_bytes.all.current": 20971520,
+          "inactive_split_bytes.all.current": 12451840,
+          "allocation.all.current": 1,
+          "active.all.current": 1,
+          "segment.all.current": 1,
+          "num_alloc_retries": 0,
+          "num_ooms": 0
+        }
+      },
+      "snapshot_parsed": {
+        "snapshot_valid": true,
+        "device_index": 0,
+        "segment_count": 1,
+        "total_segment_bytes": 20971520,
+        "total_segment_mib": 20.0,
+        "total_allocated_bytes": 8519680,
+        "total_allocated_mib": 8.125,
+        "total_active_bytes": 8519680,
+        "total_active_mib": 8.125,
+        "total_inactive_bytes": 12451840,
+        "total_inactive_mib": 11.875,
+        "block_state_counts": {
+          "inactive": 2,
+          "active_allocated": 1
+        },
+        "block_state_bytes": {
+          "inactive": 12451840,
+          "active_allocated": 8519680
+        },
+        "active_block_count": 1,
+        "active_block_bytes_sum": 8519680,
+        "active_block_mib_sum": 8.125,
+        "unique_active_stack_count": 1,
+        "active_stacks_top": [
+          {
+            "stack_key": "??:0:torch::unwind::unwind() <- ??:0:torch::CapturedTraceback::gather(bool, bool, bool) <- memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp() <- CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long) <- :0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream) <- ??:0:at::cuda::getCurrentCUDABlasHandle() <- :0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long) <- Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0] <- ??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) <- RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",
+            "frames": [
+              "??:0:torch::unwind::unwind()",
+              "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+              "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+              "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+              ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+              "??:0:at::cuda::getCurrentCUDABlasHandle()",
+              ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+              "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+              "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+              "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+            ],
+            "block_count": 1,
+            "total_size_bytes": 8519680,
+            "total_requested_bytes": 8519680,
+            "states": {
+              "active_allocated": 1
+            },
+            "sample_sizes_bytes": [
+              8519680
+            ],
+            "total_size_mib": 8.125,
+            "total_requested_mib": 8.125
+          }
+        ],
+        "active_blocks_top": [
+          {
+            "state": "active_allocated",
+            "size_bytes": 8519680,
+            "size_mib": 8.125,
+            "requested_size_bytes": 8519680,
+            "requested_size_mib": 8.125,
+            "address": "0x7de610480000",
+            "stream": 0,
+            "frame_count": 39,
+            "top_frames": [
+              "??:0:torch::unwind::unwind()",
+              "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+              "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+              "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+              ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+              "??:0:at::cuda::getCurrentCUDABlasHandle()"
+            ]
+          }
+        ],
+        "trace_event_count": 23,
+        "trace_action_counts": {
+          "snapshot": 2,
+          "segment_alloc": 3,
+          "alloc": 6,
+          "free_requested": 5,
+          "free_completed": 5,
+          "segment_free": 2
+        }
+      },
+      "snapshot_error": null
+    },
+    {
+      "stage_id": "S8",
+      "notes": "Post warmup-only control cleanup (after GEMM + SDPA + tiny AdamW)",
+      "basic": {
+        "timestamp_utc": "2026-12-08T10:42:54.512480Z",
+        "pid": 73,
+        "device": "cuda:0",
+        "cuda_available": true,
+        "nvidia_smi": {
+          "ok": true,
+          "pid": 73,
+          "gpu_name": "Tesla T4",
+          "driver_version": "580.178.04",
+          "gpu_util_pct": 0.0,
+          "mem_util_pct": 0.0,
+          "gpu_mem_used_mib": 153.0,
+          "gpu_mem_free_mib": 14759.0,
+          "gpu_mem_total_mib": 15360.0,
+          "gpu_mem_used_bytes": 160432128,
+          "gpu_mem_free_bytes": 15475933184,
+          "gpu_mem_total_bytes": 16106127360,
+          "pid_found_in_nvidia_smi": true,
+          "pid_mem_used_mib": 150.0,
+          "pid_mem_used_bytes": 157286400,
+          "active_compute_apps": [
+            {
+              "pid": 73,
+              "process_name": "/usr/bin/python3",
+              "used_memory_mib": 150.0
+            }
+          ]
+        },
+        "allocated_bytes": 8519680,
+        "allocated_mib": 8.125,
+        "reserved_bytes": 20971520,
+        "reserved_mib": 20.0,
+        "reserved_minus_allocated_bytes": 12451840,
+        "reserved_minus_allocated_mib": 11.875,
+        "max_allocated_bytes": 17197056,
+        "max_allocated_mib": 16.400391,
+        "max_reserved_bytes": 31457280,
+        "max_reserved_mib": 30.0,
+        "mem_free_bytes": 15475736576,
+        "mem_free_mib": 14758.8125,
+        "mem_total_bytes": 15636037632,
+        "mem_total_mib": 14911.6875,
+        "device_used_bytes": 160301056,
+        "device_used_mib": 152.875,
+        "allocator_key_stats": {
+          "allocated_bytes.all.current": 8519680,
+          "active_bytes.all.current": 8519680,
+          "reserved_bytes.all.current": 20971520,
+          "inactive_split_bytes.all.current": 12451840,
+          "allocation.all.current": 1,
+          "active.all.current": 1,
+          "segment.all.current": 1,
+          "num_alloc_retries": 0,
+          "num_ooms": 0
+        }
+      },
+      "snapshot_parsed": {
+        "snapshot_valid": true,
+        "device_index": 0,
+        "segment_count": 1,
+        "total_segment_bytes": 20971520,
+        "total_segment_mib": 20.0,
+        "total_allocated_bytes": 8519680,
+        "total_allocated_mib": 8.125,
+        "total_active_bytes": 8519680,
+        "total_active_mib": 8.125,
+        "total_inactive_bytes": 12451840,
+        "total_inactive_mib": 11.875,
+        "block_state_counts": {
+          "inactive": 2,
+          "active_allocated": 1
+        },
+        "block_state_bytes": {
+          "inactive": 12451840,
+          "active_allocated": 8519680
+        },
+        "active_block_count": 1,
+        "active_block_bytes_sum": 8519680,
+        "active_block_mib_sum": 8.125,
+        "unique_active_stack_count": 1,
+        "active_stacks_top": [
+          {
+            "stack_key": "??:0:torch::unwind::unwind() <- ??:0:torch::CapturedTraceback::gather(bool, bool, bool) <- memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp() <- CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long) <- :0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream) <- ??:0:at::cuda::getCurrentCUDABlasHandle() <- :0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long) <- Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0] <- ??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) <- RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",
+            "frames": [
+              "??:0:torch::unwind::unwind()",
+              "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+              "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+              "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+              ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+              "??:0:at::cuda::getCurrentCUDABlasHandle()",
+              ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+              "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+              "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+              "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+            ],
+            "block_count": 1,
+            "total_size_bytes": 8519680,
+            "total_requested_bytes": 8519680,
+            "states": {
+              "active_allocated": 1
+            },
+            "sample_sizes_bytes": [
+              8519680
+            ],
+            "total_size_mib": 8.125,
+            "total_requested_mib": 8.125
+          }
+        ],
+        "active_blocks_top": [
+          {
+            "state": "active_allocated",
+            "size_bytes": 8519680,
+            "size_mib": 8.125,
+            "requested_size_bytes": 8519680,
+            "requested_size_mib": 8.125,
+            "address": "0x7de610480000",
+            "stream": 0,
+            "frame_count": 39,
+            "top_frames": [
+              "??:0:torch::unwind::unwind()",
+              "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+              "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+              "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+              ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+              "??:0:at::cuda::getCurrentCUDABlasHandle()"
+            ]
+          }
+        ],
+        "trace_event_count": 109,
+        "trace_action_counts": {
+          "snapshot": 3,
+          "segment_alloc": 8,
+          "alloc": 31,
+          "free_requested": 30,
+          "free_completed": 30,
+          "segment_free": 7
+        }
+      },
+      "snapshot_error": null
+    },
+    {
+      "stage_id": "S9",
+      "notes": "After post-cleanup CUDA health probe",
+      "basic": {
+        "timestamp_utc": "2026-12-08T10:42:55.586463Z",
+        "pid": 73,
+        "device": "cuda:0",
+        "cuda_available": true,
+        "nvidia_smi": {
+          "ok": true,
+          "pid": 73,
+          "gpu_name": "Tesla T4",
+          "driver_version": "580.178.04",
+          "gpu_util_pct": 0.0,
+          "mem_util_pct": 0.0,
+          "gpu_mem_used_mib": 153.0,
+          "gpu_mem_free_mib": 14759.0,
+          "gpu_mem_total_mib": 15360.0,
+          "gpu_mem_used_bytes": 160432128,
+          "gpu_mem_free_bytes": 15475933184,
+          "gpu_mem_total_bytes": 16106127360,
+          "pid_found_in_nvidia_smi": true,
+          "pid_mem_used_mib": 150.0,
+          "pid_mem_used_bytes": 157286400,
+          "active_compute_apps": [
+            {
+              "pid": 73,
+              "process_name": "/usr/bin/python3",
+              "used_memory_mib": 150.0
+            }
+          ]
+        },
+        "allocated_bytes": 8519680,
+        "allocated_mib": 8.125,
+        "reserved_bytes": 20971520,
+        "reserved_mib": 20.0,
+        "reserved_minus_allocated_bytes": 12451840,
+        "reserved_minus_allocated_mib": 11.875,
+        "max_allocated_bytes": 17197056,
+        "max_allocated_mib": 16.400391,
+        "max_reserved_bytes": 31457280,
+        "max_reserved_mib": 30.0,
+        "mem_free_bytes": 15475736576,
+        "mem_free_mib": 14758.8125,
+        "mem_total_bytes": 15636037632,
+        "mem_total_mib": 14911.6875,
+        "device_used_bytes": 160301056,
+        "device_used_mib": 152.875,
+        "allocator_key_stats": {
+          "allocated_bytes.all.current": 8519680,
+          "active_bytes.all.current": 8519680,
+          "reserved_bytes.all.current": 20971520,
+          "inactive_split_bytes.all.current": 12451840,
+          "allocation.all.current": 1,
+          "active.all.current": 1,
+          "segment.all.current": 1,
+          "num_alloc_retries": 0,
+          "num_ooms": 0
+        }
+      },
+      "snapshot_parsed": {
+        "snapshot_valid": true,
+        "device_index": 0,
+        "segment_count": 1,
+        "total_segment_bytes": 20971520,
+        "total_segment_mib": 20.0,
+        "total_allocated_bytes": 8519680,
+        "total_allocated_mib": 8.125,
+        "total_active_bytes": 8519680,
+        "total_active_mib": 8.125,
+        "total_inactive_bytes": 12451840,
+        "total_inactive_mib": 11.875,
+        "block_state_counts": {
+          "inactive": 2,
+          "active_allocated": 1
+        },
+        "block_state_bytes": {
+          "inactive": 12451840,
+          "active_allocated": 8519680
+        },
+        "active_block_count": 1,
+        "active_block_bytes_sum": 8519680,
+        "active_block_mib_sum": 8.125,
+        "unique_active_stack_count": 1,
+        "active_stacks_top": [
+          {
+            "stack_key": "??:0:torch::unwind::unwind() <- ??:0:torch::CapturedTraceback::gather(bool, bool, bool) <- memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp() <- CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*) <- :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long) <- :0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream) <- ??:0:at::cuda::getCurrentCUDABlasHandle() <- :0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long) <- Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0] <- ??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&) <- RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)",
+            "frames": [
+              "??:0:torch::unwind::unwind()",
+              "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+              "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+              "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+              ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+              "??:0:at::cuda::getCurrentCUDABlasHandle()",
+              ":0:void at::cuda::blas::gemm_internal_cublas_half_helper<c10::Half>(char, char, long, long, long, float, c10::Half const*, long, c10::Half const*, long, float, c10::Half*, long)",
+              "Blas.cpp:0:at::native::(anonymous namespace)::addmm_out_cuda_impl(at::Tensor&, at::Tensor const&, at::Tensor const&, at::Tensor const&, c10::Scalar const&, c10::Scalar const&, at::native::(anonymous namespace)::Activation, bool) [clone .isra.0]",
+              "??:0:at::native::structured_mm_out_cuda::impl(at::Tensor const&, at::Tensor const&, at::Tensor const&)",
+              "RegisterCUDA_0.cpp:0:c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, at::Tensor const&), &at::(anonymous namespace)::wrapper_CUDA_mm>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, at::Tensor const&> >, at::Tensor (at::Tensor const&, at::Tensor const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, at::Tensor const&)"
+            ],
+            "block_count": 1,
+            "total_size_bytes": 8519680,
+            "total_requested_bytes": 8519680,
+            "states": {
+              "active_allocated": 1
+            },
+            "sample_sizes_bytes": [
+              8519680
+            ],
+            "total_size_mib": 8.125,
+            "total_requested_mib": 8.125
+          }
+        ],
+        "active_blocks_top": [
+          {
+            "state": "active_allocated",
+            "size_bytes": 8519680,
+            "size_mib": 8.125,
+            "requested_size_bytes": 8519680,
+            "requested_size_mib": 8.125,
+            "address": "0x7de610480000",
+            "stream": 0,
+            "frame_count": 39,
+            "top_frames": [
+              "??:0:torch::unwind::unwind()",
+              "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+              "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+              "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+              ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)",
+              ":0:at::cuda::setWorkspaceForHandle(cublasContext*, c10::cuda::CUDAStream)",
+              "??:0:at::cuda::getCurrentCUDABlasHandle()"
+            ]
+          }
+        ],
+        "trace_event_count": 118,
+        "trace_action_counts": {
+          "snapshot": 4,
+          "segment_alloc": 9,
+          "alloc": 33,
+          "free_requested": 32,
+          "free_completed": 32,
+          "segment_free": 8
+        }
+      },
+      "snapshot_error": null
+    }
+  ]
+}
