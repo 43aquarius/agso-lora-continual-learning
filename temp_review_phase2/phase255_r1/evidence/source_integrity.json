@@ -1,0 +1,76 @@
+{
+  "recorded_at_utc": "2026-12-07T09:14:01.459487Z",
+  "phase": "Phase 2.5.5-R1",
+  "start_commit": "8082c3c658bc114544c8c8e6c131ee67770ec3f3",
+  "origin_prototype_commit": "ccb39758572513dffb57b279cd8737275bc09818",
+  "production_script": {
+    "path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+    "blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "expected_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "expected_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+    "size_bytes": 28810,
+    "match": true
+  },
+  "cpu_prototype_file_count": 7,
+  "cpu_prototype_files": [
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/__init__.py",
+      "size_bytes": 2876,
+      "blob_sha": "16a62fd3e6f6379c5e03060948974edc65148622",
+      "sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/adamw_sync.py",
+      "size_bytes": 10868,
+      "blob_sha": "ae1042e2fda422a2ad2a11cc30b0fe14e6f8de25",
+      "sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/checkpoint.py",
+      "size_bytes": 69828,
+      "blob_sha": "6eec7f50def42661d6349d948e4de38a4d32b496",
+      "sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/m5_math.py",
+      "size_bytes": 31805,
+      "blob_sha": "b72590615477515c14dea73f27e3b0e5c5da841e",
+      "sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/model_adapter.py",
+      "size_bytes": 26780,
+      "blob_sha": "241d0e5b1a65ad5b1b5827feb261ae754de7042d",
+      "sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/trainer.py",
+      "size_bytes": 40789,
+      "blob_sha": "fdf8395947e87e04c9d6f93c707a04eadb79e419",
+      "sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073"
+    },
+    {
+      "path": "temp_review_phase2/phase253_r1/cpu_prototype/tx_manager.py",
+      "size_bytes": 60708,
+      "blob_sha": "e91b82c72252b22b90a0a082efd62c91667fc3c9",
+      "sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36"
+    }
+  ],
+  "m5_math_source_defaults": {
+    "DEFAULT_MARGIN_GAMMA": 1.5,
+    "DEFAULT_MAX_MARGIN_ITERS": 8,
+    "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "source_lines": "temp_review_phase2/phase253_r1/cpu_prototype/m5_math.py:28-30"
+  },
+  "pushed_notebook": {
+    "path": "temp_review_phase2/phase255_r1/notebook/phase255_r1_targeted_remediation.ipynb",
+    "size_bytes": 255543,
+    "sha256": "727c08ed7f1d95d3b611aa878eaa4fb62ed708c87fd683ea1faedb79f0dc86fd"
+  },
+  "pushed_kernel_metadata": {
+    "path": "temp_review_phase2/phase255_r1/notebook/kernel-metadata.json",
+    "size_bytes": 444,
+    "sha256": "c8e635451d70d39d54b49c9f11fde55900ed7d3de3cc7774f020b13df6b76176"
+  }
+}

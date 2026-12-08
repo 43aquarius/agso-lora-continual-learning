@@ -1,0 +1,12 @@
+[2026-12-07T20:10:32.113369Z] ================ START PHASE 2.5.5-R1: HuggingFaceTB/SmolLM2-1.7B-Instruct @ 31b70e2e869a7173562077fd711b654946d38674 ================
+[2026-12-07T20:10:32.397064Z] [MEM 01:01_cuda_clean_baseline] alloc=17.8750 MiB, res=42.0000 MiB, phase_peak_alloc=17.88 MiB, phase_peak_res=42.00 MiB, dev_used=196.88 MiB, smi=197.0 MiB
+[2026-12-07T20:10:55.951856Z] [MEM 02:02_post_base_model_load_fp16] alloc=3282.0674 MiB, res=3478.0000 MiB, phase_peak_alloc=3282.07 MiB, phase_peak_res=3478.00 MiB, dev_used=3632.88 MiB, smi=3633.0 MiB
+[2026-12-07T20:10:56.268960Z] [MEM 03:03_post_lora_inject_scheme_a] alloc=3324.0674 MiB, res=3520.0000 MiB, phase_peak_alloc=3324.07 MiB, phase_peak_res=3520.00 MiB, dev_used=3674.88 MiB, smi=3675.0 MiB
+[2026-12-07T20:11:08.617116Z] [MEM 04:04_forward_peak] alloc=4125.5610 MiB, res=4232.0000 MiB, phase_peak_alloc=4198.69 MiB, phase_peak_res=4232.00 MiB, dev_used=4386.88 MiB, smi=4387.0 MiB
+[2026-12-07T20:11:08.816856Z] [MEM 05:05_backward_peak] alloc=3366.0737 MiB, res=4280.0000 MiB, phase_peak_alloc=4221.56 MiB, phase_peak_res=4280.00 MiB, dev_used=4434.88 MiB, smi=4435.0 MiB
+[2026-12-07T20:11:08.935391Z] [MEM 06:06_post_adamw_update_peak] alloc=3408.0674 MiB, res=4280.0000 MiB, phase_peak_alloc=3492.07 MiB, phase_peak_res=4280.00 MiB, dev_used=4434.88 MiB, smi=4435.0 MiB
+[2026-12-07T20:11:28.502176Z] [MEM 07:07_m5_activation_peak] alloc=3408.3174 MiB, res=4396.0000 MiB, phase_peak_alloc=3409.44 MiB, phase_peak_res=4396.00 MiB, dev_used=4550.88 MiB, smi=4551.0 MiB
+[2026-12-07T20:11:57.028790Z] [MEM 08:08_checkpoint_save_peak] alloc=3408.0674 MiB, res=4876.0000 MiB, phase_peak_alloc=3408.07 MiB, phase_peak_res=4876.00 MiB, dev_used=5030.88 MiB, smi=5031.0 MiB
+[2026-12-07T20:12:47.589641Z] [INNER_FINALLY] Released tracked reference containers: ['model_b', 'mid_b', 'non_mid_b', 'tr_b', 'opt_b', 'sched_b', 'ld_info', 'anc_b', 'sub_b', 'tx_b']
+[2026-12-07T20:12:48.463349Z] [MEM 09:09_post_cleanup] alloc=17.8750 MiB, res=42.0000 MiB, phase_peak_alloc=17.88 MiB, phase_peak_res=42.00 MiB, dev_used=196.88 MiB, smi=197.0 MiB
+[2026-12-07T20:12:48.710173Z] ================ END HuggingFaceTB/SmolLM2-1.7B-Instruct | VERDICT=PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION | ELAPSED=136.597s ================

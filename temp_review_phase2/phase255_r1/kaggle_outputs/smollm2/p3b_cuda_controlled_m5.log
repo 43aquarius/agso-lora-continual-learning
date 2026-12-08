@@ -1,0 +1,6 @@
+[2026-12-07T20:11:27.526407Z] === P3-B REAL CUDA CONTROLLED CONFLICT ACTIVATION (CONTROLLED_ADVERSARIAL_TEST) ===
+[2026-12-07T20:11:27.527426Z] NOTE: Controlled adversarial parameter-space test; NOT natural task training.
+[2026-12-07T20:11:27.528567Z] tx_ctrl defaults verified: margin_gamma=1.5, max_margin_iters=8, max_margin_shift_ratio=0.05
+[2026-12-07T20:11:27.715438Z] P3-B Task 0 committed: target B updated, target A unchanged, other LoRA changed=0, H0_norm=0.104273
+[2026-12-07T20:11:40.809150Z] [PASS] P3-B CUDA: tx=COMMITTED_ALL, target_act=True, br=M5_CORRECTED_PASS, c_pre=-0.007813, c_post=2.501e-07, c_act=2.493e-07, m_shift=3.572e-07, dW_corr=0.011071, other_chg=0, base_ok=True, checks=13/13
+[2026-12-07T20:11:40.865773Z] Restored post-P3-A natural LoRA state before P4 (zero cross-contamination): bit_exact=True

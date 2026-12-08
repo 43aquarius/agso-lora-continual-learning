@@ -1,0 +1,212 @@
+{
+  "phase": "Phase 2.5.5-R1",
+  "overall_status": "PARTIAL_REAL_MODEL_REMEDIATION",
+  "per_model_verdicts": {
+    "Qwen/Qwen2.5-1.5B-Instruct": "FAIL_MEMORY_CLEANUP",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": "PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION"
+  },
+  "allowed_statuses": [
+    "BLOCKED_MODEL_WEIGHTS_UNAVAILABLE",
+    "BLOCKED_ENVIRONMENT",
+    "FAIL_CONTROLLED_M5_ACTIVATION",
+    "FAIL_REAL_MODEL_CHECKPOINT",
+    "FAIL_MEMORY_CLEANUP",
+    "PARTIAL_REAL_MODEL_REMEDIATION",
+    "PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION"
+  ],
+  "m1_m5_formal_experiments_authorized": false,
+  "authorization_note": "Even if R1 passes, it does NOT authorize M1-M5 formal experiments; independent audit is required first.",
+  "historical_phase255_preserved_unchanged": true,
+  "kaggle_account": "merivirrat",
+  "kernel_slug": "merivirrat/agso-lora-phase-2-5-5-r1-targeted-remediation",
+  "single_gpu_enforced": true,
+  "cuda_visible_devices": "0",
+  "primary_gpu_model": "Tesla T4",
+  "pilot_start_utc": "2026-12-07T20:07:57.725289Z",
+  "pilot_end_utc": "2026-12-07T20:12:48.744653Z",
+  "total_wall_sec": 291.017,
+  "within_30min_budget": true,
+  "internet_enabled": true,
+  "packages_installed_or_upgraded": false,
+  "training_datasets_downloaded": false,
+  "sticky_cuda_errors_executed": false,
+  "m5_default_params_audit": {
+    "timestamp_utc": "2026-12-07T20:08:25.576736Z",
+    "source_file": "temp_review_phase2/phase253_r1/cpu_prototype/m5_math.py",
+    "m5_math_DEFAULT_MARGIN_GAMMA": 1.5,
+    "m5_math_DEFAULT_MAX_MARGIN_ITERS": 8,
+    "m5_math_DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "cp_DEFAULT_MARGIN_GAMMA": 1.5,
+    "cp_DEFAULT_MAX_MARGIN_ITERS": 8,
+    "cp_DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "tx_manager_margin_gamma": 1.5,
+    "tx_manager_max_margin_iters": 8,
+    "tx_manager_max_margin_shift_ratio": 0.05,
+    "defaults_match_phase253_r1_exact": true,
+    "defaults_overridden_anywhere": false,
+    "activation_criterion_note": "Pre-check via postcheck_diag(): constraint violated iff c_norm = c_abs / (||dW||_F * ||H||_F) < -tol_rel, where tol_rel = min(1e-9, max(1e-12, 64 * EPS_FP64 * sqrt(d_out*d_in) * kappa_cancel)). DEFAULT_MARGIN_GAMMA=1.5 is the FP32 interior-margin multiplier mu = gamma*(cast_bound + fp64_guard) inside monotone fixed-point certification, NOT an activation threshold. DEFAULT_MAX_MARGIN_SHIFT_RATIO=0.05 caps ||B_new(A_k - A_zero)||_F / ||dW_cand||_F."
+  },
+  "model_reports": {
+    "qwen25_15b": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "verdict": "FAIL_MEMORY_CLEANUP",
+      "start_time_utc": "2026-12-07T20:08:26.075622Z",
+      "end_time_utc": "2026-12-07T20:10:32.090765Z",
+      "elapsed_sec": 126.015,
+      "within_15min_budget": true,
+      "stage_passed": {
+        "P0": true,
+        "P1": true,
+        "P3-A": true,
+        "P3-B-CPU": true,
+        "P3-B-CUDA": true,
+        "P4": true,
+        "P5": false
+      },
+      "natural_p3a_disclosure": {
+        "executed": true,
+        "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+        "natural_m5_triggered": false,
+        "total_m5_activated_committed": 0
+      },
+      "controlled_p3b_disclosure": {
+        "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+        "cpu_preverify_passed": true,
+        "cuda_executed": true,
+        "cuda_passed": true,
+        "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+        "activated_count": 1,
+        "margin_shift_ratio": 3.560765766142868e-07,
+        "c_before_norm_min": -0.010416672701119152,
+        "c_act_norm_min": 2.482771594053018e-07
+      },
+      "checkpoint_p4_summary": {
+        "executed": true,
+        "passed": true,
+        "file_mib": 221.159,
+        "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK"
+      },
+      "cleanup_p5_summary": {
+        "passed": false,
+        "milestone_counts": {
+          "total_expected": 9,
+          "executed": 9,
+          "passed": 8,
+          "failed": 1,
+          "not_executed": 0
+        },
+        "cleanup_delta_mib": 17.875,
+        "threshold_mib": 8.0,
+        "health_probe_ok": true
+      },
+      "base_weight_bit_exact_all_stages": true,
+      "base_weight_fingerprint_checks": {
+        "P1_init": {
+          "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+          "matches_init": true
+        },
+        "P3A_post": {
+          "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+          "matches_init": true
+        },
+        "P3B_post": {
+          "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+          "matches_init": true
+        },
+        "P4_rebuilt_loaded": {
+          "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+          "matches_init": true
+        },
+        "P4_post_continued_step": {
+          "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+          "matches_init": true
+        }
+      },
+      "cuda_context_poisoned": false,
+      "tx_fatal": false,
+      "unhandled_error": ""
+    },
+    "smollm2_17b": {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "verdict": "PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION",
+      "start_time_utc": "2026-12-07T20:10:32.112786Z",
+      "end_time_utc": "2026-12-07T20:12:48.709836Z",
+      "elapsed_sec": 136.597,
+      "within_15min_budget": true,
+      "stage_passed": {
+        "P0": true,
+        "P1": true,
+        "P3-A": true,
+        "P3-B-CPU": true,
+        "P3-B-CUDA": true,
+        "P4": true,
+        "P5": true
+      },
+      "natural_p3a_disclosure": {
+        "executed": true,
+        "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+        "natural_m5_triggered": false,
+        "total_m5_activated_committed": 0
+      },
+      "controlled_p3b_disclosure": {
+        "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+        "cpu_preverify_passed": true,
+        "cuda_executed": true,
+        "cuda_passed": true,
+        "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+        "activated_count": 1,
+        "margin_shift_ratio": 3.571533839452948e-07,
+        "c_before_norm_min": -0.007812505532539598,
+        "c_act_norm_min": 2.4932185878709364e-07
+      },
+      "checkpoint_p4_summary": {
+        "executed": true,
+        "passed": true,
+        "file_mib": 209.281,
+        "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK"
+      },
+      "cleanup_p5_summary": {
+        "passed": true,
+        "milestone_counts": {
+          "total_expected": 9,
+          "executed": 9,
+          "passed": 9,
+          "failed": 0,
+          "not_executed": 0
+        },
+        "cleanup_delta_mib": 0.0,
+        "threshold_mib": 8.0,
+        "health_probe_ok": true
+      },
+      "base_weight_bit_exact_all_stages": true,
+      "base_weight_fingerprint_checks": {
+        "P1_init": {
+          "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+          "matches_init": true
+        },
+        "P3A_post": {
+          "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+          "matches_init": true
+        },
+        "P3B_post": {
+          "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+          "matches_init": true
+        },
+        "P4_rebuilt_loaded": {
+          "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+          "matches_init": true
+        },
+        "P4_post_continued_step": {
+          "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+          "matches_init": true
+        }
+      },
+      "cuda_context_poisoned": false,
+      "tx_fatal": false,
+      "unhandled_error": ""
+    }
+  },
+  "blocker_count": 1
+}

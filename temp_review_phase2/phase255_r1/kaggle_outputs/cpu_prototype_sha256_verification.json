@@ -1,0 +1,57 @@
+{
+  "source_commit": "8082c3c658bc114544c8c8e6c131ee67770ec3f3",
+  "origin_prototype_commit": "ccb39758572513dffb57b279cd8737275bc09818",
+  "all_files_match": true,
+  "file_count": 7,
+  "files": [
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/__init__.py",
+      "expected_sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13",
+      "actual_sha256": "c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13",
+      "bytes": 2876,
+      "match": true
+    },
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/adamw_sync.py",
+      "expected_sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311",
+      "actual_sha256": "cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311",
+      "bytes": 10868,
+      "match": true
+    },
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/checkpoint.py",
+      "expected_sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13",
+      "actual_sha256": "9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13",
+      "bytes": 69828,
+      "match": true
+    },
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/m5_math.py",
+      "expected_sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78",
+      "actual_sha256": "41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78",
+      "bytes": 31805,
+      "match": true
+    },
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/model_adapter.py",
+      "expected_sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe",
+      "actual_sha256": "1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe",
+      "bytes": 26780,
+      "match": true
+    },
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/trainer.py",
+      "expected_sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073",
+      "actual_sha256": "343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073",
+      "bytes": 40789,
+      "match": true
+    },
+    {
+      "file": "temp_review_phase2/phase253_r1/cpu_prototype/tx_manager.py",
+      "expected_sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36",
+      "actual_sha256": "cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36",
+      "bytes": 60708,
+      "match": true
+    }
+  ]
+}

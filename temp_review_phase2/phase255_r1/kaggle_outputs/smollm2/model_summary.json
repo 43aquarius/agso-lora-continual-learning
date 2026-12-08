@@ -1,0 +1,80 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "verdict": "PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION",
+  "start_time_utc": "2026-12-07T20:10:32.112786Z",
+  "end_time_utc": "2026-12-07T20:12:48.709836Z",
+  "elapsed_sec": 136.597,
+  "within_15min_budget": true,
+  "stage_passed": {
+    "P0": true,
+    "P1": true,
+    "P3-A": true,
+    "P3-B-CPU": true,
+    "P3-B-CUDA": true,
+    "P4": true,
+    "P5": true
+  },
+  "natural_p3a_disclosure": {
+    "executed": true,
+    "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+    "natural_m5_triggered": false,
+    "total_m5_activated_committed": 0
+  },
+  "controlled_p3b_disclosure": {
+    "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+    "cpu_preverify_passed": true,
+    "cuda_executed": true,
+    "cuda_passed": true,
+    "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+    "activated_count": 1,
+    "margin_shift_ratio": 3.571533839452948e-07,
+    "c_before_norm_min": -0.007812505532539598,
+    "c_act_norm_min": 2.4932185878709364e-07
+  },
+  "checkpoint_p4_summary": {
+    "executed": true,
+    "passed": true,
+    "file_mib": 209.281,
+    "optimizer_scheduler_status": "NOT_SAVED_RESET_PER_TASK"
+  },
+  "cleanup_p5_summary": {
+    "passed": true,
+    "milestone_counts": {
+      "total_expected": 9,
+      "executed": 9,
+      "passed": 9,
+      "failed": 0,
+      "not_executed": 0
+    },
+    "cleanup_delta_mib": 0.0,
+    "threshold_mib": 8.0,
+    "health_probe_ok": true
+  },
+  "base_weight_bit_exact_all_stages": true,
+  "base_weight_fingerprint_checks": {
+    "P1_init": {
+      "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+      "matches_init": true
+    },
+    "P3A_post": {
+      "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+      "matches_init": true
+    },
+    "P3B_post": {
+      "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+      "matches_init": true
+    },
+    "P4_rebuilt_loaded": {
+      "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+      "matches_init": true
+    },
+    "P4_post_continued_step": {
+      "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b",
+      "matches_init": true
+    }
+  },
+  "cuda_context_poisoned": false,
+  "tx_fatal": false,
+  "unhandled_error": ""
+}

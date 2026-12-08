@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-12-07T20:24:18.770755Z",
+  "phase": "Phase 2.5.5-R1",
+  "kaggle_account": "merivirrat",
+  "kernel_slug": "merivirrat/agso-lora-phase-2-5-5-r1-targeted-remediation",
+  "kernel_id_no": 150221708,
+  "kernel_url": "https://www.kaggle.com/code/merivirrat/agso-lora-phase-2-5-5-r1-targeted-remediation",
+  "version": 1,
+  "final_status": "COMPLETE",
+  "failure_message": null,
+  "machine_shape": "NvidiaTeslaT4",
+  "single_gpu_enforced": true,
+  "cuda_visible_devices": "0",
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "is_private": true,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "active_window_utc": "2026-12-07T20:07:57.725289Z .. 2026-12-07T20:12:48.744653Z",
+  "script_wall_seconds": 291.017,
+  "per_model_wall_seconds": {
+    "Qwen/Qwen2.5-1.5B-Instruct": 126.015,
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": 136.597
+  },
+  "prior_cumulative_gpu_seconds": 394.417,
+  "post_run_cumulative_gpu_seconds": 705.738,
+  "raw_api_timeUsed_field": "705.738.0s",
+  "billed_gpu_seconds_this_run": 311.321,
+  "timeReserved": "0s",
+  "totalTimeAllowed": "21600s",
+  "remaining_gpu_seconds": 20894.262,
+  "quotaRefreshTime": "2026-12-12T00:00:00.000Z",
+  "within_per_model_15min_budget": true,
+  "within_total_30min_budget": true,
+  "overall_status": "PARTIAL_REAL_MODEL_REMEDIATION",
+  "per_model_verdicts": {
+    "Qwen/Qwen2.5-1.5B-Instruct": "FAIL_MEMORY_CLEANUP",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": "PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION"
+  }
+}

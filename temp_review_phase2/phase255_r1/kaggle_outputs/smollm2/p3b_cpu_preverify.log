@@ -1,0 +1,3 @@
+[2026-12-07T20:11:27.440937Z] === P3-B CPU MATHEMATICAL PRE-VERIFICATION (CONTROLLED_ADVERSARIAL_TEST) ===
+[2026-12-07T20:11:27.441862Z] Target real middle LoRA module: base_model.model.model.layers.12.self_attn.q_proj
+[2026-12-07T20:11:27.523914Z] [PASS] CPU pre-verify: raw_cos=-0.007812, status=PASS_FEASIBLE, act=True, br=M5_CORRECTED_PASS, rank=16, cond_B=34.954, m_shift=3.572e-07, dW_corr=0.011071, sim_fp32_rb=PASS_FEASIBLE (c_norm=2.496e-07)

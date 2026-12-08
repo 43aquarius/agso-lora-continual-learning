@@ -1,0 +1,99 @@
+{
+  "test_id": "QWEN25_P4_REAL_CHECKPOINT",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:09:36.090102Z",
+  "end_time_utc": "2026-12-07T20:10:30.963762Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "decoupled_from_p3_tot_act": true,
+  "post_destroy_allocated_mib": 17.9873,
+  "checkpoint_metadata": {
+    "schema_version": "1.3.0",
+    "file_bytes": 231901997,
+    "file_mib": 221.159,
+    "payload_bytes": 168668107,
+    "payload_sha256": "b343a84922eb86213d7d11fc47acbaf605fb86838fdae55aeab7dbaa183553a4",
+    "is_synthetic_model": false,
+    "save_sec": 14.25,
+    "load_sec": 14.066,
+    "cuda_rng_saved": true,
+    "cuda_device_count": 1,
+    "tasks_stored_in_anchor_bank": 1
+  },
+  "recovery_coverage": {
+    "base_model_params": {
+      "saved_in_checkpoint": false,
+      "coverage_status": "NOT_SAVED_VERIFIED_BY_SHA256_FINGERPRINT",
+      "verified": true,
+      "digest": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6"
+    },
+    "lora_params": {
+      "saved_in_checkpoint": true,
+      "coverage_status": "SAVED_AND_RESTORED_BIT_EXACT",
+      "total_tensors": 224,
+      "mismatches": 0,
+      "prev_b_bit_exact": true
+    },
+    "anchor_and_subspace_banks": {
+      "saved_in_checkpoint": true,
+      "coverage_status": "SAVED_AND_RESTORED_BIT_EXACT",
+      "anchor_bank_bit_exact": true,
+      "subspace_bank_bit_exact": true
+    },
+    "optimizer_state": {
+      "saved_in_checkpoint": false,
+      "coverage_status": "NOT_SAVED_RESET_PER_TASK",
+      "pre_save_entries": 224,
+      "post_rebuild_entries_before_step": 0,
+      "note": "NOT_SAVED_RESET_PER_TASK: fresh AdamW per Task; mid-task optimizer momentum resume NOT supported."
+    },
+    "scheduler_state": {
+      "saved_in_checkpoint": false,
+      "coverage_status": "NOT_SAVED_RESET_PER_TASK",
+      "pre_save_last_epoch": 4,
+      "pre_save_lr": 0.00013090169943749476,
+      "post_rebuild_last_epoch_before_step": 0,
+      "post_rebuild_lr_before_step": 0.0002,
+      "note": "NOT_SAVED_RESET_PER_TASK: fresh cosine scheduler per Task; mid-task scheduler resume NOT supported."
+    },
+    "rng_state": {
+      "saved_in_checkpoint": true,
+      "coverage_status": "SAVED_AND_RESTORED_BIT_EXACT",
+      "state_eq": {
+        "py": true,
+        "cpu": true,
+        "cuda": true
+      },
+      "stream_eq": {
+        "py": true,
+        "cpu": true,
+        "cuda": true
+      },
+      "cuda_rng_restored_bit_exact": true
+    }
+  },
+  "continued_step": {
+    "loss_fp32": 10.853889,
+    "tx_state": "COMMITTED_ALL",
+    "changed_lora_tensors": 224,
+    "expected_lora_tensors": 224,
+    "m5_activated": 2,
+    "rolled_back": 0,
+    "base_unchanged": true
+  },
+  "subchecks": {
+    "01_not_synthetic_and_scheme_a_valid": true,
+    "02_base_fingerprint_verified": true,
+    "03_lora_and_prev_b_bit_exact": true,
+    "04_anchor_and_subspace_banks_bit_exact": true,
+    "05_rng_state_and_stream_bit_exact": true,
+    "06_continued_cuda_step_ok": true
+  },
+  "passed_subtests": 6,
+  "total_subtests": 6,
+  "elapsed_sec": 54.874
+}

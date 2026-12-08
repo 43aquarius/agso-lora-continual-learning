@@ -1,0 +1,160 @@
+{
+  "test_id": "QWEN25_P3B_CPU_PREVERIFY",
+  "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+  "is_natural_training": false,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "execution_surface": "CPU_REAL",
+  "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "target_shapes": {
+    "B": [
+      1536,
+      16
+    ],
+    "A": [
+      16,
+      1536
+    ]
+  },
+  "input_summary": {
+    "lr0": 0.001,
+    "lr1": 0.001,
+    "betas": [
+      0.0,
+      0.0
+    ],
+    "weight_decay": 0.0,
+    "clip_grad_norm": 1.0,
+    "t0_raw_grad_norm": 156.767349,
+    "t1_raw_grad_norm": 156.767349,
+    "delta_rows": 8,
+    "n_pos_rows": 760,
+    "n_neg_rows": 776,
+    "net_row_bias": -16,
+    "A_live_frob_norm": 2.305177841564897,
+    "B_live_init_frob_norm": 0.07918443731064492,
+    "U_norm": 2.262958530571555,
+    "w_vec": [
+      0.3338861568332463,
+      0.2869346592763614,
+      0.3254296449242825,
+      0.32351461965928735,
+      0.3531604590673003,
+      0.27710408489872074,
+      0.3596575303576147,
+      0.3205740105416413,
+      0.3544026700373267,
+      0.28949781290169735,
+      0.2916663647767991,
+      0.31896085065735474,
+      0.301558614836916,
+      0.3356229667440686,
+      0.3266132747335239,
+      0.32239759084043007
+    ],
+    "sum_abs_w": 5.120981311086571,
+    "p_vec": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "h0_frob_norm_qr": 0.08868936932986306,
+    "cand_dW_frob_norm_qr": 0.08868936929168789,
+    "raw_inner_product_dW1_H0": -8.193546591867776e-05,
+    "raw_cosine_dW1_H0": -0.010416667328087091
+  },
+  "thresholds_used": {
+    "DEFAULT_MARGIN_GAMMA": 1.5,
+    "DEFAULT_MAX_MARGIN_ITERS": 8,
+    "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "thresholds_modified": false
+  },
+  "solver_result": {
+    "status": "PASS_FEASIBLE",
+    "activated": true,
+    "fp_certified": true,
+    "fp_iters": 1,
+    "diag": {
+      "module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+      "code_branch": "M5_CORRECTED_PASS",
+      "eff_rank": 16,
+      "cond_B": 40.65872251982633,
+      "norm_W_old": 0.09979277408254099,
+      "norm_W_new": 0.13299519509905058,
+      "norm_dW_candidate": 0.08868936929168789,
+      "norm_dW_fp64_final": 0.08960760163502655,
+      "c_before": [
+        -8.193546591867776e-05
+      ],
+      "c_after": [
+        1.9738007183550677e-09
+      ],
+      "c_before_norm": [
+        -0.010416667328087091
+      ],
+      "c_after_norm": [
+        2.4836299168717033e-07
+      ],
+      "kappa_cancel": 2.611531260473771,
+      "tol_rel": 5.700417227796652e-11,
+      "pre_margins": [
+        1.973800708846306e-09
+      ],
+      "final_bounds": [
+        1.3154165255535819e-09
+      ],
+      "margin_shift_ratio": 3.560765756685005e-07,
+      "delta_A_ratio": 1.3555738443256506e+28,
+      "dW_corr_ratio": 0.014781635665316525
+    },
+    "delta_A_frob_norm": 0.013555738443256507
+  },
+  "simulated_fp32_readback": {
+    "status": "PASS_FEASIBLE",
+    "branch": "REGULAR_POSTCHECK_PASS",
+    "kappa_cancel": 2.6115312608846932,
+    "tol_rel": 5.700417228693608e-11,
+    "c_act_abs": [
+      1.9711545243272788e-09
+    ],
+    "c_act_norm": [
+      2.4803002164806867e-07
+    ],
+    "norm_dW_act": 0.08960760160519954,
+    "max_abs_fp32_cast_diff_A": 9.312370284619842e-10
+  },
+  "checks": {
+    "raw_inner_strictly_negative": true,
+    "raw_c_before_violates_tol": true,
+    "solver_status_pass_feasible": true,
+    "solver_activated_true": true,
+    "code_branch_m5_corrected_pass": true,
+    "fp_certified_true": true,
+    "margin_shift_within_5pct": true,
+    "b_new_non_zero_rank": true,
+    "fp32_cast_all_finite": true,
+    "sim_fp32_readback_pass": true,
+    "thresholds_unmodified": true
+  },
+  "start_time_utc": "2026-12-07T20:09:23.125493Z",
+  "end_time_utc": "2026-12-07T20:09:23.209570Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "passed_subtests": 11,
+  "total_subtests": 11,
+  "elapsed_sec": 0.084
+}

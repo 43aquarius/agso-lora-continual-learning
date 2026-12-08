@@ -1,0 +1,85 @@
+{
+  "test_id": "SMOLLM2_P5_MEMORY_CLEANUP",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:12:47.595685Z",
+  "end_time_utc": "2026-12-07T20:12:48.709199Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "cleanup_threshold_mib": 8.0,
+  "threshold_modified": false,
+  "baseline_alloc_mib": 17.875,
+  "baseline_reserved_mib": 42.0,
+  "baseline_dev_used_mib": 196.88,
+  "post_cleanup_alloc_mib": 17.875,
+  "post_cleanup_reserved_mib": 42.0,
+  "post_cleanup_dev_used_mib": 196.88,
+  "post_cleanup_nvidia_smi_used_mib": "197.0",
+  "cleanup_delta_mib": 0.0,
+  "reserved_delta_mib": 0.0,
+  "post_cleanup_cuda_health_probe_ok": true,
+  "post_cleanup_cuda_health_probe_error": "",
+  "cuda_context_poisoned": false,
+  "sticky_cuda_errors_executed": false,
+  "released_ref_keys": [
+    "model_b",
+    "mid_b",
+    "non_mid_b",
+    "tr_b",
+    "opt_b",
+    "sched_b",
+    "ld_info",
+    "anc_b",
+    "sub_b",
+    "tx_b"
+  ],
+  "gc_collected_counts": [
+    0,
+    0
+  ],
+  "milestone_counts": {
+    "total_expected": 9,
+    "executed": 9,
+    "passed": 9,
+    "failed": 0,
+    "not_executed": 0
+  },
+  "missing_milestone_reasons": {},
+  "per_milestone_status": {
+    "01_01_cuda_clean_baseline": {
+      "status": "PASS"
+    },
+    "02_02_post_base_model_load_fp16": {
+      "status": "PASS"
+    },
+    "03_03_post_lora_inject_scheme_a": {
+      "status": "PASS"
+    },
+    "04_04_forward_peak": {
+      "status": "PASS"
+    },
+    "05_05_backward_peak": {
+      "status": "PASS"
+    },
+    "06_06_post_adamw_update_peak": {
+      "status": "PASS"
+    },
+    "07_07_m5_activation_peak": {
+      "status": "PASS"
+    },
+    "08_08_checkpoint_save_peak": {
+      "status": "PASS"
+    },
+    "09_09_post_cleanup": {
+      "status": "PASS",
+      "cleanup_delta_mib": 0.0,
+      "health_ok": true
+    }
+  },
+  "passed_subtests": 9,
+  "total_subtests": 9,
+  "elapsed_sec": 1.114
+}

@@ -1,0 +1,12 @@
+[2026-12-07T20:08:26.076301Z] ================ START PHASE 2.5.5-R1: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ================
+[2026-12-07T20:08:26.367593Z] [MEM 01:01_cuda_clean_baseline] alloc=0.0000 MiB, res=0.0000 MiB, phase_peak_alloc=0.00 MiB, phase_peak_res=0.00 MiB, dev_used=120.88 MiB, smi=121.0 MiB
+[2026-12-07T20:08:50.314147Z] [MEM 02:02_post_base_model_load_fp16] alloc=2945.2773 MiB, res=3134.0000 MiB, phase_peak_alloc=2945.28 MiB, phase_peak_res=3134.00 MiB, dev_used=3254.88 MiB, smi=3255.0 MiB
+[2026-12-07T20:08:50.712131Z] [MEM 03:03_post_lora_inject_scheme_a] alloc=2989.4648 MiB, res=3174.0000 MiB, phase_peak_alloc=2989.46 MiB, phase_peak_res=3174.00 MiB, dev_used=3294.88 MiB, smi=3295.0 MiB
+[2026-12-07T20:09:03.007562Z] [MEM 04:04_forward_peak] alloc=4157.2163 MiB, res=4470.0000 MiB, phase_peak_alloc=4380.62 MiB, phase_peak_res=4470.00 MiB, dev_used=4602.88 MiB, smi=4603.0 MiB
+[2026-12-07T20:09:03.208723Z] [MEM 05:05_backward_peak] alloc=3051.5337 MiB, res=4620.0000 MiB, phase_peak_alloc=4453.96 MiB, phase_peak_res=4620.00 MiB, dev_used=4760.88 MiB, smi=4761.0 MiB
+[2026-12-07T20:09:03.585968Z] [MEM 06:06_post_adamw_update_peak] alloc=3095.7148 MiB, res=4676.0000 MiB, phase_peak_alloc=3184.09 MiB, phase_peak_res=4676.00 MiB, dev_used=4818.88 MiB, smi=4819.0 MiB
+[2026-12-07T20:09:24.410181Z] [MEM 07:07_m5_activation_peak] alloc=3095.9023 MiB, res=4746.0000 MiB, phase_peak_alloc=3097.05 MiB, phase_peak_res=4746.00 MiB, dev_used=4900.88 MiB, smi=4901.0 MiB
+[2026-12-07T20:09:50.431576Z] [MEM 08:08_checkpoint_save_peak] alloc=3095.7148 MiB, res=5864.0000 MiB, phase_peak_alloc=3095.71 MiB, phase_peak_res=5864.00 MiB, dev_used=6018.88 MiB, smi=6019.0 MiB
+[2026-12-07T20:10:30.983355Z] [INNER_FINALLY] Released tracked reference containers: ['model_b', 'mid_b', 'non_mid_b', 'tr_b', 'opt_b', 'sched_b', 'ld_info', 'anc_b', 'sub_b', 'tx_b']
+[2026-12-07T20:10:31.846541Z] [MEM 09:09_post_cleanup] alloc=17.8750 MiB, res=42.0000 MiB, phase_peak_alloc=17.88 MiB, phase_peak_res=42.00 MiB, dev_used=196.88 MiB, smi=197.0 MiB
+[2026-12-07T20:10:32.091152Z] ================ END Qwen/Qwen2.5-1.5B-Instruct | VERDICT=FAIL_MEMORY_CLEANUP | ELAPSED=126.015s ================

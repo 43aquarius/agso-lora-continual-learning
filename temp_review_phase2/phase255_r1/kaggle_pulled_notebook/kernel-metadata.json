@@ -1,0 +1,21 @@
+{
+  "id": "merivirrat/agso-lora-phase-2-5-5-r1-targeted-remediation",
+  "id_no": 150221708,
+  "title": "AGSO-LoRA Phase 2.5.5-R1 Targeted Remediation",
+  "code_file": "agso-lora-phase-2-5-5-r1-targeted-remediation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

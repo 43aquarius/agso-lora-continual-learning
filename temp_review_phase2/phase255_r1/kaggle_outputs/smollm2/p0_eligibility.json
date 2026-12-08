@@ -1,0 +1,36 @@
+{
+  "test_id": "SMOLLM2_P0_WEIGHTS_ELIGIBILITY",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "immutable_40hex_revision_verified": true,
+  "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/tree/31b70e2e869a7173562077fd711b654946d38674",
+  "download_elapsed_sec": 8.24,
+  "total_files": 16,
+  "total_disk_bytes": 3426273358,
+  "total_disk_gib": 3.191,
+  "safetensors_bytes": 3422777952,
+  "safetensors_sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+  "safetensors_matches_official_hf_lfs": true,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "dims": {
+    "num_hidden_layers": 24,
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 32,
+    "vocab_size": 49152
+  },
+  "dims_match_expected": true,
+  "loaded_from_pretrained_weights": true,
+  "not_random_init": true,
+  "execution_surface": "CPU_REAL",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:10:32.114668Z",
+  "end_time_utc": "2026-12-07T20:10:53.324533Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 21.21
+}

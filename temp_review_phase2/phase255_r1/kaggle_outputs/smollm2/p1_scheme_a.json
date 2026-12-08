@@ -1,0 +1,70 @@
+{
+  "test_id": "SMOLLM2_P1_SCHEME_A_VERIFY",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:10:53.327001Z",
+  "end_time_utc": "2026-12-07T20:11:08.441953Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "lora_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "validation_summary": {
+    "total_tensors": 410,
+    "total_numel": 1722386432,
+    "base_tensors": 218,
+    "base_numel": 1711376384,
+    "base_bytes": 3422752768,
+    "base_mib": 3264.1914,
+    "base_fp16_budget_mib": 3264.1914,
+    "extra_mib_if_base_fp32_vs_fp16": 3264.1914,
+    "base_excess_over_fp16_mib": 0.0,
+    "base_dtypes": {
+      "torch.float16": 218
+    },
+    "lora_tensors": 192,
+    "lora_numel": 11010048,
+    "lora_bytes": 44040192,
+    "lora_mib": 42.0,
+    "lora_dtypes": {
+      "torch.float32": 192
+    },
+    "unexpected_trainable_non_lora": 0,
+    "devices": {
+      "cuda:0": 410
+    },
+    "valid": true,
+    "device": "cuda:0",
+    "lora_pairs": 96,
+    "require_fp16_base": true,
+    "fp16_base_verified": true,
+    "lora_fp32_verified": true,
+    "fp16_budget_assumption_satisfied": true
+  },
+  "total_lora_modules": 96,
+  "mid_lora_modules": 48,
+  "non_mid_lora_modules": 48,
+  "trainable_param_tensors": 192,
+  "ctrl_target_module_present": true,
+  "ctrl_target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "base_weight_fingerprint": {
+    "algorithm": "sha256_streaming_frozen_base_params_raw_uint8_bytes",
+    "coverage": "all sorted named_parameters() excluding .lora_A. and .lora_B.",
+    "tensor_count": 218,
+    "total_bytes": 3422752768,
+    "elapsed_ms": 12171.773,
+    "digest": "1d76519681cd5ca97932109367732de068d59cd8bab35b2427a472e265386b1b"
+  },
+  "elapsed_sec": 15.115
+}

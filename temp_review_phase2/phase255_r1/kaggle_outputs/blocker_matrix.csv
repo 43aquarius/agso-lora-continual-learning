@@ -1,0 +1,2 @@
+"blocker_id","model","severity","stage","status","description","evidence_file"
+"QWEN25_P5_CLEANUP_FAIL","Qwen/Qwen2.5-1.5B-Instruct","CRITICAL","P5","OPEN","executed=9/9, passed=8/9, failed=1, not_exec=0, delta=17.875 MiB, health=True","qwen25/p5_memory_cleanup.json"

@@ -1,0 +1,8 @@
+[2026-12-07T20:11:08.444458Z] === P3-A NATURAL TRAINING CONTROL (exact Phase 2.5.5 rules) ===
+[2026-12-07T20:11:08.445472Z] tx_mgr runtime params: margin_gamma=1.5, max_margin_iters=8, max_margin_shift_ratio=0.05, tau=-0.15, lambda_b=0.05
+[2026-12-07T20:11:08.936597Z] Task-0 step 0: loss=10.72916, norm=0.5857, tx=COMMITTED_ALL
+[2026-12-07T20:11:09.189665Z] Task-0 step 1: loss=10.57713, norm=0.5791, tx=COMMITTED_ALL
+[2026-12-07T20:11:09.312598Z] Built Task-0 AnchorBank (84.00 MiB CPU) & SubspaceBank (10.50 MiB CPU) in 103.04 ms
+[2026-12-07T20:11:12.517292Z] P3-A natural step 0: tx=COMMITTED_ALL, checked=48, act=0, branches={'PRECHECK_ALREADY_FEASIBLE': 48}, c_before_norm=[0.660783, 0.854897], tol_rel_max=3.676e-10, c_act_min=0.660783
+[2026-12-07T20:11:15.158187Z] P3-A natural step 1: tx=COMMITTED_ALL, checked=48, act=0, branches={'PRECHECK_ALREADY_FEASIBLE': 48}, c_before_norm=[0.475112, 0.783586], tol_rel_max=5.927e-10, c_act_min=0.475112
+[2026-12-07T20:11:27.407609Z] [CONTROL_OBSERVED_ZERO_ACTIVATION] P3-A complete: tot_act=0, tot_not_act=96, tot_rb=0, base_ok=True (proceeding to P3-B and P4 regardless of tot_act)

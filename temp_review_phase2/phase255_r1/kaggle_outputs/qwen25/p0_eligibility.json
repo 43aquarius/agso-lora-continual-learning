@@ -1,0 +1,36 @@
+{
+  "test_id": "QWEN25_P0_WEIGHTS_ELIGIBILITY",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "immutable_40hex_revision_verified": true,
+  "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "download_elapsed_sec": 8.005,
+  "total_files": 10,
+  "total_disk_bytes": 3098973447,
+  "total_disk_gib": 2.8861,
+  "safetensors_bytes": 3087467144,
+  "safetensors_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "safetensors_matches_official_hf_lfs": true,
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "dims": {
+    "num_hidden_layers": 28,
+    "hidden_size": 1536,
+    "intermediate_size": 8960,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936
+  },
+  "dims_match_expected": true,
+  "loaded_from_pretrained_weights": true,
+  "not_random_init": true,
+  "execution_surface": "CPU_REAL",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:08:26.077712Z",
+  "end_time_utc": "2026-12-07T20:08:47.740576Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "elapsed_sec": 21.663
+}

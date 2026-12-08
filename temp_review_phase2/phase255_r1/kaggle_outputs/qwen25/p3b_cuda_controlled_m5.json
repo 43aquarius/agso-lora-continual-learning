@@ -1,0 +1,139 @@
+{
+  "test_id": "QWEN25_P3B_CUDA_CONTROLLED_M5",
+  "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+  "is_natural_training": false,
+  "scope_boundary_disclaimer": "This is a controlled adversarial parameter-space test verifying that on real pretrained model LoRA parameter shapes, the M5 activation, FP64 solve, FP32 writeback/readback, and transaction commit path execute correctly. It does NOT claim natural task training will trigger M5.",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:09:23.213212Z",
+  "end_time_utc": "2026-12-07T20:09:36.021549Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "thresholds_modified": false,
+  "runtime_m5_params": {
+    "DEFAULT_MARGIN_GAMMA": 1.5,
+    "DEFAULT_MAX_MARGIN_ITERS": 8,
+    "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "tx_ctrl_margin_gamma": 1.5,
+    "tx_ctrl_max_margin_iters": 8,
+    "tx_ctrl_max_margin_shift_ratio": 0.05
+  },
+  "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "t0_anchor_frob_norm_qr": 0.08868936626237119,
+  "t1_tx_state": "COMMITTED_ALL",
+  "t1_tx_wall_ms": 817.45,
+  "t1_total_grad_norm": 156.767349,
+  "t1_snapshot_bytes_cpu_mib": 44.1875,
+  "t1_coverage": {
+    "managed_modules": 112,
+    "mid_modules": 56,
+    "non_mid_modules": 56,
+    "managed_params": 224,
+    "trainable_params": 224,
+    "optimizer_params": 224
+  },
+  "t1_branch_counts": {
+    "EXACT_ZERO_UPDATE": 55,
+    "M5_CORRECTED_PASS": 1
+  },
+  "t1_activated_count": 1,
+  "t1_rolled_back_ids": [],
+  "target_module_diagnostics": {
+    "step_label": "p3b_cuda_t1",
+    "module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+    "branch": "M5_CORRECTED_PASS",
+    "activated": true,
+    "action": "COMMITTED",
+    "fp64_status": "FP64_SOLVER_PASS",
+    "commit_status": "FP32_COMMIT_PASS",
+    "fp64_solver_status": "PASS_FEASIBLE",
+    "fp_certified": true,
+    "fp_iters": 1,
+    "eff_rank": 16,
+    "cond_B": 40.65872082933352,
+    "norm_W_old": 0.09979277138490865,
+    "norm_W_new": 0.1329951902766861,
+    "norm_dW_candidate": 0.08868936536210831,
+    "norm_dW_fp64_final": 0.08960759813222965,
+    "c_before": [
+      -8.19355017176648e-05
+    ],
+    "c_after": [
+      1.973800574373019e-09
+    ],
+    "c_before_norm": [
+      -0.010416672701119152
+    ],
+    "c_after_norm": [
+      2.483629918686533e-07
+    ],
+    "c_before_norm_min": -0.010416672701119152,
+    "c_after_norm_min": 2.483629918686533e-07,
+    "kappa_cancel": 2.6115312849775294,
+    "tol_rel": 5.700417281283145e-11,
+    "pre_margins": [
+      1.9738005630454606e-09
+    ],
+    "final_bounds": [
+      1.3154164283831597e-09
+    ],
+    "margin_shift_ratio": 3.560765766142868e-07,
+    "delta_A_ratio": 1.35557458688311e+28,
+    "dW_corr_ratio": 0.014781643254899194,
+    "writeback_performed": true,
+    "readback_passed": true,
+    "c_act_norm_min": 2.482771594053018e-07,
+    "norm_dW_act": 0.08960759812518987,
+    "tol_act": 5.700417281352651e-11,
+    "solve_ms": 27.4063,
+    "chk_ms": 7.0583,
+    "st_ms": 0.0066,
+    "error": ""
+  },
+  "target_param_deltas": {
+    "target_B_changed": true,
+    "target_B_l2_delta": 0.1567678600549698,
+    "target_A_changed_by_m5": true,
+    "target_A_l2_delta": 0.01355573907494545,
+    "target_A_max_abs_delta": 0.0009575728327035904,
+    "target_A_matches_fp32_A_final_bit_exact": true,
+    "other_lora_changed_count": 0,
+    "other_lora_changed_sample": [],
+    "nonfinite_param_count": 0
+  },
+  "independent_gpu_readback_postcheck": {
+    "status": "PASS_FEASIBLE",
+    "branch": "REGULAR_POSTCHECK_PASS",
+    "kappa_cancel": 2.6115312850093724,
+    "tol_rel": 5.700417281352651e-11,
+    "c_abs": 1.9731184429383486e-09,
+    "c_norm": 2.482771594053018e-07,
+    "norm_dW_act": 0.08960759812518987
+  },
+  "base_weight_sha256_init": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+  "base_weight_sha256_post_p3b": "52e393048ab0f35c66080a657e2f019f0435c9327ea2ab8e8730ab80159828e6",
+  "cuda_health_probe_ok": true,
+  "cuda_health_probe_error": "",
+  "section_4_3_checks": {
+    "01_optimizer_mutated_target_param": true,
+    "02_target_module_activated_true": true,
+    "03_fp64_solver_succeeded": true,
+    "04_code_branch_consistent": true,
+    "05_margin_shift_ratio_le_0_05": true,
+    "06_fp32_writeback_succeeded": true,
+    "07_fp32_readback_check_passed": true,
+    "08_tx_committed_all": true,
+    "09_target_final_state_matches_expected": true,
+    "10_frozen_base_sha256_unchanged": true,
+    "11_other_lora_modules_unchanged": true,
+    "12_all_model_params_finite": true,
+    "13_cuda_health_probe_passed": true
+  },
+  "passed_subtests": 13,
+  "total_subtests": 13,
+  "elapsed_sec": 12.812,
+  "post_test_natural_state_restored_bit_exact": true
+}

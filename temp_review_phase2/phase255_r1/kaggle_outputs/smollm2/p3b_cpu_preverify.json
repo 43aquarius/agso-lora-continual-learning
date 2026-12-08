@@ -1,0 +1,160 @@
+{
+  "test_id": "SMOLLM2_P3B_CPU_PREVERIFY",
+  "test_classification": "CONTROLLED_ADVERSARIAL_TEST",
+  "is_natural_training": false,
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "execution_surface": "CPU_REAL",
+  "target_module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+  "target_shapes": {
+    "B": [
+      2048,
+      16
+    ],
+    "A": [
+      16,
+      2048
+    ]
+  },
+  "input_summary": {
+    "lr0": 0.001,
+    "lr1": 0.001,
+    "betas": [
+      0.0,
+      0.0
+    ],
+    "weight_decay": 0.0,
+    "clip_grad_norm": 1.0,
+    "t0_raw_grad_norm": 181.019333,
+    "t1_raw_grad_norm": 181.019333,
+    "delta_rows": 8,
+    "n_pos_rows": 1016,
+    "n_neg_rows": 1032,
+    "net_row_bias": -16,
+    "A_live_frob_norm": 2.3166253779131347,
+    "B_live_init_frob_norm": 0.08900191998262975,
+    "U_norm": 2.3041398578481567,
+    "w_vec": [
+      0.2972382691490241,
+      0.3300664279402892,
+      0.3202819318665036,
+      0.34278101089372337,
+      0.3276978550036974,
+      0.332354591316273,
+      0.34396346268166417,
+      0.32654244515117337,
+      0.3576217639134165,
+      0.3252138962284321,
+      0.3213046978154342,
+      0.37144998397388806,
+      0.28823111890844344,
+      0.32960269883105114,
+      0.3520211713910363,
+      0.34268915946047385
+    ],
+    "sum_abs_w": 5.309060484524524,
+    "p_vec": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "h0_frob_norm_qr": 0.10427328961648943,
+    "cand_dW_frob_norm_qr": 0.10427328965468305,
+    "raw_inner_product_dW1_H0": -8.494467814557094e-05,
+    "raw_cosine_dW1_H0": -0.007812499907458027
+  },
+  "thresholds_used": {
+    "DEFAULT_MARGIN_GAMMA": 1.5,
+    "DEFAULT_MAX_MARGIN_ITERS": 8,
+    "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "thresholds_modified": false
+  },
+  "solver_result": {
+    "status": "PASS_FEASIBLE",
+    "activated": true,
+    "fp_certified": true,
+    "fp_iters": 1,
+    "diag": {
+      "module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+      "code_branch": "M5_CORRECTED_PASS",
+      "eff_rank": 16,
+      "cond_B": 34.95375129021883,
+      "norm_W_old": 0.11641020593399762,
+      "norm_W_new": 0.1559249863052295,
+      "norm_dW_candidate": 0.10427328965468305,
+      "norm_dW_fp64_final": 0.10508233800659013,
+      "c_before": [
+        -8.494467814557094e-05
+      ],
+      "c_after": [
+        2.740431801623311e-09
+      ],
+      "c_before_norm": [
+        -0.007812499907458027
+      ],
+      "c_after_norm": [
+        2.501014426372758e-07
+      ],
+      "kappa_cancel": 2.6019853560601782,
+      "tol_rel": 7.57277406536793e-11,
+      "pre_margins": [
+        2.740431786985249e-09
+      ],
+      "final_bounds": [
+        1.8261281141670272e-09
+      ],
+      "margin_shift_ratio": 3.5715338297864453e-07,
+      "delta_A_ratio": 9.472557164046647e+27,
+      "dW_corr_ratio": 0.011070977232326881
+    },
+    "delta_A_frob_norm": 0.009472557164046647
+  },
+  "simulated_fp32_readback": {
+    "status": "PASS_FEASIBLE",
+    "branch": "REGULAR_POSTCHECK_PASS",
+    "kappa_cancel": 2.601985356633849,
+    "tol_rel": 7.572774067037533e-11,
+    "c_act_abs": [
+      2.7353149831960133e-09
+    ],
+    "c_act_norm": [
+      2.49634463912042e-07
+    ],
+    "norm_dW_act": 0.10508233795727238,
+    "max_abs_fp32_cast_diff_A": 9.311984378035376e-10
+  },
+  "checks": {
+    "raw_inner_strictly_negative": true,
+    "raw_c_before_violates_tol": true,
+    "solver_status_pass_feasible": true,
+    "solver_activated_true": true,
+    "code_branch_m5_corrected_pass": true,
+    "fp_certified_true": true,
+    "margin_shift_within_5pct": true,
+    "b_new_non_zero_rank": true,
+    "fp32_cast_all_finite": true,
+    "sim_fp32_readback_pass": true,
+    "thresholds_unmodified": true
+  },
+  "start_time_utc": "2026-12-07T20:11:27.440756Z",
+  "end_time_utc": "2026-12-07T20:11:27.523818Z",
+  "executed": true,
+  "passed": true,
+  "status": "PASS",
+  "passed_subtests": 11,
+  "total_subtests": 11,
+  "elapsed_sec": 0.083
+}

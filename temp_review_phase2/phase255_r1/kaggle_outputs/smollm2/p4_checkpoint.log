@@ -1,0 +1,4 @@
+[2026-12-07T20:11:40.869314Z] === P4 REAL-MODEL TASK-BOUNDARY CHECKPOINT (DECOUPLED FROM P3) ===
+[2026-12-07T20:11:57.029992Z] Saved checkpoint in 16.068s: 209.28 MiB, payload_sha256=e23461408b123e3f1be20512a99bcdd8e3201b15507c25375b92a3d3a51219fb, is_synthetic=False, cuda_rng_saved=True
+[2026-12-07T20:11:57.503221Z] Destroyed original real model & all references; post-destroy allocated=18.1289 MiB
+[2026-12-07T20:12:47.582625Z] [PASS] P4: file=209.28 MiB, save=16.068s, load=16.254s, post_destroy_alloc=18.1289 MiB, lora_mm=0, anc=True, sub=True, rng=True, cont_chg=192/192, base_ok=True

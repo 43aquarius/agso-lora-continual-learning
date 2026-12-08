@@ -1,0 +1,69 @@
+{
+  "timestamp_utc": "2026-12-07T20:24:18.770755Z",
+  "phase": "Phase 2.5.5-R1",
+  "json_files_validated_strict": 30,
+  "csv_files_validated_rfc4180": 13,
+  "csv_stats": {
+    "kaggle_outputs/blocker_matrix.csv": {
+      "rows_incl_header": 2,
+      "cols": 7
+    },
+    "kaggle_outputs/qwen25/memory_milestones.csv": {
+      "rows_incl_header": 10,
+      "cols": 21
+    },
+    "kaggle_outputs/qwen25/p3a_natural_module_diagnostics.csv": {
+      "rows_incl_header": 113,
+      "cols": 30
+    },
+    "kaggle_outputs/qwen25/p3b_cuda_module_diagnostics.csv": {
+      "rows_incl_header": 57,
+      "cols": 30
+    },
+    "kaggle_outputs/qwen25/p4_continued_step_module_diagnostics.csv": {
+      "rows_incl_header": 57,
+      "cols": 30
+    },
+    "kaggle_outputs/qwen25/weight_files_sha256.csv": {
+      "rows_incl_header": 11,
+      "cols": 5
+    },
+    "kaggle_outputs/real_model_memory_milestones_all.csv": {
+      "rows_incl_header": 19,
+      "cols": 21
+    },
+    "kaggle_outputs/smollm2/memory_milestones.csv": {
+      "rows_incl_header": 10,
+      "cols": 21
+    },
+    "kaggle_outputs/smollm2/p3a_natural_module_diagnostics.csv": {
+      "rows_incl_header": 97,
+      "cols": 30
+    },
+    "kaggle_outputs/smollm2/p3b_cuda_module_diagnostics.csv": {
+      "rows_incl_header": 49,
+      "cols": 30
+    },
+    "kaggle_outputs/smollm2/p4_continued_step_module_diagnostics.csv": {
+      "rows_incl_header": 49,
+      "cols": 30
+    },
+    "kaggle_outputs/smollm2/weight_files_sha256.csv": {
+      "rows_incl_header": 17,
+      "cols": 5
+    },
+    "kaggle_outputs/test_execution_manifest.csv": {
+      "rows_incl_header": 18,
+      "cols": 16
+    }
+  },
+  "kaggle_outputs_sha256_verified": "52/52 OK",
+  "forbidden_weight_or_cache_files": 0,
+  "forbidden_file_list": [],
+  "secret_or_sandbox_path_leaks": 0,
+  "secret_leak_list": [],
+  "main_head_verified": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "start_branch_head_verified": "8082c3c658bc114544c8c8e6c131ee67770ec3f3",
+  "production_script_blob_sha_verified": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "all_historical_dirs_clean": true
+}

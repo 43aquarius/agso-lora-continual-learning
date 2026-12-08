@@ -1,0 +1,1 @@
+[2026-12-07T20:10:32.088620Z] Cleanup done: baseline_alloc=0.0000 MiB, post_cleanup_alloc=17.8750 MiB, delta=17.8750 MiB (limit <= 8.0 MiB), reserved_delta=42.0000 MiB, health_probe=True, post_probe_alloc=17.8750 MiB, post_probe_res=42.0000 MiB, ckpt_removed=True, model_cache_removed=True

@@ -1,0 +1,32 @@
+[2026-12-07T20:07:57.730052Z] === PHASE 2.5.5-R1 TARGETED REMEDIATION START ===
+[2026-12-07T20:07:57.731201Z] CUDA_VISIBLE_DEVICES=0 (strict single Tesla T4 enforcement)
+[2026-12-07T20:07:57.733037Z] Extracted __init__.py: 2876 B, sha256=c26f732f84e5df1bde5d34fab422bdbf5efca312e2d66cc2fd1eb31b2fd6fa13, match=True
+[2026-12-07T20:07:57.734331Z] Extracted adamw_sync.py: 10868 B, sha256=cebe0df68594e65bbb054319969a8db319a0687eb05e8383a528494efc8a2311, match=True
+[2026-12-07T20:07:57.736067Z] Extracted checkpoint.py: 69828 B, sha256=9bcecc3087645017e636c42515641ad2b75f4b27a28636856cf158173b1eaf13, match=True
+[2026-12-07T20:07:57.737543Z] Extracted m5_math.py: 31805 B, sha256=41252e8806c932f8886984381b8e1a095ded78f10d94937449f75c5b36d58e78, match=True
+[2026-12-07T20:07:57.738840Z] Extracted model_adapter.py: 26780 B, sha256=1e1396f24a893dcbdd3f842345f82fe7bb70ff254cea5ecc9f75f81474aa5ebe, match=True
+[2026-12-07T20:07:57.740460Z] Extracted trainer.py: 40789 B, sha256=343b30911a3df916e33c4334bec1778a20410b6d2e0c7aba4f9305af273e2073, match=True
+[2026-12-07T20:07:57.742481Z] Extracted tx_manager.py: 60708 B, sha256=cd119fe85ffb96c90e162f3783bcd00e242847ac2c39cf803eef403e2b9c3d36, match=True
+[2026-12-07T20:08:03.047838Z] Library torch: 2.11.0+cu130
+[2026-12-07T20:08:13.006121Z] Library transformers: 5.20.2
+[2026-12-07T20:08:23.863033Z] Library peft: 0.21.2
+[2026-12-07T20:08:23.864609Z] Library accelerate: 1.15.0
+[2026-12-07T20:08:23.865731Z] Library huggingface_hub: 1.33.0
+[2026-12-07T20:08:23.866758Z] Library safetensors: 0.8.0
+[2026-12-07T20:08:23.867700Z] Library numpy: 2.1.3
+[2026-12-07T20:08:23.868734Z] Library scipy: 1.16.3
+[2026-12-07T20:08:24.768355Z] torch=2.11.0+cu130, cuda=13.0, avail=True, visible_count=1
+[2026-12-07T20:08:25.192835Z] nvidia-smi CSV:
+index, name, driver_version, memory.total [MiB], memory.free [MiB], memory.used [MiB], pci.bus_id
+0, Tesla T4, 580.178.04, 15360 MiB, 14909 MiB, 3 MiB, 00000000:00:04.0
+1, Tesla T4, 580.178.04, 15360 MiB, 14912 MiB, 0 MiB, 00000000:00:05.0
+[2026-12-07T20:08:25.576768Z] === RUNTIME M5 DEFAULT PARAMETERS AUDIT ===
+[2026-12-07T20:08:25.577783Z]   m5_math_DEFAULT_MARGIN_GAMMA = 1.5
+[2026-12-07T20:08:25.578593Z]   m5_math_DEFAULT_MAX_MARGIN_ITERS = 8
+[2026-12-07T20:08:25.579492Z]   m5_math_DEFAULT_MAX_MARGIN_SHIFT_RATIO = 0.05
+[2026-12-07T20:08:25.580459Z]   tx_manager_margin_gamma = 1.5
+[2026-12-07T20:08:25.581386Z]   tx_manager_max_margin_iters = 8
+[2026-12-07T20:08:25.582179Z]   tx_manager_max_margin_shift_ratio = 0.05
+[2026-12-07T20:08:25.583016Z]   defaults_match_phase253_r1_exact = True
+[2026-12-07T20:08:25.583907Z] Imported cpu_prototype OK; GPU=Tesla T4, free=14806.81 MiB, /tmp free=2513.077 GiB
+[2026-12-07T20:12:48.745175Z] === PHASE 2.5.5-R1 COMPLETE | OVERALL=PARTIAL_REAL_MODEL_REMEDIATION | PER_MODEL={'Qwen/Qwen2.5-1.5B-Instruct': 'FAIL_MEMORY_CLEANUP', 'HuggingFaceTB/SmolLM2-1.7B-Instruct': 'PASS_PHASE_2_5_5_R1_TARGETED_REMEDIATION'} | WALL=291.017s ===

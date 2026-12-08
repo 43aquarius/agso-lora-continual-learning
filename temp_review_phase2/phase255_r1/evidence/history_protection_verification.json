@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-12-07T20:24:18.770755Z",
+  "phase": "Phase 2.5.5-R1",
+  "current_branch": "review/phase-2-2-temp",
+  "current_head": "8082c3c658bc114544c8c8e6c131ee67770ec3f3",
+  "expected_start_head": "8082c3c658bc114544c8c8e6c131ee67770ec3f3",
+  "parent_head": "19897f90590d5f96dff14a219743b9980a8fe849",
+  "expected_parent_head": "19897f90590d5f96dff14a219743b9980a8fe849",
+  "origin_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "expected_main_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "production_script_path": "kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py",
+  "production_script_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "expected_production_script_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+  "production_script_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "expected_production_script_sha256": "ad9ab4e57b3af47bfd90f4f0c23af8a0701ae0697d2f76e7bea6c435d5d17a87",
+  "production_script_clean": true,
+  "historical_directories": {
+    "temp_review_phase2/phase251_r2_1": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    },
+    "temp_review_phase2/phase252": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    },
+    "temp_review_phase2/phase253": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    },
+    "temp_review_phase2/phase253_r1": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    },
+    "temp_review_phase2/phase254": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    },
+    "temp_review_phase2/phase254_r1": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    },
+    "temp_review_phase2/phase255": {
+      "modified_or_deleted_count": 0,
+      "clean": true
+    }
+  },
+  "all_historical_directories_clean": true,
+  "tracked_files_modified_anywhere": 0
+}

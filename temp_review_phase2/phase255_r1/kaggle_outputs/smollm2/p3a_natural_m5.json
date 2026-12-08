@@ -1,0 +1,5107 @@
+{
+  "test_id": "SMOLLM2_P3A_NATURAL_CONTROL",
+  "test_classification": "NATURAL_TRAINING_CONTROL",
+  "is_natural_training": true,
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "execution_surface": "REAL_CUDA",
+  "gpu_model": "Tesla T4",
+  "start_time_utc": "2026-12-07T20:11:08.444303Z",
+  "end_time_utc": "2026-12-07T20:11:27.407450Z",
+  "executed": true,
+  "passed": true,
+  "natural_m5_triggered": false,
+  "status": "CONTROL_OBSERVED_ZERO_ACTIVATION",
+  "thresholds_modified": false,
+  "runtime_m5_params": {
+    "DEFAULT_MARGIN_GAMMA": 1.5,
+    "DEFAULT_MAX_MARGIN_ITERS": 8,
+    "DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+    "tx_mgr_margin_gamma": 1.5,
+    "tx_mgr_max_margin_iters": 8,
+    "tx_mgr_max_margin_shift_ratio": 0.05,
+    "agso_tau": -0.15,
+    "lambda_b": 0.05
+  },
+  "task0_steps": [
+    {
+      "step_idx": 0,
+      "loss_fp32": 10.729159,
+      "total_norm": 0.585653,
+      "tx_state": "COMMITTED_ALL"
+    },
+    {
+      "step_idx": 1,
+      "loss_fp32": 10.577134,
+      "total_norm": 0.579074,
+      "tx_state": "COMMITTED_ALL"
+    }
+  ],
+  "anchor_bank_cpu_mib": 84.0,
+  "subspace_bank_cpu_mib": 10.5,
+  "anchor_build_ms": 103.04,
+  "agso_cache_stats": {
+    "cache_enabled": true,
+    "cache_device": "cuda:0",
+    "cached_modules": 48,
+    "canonical_cpu_modules": 48,
+    "cache_hits": 96,
+    "h2d_transfers": 48
+  },
+  "peak_alloc_mib_during_tx": 3502.5679,
+  "peak_reserved_mib_during_tx": 4396.0,
+  "totals": {
+    "mid_modules_checked_per_step": 48,
+    "total_m5_activated_committed": 0,
+    "total_checked_not_activated_committed": 96,
+    "total_module_rollbacks": 0,
+    "total_tx_failures": 0
+  },
+  "base_bit_exact_unchanged": true,
+  "interpretation_note": "tot_act=0 in natural control means all checked module candidate updates naturally satisfied c_before_norm >= -tol_rel (PRECHECK_ALREADY_FEASIBLE); does NOT block P3-B or P4 and does NOT imply M5 solver failure.",
+  "m5_steps": [
+    {
+      "step_idx": 0,
+      "loss_fp32": 12.322708,
+      "tx_state": "COMMITTED_ALL",
+      "tx_wall_ms": 3034.83,
+      "snapshot_bytes_cpu_mib": 126.0007,
+      "mid_modules_checked": 48,
+      "m5_activated_committed": 0,
+      "checked_not_activated_committed": 48,
+      "rolled_back_count": 0,
+      "tx_failed_count": 0,
+      "branch_counts": {
+        "PRECHECK_ALREADY_FEASIBLE": 48
+      },
+      "c_before_norm_min": 0.6607831442528944,
+      "c_before_norm_max": 0.8548965851640592,
+      "c_before_norm_median": 0.7440873485233269,
+      "c_act_norm_min": 0.6607831442528944,
+      "c_act_norm_max": 0.8548965851640592,
+      "tol_rel_max": 3.675867768713622e-10,
+      "fp64_solve_ms_total": 1738.03,
+      "fp32_readback_check_ms_total": 1171.33,
+      "module_records": [
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.10.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03379451297255137,
+          "norm_W_new": 0.04439502490881526,
+          "norm_dW_candidate": 0.013188901079604796,
+          "norm_dW_fp64_final": 0.013188901079604796,
+          "c_before": [
+            0.000327451008957397
+          ],
+          "c_after": [
+            0.000327451008957397
+          ],
+          "c_before_norm": [
+            0.7346686873528444
+          ],
+          "c_after_norm": [
+            0.7346686873528444
+          ],
+          "c_before_norm_min": 0.7346686873528444,
+          "c_after_norm_min": 0.7346686873528444,
+          "kappa_cancel": 5.928434629195776,
+          "tol_rel": 3.450803126438856e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7346686873528444,
+          "norm_dW_act": 0.013188901079604796,
+          "tol_act": 3.450803126438856e-10,
+          "solve_ms": 84.3447,
+          "chk_ms": 46.7211,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.10.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06722716095136905,
+          "norm_W_new": 0.0875961391322288,
+          "norm_dW_candidate": 0.025069165864681407,
+          "norm_dW_fp64_final": 0.025069165864681407,
+          "c_before": [
+            0.0012625646720703185
+          ],
+          "c_after": [
+            0.0012625646720703185
+          ],
+          "c_before_norm": [
+            0.7491503353739642
+          ],
+          "c_after_norm": [
+            0.7491503353739642
+          ],
+          "c_before_norm_min": 0.7491503353739642,
+          "c_after_norm_min": 0.7491503353739642,
+          "kappa_cancel": 6.175845695038463,
+          "tol_rel": 3.594815320706963e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7491503353739642,
+          "norm_dW_act": 0.025069165864681407,
+          "tol_act": 3.594815320706963e-10,
+          "solve_ms": 63.6491,
+          "chk_ms": 44.3173,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.10.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.032614171274283406,
+          "norm_W_new": 0.042455393900230856,
+          "norm_dW_candidate": 0.012146511373669231,
+          "norm_dW_fp64_final": 0.012146511373669231,
+          "c_before": [
+            0.00029561928238239937
+          ],
+          "c_after": [
+            0.00029561928238239937
+          ],
+          "c_before_norm": [
+            0.746233685777223
+          ],
+          "c_after_norm": [
+            0.746233685777223
+          ],
+          "c_before_norm_min": 0.746233685777223,
+          "c_after_norm_min": 0.746233685777223,
+          "kappa_cancel": 6.180339594235046,
+          "tol_rel": 1.7987155571565515e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.746233685777223,
+          "norm_dW_act": 0.012146511373669231,
+          "tol_act": 1.7987155571565515e-10,
+          "solve_ms": 14.2566,
+          "chk_ms": 8.9378,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.10.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.034838138042108883,
+          "norm_W_new": 0.04651226222660017,
+          "norm_dW_candidate": 0.013630848671376785,
+          "norm_dW_fp64_final": 0.013630848671376785,
+          "c_before": [
+            0.0003819473198465092
+          ],
+          "c_after": [
+            0.0003819473198465092
+          ],
+          "c_before_norm": [
+            0.8043140125014249
+          ],
+          "c_after_norm": [
+            0.8043140125014249
+          ],
+          "c_before_norm_min": 0.8043140125014249,
+          "c_after_norm_min": 0.8043140125014249,
+          "kappa_cancel": 5.968109706883881,
+          "tol_rel": 1.7369485305633516e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.8043140125014249,
+          "norm_dW_act": 0.013630848671376785,
+          "tol_act": 1.7369485305633516e-10,
+          "solve_ms": 16.785,
+          "chk_ms": 8.9585,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.11.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.034227044723828016,
+          "norm_W_new": 0.045185326955410575,
+          "norm_dW_candidate": 0.013542269486456123,
+          "norm_dW_fp64_final": 0.013542269486456123,
+          "c_before": [
+            0.00034341505934832
+          ],
+          "c_after": [
+            0.00034341505934832
+          ],
+          "c_before_norm": [
+            0.7408981009628116
+          ],
+          "c_after_norm": [
+            0.7408981009628116
+          ],
+          "c_before_norm_min": 0.7408981009628116,
+          "c_after_norm_min": 0.7408981009628116,
+          "kappa_cancel": 5.864037173286235,
+          "tol_rel": 3.4133188736661307e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7408981009628116,
+          "norm_dW_act": 0.013542269486456123,
+          "tol_act": 3.4133188736661307e-10,
+          "solve_ms": 54.1447,
+          "chk_ms": 36.691,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.11.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06759649156924058,
+          "norm_W_new": 0.08863785743567881,
+          "norm_dW_candidate": 0.025662828280165063,
+          "norm_dW_fp64_final": 0.025662828280165063,
+          "c_before": [
+            0.0013144016714900517
+          ],
+          "c_after": [
+            0.0013144016714900517
+          ],
+          "c_before_norm": [
+            0.7577037370821676
+          ],
+          "c_after_norm": [
+            0.7577037370821676
+          ],
+          "c_before_norm_min": 0.7577037370821676,
+          "c_after_norm_min": 0.7577037370821676,
+          "kappa_cancel": 6.0879629984382415,
+          "tol_rel": 3.5436608586682947e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7577037370821676,
+          "norm_dW_act": 0.025662828280165063,
+          "tol_act": 3.5436608586682947e-10,
+          "solve_ms": 63.1291,
+          "chk_ms": 44.4947,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.11.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03408677452066145,
+          "norm_W_new": 0.04487099589497515,
+          "norm_dW_candidate": 0.013056519744210935,
+          "norm_dW_fp64_final": 0.013056519744210935,
+          "c_before": [
+            0.0003405126837767508
+          ],
+          "c_after": [
+            0.0003405126837767508
+          ],
+          "c_before_norm": [
+            0.7651030900362887
+          ],
+          "c_after_norm": [
+            0.7651030900362887
+          ],
+          "c_before_norm_min": 0.7651030900362887,
+          "c_after_norm_min": 0.7651030900362887,
+          "kappa_cancel": 6.047382607501152,
+          "tol_rel": 1.7600199811571372e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7651030900362887,
+          "norm_dW_act": 0.013056519744210935,
+          "tol_act": 1.7600199811571372e-10,
+          "solve_ms": 13.9532,
+          "chk_ms": 8.4718,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.11.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.0351351129990863,
+          "norm_W_new": 0.04641602438565309,
+          "norm_dW_candidate": 0.013536521483376147,
+          "norm_dW_fp64_final": 0.013536521483376147,
+          "c_before": [
+            0.00036836687022054294
+          ],
+          "c_after": [
+            0.00036836687022054294
+          ],
+          "c_before_norm": [
+            0.7745191010107118
+          ],
+          "c_after_norm": [
+            0.7745191010107118
+          ],
+          "c_before_norm_min": 0.7745191010107118,
+          "c_after_norm_min": 0.7745191010107118,
+          "kappa_cancel": 6.0245268686560465,
+          "tol_rel": 1.7533680856740237e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7745191010107118,
+          "norm_dW_act": 0.013536521483376147,
+          "tol_act": 1.7533680856740237e-10,
+          "solve_ms": 13.5289,
+          "chk_ms": 9.0143,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.12.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03430540958843286,
+          "norm_W_new": 0.04567126458538154,
+          "norm_dW_candidate": 0.013740427246662943,
+          "norm_dW_fp64_final": 0.013740427246662943,
+          "c_before": [
+            0.0003601019704384783
+          ],
+          "c_after": [
+            0.0003601019704384783
+          ],
+          "c_before_norm": [
+            0.7639459835042574
+          ],
+          "c_after_norm": [
+            0.7639459835042574
+          ],
+          "c_before_norm_min": 0.7639459835042574,
+          "c_after_norm_min": 0.7639459835042574,
+          "kappa_cancel": 5.82053765418669,
+          "tol_rel": 3.3879988210896784e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7639459835042574,
+          "norm_dW_act": 0.013740427246662943,
+          "tol_act": 3.3879988210896784e-10,
+          "solve_ms": 57.9685,
+          "chk_ms": 34.0423,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.12.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06712323838472974,
+          "norm_W_new": 0.08748842822314488,
+          "norm_dW_candidate": 0.02522440341392734,
+          "norm_dW_fp64_final": 0.02522440341392734,
+          "c_before": [
+            0.001256212707057302
+          ],
+          "c_after": [
+            0.001256212707057302
+          ],
+          "c_before_norm": [
+            0.7419410112694308
+          ],
+          "c_after_norm": [
+            0.7419410112694308
+          ],
+          "c_before_norm_min": 0.7419410112694308,
+          "c_after_norm_min": 0.7419410112694308,
+          "kappa_cancel": 6.129447902918795,
+          "tol_rel": 3.567808251198611e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7419410112694308,
+          "norm_dW_act": 0.02522440341392734,
+          "tol_act": 3.567808251198611e-10,
+          "solve_ms": 58.9967,
+          "chk_ms": 41.4522,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03409917309389319,
+          "norm_W_new": 0.04445870796243018,
+          "norm_dW_candidate": 0.012901790928976949,
+          "norm_dW_fp64_final": 0.012901790928976949,
+          "c_before": [
+            0.0003236834494131707
+          ],
+          "c_after": [
+            0.0003236834494131707
+          ],
+          "c_before_norm": [
+            0.7357438595362552
+          ],
+          "c_after_norm": [
+            0.7357438595362552
+          ],
+          "c_before_norm_min": 0.7357438595362552,
+          "c_after_norm_min": 0.7357438595362552,
+          "kappa_cancel": 6.088912887270963,
+          "tol_rel": 1.77210688336955e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7357438595362552,
+          "norm_dW_act": 0.012901790928976949,
+          "tol_act": 1.77210688336955e-10,
+          "solve_ms": 13.8976,
+          "chk_ms": 8.6554,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.12.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03565530097481715,
+          "norm_W_new": 0.04799664975596421,
+          "norm_dW_candidate": 0.013984907071642787,
+          "norm_dW_fp64_final": 0.013984907071642787,
+          "c_before": [
+            0.0004184001371947139
+          ],
+          "c_after": [
+            0.0004184001371947139
+          ],
+          "c_before_norm": [
+            0.8390891909809153
+          ],
+          "c_after_norm": [
+            0.8390891909809153
+          ],
+          "c_before_norm_min": 0.8390891909809153,
+          "c_after_norm_min": 0.8390891909809153,
+          "kappa_cancel": 5.981587886300834,
+          "tol_rel": 1.7408711970495159e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.8390891909809153,
+          "norm_dW_act": 0.013984907071642787,
+          "tol_act": 1.7408711970495159e-10,
+          "solve_ms": 13.4087,
+          "chk_ms": 8.3705,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.13.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03390138492644062,
+          "norm_W_new": 0.04508118366299785,
+          "norm_dW_candidate": 0.013678674723664666,
+          "norm_dW_fp64_final": 0.013678674723664666,
+          "c_before": [
+            0.0003479515391652181
+          ],
+          "c_after": [
+            0.0003479515391652181
+          ],
+          "c_before_norm": [
+            0.7503386187997518
+          ],
+          "c_after_norm": [
+            0.7503386187997518
+          ],
+          "c_before_norm_min": 0.7503386187997518,
+          "c_after_norm_min": 0.7503386187997518,
+          "kappa_cancel": 5.774138956078501,
+          "tol_rel": 3.3609912242266004e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7503386187997518,
+          "norm_dW_act": 0.013678674723664666,
+          "tol_act": 3.3609912242266004e-10,
+          "solve_ms": 57.8369,
+          "chk_ms": 37.4265,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.13.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06782793328622748,
+          "norm_W_new": 0.08992472893335449,
+          "norm_dW_candidate": 0.0263218187235187,
+          "norm_dW_fp64_final": 0.0263218187235187,
+          "c_before": [
+            0.0013964950994713073
+          ],
+          "c_after": [
+            0.0013964950994713073
+          ],
+          "c_before_norm": [
+            0.782194824129487
+          ],
+          "c_after_norm": [
+            0.782194824129487
+          ],
+          "c_before_norm_min": 0.782194824129487,
+          "c_after_norm_min": 0.782194824129487,
+          "kappa_cancel": 5.993228046914138,
+          "tol_rel": 3.4885178593186066e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.782194824129487,
+          "norm_dW_act": 0.0263218187235187,
+          "tol_act": 3.4885178593186066e-10,
+          "solve_ms": 63.4171,
+          "chk_ms": 42.8987,
+          "st_ms": 0.001,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.13.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03528838057292092,
+          "norm_W_new": 0.0467668122851149,
+          "norm_dW_candidate": 0.01378602929472251,
+          "norm_dW_fp64_final": 0.01378602929472251,
+          "c_before": [
+            0.00037590516206846775
+          ],
+          "c_after": [
+            0.00037590516206846775
+          ],
+          "c_before_norm": [
+            0.7726936871749707
+          ],
+          "c_after_norm": [
+            0.7726936871749707
+          ],
+          "c_before_norm_min": 0.7726936871749707,
+          "c_after_norm_min": 0.7726936871749707,
+          "kappa_cancel": 5.952054148720526,
+          "tol_rel": 1.7322757481366064e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7726936871749707,
+          "norm_dW_act": 0.01378602929472251,
+          "tol_act": 1.7322757481366064e-10,
+          "solve_ms": 13.5775,
+          "chk_ms": 8.8839,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.13.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03598986935659566,
+          "norm_W_new": 0.04834852097971759,
+          "norm_dW_candidate": 0.014011479329614338,
+          "norm_dW_fp64_final": 0.014011479329614338,
+          "c_before": [
+            0.000422993615808584
+          ],
+          "c_after": [
+            0.000422993615808584
+          ],
+          "c_before_norm": [
+            0.8388214973686753
+          ],
+          "c_after_norm": [
+            0.8388214973686753
+          ],
+          "c_before_norm_min": 0.8388214973686753,
+          "c_after_norm_min": 0.8388214973686753,
+          "kappa_cancel": 6.019235253629328,
+          "tol_rel": 1.7518280230082246e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.8388214973686753,
+          "norm_dW_act": 0.014011479329614338,
+          "tol_act": 1.7518280230082246e-10,
+          "solve_ms": 13.1037,
+          "chk_ms": 8.377,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.14.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03378471985859299,
+          "norm_W_new": 0.04520933809102411,
+          "norm_dW_candidate": 0.013787735943733538,
+          "norm_dW_fp64_final": 0.013787735943733538,
+          "c_before": [
+            0.000356187646125401
+          ],
+          "c_after": [
+            0.000356187646125401
+          ],
+          "c_before_norm": [
+            0.7646550709026896
+          ],
+          "c_after_norm": [
+            0.7646550709026896
+          ],
+          "c_before_norm_min": 0.7646550709026896,
+          "c_after_norm_min": 0.7646550709026896,
+          "kappa_cancel": 5.729298724024341,
+          "tol_rel": 3.334890773999703e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7646550709026896,
+          "norm_dW_act": 0.013787735943733538,
+          "tol_act": 3.334890773999703e-10,
+          "solve_ms": 45.4909,
+          "chk_ms": 33.6477,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.14.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06605028267337593,
+          "norm_W_new": 0.08706298088247938,
+          "norm_dW_candidate": 0.02570623600367699,
+          "norm_dW_fp64_final": 0.02570623600367699,
+          "c_before": [
+            0.0012782561147167016
+          ],
+          "c_after": [
+            0.0012782561147167016
+          ],
+          "c_before_norm": [
+            0.7528435049294977
+          ],
+          "c_after_norm": [
+            0.7528435049294977
+          ],
+          "c_before_norm_min": 0.7528435049294977,
+          "c_after_norm_min": 0.7528435049294977,
+          "kappa_cancel": 5.956269269991693,
+          "tol_rel": 3.467005019769825e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7528435049294977,
+          "norm_dW_act": 0.02570623600367699,
+          "tol_act": 3.467005019769825e-10,
+          "solve_ms": 56.5659,
+          "chk_ms": 35.0696,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.14.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03378037008845622,
+          "norm_W_new": 0.04461140707366189,
+          "norm_dW_candidate": 0.013030466277828015,
+          "norm_dW_fp64_final": 0.013030466277828015,
+          "c_before": [
+            0.00033963559318064937
+          ],
+          "c_after": [
+            0.00033963559318064937
+          ],
+          "c_before_norm": [
+            0.7715939918981741
+          ],
+          "c_after_norm": [
+            0.7715939918981741
+          ],
+          "c_before_norm_min": 0.7715939918981741,
+          "c_after_norm_min": 0.7715939918981741,
+          "kappa_cancel": 6.016037760329851,
+          "tol_rel": 1.7508974299794795e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7715939918981741,
+          "norm_dW_act": 0.013030466277828015,
+          "tol_act": 1.7508974299794795e-10,
+          "solve_ms": 14.0905,
+          "chk_ms": 8.8636,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.14.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03533644551569414,
+          "norm_W_new": 0.04803468773923618,
+          "norm_dW_candidate": 0.014215047517510562,
+          "norm_dW_fp64_final": 0.014215047517510562,
+          "c_before": [
+            0.0004282996342986163
+          ],
+          "c_after": [
+            0.0004282996342986163
+          ],
+          "c_before_norm": [
+            0.852661249028014
+          ],
+          "c_after_norm": [
+            0.852661249028014
+          ],
+          "c_before_norm_min": 0.852661249028014,
+          "c_after_norm_min": 0.852661249028014,
+          "kappa_cancel": 5.864991527621066,
+          "tol_rel": 1.706937190500631e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.852661249028014,
+          "norm_dW_act": 0.014215047517510562,
+          "tol_act": 1.706937190500631e-10,
+          "solve_ms": 13.7813,
+          "chk_ms": 8.6481,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.15.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.033606087358690064,
+          "norm_W_new": 0.043730534398734956,
+          "norm_dW_candidate": 0.013100530319450103,
+          "norm_dW_fp64_final": 0.013100530319450103,
+          "c_before": [
+            0.0003056833182941052
+          ],
+          "c_after": [
+            0.0003056833182941052
+          ],
+          "c_before_norm": [
+            0.694328369688313
+          ],
+          "c_after_norm": [
+            0.694328369688313
+          ],
+          "c_before_norm_min": 0.694328369688313,
+          "c_after_norm_min": 0.694328369688313,
+          "kappa_cancel": 5.903319932217159,
+          "tol_rel": 3.436184448782098e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.694328369688313,
+          "norm_dW_act": 0.013100530319450103,
+          "tol_act": 3.436184448782098e-10,
+          "solve_ms": 55.432,
+          "chk_ms": 38.7689,
+          "st_ms": 0.0011,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.15.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06723238689925479,
+          "norm_W_new": 0.08735150891834115,
+          "norm_dW_candidate": 0.0253138017505608,
+          "norm_dW_fp64_final": 0.0253138017505608,
+          "c_before": [
+            0.0012346518515366422
+          ],
+          "c_after": [
+            0.0012346518515366422
+          ],
+          "c_before_norm": [
+            0.7254518750649639
+          ],
+          "c_after_norm": [
+            0.7254518750649639
+          ],
+          "c_before_norm_min": 0.7254518750649639,
+          "c_after_norm_min": 0.7254518750649639,
+          "kappa_cancel": 6.1067040557893,
+          "tol_rel": 3.554569589782797e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7254518750649639,
+          "norm_dW_act": 0.0253138017505608,
+          "tol_act": 3.554569589782797e-10,
+          "solve_ms": 62.6144,
+          "chk_ms": 38.9086,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.15.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03316415198103016,
+          "norm_W_new": 0.04275221248401145,
+          "norm_dW_candidate": 0.012457543773389802,
+          "norm_dW_fp64_final": 0.012457543773389802,
+          "c_before": [
+            0.00028635014939564223
+          ],
+          "c_after": [
+            0.00028635014939564223
+          ],
+          "c_before_norm": [
+            0.6931003137538796
+          ],
+          "c_after_norm": [
+            0.6931003137538796
+          ],
+          "c_before_norm_min": 0.6931003137538796,
+          "c_after_norm_min": 0.6931003137538796,
+          "kappa_cancel": 6.094007442077334,
+          "tol_rel": 1.7735895939629217e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6931003137538796,
+          "norm_dW_act": 0.012457543773389802,
+          "tol_act": 1.7735895939629217e-10,
+          "solve_ms": 14.6423,
+          "chk_ms": 9.4944,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.15.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03523749562301767,
+          "norm_W_new": 0.04790914465804155,
+          "norm_dW_candidate": 0.014159729253877979,
+          "norm_dW_fp64_final": 0.014159729253877979,
+          "c_before": [
+            0.00042655355576992214
+          ],
+          "c_after": [
+            0.00042655355576992214
+          ],
+          "c_before_norm": [
+            0.8548965851640592
+          ],
+          "c_after_norm": [
+            0.8548965851640592
+          ],
+          "c_before_norm_min": 0.8548965851640592,
+          "c_after_norm_min": 0.8548965851640592,
+          "kappa_cancel": 5.8720501494255295,
+          "tol_rel": 1.7089915198231842e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.8548965851640592,
+          "norm_dW_act": 0.014159729253877979,
+          "tol_act": 1.7089915198231842e-10,
+          "solve_ms": 14.3774,
+          "chk_ms": 9.0491,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.16.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03369498693998909,
+          "norm_W_new": 0.04417586146175401,
+          "norm_dW_candidate": 0.013232518814871504,
+          "norm_dW_fp64_final": 0.013232518814871504,
+          "c_before": [
+            0.00032052751840806466
+          ],
+          "c_after": [
+            0.00032052751840806466
+          ],
+          "c_before_norm": [
+            0.7188818329898771
+          ],
+          "c_after_norm": [
+            0.7188818329898771
+          ],
+          "c_before_norm_min": 0.7188818329898771,
+          "c_after_norm_min": 0.7188818329898771,
+          "kappa_cancel": 5.884809195527245,
+          "tol_rel": 3.425409781937048e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7188818329898771,
+          "norm_dW_act": 0.013232518814871504,
+          "tol_act": 3.425409781937048e-10,
+          "solve_ms": 45.0193,
+          "chk_ms": 31.4287,
+          "st_ms": 0.001,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.16.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06571898026514898,
+          "norm_W_new": 0.0843020136862672,
+          "norm_dW_candidate": 0.024379089644331754,
+          "norm_dW_fp64_final": 0.024379089644331754,
+          "c_before": [
+            0.0010967525662911055
+          ],
+          "c_after": [
+            0.0010967525662911055
+          ],
+          "c_before_norm": [
+            0.6845424091129314
+          ],
+          "c_after_norm": [
+            0.6845424091129314
+          ],
+          "c_before_norm_min": 0.6845424091129314,
+          "c_after_norm_min": 0.6845424091129314,
+          "kappa_cancel": 6.153674978847979,
+          "tol_rel": 3.581910265404719e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6845424091129314,
+          "norm_dW_act": 0.024379089644331754,
+          "tol_act": 3.581910265404719e-10,
+          "solve_ms": 53.7523,
+          "chk_ms": 38.0877,
+          "st_ms": 0.001,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.16.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.032884826740919006,
+          "norm_W_new": 0.04256660720090616,
+          "norm_dW_candidate": 0.01253280204067762,
+          "norm_dW_fp64_final": 0.01253280204067762,
+          "c_before": [
+            0.0002867165459125851
+          ],
+          "c_after": [
+            0.0002867165459125851
+          ],
+          "c_before_norm": [
+            0.6956791990924991
+          ],
+          "c_after_norm": [
+            0.6956791990924991
+          ],
+          "c_before_norm_min": 0.6956791990924991,
+          "c_after_norm_min": 0.6956791990924991,
+          "kappa_cancel": 6.020316422212129,
+          "tol_rel": 1.7521426844795143e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6956791990924991,
+          "norm_dW_act": 0.01253280204067762,
+          "tol_act": 1.7521426844795143e-10,
+          "solve_ms": 15.5595,
+          "chk_ms": 9.7324,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.16.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.034812159078545644,
+          "norm_W_new": 0.04652050550900811,
+          "norm_dW_candidate": 0.013660313290935519,
+          "norm_dW_fp64_final": 0.013660313290935519,
+          "c_before": [
+            0.0003828334269485932
+          ],
+          "c_after": [
+            0.0003828334269485932
+          ],
+          "c_before_norm": [
+            0.8050414313565095
+          ],
+          "c_after_norm": [
+            0.8050414313565095
+          ],
+          "c_before_norm_min": 0.8050414313565095,
+          "c_after_norm_min": 0.8050414313565095,
+          "kappa_cancel": 5.95393845333863,
+          "tol_rel": 1.7328241529579477e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.8050414313565095,
+          "norm_dW_act": 0.013660313290935519,
+          "tol_act": 1.7328241529579477e-10,
+          "solve_ms": 15.1267,
+          "chk_ms": 9.5384,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.17.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03305972273941005,
+          "norm_W_new": 0.042991260127624366,
+          "norm_dW_candidate": 0.01277816515903393,
+          "norm_dW_fp64_final": 0.01277816515903393,
+          "c_before": [
+            0.0002960108374614296
+          ],
+          "c_after": [
+            0.0002960108374614296
+          ],
+          "c_before_norm": [
+            0.7007125686901244
+          ],
+          "c_after_norm": [
+            0.7007125686901244
+          ],
+          "c_before_norm_min": 0.7007125686901244,
+          "c_after_norm_min": 0.7007125686901244,
+          "kappa_cancel": 5.9516356159528705,
+          "tol_rel": 3.464307878139004e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7007125686901244,
+          "norm_dW_act": 0.01277816515903393,
+          "tol_act": 3.464307878139004e-10,
+          "solve_ms": 55.9827,
+          "chk_ms": 40.4258,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.17.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.0663675675548882,
+          "norm_W_new": 0.08586324718989437,
+          "norm_dW_candidate": 0.02520998021324408,
+          "norm_dW_fp64_final": 0.02520998021324408,
+          "c_before": [
+            0.0011661500462440662
+          ],
+          "c_after": [
+            0.0011661500462440662
+          ],
+          "c_before_norm": [
+            0.6969891675980209
+          ],
+          "c_after_norm": [
+            0.6969891675980209
+          ],
+          "c_before_norm_min": 0.6969891675980209,
+          "c_after_norm_min": 0.6969891675980209,
+          "kappa_cancel": 6.03851385273234,
+          "tol_rel": 3.514877667611197e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6969891675980209,
+          "norm_dW_act": 0.02520998021324408,
+          "tol_act": 3.514877667611197e-10,
+          "solve_ms": 66.3604,
+          "chk_ms": 46.5766,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.17.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.031949411232970404,
+          "norm_W_new": 0.04095540282771167,
+          "norm_dW_candidate": 0.012018021154253097,
+          "norm_dW_fp64_final": 0.012018021154253097,
+          "c_before": [
+            0.0002560736550913053
+          ],
+          "c_after": [
+            0.0002560736550913053
+          ],
+          "c_before_norm": [
+            0.6669128370327488
+          ],
+          "c_after_norm": [
+            0.6669128370327488
+          ],
+          "c_before_norm_min": 0.6669128370327488,
+          "c_after_norm_min": 0.6669128370327488,
+          "kappa_cancel": 6.066291041173742,
+          "tol_rel": 1.7655230596352317e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6669128370327488,
+          "norm_dW_act": 0.012018021154253097,
+          "tol_act": 1.7655230596352317e-10,
+          "solve_ms": 14.3509,
+          "chk_ms": 9.5275,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.17.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03405576611839079,
+          "norm_W_new": 0.04524566683885044,
+          "norm_dW_candidate": 0.013416654036019549,
+          "norm_dW_fp64_final": 0.013416654036019549,
+          "c_before": [
+            0.00035368427812974314
+          ],
+          "c_after": [
+            0.00035368427812974314
+          ],
+          "c_before_norm": [
+            0.7740711463773678
+          ],
+          "c_after_norm": [
+            0.7740711463773678
+          ],
+          "c_before_norm_min": 0.7740711463773678,
+          "c_after_norm_min": 0.7740711463773678,
+          "kappa_cancel": 5.910671374870479,
+          "tol_rel": 1.7202317757969953e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7740711463773678,
+          "norm_dW_act": 0.013416654036019549,
+          "tol_act": 1.7202317757969953e-10,
+          "solve_ms": 14.8498,
+          "chk_ms": 13.5192,
+          "st_ms": 0.0005,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.18.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03306680410593301,
+          "norm_W_new": 0.042908599457956074,
+          "norm_dW_candidate": 0.012609033216217038,
+          "norm_dW_fp64_final": 0.012609033216217038,
+          "c_before": [
+            0.00029437332750775216
+          ],
+          "c_after": [
+            0.00029437332750775216
+          ],
+          "c_before_norm": [
+            0.706032098090508
+          ],
+          "c_after_norm": [
+            0.706032098090508
+          ],
+          "c_before_norm_min": 0.706032098090508,
+          "c_after_norm_min": 0.706032098090508,
+          "kappa_cancel": 6.025474139141274,
+          "tol_rel": 3.507287555340022e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.706032098090508,
+          "norm_dW_act": 0.012609033216217038,
+          "tol_act": 3.507287555340022e-10,
+          "solve_ms": 56.4991,
+          "chk_ms": 39.2159,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.18.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06601648951228029,
+          "norm_W_new": 0.08474830338975846,
+          "norm_dW_candidate": 0.024368168213992614,
+          "norm_dW_fp64_final": 0.024368168213992614,
+          "c_before": [
+            0.0011151452089060623
+          ],
+          "c_after": [
+            0.0011151452089060623
+          ],
+          "c_before_norm": [
+            0.6931961025933651
+          ],
+          "c_after_norm": [
+            0.6931961025933651
+          ],
+          "c_before_norm_min": 0.6931961025933651,
+          "c_after_norm_min": 0.6931961025933651,
+          "kappa_cancel": 6.186956343130752,
+          "tol_rel": 3.601282569073811e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6931961025933651,
+          "norm_dW_act": 0.024368168213992614,
+          "tol_act": 3.601282569073811e-10,
+          "solve_ms": 67.7987,
+          "chk_ms": 46.1019,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.18.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03261083050343726,
+          "norm_W_new": 0.04198356576051627,
+          "norm_dW_candidate": 0.012250735265695952,
+          "norm_dW_fp64_final": 0.012250735265695952,
+          "c_before": [
+            0.0002745365066467607
+          ],
+          "c_after": [
+            0.0002745365066467607
+          ],
+          "c_before_norm": [
+            0.687188825915287
+          ],
+          "c_after_norm": [
+            0.687188825915287
+          ],
+          "c_before_norm_min": 0.687188825915287,
+          "c_after_norm_min": 0.687188825915287,
+          "kappa_cancel": 6.0889730000802444,
+          "tol_rel": 1.772124378499646e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.687188825915287,
+          "norm_dW_act": 0.012250735265695952,
+          "tol_act": 1.772124378499646e-10,
+          "solve_ms": 14.023,
+          "chk_ms": 9.4378,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.18.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03460759755192824,
+          "norm_W_new": 0.04602112452090049,
+          "norm_dW_candidate": 0.013525924416469826,
+          "norm_dW_fp64_final": 0.013525924416469826,
+          "c_before": [
+            0.0003686537312659775
+          ],
+          "c_after": [
+            0.0003686537312659775
+          ],
+          "c_before_norm": [
+            0.7875537901306153
+          ],
+          "c_after_norm": [
+            0.7875537901306153
+          ],
+          "c_before_norm_min": 0.7875537901306153,
+          "c_after_norm_min": 0.7875537901306153,
+          "kappa_cancel": 5.961050763720908,
+          "tol_rel": 1.7348941077131627e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7875537901306153,
+          "norm_dW_act": 0.013525924416469826,
+          "tol_act": 1.7348941077131627e-10,
+          "solve_ms": 13.9366,
+          "chk_ms": 9.0145,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.7.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03296259071194179,
+          "norm_W_new": 0.042049157302145444,
+          "norm_dW_candidate": 0.012219120086392648,
+          "norm_dW_fp64_final": 0.012219120086392648,
+          "c_before": [
+            0.00026614617384595226
+          ],
+          "c_after": [
+            0.00026614617384595226
+          ],
+          "c_before_norm": [
+            0.6607831442528944
+          ],
+          "c_after_norm": [
+            0.6607831442528944
+          ],
+          "c_before_norm_min": 0.6607831442528944,
+          "c_after_norm_min": 0.6607831442528944,
+          "kappa_cancel": 6.138882954233438,
+          "tol_rel": 3.57330017387485e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6607831442528944,
+          "norm_dW_act": 0.012219120086392648,
+          "tol_act": 3.57330017387485e-10,
+          "solve_ms": 59.5287,
+          "chk_ms": 38.5735,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.7.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06577582837936281,
+          "norm_W_new": 0.08365432731510143,
+          "norm_dW_candidate": 0.023662384993663393,
+          "norm_dW_fp64_final": 0.023662384993663393,
+          "c_before": [
+            0.0010558392079812098
+          ],
+          "c_after": [
+            0.0010558392079812098
+          ],
+          "c_before_norm": [
+            0.6783798550608224
+          ],
+          "c_after_norm": [
+            0.6783798550608224
+          ],
+          "c_before_norm_min": 0.6783798550608224,
+          "c_after_norm_min": 0.6783798550608224,
+          "kappa_cancel": 6.3150927404182,
+          "tol_rel": 3.675867768713622e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6783798550608224,
+          "norm_dW_act": 0.023662384993663393,
+          "tol_act": 3.675867768713622e-10,
+          "solve_ms": 59.4499,
+          "chk_ms": 45.6012,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.7.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03350010812663971,
+          "norm_W_new": 0.04337099466018242,
+          "norm_dW_candidate": 0.012187526976208023,
+          "norm_dW_fp64_final": 0.012187526976208023,
+          "c_before": [
+            0.0003051250597606149
+          ],
+          "c_after": [
+            0.0003051250597606149
+          ],
+          "c_before_norm": [
+            0.747336302006369
+          ],
+          "c_after_norm": [
+            0.747336302006369
+          ],
+          "c_before_norm_min": 0.747336302006369,
+          "c_after_norm_min": 0.747336302006369,
+          "kappa_cancel": 6.307358575442472,
+          "tol_rel": 1.8356829460950313e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.747336302006369,
+          "norm_dW_act": 0.012187526976208023,
+          "tol_act": 1.8356829460950313e-10,
+          "solve_ms": 14.6124,
+          "chk_ms": 9.6252,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.7.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03410806609873558,
+          "norm_W_new": 0.04485064247468578,
+          "norm_dW_candidate": 0.01289063173956021,
+          "norm_dW_fp64_final": 0.01289063173956021,
+          "c_before": [
+            0.0003410257853757128
+          ],
+          "c_after": [
+            0.0003410257853757128
+          ],
+          "c_before_norm": [
+            0.775632360546744
+          ],
+          "c_after_norm": [
+            0.775632360546744
+          ],
+          "c_before_norm_min": 0.775632360546744,
+          "c_after_norm_min": 0.775632360546744,
+          "kappa_cancel": 6.12527843232881,
+          "tol_rel": 1.782690649947853e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.775632360546744,
+          "norm_dW_act": 0.01289063173956021,
+          "tol_act": 1.782690649947853e-10,
+          "solve_ms": 14.9546,
+          "chk_ms": 9.703,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.8.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03290193221435502,
+          "norm_W_new": 0.04228038064184822,
+          "norm_dW_candidate": 0.01242593460553066,
+          "norm_dW_fp64_final": 0.01242593460553066,
+          "c_before": [
+            0.0002753447964803225
+          ],
+          "c_after": [
+            0.0002753447964803225
+          ],
+          "c_before_norm": [
+            0.6734826413959455
+          ],
+          "c_after_norm": [
+            0.6734826413959455
+          ],
+          "c_before_norm_min": 0.6734826413959455,
+          "c_after_norm_min": 0.6734826413959455,
+          "kappa_cancel": 6.0504352584263845,
+          "tol_rel": 3.5218168390137053e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6734826413959455,
+          "norm_dW_act": 0.01242593460553066,
+          "tol_act": 3.5218168390137053e-10,
+          "solve_ms": 45.5284,
+          "chk_ms": 33.1453,
+          "st_ms": 0.0011,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.8.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06587694981515058,
+          "norm_W_new": 0.08472629046643251,
+          "norm_dW_candidate": 0.024200437520651794,
+          "norm_dW_fp64_final": 0.024200437520651794,
+          "c_before": [
+            0.0011265553015317445
+          ],
+          "c_after": [
+            0.0011265553015317445
+          ],
+          "c_before_norm": [
+            0.7066360917079184
+          ],
+          "c_after_norm": [
+            0.7066360917079184
+          ],
+          "c_before_norm_min": 0.7066360917079184,
+          "c_after_norm_min": 0.7066360917079184,
+          "kappa_cancel": 6.223161880981021,
+          "tol_rel": 3.6223569657775927e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7066360917079184,
+          "norm_dW_act": 0.024200437520651794,
+          "tol_act": 3.6223569657775927e-10,
+          "solve_ms": 54.0853,
+          "chk_ms": 39.4208,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.8.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03342861024131129,
+          "norm_W_new": 0.043319968320500994,
+          "norm_dW_candidate": 0.012328433227994682,
+          "norm_dW_fp64_final": 0.012328433227994682,
+          "c_before": [
+            0.0003035787033832966
+          ],
+          "c_after": [
+            0.0003035787033832966
+          ],
+          "c_before_norm": [
+            0.7366226909558609
+          ],
+          "c_after_norm": [
+            0.7366226909558609
+          ],
+          "c_before_norm_min": 0.7366226909558609,
+          "c_after_norm_min": 0.7366226909558609,
+          "kappa_cancel": 6.2253310816119045,
+          "tol_rel": 1.8118098033626752e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7366226909558609,
+          "norm_dW_act": 0.012328433227994682,
+          "tol_act": 1.8118098033626752e-10,
+          "solve_ms": 14.7023,
+          "chk_ms": 10.5821,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.8.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.034834118195904346,
+          "norm_W_new": 0.046105191580027696,
+          "norm_dW_candidate": 0.01321532736754209,
+          "norm_dW_fp64_final": 0.01321532736754209,
+          "c_before": [
+            0.00036881401135676283
+          ],
+          "c_after": [
+            0.00036881401135676283
+          ],
+          "c_before_norm": [
+            0.8011699742357645
+          ],
+          "c_after_norm": [
+            0.8011699742357645
+          ],
+          "c_before_norm_min": 0.8011699742357645,
+          "c_after_norm_min": 0.8011699742357645,
+          "kappa_cancel": 6.124654162917335,
+          "tol_rel": 1.782508963636744e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.8011699742357645,
+          "norm_dW_act": 0.01321532736754209,
+          "tol_act": 1.782508963636744e-10,
+          "solve_ms": 14.6255,
+          "chk_ms": 9.6642,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.9.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.033252450061207,
+          "norm_W_new": 0.04305864704857685,
+          "norm_dW_candidate": 0.012718257006047656,
+          "norm_dW_fp64_final": 0.012718257006047656,
+          "c_before": [
+            0.0002932837946544892
+          ],
+          "c_after": [
+            0.0002932837946544892
+          ],
+          "c_before_norm": [
+            0.693484598073266
+          ],
+          "c_after_norm": [
+            0.693484598073266
+          ],
+          "c_before_norm_min": 0.693484598073266,
+          "c_after_norm_min": 0.693484598073266,
+          "kappa_cancel": 6.000122270960334,
+          "tol_rel": 3.4925308258740315e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.693484598073266,
+          "norm_dW_act": 0.012718257006047656,
+          "tol_act": 3.4925308258740315e-10,
+          "solve_ms": 48.5875,
+          "chk_ms": 34.7516,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.9.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.06570805698062922,
+          "norm_W_new": 0.08394563649062771,
+          "norm_dW_candidate": 0.023781250270089156,
+          "norm_dW_fp64_final": 0.023781250270089156,
+          "c_before": [
+            0.0010818866346192025
+          ],
+          "c_after": [
+            0.0010818866346192025
+          ],
+          "c_before_norm": [
+            0.6923543850832432
+          ],
+          "c_after_norm": [
+            0.6923543850832432
+          ],
+          "c_before_norm_min": 0.6923543850832432,
+          "c_after_norm_min": 0.6923543850832432,
+          "kappa_cancel": 6.292927906296151,
+          "tol_rel": 3.6629661372258274e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6923543850832432,
+          "norm_dW_act": 0.023781250270089156,
+          "tol_act": 3.6629661372258274e-10,
+          "solve_ms": 56.9512,
+          "chk_ms": 38.2792,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.9.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.03350952719492656,
+          "norm_W_new": 0.04359840783231424,
+          "norm_dW_candidate": 0.012681303856202421,
+          "norm_dW_fp64_final": 0.012681303856202421,
+          "c_before": [
+            0.0003085586425959749
+          ],
+          "c_after": [
+            0.0003085586425959749
+          ],
+          "c_before_norm": [
+            0.7261151637059798
+          ],
+          "c_after_norm": [
+            0.7261151637059798
+          ],
+          "c_before_norm_min": 0.7261151637059798,
+          "c_after_norm_min": 0.7261151637059798,
+          "kappa_cancel": 6.080442192821311,
+          "tol_rel": 1.7696415868184153e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7261151637059798,
+          "norm_dW_act": 0.012681303856202421,
+          "tol_act": 1.7696415868184153e-10,
+          "solve_ms": 14.7176,
+          "chk_ms": 9.7375,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_0",
+          "module_id": "base_model.model.model.layers.9.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.034257170229962254,
+          "norm_W_new": 0.04538701296545989,
+          "norm_dW_candidate": 0.0131286571536104,
+          "norm_dW_fp64_final": 0.0131286571536104,
+          "c_before": [
+            0.0003570327975525882
+          ],
+          "c_after": [
+            0.0003570327975525882
+          ],
+          "c_before_norm": [
+            0.7938461080776402
+          ],
+          "c_after_norm": [
+            0.7938461080776402
+          ],
+          "c_before_norm_min": 0.7938461080776402,
+          "c_after_norm_min": 0.7938461080776402,
+          "kappa_cancel": 6.06643788953845,
+          "tol_rel": 1.7655657981343246e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7938461080776402,
+          "norm_dW_act": 0.0131286571536104,
+          "tol_act": 1.7655657981343246e-10,
+          "solve_ms": 14.0385,
+          "chk_ms": 9.473,
+          "st_ms": 0.0007,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "step_idx": 1,
+      "loss_fp32": 12.087935,
+      "tx_state": "COMMITTED_ALL",
+      "tx_wall_ms": 2400.88,
+      "snapshot_bytes_cpu_mib": 126.0007,
+      "mid_modules_checked": 48,
+      "m5_activated_committed": 0,
+      "checked_not_activated_committed": 48,
+      "rolled_back_count": 0,
+      "tx_failed_count": 0,
+      "branch_counts": {
+        "PRECHECK_ALREADY_FEASIBLE": 48
+      },
+      "c_before_norm_min": 0.47511247792314243,
+      "c_before_norm_max": 0.7835859222804199,
+      "c_before_norm_median": 0.5985550181927997,
+      "c_act_norm_min": 0.47511247792314243,
+      "c_act_norm_max": 0.7835859222804199,
+      "tol_rel_max": 5.926603499948593e-10,
+      "fp64_solve_ms_total": 1160.48,
+      "fp32_readback_check_ms_total": 1126.26,
+      "module_records": [
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.10.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04439502490881526,
+          "norm_W_new": 0.053105579466494426,
+          "norm_dW_candidate": 0.011410787312830965,
+          "norm_dW_fp64_final": 0.011410787312830965,
+          "c_before": [
+            0.00022972313903638856
+          ],
+          "c_after": [
+            0.00022972313903638856
+          ],
+          "c_before_norm": [
+            0.5957210405877776
+          ],
+          "c_after_norm": [
+            0.5957210405877776
+          ],
+          "c_before_norm_min": 0.5957210405877776,
+          "c_after_norm_min": 0.5957210405877776,
+          "kappa_cancel": 8.54459922021982,
+          "tol_rel": 4.973611340520334e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5957210405877776,
+          "norm_dW_act": 0.011410787312830965,
+          "tol_act": 4.973611340520334e-10,
+          "solve_ms": 38.2874,
+          "chk_ms": 29.8552,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.10.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.0875961391322288,
+          "norm_W_new": 0.10272553377022567,
+          "norm_dW_candidate": 0.019912399456816936,
+          "norm_dW_fp64_final": 0.019912399456816936,
+          "c_before": [
+            0.0008259600033068311
+          ],
+          "c_after": [
+            0.0008259600033068311
+          ],
+          "c_before_norm": [
+            0.6170077943701341
+          ],
+          "c_after_norm": [
+            0.6170077943701341
+          ],
+          "c_before_norm_min": 0.6170077943701341,
+          "c_after_norm_min": 0.6170077943701341,
+          "kappa_cancel": 9.55794771570327,
+          "tol_rel": 5.563457796643063e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6170077943701341,
+          "norm_dW_act": 0.019912399456816936,
+          "tol_act": 5.563457796643063e-10,
+          "solve_ms": 36.8232,
+          "chk_ms": 37.012,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.10.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.042455393900230856,
+          "norm_W_new": 0.04897094950682955,
+          "norm_dW_candidate": 0.008965477173014694,
+          "norm_dW_fp64_final": 0.008965477173014694,
+          "c_before": [
+            0.000172419133780194
+          ],
+          "c_after": [
+            0.000172419133780194
+          ],
+          "c_before_norm": [
+            0.5896654772676754
+          ],
+          "c_after_norm": [
+            0.5896654772676754
+          ],
+          "c_before_norm_min": 0.5896654772676754,
+          "c_after_norm_min": 0.5896654772676754,
+          "kappa_cancel": 10.1975992624515,
+          "tol_rel": 2.9678920000010114e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5896654772676754,
+          "norm_dW_act": 0.008965477173014694,
+          "tol_act": 2.9678920000010114e-10,
+          "solve_ms": 8.5577,
+          "chk_ms": 9.4961,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.10.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04651226222660017,
+          "norm_W_new": 0.055874695076099386,
+          "norm_dW_candidate": 0.011215200444649628,
+          "norm_dW_fp64_final": 0.011215200444649628,
+          "c_before": [
+            0.0002783782446985554
+          ],
+          "c_after": [
+            0.0002783782446985554
+          ],
+          "c_before_norm": [
+            0.7124810477780557
+          ],
+          "c_after_norm": [
+            0.7124810477780557
+          ],
+          "c_before_norm_min": 0.7124810477780557,
+          "c_after_norm_min": 0.7124810477780557,
+          "kappa_cancel": 9.129302486211445,
+          "tol_rel": 2.656976717469354e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7124810477780557,
+          "norm_dW_act": 0.011215200444649628,
+          "tol_act": 2.656976717469354e-10,
+          "solve_ms": 9.0037,
+          "chk_ms": 9.2218,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.11.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.045185326955410575,
+          "norm_W_new": 0.05429465872910684,
+          "norm_dW_candidate": 0.011906393540018188,
+          "norm_dW_fp64_final": 0.011906393540018188,
+          "c_before": [
+            0.0002414473295691223
+          ],
+          "c_after": [
+            0.0002414473295691223
+          ],
+          "c_before_norm": [
+            0.5924787398127117
+          ],
+          "c_after_norm": [
+            0.5924787398127117
+          ],
+          "c_before_norm_min": 0.5924787398127117,
+          "c_after_norm_min": 0.5924787398127117,
+          "kappa_cancel": 8.355173659442594,
+          "tol_rel": 4.863351152419691e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5924787398127117,
+          "norm_dW_act": 0.011906393540018188,
+          "tol_act": 4.863351152419691e-10,
+          "solve_ms": 37.7764,
+          "chk_ms": 35.3498,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.11.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08863785743567881,
+          "norm_W_new": 0.10451963792765864,
+          "norm_dW_candidate": 0.020358702473446382,
+          "norm_dW_fp64_final": 0.020358702473446382,
+          "c_before": [
+            0.0008807307925614884
+          ],
+          "c_after": [
+            0.0008807307925614884
+          ],
+          "c_before_norm": [
+            0.6399837245432343
+          ],
+          "c_after_norm": [
+            0.6399837245432343
+          ],
+          "c_before_norm_min": 0.6399837245432343,
+          "c_after_norm_min": 0.6399837245432343,
+          "kappa_cancel": 9.48771148924007,
+          "tol_rel": 5.522574932104949e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6399837245432343,
+          "norm_dW_act": 0.020358702473446382,
+          "tol_act": 5.522574932104949e-10,
+          "solve_ms": 42.1829,
+          "chk_ms": 37.6094,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.11.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04487099589497515,
+          "norm_W_new": 0.05287527887664436,
+          "norm_dW_candidate": 0.00994943863254066,
+          "norm_dW_fp64_final": 0.00994943863254066,
+          "c_before": [
+            0.0002311640318238932
+          ],
+          "c_after": [
+            0.0002311640318238932
+          ],
+          "c_before_norm": [
+            0.6816097201203863
+          ],
+          "c_after_norm": [
+            0.6816097201203863
+          ],
+          "c_before_norm_min": 0.6816097201203863,
+          "c_after_norm_min": 0.6816097201203863,
+          "kappa_cancel": 9.824300483841398,
+          "tol_rel": 2.8592477563772694e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6816097201203863,
+          "norm_dW_act": 0.00994943863254066,
+          "tol_act": 2.8592477563772694e-10,
+          "solve_ms": 9.0668,
+          "chk_ms": 8.6395,
+          "st_ms": 0.0005,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.11.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04641602438565309,
+          "norm_W_new": 0.05543069859954891,
+          "norm_dW_candidate": 0.011201856343193733,
+          "norm_dW_fp64_final": 0.011201856343193733,
+          "c_before": [
+            0.0002612881760263395
+          ],
+          "c_after": [
+            0.0002612881760263395
+          ],
+          "c_before_norm": [
+            0.6638781938434477
+          ],
+          "c_after_norm": [
+            0.6638781938434477
+          ],
+          "c_before_norm_min": 0.6638781938434477,
+          "c_after_norm_min": 0.6638781938434477,
+          "kappa_cancel": 9.091950464717774,
+          "tol_rel": 2.646105848461673e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6638781938434477,
+          "norm_dW_act": 0.011201856343193733,
+          "tol_act": 2.646105848461673e-10,
+          "solve_ms": 9.2174,
+          "chk_ms": 8.934,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.12.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04567126458538154,
+          "norm_W_new": 0.055055526023532676,
+          "norm_dW_candidate": 0.01212551728923446,
+          "norm_dW_fp64_final": 0.01212551728923446,
+          "c_before": [
+            0.00025466517736132555
+          ],
+          "c_after": [
+            0.00025466517736132555
+          ],
+          "c_before_norm": [
+            0.6122188256026111
+          ],
+          "c_after_norm": [
+            0.6122188256026111
+          ],
+          "c_before_norm_min": 0.6122188256026111,
+          "c_after_norm_min": 0.6122188256026111,
+          "kappa_cancel": 8.307009771726907,
+          "tol_rel": 4.835316079975401e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6122188256026111,
+          "norm_dW_act": 0.01212551728923446,
+          "tol_act": 4.835316079975401e-10,
+          "solve_ms": 37.2645,
+          "chk_ms": 30.7477,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.12.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08748842822314488,
+          "norm_W_new": 0.10217162046042672,
+          "norm_dW_candidate": 0.01975330642337694,
+          "norm_dW_fp64_final": 0.01975330642337694,
+          "c_before": [
+            0.0007930059936695107
+          ],
+          "c_after": [
+            0.0007930059936695107
+          ],
+          "c_before_norm": [
+            0.5980861809997076
+          ],
+          "c_after_norm": [
+            0.5980861809997076
+          ],
+          "c_before_norm_min": 0.5980861809997076,
+          "c_after_norm_min": 0.5980861809997076,
+          "kappa_cancel": 9.60143302688402,
+          "tol_rel": 5.588769579122321e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5980861809997076,
+          "norm_dW_act": 0.01975330642337694,
+          "tol_act": 5.588769579122321e-10,
+          "solve_ms": 39.1455,
+          "chk_ms": 37.9821,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.12.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04445870796243018,
+          "norm_W_new": 0.05144022815782798,
+          "norm_dW_candidate": 0.009463209944143852,
+          "norm_dW_fp64_final": 0.009463209944143852,
+          "c_before": [
+            0.00019329759054964764
+          ],
+          "c_after": [
+            0.00019329759054964764
+          ],
+          "c_before_norm": [
+            0.5990238553858916
+          ],
+          "c_after_norm": [
+            0.5990238553858916
+          ],
+          "c_before_norm_min": 0.5990238553858916,
+          "c_after_norm_min": 0.5990238553858916,
+          "kappa_cancel": 10.133869658001574,
+          "tol_rel": 2.9493442439711577e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5990238553858916,
+          "norm_dW_act": 0.009463209944143852,
+          "tol_act": 2.9493442439711577e-10,
+          "solve_ms": 9.2997,
+          "chk_ms": 9.2993,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.12.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04799664975596421,
+          "norm_W_new": 0.05809500891483084,
+          "norm_dW_candidate": 0.011658873964364082,
+          "norm_dW_fp64_final": 0.011658873964364082,
+          "c_before": [
+            0.000318609132545152
+          ],
+          "c_after": [
+            0.000318609132545152
+          ],
+          "c_before_norm": [
+            0.7664388417648338
+          ],
+          "c_after_norm": [
+            0.7664388417648338
+          ],
+          "c_before_norm_min": 0.7664388417648338,
+          "c_after_norm_min": 0.7664388417648338,
+          "kappa_cancel": 9.099648816435394,
+          "tol_rel": 2.648346363693532e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7664388417648338,
+          "norm_dW_act": 0.011658873964364082,
+          "tol_act": 2.648346363693532e-10,
+          "solve_ms": 9.204,
+          "chk_ms": 8.6567,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.13.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04508118366299785,
+          "norm_W_new": 0.05453491520981744,
+          "norm_dW_candidate": 0.012162020267688454,
+          "norm_dW_fp64_final": 0.012162020267688454,
+          "c_before": [
+            0.0002520821506999714
+          ],
+          "c_after": [
+            0.0002520821506999714
+          ],
+          "c_before_norm": [
+            0.6113908466406507
+          ],
+          "c_after_norm": [
+            0.6113908466406507
+          ],
+          "c_before_norm_min": 0.6113908466406507,
+          "c_after_norm_min": 0.6113908466406507,
+          "kappa_cancel": 8.19075257895032,
+          "tol_rel": 4.767645487416489e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6113908466406507,
+          "norm_dW_act": 0.012162020267688454,
+          "tol_act": 4.767645487416489e-10,
+          "solve_ms": 33.8388,
+          "chk_ms": 35.7907,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.13.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08992472893335449,
+          "norm_W_new": 0.10618277408360458,
+          "norm_dW_candidate": 0.020732333619836438,
+          "norm_dW_fp64_final": 0.020732333619836438,
+          "c_before": [
+            0.0009168009135088421
+          ],
+          "c_after": [
+            0.0009168009135088421
+          ],
+          "c_before_norm": [
+            0.6519559665364135
+          ],
+          "c_after_norm": [
+            0.6519559665364135
+          ],
+          "c_before_norm_min": 0.6519559665364135,
+          "c_after_norm_min": 0.6519559665364135,
+          "kappa_cancel": 9.459017330751703,
+          "tol_rel": 5.505872733630067e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6519559665364135,
+          "norm_dW_act": 0.020732333619836438,
+          "tol_act": 5.505872733630067e-10,
+          "solve_ms": 36.5646,
+          "chk_ms": 37.3641,
+          "st_ms": 0.001,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.13.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.0467668122851149,
+          "norm_W_new": 0.054955668309893214,
+          "norm_dW_candidate": 0.01052661775262159,
+          "norm_dW_fp64_final": 0.01052661775262159,
+          "c_before": [
+            0.00023831801055513072
+          ],
+          "c_after": [
+            0.00023831801055513072
+          ],
+          "c_before_norm": [
+            0.6415585296183647
+          ],
+          "c_after_norm": [
+            0.6415585296183647
+          ],
+          "c_before_norm_min": 0.6415585296183647,
+          "c_after_norm_min": 0.6415585296183647,
+          "kappa_cancel": 9.663358448602805,
+          "tol_rel": 2.812407459307813e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6415585296183647,
+          "norm_dW_act": 0.01052661775262159,
+          "tol_act": 2.812407459307813e-10,
+          "solve_ms": 13.0947,
+          "chk_ms": 8.8568,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.13.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04834852097971759,
+          "norm_W_new": 0.05840630601799529,
+          "norm_dW_candidate": 0.01166881288685353,
+          "norm_dW_fp64_final": 0.01166881288685353,
+          "c_before": [
+            0.00031956549925508753
+          ],
+          "c_after": [
+            0.00031956549925508753
+          ],
+          "c_before_norm": [
+            0.7609444259673885
+          ],
+          "c_after_norm": [
+            0.7609444259673885
+          ],
+          "c_before_norm_min": 0.7609444259673885,
+          "c_after_norm_min": 0.7609444259673885,
+          "kappa_cancel": 9.148730726326617,
+          "tol_rel": 2.6626310795332006e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7609444259673885,
+          "norm_dW_act": 0.01166881288685353,
+          "tol_act": 2.6626310795332006e-10,
+          "solve_ms": 9.0933,
+          "chk_ms": 9.0844,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.14.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04520933809102411,
+          "norm_W_new": 0.054563515183342605,
+          "norm_dW_candidate": 0.012021549559619675,
+          "norm_dW_fp64_final": 0.012021549559619675,
+          "c_before": [
+            0.0002517498726311157
+          ],
+          "c_after": [
+            0.0002517498726311157
+          ],
+          "c_before_norm": [
+            0.6198526841868293
+          ],
+          "c_after_norm": [
+            0.6198526841868293
+          ],
+          "c_before_norm_min": 0.6198526841868293,
+          "c_after_norm_min": 0.6198526841868293,
+          "kappa_cancel": 8.29950022495463,
+          "tol_rel": 4.830944948454055e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6198526841868293,
+          "norm_dW_act": 0.012021549559619675,
+          "tol_act": 4.830944948454055e-10,
+          "solve_ms": 35.7048,
+          "chk_ms": 38.9325,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.14.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08706298088247938,
+          "norm_W_new": 0.10248883463704218,
+          "norm_dW_candidate": 0.020158257857814044,
+          "norm_dW_fp64_final": 0.020158257857814044,
+          "c_before": [
+            0.0008291858880056652
+          ],
+          "c_after": [
+            0.0008291858880056652
+          ],
+          "c_before_norm": [
+            0.6227650409125992
+          ],
+          "c_after_norm": [
+            0.6227650409125992
+          ],
+          "c_before_norm_min": 0.6227650409125992,
+          "c_after_norm_min": 0.6227650409125992,
+          "kappa_cancel": 9.403184385105217,
+          "tol_rel": 5.47337368195016e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6227650409125992,
+          "norm_dW_act": 0.020158257857814044,
+          "tol_act": 5.47337368195016e-10,
+          "solve_ms": 41.6696,
+          "chk_ms": 40.2036,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.14.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04461140707366189,
+          "norm_W_new": 0.051239231887638514,
+          "norm_dW_candidate": 0.00922306471772408,
+          "norm_dW_fp64_final": 0.00922306471772408,
+          "c_before": [
+            0.0001831767775832085
+          ],
+          "c_after": [
+            0.0001831767775832085
+          ],
+          "c_before_norm": [
+            0.5879369503678202
+          ],
+          "c_after_norm": [
+            0.5879369503678202
+          ],
+          "c_before_norm_min": 0.5879369503678202,
+          "c_after_norm_min": 0.5879369503678202,
+          "kappa_cancel": 10.392493373390629,
+          "tol_rel": 3.0246136516188937e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5879369503678202,
+          "norm_dW_act": 0.00922306471772408,
+          "tol_act": 3.0246136516188937e-10,
+          "solve_ms": 9.3925,
+          "chk_ms": 9.1258,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.14.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04803468773923618,
+          "norm_W_new": 0.05839024137426425,
+          "norm_dW_candidate": 0.011845946604235658,
+          "norm_dW_fp64_final": 0.011845946604235658,
+          "c_before": [
+            0.00032499741894890686
+          ],
+          "c_after": [
+            0.00032499741894890686
+          ],
+          "c_before_norm": [
+            0.7764031333552078
+          ],
+          "c_after_norm": [
+            0.7764031333552078
+          ],
+          "c_before_norm_min": 0.7764031333552078,
+          "c_after_norm_min": 0.7764031333552078,
+          "kappa_cancel": 8.984079759016215,
+          "tol_rel": 2.614711341161809e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7764031333552078,
+          "norm_dW_act": 0.011845946604235658,
+          "tol_act": 2.614711341161809e-10,
+          "solve_ms": 8.9509,
+          "chk_ms": 9.0425,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.15.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.043730534398734956,
+          "norm_W_new": 0.0521344715358933,
+          "norm_dW_candidate": 0.011637360381766696,
+          "norm_dW_fp64_final": 0.011637360381766696,
+          "c_before": [
+            0.00020756161337406182
+          ],
+          "c_after": [
+            0.00020756161337406182
+          ],
+          "c_before_norm": [
+            0.5307311792524804
+          ],
+          "c_after_norm": [
+            0.5307311792524804
+          ],
+          "c_before_norm_min": 0.5307311792524804,
+          "c_after_norm_min": 0.5307311792524804,
+          "kappa_cancel": 8.23769332475332,
+          "tol_rel": 4.794968597563752e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5307311792524804,
+          "norm_dW_act": 0.011637360381766696,
+          "tol_act": 4.794968597563752e-10,
+          "solve_ms": 34.5038,
+          "chk_ms": 35.912,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.15.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08735150891834115,
+          "norm_W_new": 0.10112934260354356,
+          "norm_dW_candidate": 0.01931131231538888,
+          "norm_dW_fp64_final": 0.01931131231538888,
+          "c_before": [
+            0.0007269335133262885
+          ],
+          "c_after": [
+            0.0007269335133262885
+          ],
+          "c_before_norm": [
+            0.5598921438953142
+          ],
+          "c_after_norm": [
+            0.5598921438953142
+          ],
+          "c_before_norm_min": 0.5598921438953142,
+          "c_after_norm_min": 0.5598921438953142,
+          "kappa_cancel": 9.760126522923422,
+          "tol_rel": 5.681141351188662e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5598921438953142,
+          "norm_dW_act": 0.01931131231538888,
+          "tol_act": 5.681141351188662e-10,
+          "solve_ms": 37.6244,
+          "chk_ms": 44.4009,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.15.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04275221248401145,
+          "norm_W_new": 0.04860329793992779,
+          "norm_dW_candidate": 0.008888746175996167,
+          "norm_dW_fp64_final": 0.008888746175996167,
+          "c_before": [
+            0.00014960068931092166
+          ],
+          "c_after": [
+            0.00014960068931092166
+          ],
+          "c_before_norm": [
+            0.5074861486496703
+          ],
+          "c_after_norm": [
+            0.5074861486496703
+          ],
+          "c_before_norm_min": 0.5074861486496703,
+          "c_after_norm_min": 0.5074861486496703,
+          "kappa_cancel": 10.277659932583347,
+          "tol_rel": 2.991192721698709e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5074861486496703,
+          "norm_dW_act": 0.008888746175996167,
+          "tol_act": 2.991192721698709e-10,
+          "solve_ms": 8.8411,
+          "chk_ms": 9.0187,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.15.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04790914465804155,
+          "norm_W_new": 0.05839965956378583,
+          "norm_dW_candidate": 0.011944594119418787,
+          "norm_dW_fp64_final": 0.011944594119418787,
+          "c_before": [
+            0.00032980942076201976
+          ],
+          "c_after": [
+            0.00032980942076201976
+          ],
+          "c_before_norm": [
+            0.7835859222804199
+          ],
+          "c_after_norm": [
+            0.7835859222804199
+          ],
+          "c_before_norm_min": 0.7835859222804199,
+          "c_after_norm_min": 0.7835859222804199,
+          "kappa_cancel": 8.900160454091703,
+          "tol_rel": 2.5902876089361096e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7835859222804199,
+          "norm_dW_act": 0.011944594119418787,
+          "tol_act": 2.5902876089361096e-10,
+          "solve_ms": 8.5685,
+          "chk_ms": 8.5889,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.16.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04417586146175401,
+          "norm_W_new": 0.05289798262531014,
+          "norm_dW_candidate": 0.011648268590365113,
+          "norm_dW_fp64_final": 0.011648268590365113,
+          "c_before": [
+            0.0002240613340670338
+          ],
+          "c_after": [
+            0.0002240613340670338
+          ],
+          "c_before_norm": [
+            0.5708739802663951
+          ],
+          "c_after_norm": [
+            0.5708739802663951
+          ],
+          "c_before_norm_min": 0.5708739802663951,
+          "c_after_norm_min": 0.5708739802663951,
+          "kappa_cancel": 8.333757359214653,
+          "tol_rel": 4.850885225002801e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5708739802663951,
+          "norm_dW_act": 0.011648268590365113,
+          "tol_act": 4.850885225002801e-10,
+          "solve_ms": 47.4955,
+          "chk_ms": 41.3603,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.16.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.0843020136862672,
+          "norm_W_new": 0.09716529568397131,
+          "norm_dW_candidate": 0.0186066286608789,
+          "norm_dW_fp64_final": 0.0186066286608789,
+          "c_before": [
+            0.0006382759768160679
+          ],
+          "c_after": [
+            0.0006382759768160679
+          ],
+          "c_before_norm": [
+            0.5219753480439433
+          ],
+          "c_after_norm": [
+            0.5219753480439433
+          ],
+          "c_before_norm_min": 0.5219753480439433,
+          "c_after_norm_min": 0.5219753480439433,
+          "kappa_cancel": 9.75283124512395,
+          "tol_rel": 5.67689494062445e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5219753480439433,
+          "norm_dW_act": 0.0186066286608789,
+          "tol_act": 5.67689494062445e-10,
+          "solve_ms": 42.6554,
+          "chk_ms": 46.4709,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.16.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04256660720090616,
+          "norm_W_new": 0.04805668197067486,
+          "norm_dW_candidate": 0.008686894156292408,
+          "norm_dW_fp64_final": 0.008686894156292408,
+          "c_before": [
+            0.00013797317018245992
+          ],
+          "c_after": [
+            0.00013797317018245992
+          ],
+          "c_before_norm": [
+            0.48298601419341
+          ],
+          "c_after_norm": [
+            0.48298601419341
+          ],
+          "c_before_norm_min": 0.48298601419341,
+          "c_after_norm_min": 0.48298601419341,
+          "kappa_cancel": 10.43218525989953,
+          "tol_rel": 3.0361655109735235e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.48298601419341,
+          "norm_dW_act": 0.008686894156292408,
+          "tol_act": 3.0361655109735235e-10,
+          "solve_ms": 9.1108,
+          "chk_ms": 9.0884,
+          "st_ms": 0.0005,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.16.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04652050550900811,
+          "norm_W_new": 0.056026322108809305,
+          "norm_dW_candidate": 0.011326304940593005,
+          "norm_dW_fp64_final": 0.011326304940593005,
+          "c_before": [
+            0.0002822054595169928
+          ],
+          "c_after": [
+            0.0002822054595169928
+          ],
+          "c_before_norm": [
+            0.7157250241011415
+          ],
+          "c_after_norm": [
+            0.7157250241011415
+          ],
+          "c_before_norm_min": 0.7157250241011415,
+          "c_after_norm_min": 0.7157250241011415,
+          "kappa_cancel": 9.053864270446565,
+          "tol_rel": 2.6350213070535583e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.7157250241011415,
+          "norm_dW_act": 0.011326304940593005,
+          "tol_act": 2.6350213070535583e-10,
+          "solve_ms": 8.798,
+          "chk_ms": 9.0137,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.17.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.042991260127624366,
+          "norm_W_new": 0.05105633927053792,
+          "norm_dW_candidate": 0.01114898941073488,
+          "norm_dW_fp64_final": 0.01114898941073488,
+          "c_before": [
+            0.00019834708790270766
+          ],
+          "c_after": [
+            0.00019834708790270766
+          ],
+          "c_before_norm": [
+            0.5381348506205984
+          ],
+          "c_after_norm": [
+            0.5381348506205984
+          ],
+          "c_before_norm_min": 0.5381348506205984,
+          "c_after_norm_min": 0.5381348506205984,
+          "kappa_cancel": 8.435526838657495,
+          "tol_rel": 4.910122858510291e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5381348506205984,
+          "norm_dW_act": 0.01114898941073488,
+          "tol_act": 4.910122858510291e-10,
+          "solve_ms": 43.2726,
+          "chk_ms": 41.4746,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.17.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08586324718989437,
+          "norm_W_new": 0.10026305583659541,
+          "norm_dW_candidate": 0.020008928233021202,
+          "norm_dW_fp64_final": 0.020008928233021202,
+          "c_before": [
+            0.0007257945476558851
+          ],
+          "c_after": [
+            0.0007257945476558851
+          ],
+          "c_before_norm": [
+            0.5465551291206998
+          ],
+          "c_after_norm": [
+            0.5465551291206998
+          ],
+          "c_before_norm_min": 0.5465551291206998,
+          "c_after_norm_min": 0.5465551291206998,
+          "kappa_cancel": 9.30216255757873,
+          "tol_rel": 5.414571239134955e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5465551291206998,
+          "norm_dW_act": 0.020008928233021202,
+          "tol_act": 5.414571239134955e-10,
+          "solve_ms": 48.0951,
+          "chk_ms": 38.6843,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.17.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04095540282771167,
+          "norm_W_new": 0.04647584287956721,
+          "norm_dW_candidate": 0.008552383878833635,
+          "norm_dW_fp64_final": 0.008552383878833635,
+          "c_before": [
+            0.0001298214579203297
+          ],
+          "c_after": [
+            0.0001298214579203297
+          ],
+          "c_before_norm": [
+            0.47511247792314243
+          ],
+          "c_after_norm": [
+            0.47511247792314243
+          ],
+          "c_before_norm_min": 0.47511247792314243,
+          "c_after_norm_min": 0.47511247792314243,
+          "kappa_cancel": 10.22302634516479,
+          "tol_rel": 2.9752922550439806e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.47511247792314243,
+          "norm_dW_act": 0.008552383878833635,
+          "tol_act": 2.9752922550439806e-10,
+          "solve_ms": 9.1295,
+          "chk_ms": 9.1456,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.17.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04524566683885044,
+          "norm_W_new": 0.05418216572498982,
+          "norm_dW_candidate": 0.01104777167118977,
+          "norm_dW_fp64_final": 0.01104777167118977,
+          "c_before": [
+            0.0002515275184372355
+          ],
+          "c_after": [
+            0.0002515275184372355
+          ],
+          "c_before_norm": [
+            0.6685288620309278
+          ],
+          "c_after_norm": [
+            0.6685288620309278
+          ],
+          "c_before_norm_min": 0.6685288620309278,
+          "c_after_norm_min": 0.6685288620309278,
+          "kappa_cancel": 8.99980878706308,
+          "tol_rel": 2.6192890908170606e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6685288620309278,
+          "norm_dW_act": 0.01104777167118977,
+          "tol_act": 2.6192890908170606e-10,
+          "solve_ms": 8.8738,
+          "chk_ms": 9.2215,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.18.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.042908599457956074,
+          "norm_W_new": 0.05083821245979504,
+          "norm_dW_candidate": 0.010868711779159131,
+          "norm_dW_fp64_final": 0.010868711779159131,
+          "c_before": [
+            0.00019851553461654788
+          ],
+          "c_after": [
+            0.00019851553461654788
+          ],
+          "c_before_norm": [
+            0.5523625209140375
+          ],
+          "c_after_norm": [
+            0.5523625209140375
+          ],
+          "c_before_norm_min": 0.5523625209140375,
+          "c_after_norm_min": 0.5523625209140375,
+          "kappa_cancel": 8.625383929815087,
+          "tol_rel": 5.020634230351475e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5523625209140375,
+          "norm_dW_act": 0.010868711779159131,
+          "tol_act": 5.020634230351475e-10,
+          "solve_ms": 36.0028,
+          "chk_ms": 36.9375,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.18.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08474830338975846,
+          "norm_W_new": 0.09785085658900732,
+          "norm_dW_candidate": 0.01881070255178722,
+          "norm_dW_fp64_final": 0.01881070255178722,
+          "c_before": [
+            0.0006577157772924584
+          ],
+          "c_after": [
+            0.0006577157772924584
+          ],
+          "c_before_norm": [
+            0.5296400490840919
+          ],
+          "c_after_norm": [
+            0.5296400490840919
+          ],
+          "c_before_norm_min": 0.5296400490840919,
+          "c_after_norm_min": 0.5296400490840919,
+          "kappa_cancel": 9.707195118101366,
+          "tol_rel": 5.650331218553105e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5296400490840919,
+          "norm_dW_act": 0.01881070255178722,
+          "tol_act": 5.650331218553105e-10,
+          "solve_ms": 37.0475,
+          "chk_ms": 34.1897,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.18.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04198356576051627,
+          "norm_W_new": 0.048269425505257126,
+          "norm_dW_candidate": 0.009167642676506618,
+          "norm_dW_fp64_final": 0.009167642676506618,
+          "c_before": [
+            0.00015662329919272555
+          ],
+          "c_after": [
+            0.00015662329919272555
+          ],
+          "c_before_norm": [
+            0.5238860462418901
+          ],
+          "c_after_norm": [
+            0.5238860462418901
+          ],
+          "c_before_norm_min": 0.5238860462418901,
+          "c_after_norm_min": 0.5238860462418901,
+          "kappa_cancel": 9.844732659253776,
+          "tol_rel": 2.86519430206791e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5238860462418901,
+          "norm_dW_act": 0.009167642676506618,
+          "tol_act": 2.86519430206791e-10,
+          "solve_ms": 8.6264,
+          "chk_ms": 8.725,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.18.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04602112452090049,
+          "norm_W_new": 0.05523192371256763,
+          "norm_dW_candidate": 0.011171198204026612,
+          "norm_dW_fp64_final": 0.011171198204026612,
+          "c_before": [
+            0.0002675115221481756
+          ],
+          "c_after": [
+            0.0002675115221481756
+          ],
+          "c_before_norm": [
+            0.6919445347407904
+          ],
+          "c_after_norm": [
+            0.6919445347407904
+          ],
+          "c_before_norm_min": 0.6919445347407904,
+          "c_after_norm_min": 0.6919445347407904,
+          "kappa_cancel": 9.063758997398496,
+          "tol_rel": 2.637901051609805e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6919445347407904,
+          "norm_dW_act": 0.011171198204026612,
+          "tol_act": 2.637901051609805e-10,
+          "solve_ms": 8.7073,
+          "chk_ms": 11.7606,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.7.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.042049157302145444,
+          "norm_W_new": 0.04888576681310224,
+          "norm_dW_candidate": 0.010242778974723553,
+          "norm_dW_fp64_final": 0.010242778974723553,
+          "c_before": [
+            0.00016361043070409025
+          ],
+          "c_after": [
+            0.00016361043070409025
+          ],
+          "c_before_norm": [
+            0.4845870998302361
+          ],
+          "c_after_norm": [
+            0.4845870998302361
+          ],
+          "c_before_norm_min": 0.4845870998302361,
+          "c_after_norm_min": 0.4845870998302361,
+          "kappa_cancel": 8.877954346144813,
+          "tol_rel": 5.167649561856415e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.4845870998302361,
+          "norm_dW_act": 0.010242778974723553,
+          "tol_act": 5.167649561856415e-10,
+          "solve_ms": 34.3953,
+          "chk_ms": 34.2584,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.7.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08365432731510143,
+          "norm_W_new": 0.09569165817558958,
+          "norm_dW_candidate": 0.017614322115060234,
+          "norm_dW_fp64_final": 0.017614322115060234,
+          "c_before": [
+            0.0005978307044006139
+          ],
+          "c_after": [
+            0.0005978307044006139
+          ],
+          "c_before_norm": [
+            0.5159955498884492
+          ],
+          "c_after_norm": [
+            0.5159955498884492
+          ],
+          "c_before_norm_min": 0.5159955498884492,
+          "c_after_norm_min": 0.5159955498884492,
+          "kappa_cancel": 10.181827283455338,
+          "tol_rel": 5.926603499948593e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5159955498884492,
+          "norm_dW_act": 0.017614322115060234,
+          "tol_act": 5.926603499948593e-10,
+          "solve_ms": 37.4755,
+          "chk_ms": 41.2863,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.7.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04337099466018242,
+          "norm_W_new": 0.05079210774743959,
+          "norm_dW_candidate": 0.00938426099830951,
+          "norm_dW_fp64_final": 0.00938426099830951,
+          "c_before": [
+            0.00020745271880748977
+          ],
+          "c_after": [
+            0.00020745271880748977
+          ],
+          "c_before_norm": [
+            0.6598919707553946
+          ],
+          "c_after_norm": [
+            0.6598919707553946
+          ],
+          "c_before_norm_min": 0.6598919707553946,
+          "c_after_norm_min": 0.6598919707553946,
+          "kappa_cancel": 10.034152121790374,
+          "tol_rel": 2.920322621296618e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6598919707553946,
+          "norm_dW_act": 0.00938426099830951,
+          "tol_act": 2.920322621296618e-10,
+          "solve_ms": 8.9135,
+          "chk_ms": 8.9285,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.7.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04485064247468578,
+          "norm_W_new": 0.05334208308559945,
+          "norm_dW_candidate": 0.010461393197626186,
+          "norm_dW_fp64_final": 0.010461393197626186,
+          "c_before": [
+            0.00024224538186252693
+          ],
+          "c_after": [
+            0.00024224538186252693
+          ],
+          "c_before_norm": [
+            0.6789048088592262
+          ],
+          "c_after_norm": [
+            0.6789048088592262
+          ],
+          "c_before_norm_min": 0.6789048088592262,
+          "c_after_norm_min": 0.6789048088592262,
+          "kappa_cancel": 9.38619968730038,
+          "tol_rel": 2.7317436433223716e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6789048088592262,
+          "norm_dW_act": 0.010461393197626186,
+          "tol_act": 2.7317436433223716e-10,
+          "solve_ms": 9.23,
+          "chk_ms": 8.9642,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.8.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04228038064184822,
+          "norm_W_new": 0.04973098792357307,
+          "norm_dW_candidate": 0.010417576642241957,
+          "norm_dW_fp64_final": 0.010417576642241957,
+          "c_before": [
+            0.00018115373510965574
+          ],
+          "c_after": [
+            0.00018115373510965574
+          ],
+          "c_before_norm": [
+            0.5285172729081322
+          ],
+          "c_after_norm": [
+            0.5285172729081322
+          ],
+          "c_before_norm_min": 0.5285172729081322,
+          "c_after_norm_min": 0.5285172729081322,
+          "kappa_cancel": 8.832319811531486,
+          "tol_rel": 5.141086766689251e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5285172729081322,
+          "norm_dW_act": 0.010417576642241957,
+          "tol_act": 5.141086766689251e-10,
+          "solve_ms": 48.5194,
+          "chk_ms": 38.8711,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.8.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08472629046643251,
+          "norm_W_new": 0.0981986110967171,
+          "norm_dW_candidate": 0.01866350125927716,
+          "norm_dW_fp64_final": 0.01866350125927716,
+          "c_before": [
+            0.0006922561100330361
+          ],
+          "c_after": [
+            0.0006922561100330361
+          ],
+          "c_before_norm": [
+            0.5630412253636898
+          ],
+          "c_after_norm": [
+            0.5630412253636898
+          ],
+          "c_before_norm_min": 0.5630412253636898,
+          "c_after_norm_min": 0.5630412253636898,
+          "kappa_cancel": 9.801210342149611,
+          "tol_rel": 5.705055281374144e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5630412253636898,
+          "norm_dW_act": 0.01866350125927716,
+          "tol_act": 5.705055281374144e-10,
+          "solve_ms": 38.1979,
+          "chk_ms": 38.9982,
+          "st_ms": 0.0009,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.8.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.043319968320500994,
+          "norm_W_new": 0.050191042627815693,
+          "norm_dW_candidate": 0.009138503387313998,
+          "norm_dW_fp64_final": 0.009138503387313998,
+          "c_before": [
+            0.00018740414910461425
+          ],
+          "c_after": [
+            0.00018740414910461425
+          ],
+          "c_before_norm": [
+            0.613459368328626
+          ],
+          "c_after_norm": [
+            0.613459368328626
+          ],
+          "c_before_norm_min": 0.613459368328626,
+          "c_after_norm_min": 0.613459368328626,
+          "kappa_cancel": 10.232639523680428,
+          "tol_rel": 2.978090058220675e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.613459368328626,
+          "norm_dW_act": 0.009138503387313998,
+          "tol_act": 2.978090058220675e-10,
+          "solve_ms": 9.1969,
+          "chk_ms": 9.0858,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.8.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.046105191580027696,
+          "norm_W_new": 0.05509749753685479,
+          "norm_dW_candidate": 0.010883723748086474,
+          "norm_dW_fp64_final": 0.010883723748086474,
+          "c_before": [
+            0.00026622237602448996
+          ],
+          "c_after": [
+            0.00026622237602448996
+          ],
+          "c_before_norm": [
+            0.702202262011701
+          ],
+          "c_after_norm": [
+            0.702202262011701
+          ],
+          "c_before_norm_min": 0.702202262011701,
+          "c_after_norm_min": 0.702202262011701,
+          "kappa_cancel": 9.2985352678283,
+          "tol_rel": 2.7062299393083374e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.702202262011701,
+          "norm_dW_act": 0.010883723748086474,
+          "tol_act": 2.7062299393083374e-10,
+          "solve_ms": 8.859,
+          "chk_ms": 8.7806,
+          "st_ms": 0.0007,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.9.mlp.down_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04305864704857685,
+          "norm_W_new": 0.050996980004256114,
+          "norm_dW_candidate": 0.010914552728686874,
+          "norm_dW_fp64_final": 0.010914552728686874,
+          "c_before": [
+            0.00019781035617165497
+          ],
+          "c_after": [
+            0.00019781035617165497
+          ],
+          "c_before_norm": [
+            0.545028775120872
+          ],
+          "c_after_norm": [
+            0.545028775120872
+          ],
+          "c_before_norm_min": 0.545028775120872,
+          "c_after_norm_min": 0.545028775120872,
+          "kappa_cancel": 8.617451341421003,
+          "tol_rel": 5.016016856197386e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.545028775120872,
+          "norm_dW_act": 0.010914552728686874,
+          "tol_act": 5.016016856197386e-10,
+          "solve_ms": 34.7228,
+          "chk_ms": 36.6607,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.9.mlp.up_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.08394563649062771,
+          "norm_W_new": 0.09685788654908552,
+          "norm_dW_candidate": 0.018220660283592604,
+          "norm_dW_fp64_final": 0.018220660283592604,
+          "c_before": [
+            0.0006543913302059683
+          ],
+          "c_after": [
+            0.0006543913302059683
+          ],
+          "c_before_norm": [
+            0.5465813397762128
+          ],
+          "c_after_norm": [
+            0.5465813397762128
+          ],
+          "c_before_norm_min": 0.5465813397762128,
+          "c_after_norm_min": 0.5465813397762128,
+          "kappa_cancel": 9.922995117938934,
+          "tol_rel": 5.77594335070982e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5465813397762128,
+          "norm_dW_act": 0.018220660283592604,
+          "tol_act": 5.77594335070982e-10,
+          "solve_ms": 41.51,
+          "chk_ms": 37.1875,
+          "st_ms": 0.0008,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.9.self_attn.q_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04359840783231424,
+          "norm_W_new": 0.050289360174935925,
+          "norm_dW_candidate": 0.009120739050860489,
+          "norm_dW_fp64_final": 0.009120739050860489,
+          "c_before": [
+            0.00017852798655897616
+          ],
+          "c_after": [
+            0.00017852798655897616
+          ],
+          "c_before_norm": [
+            0.5841279352226055
+          ],
+          "c_after_norm": [
+            0.5841279352226055
+          ],
+          "c_before_norm_min": 0.5841279352226055,
+          "c_after_norm_min": 0.5841279352226055,
+          "kappa_cancel": 10.293877226801307,
+          "tol_rel": 2.9959125755125735e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.5841279352226055,
+          "norm_dW_act": 0.009120739050860489,
+          "tol_act": 2.9959125755125735e-10,
+          "solve_ms": 8.8938,
+          "chk_ms": 9.0156,
+          "st_ms": 0.0006,
+          "error": ""
+        },
+        {
+          "step_label": "p3a_step_1",
+          "module_id": "base_model.model.model.layers.9.self_attn.v_proj",
+          "branch": "PRECHECK_ALREADY_FEASIBLE",
+          "activated": false,
+          "action": "COMMITTED",
+          "fp64_status": "FP64_SOLVER_PASS",
+          "commit_status": "FP32_COMMIT_PASS",
+          "fp64_solver_status": "PASS_FEASIBLE",
+          "fp_certified": true,
+          "fp_iters": 0,
+          "eff_rank": -1,
+          "cond_B": 1.0,
+          "norm_W_old": 0.04538701296545989,
+          "norm_W_new": 0.054296091205839114,
+          "norm_dW_candidate": 0.010785777307040964,
+          "norm_dW_fp64_final": 0.010785777307040964,
+          "c_before": [
+            0.0002581720148752656
+          ],
+          "c_after": [
+            0.0002581720148752656
+          ],
+          "c_before_norm": [
+            0.6987249144855507
+          ],
+          "c_after_norm": [
+            0.6987249144855507
+          ],
+          "c_before_norm_min": 0.6987249144855507,
+          "c_after_norm_min": 0.6987249144855507,
+          "kappa_cancel": 9.24208810673532,
+          "tol_rel": 2.6898016532461974e-10,
+          "pre_margins": [
+            0.0
+          ],
+          "final_bounds": [
+            0.0
+          ],
+          "margin_shift_ratio": 0.0,
+          "delta_A_ratio": 0.0,
+          "dW_corr_ratio": 0.0,
+          "writeback_performed": false,
+          "readback_passed": true,
+          "c_act_norm_min": 0.6987249144855507,
+          "norm_dW_act": 0.010785777307040964,
+          "tol_act": 2.6898016532461974e-10,
+          "solve_ms": 9.0701,
+          "chk_ms": 9.0225,
+          "st_ms": 0.0006,
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "elapsed_sec": 18.963
+}

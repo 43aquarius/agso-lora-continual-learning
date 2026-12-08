@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-12-07T20:08:25.576736Z",
+  "source_file": "temp_review_phase2/phase253_r1/cpu_prototype/m5_math.py",
+  "m5_math_DEFAULT_MARGIN_GAMMA": 1.5,
+  "m5_math_DEFAULT_MAX_MARGIN_ITERS": 8,
+  "m5_math_DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+  "cp_DEFAULT_MARGIN_GAMMA": 1.5,
+  "cp_DEFAULT_MAX_MARGIN_ITERS": 8,
+  "cp_DEFAULT_MAX_MARGIN_SHIFT_RATIO": 0.05,
+  "tx_manager_margin_gamma": 1.5,
+  "tx_manager_max_margin_iters": 8,
+  "tx_manager_max_margin_shift_ratio": 0.05,
+  "defaults_match_phase253_r1_exact": true,
+  "defaults_overridden_anywhere": false,
+  "activation_criterion_note": "Pre-check via postcheck_diag(): constraint violated iff c_norm = c_abs / (||dW||_F * ||H||_F) < -tol_rel, where tol_rel = min(1e-9, max(1e-12, 64 * EPS_FP64 * sqrt(d_out*d_in) * kappa_cancel)). DEFAULT_MARGIN_GAMMA=1.5 is the FP32 interior-margin multiplier mu = gamma*(cast_bound + fp64_guard) inside monotone fixed-point certification, NOT an activation threshold. DEFAULT_MAX_MARGIN_SHIFT_RATIO=0.05 caps ||B_new(A_k - A_zero)||_F / ||dW_cand||_F."
+}
