@@ -1,0 +1,106 @@
+[PASS] R315-FI-01 (状态验证异常（非法目标状态）): {'caught': True, 'state': 'IDLE', 'history_len': 0}
+[PASS] R315-FI-02 (迁移矩阵异常（不允许的状态迁移）): {'caught': True, 'state': 'IDLE', 'history_len': 0}
+[PASS] R315-FI-03 (状态提交写入异常（_write_state_atomic）): {'caught': True, 'state': 'IDLE', 'history_len': 0}
+[PASS] R315-FI-04 (历史记录提交异常（_write_history_atomic 原子回滚）): {'caught': True, 'state_rolled_back_to_idle': True, 'history_len': 0}
+[PASS] R315-FI-05 (corrupted 终态锁死与绕过拒绝): {'trans_refused': True, 'reset_refused': True, 'bypass_refused': True, 'token_refused': True}
+[PASS] R315-FI-06 (清理回调异常与清理 API 异常（FI-15 拆分口径）): {'hook_clear_calls': 0, 'api_clear_calls': 1, 'api_clear_succeeded': 0}
+[PASS] R315-FI-07 (线程竞争异常与状态历史一致性): {'history_len': 600, 'final_state': 'IDLE', 'errors': []}
+[PASS] R315-FI-08 (对象初始化异常（半初始化 fail-closed）): {'is_initialized': False, 'refused': True}
+{
+  "suite": "phase255_r3_1_5_fault_injections",
+  "seed": 20261208,
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "R315-FI-01",
+      "title": "状态验证异常（非法目标状态）",
+      "passed": true,
+      "duration_ms": 0.15,
+      "detail": {
+        "caught": true,
+        "state": "IDLE",
+        "history_len": 0
+      }
+    },
+    {
+      "id": "R315-FI-02",
+      "title": "迁移矩阵异常（不允许的状态迁移）",
+      "passed": true,
+      "duration_ms": 0.07,
+      "detail": {
+        "caught": true,
+        "state": "IDLE",
+        "history_len": 0
+      }
+    },
+    {
+      "id": "R315-FI-03",
+      "title": "状态提交写入异常（_write_state_atomic）",
+      "passed": true,
+      "duration_ms": 0.31,
+      "detail": {
+        "caught": true,
+        "state": "IDLE",
+        "history_len": 0
+      }
+    },
+    {
+      "id": "R315-FI-04",
+      "title": "历史记录提交异常（_write_history_atomic 原子回滚）",
+      "passed": true,
+      "duration_ms": 0.24,
+      "detail": {
+        "caught": true,
+        "state_rolled_back_to_idle": true,
+        "history_len": 0
+      }
+    },
+    {
+      "id": "R315-FI-05",
+      "title": "corrupted 终态锁死与绕过拒绝",
+      "passed": true,
+      "duration_ms": 0.09,
+      "detail": {
+        "trans_refused": true,
+        "reset_refused": true,
+        "bypass_refused": true,
+        "token_refused": true
+      }
+    },
+    {
+      "id": "R315-FI-06",
+      "title": "清理回调异常与清理 API 异常（FI-15 拆分口径）",
+      "passed": true,
+      "duration_ms": 1.04,
+      "detail": {
+        "hook_clear_calls": 0,
+        "api_clear_calls": 1,
+        "api_clear_succeeded": 0
+      }
+    },
+    {
+      "id": "R315-FI-07",
+      "title": "线程竞争异常与状态历史一致性",
+      "passed": true,
+      "duration_ms": 9.09,
+      "detail": {
+        "history_len": 600,
+        "final_state": "IDLE",
+        "errors": []
+      }
+    },
+    {
+      "id": "R315-FI-08",
+      "title": "对象初始化异常（半初始化 fail-closed）",
+      "passed": true,
+      "duration_ms": 0.26,
+      "detail": {
+        "is_initialized": false,
+        "refused": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+--- ../phase255_r3_1_4/diagnostics/cleanup_state_machine.py	2026-12-09 06:18:13.483905873 +0000
++++ diagnostics/cleanup_state_machine.py	2026-12-09 06:22:05.705850880 +0000
+@@ -1,32 +1,30 @@
+-"""Coordinator-owned cleanup state machine with construction-time immutable owner binding and strict LIFO OrderedRLock (Phase 2.5.5-R3.1.4).
++"""Coordinator-owned cleanup state machine with single atomic transition commit, zero production test injection, and strict LIFO OrderedRLock (Phase 2.5.5-R3.1.5).
+ 
+ Strict global lock hierarchy:
+   Level 1: BoundaryManager._coord_lock
+   Level 2: Leaf locks (TransactionCoordinator, ManagedWorkerRegistry, ManagedStreamRegistry, CleanupStateMachine)
+ 
+-Hardened invariants (R3.1.4):
+-  1. Zero Deferred Binding in Production:
+-     - Production CleanupStateMachine instances MUST receive a valid Level 1 OrderedRLock
+-       at construction time (`CleanupStateMachine(owner_lock=real_coord_lock)`).
+-     - `CleanupStateMachine()` with no `owner_lock` and `standalone_test_mode=False` is
+-       unconditionally rejected with `OwnerLockBindingError`.
+-     - `bind_owner_lock()`, `_bind_owner_lock_once()`, `_binding_lock`, `_init_hook`, and
+-       `_pre_commit_hook` have been permanently removed; no deferred binding or arbitrary
+-       constructor callback exists.
+-  2. Strict Production vs. Standalone Separation:
+-     - `CleanupStateMachine(standalone_test_mode=True)` creates an explicitly isolated
+-       test-only instance with `owner_lock is None`.
+-     - Production and standalone modes are mutually exclusive and permanently immutable:
+-       neither can be converted into the other.
+-     - Protected attributes cannot be overwritten or deleted via normal attribute access,
+-       and subclassing `CleanupStateMachine` is sealed via `__init_subclass__`.
+-     - Half-initialized instances (constructor exception or `__new__` bypass) fail closed
+-       with `UninitializedStateMachineError`.
+-  3. Strict LIFO Lock Release on OrderedRLock (preserved from R3.1.3):
+-     - Non-LIFO release raises `LockReleaseOrderError` BEFORE touching underlying RLock
+-       or thread-local lock stack.
+-     - Underlying RLock.release() executes BEFORE popping the stack so release errors
+-       never desynchronize lock state vs. thread-local stack.
++Hardened invariants (R3.1.5, preserving all R3.1.4 & R3.1.3 guarantees):
++  1. Zero Production Test-Injection Entry Points:
++     - `inject_state_for_test()` and bare boolean `allow_corrupted_recovery` have been permanently removed.
++     - Even a caller holding the real Level 1 `coord_lock` CANNOT inject arbitrary states, bypass
++       `ALLOWED_TRANSITIONS`, overwrite `_state`/`_history`/`_corrupted`, or clear `_corrupted`.
++  2. Single Controlled Atomic State Write Entry Point (`_commit_transition`):
++     - `_state` and `_history` (stored as an immutable tuple of frozen `StateTransitionRecord`)
++       are mutated ONLY inside `_commit_transition()` after verifying owner lock, non-corrupted
++       status, valid `CleanupState` enum membership, expected current state, and `ALLOWED_TRANSITIONS`.
++     - Any illegal/unknown target or disallowed transition fails closed with `InvalidStateTransitionError`
++       and leaves `_state`, `_history`, and `_corrupted` completely unchanged.
++     - Any exception during record construction or state/history commit rolls back both `_state`
++       and `_history` atomically so they can never diverge.
++  3. Protected Core State Attributes:
++     - `_state`, `state`, `_history`, `history`, `_corrupted`, `is_corrupted` (in addition to all
++       R3.1.4 ownership/init fields) are blocked from normal attribute assignment and deletion.
++  4. Preserved R3.1.4 & R3.1.3 Invariants:
++     - Construction-time immutable Level 1 `owner_lock` binding (zero deferred binding).
++     - Strict production vs. `standalone_test_mode` separation and `__init_subclass__` sealing.
++     - Half-initialized instances fail closed with `UninitializedStateMachineError`.
++     - Strict LIFO `OrderedRLock.release()` with underlying-release exception atomicity.
+ """
+ 
+ from __future__ import annotations
+@@ -79,6 +77,10 @@
+         self.target = target
+ 
+ 
++class CorruptedStateMachineError(InvalidStateTransitionError):
++    """Raised when an operation is attempted on a corrupted state machine (terminal fail-closed)."""
++
++
+ _tls = threading.local()
+ 
+ 
+@@ -145,14 +147,12 @@
+         stack = _held_stack()
+         my_id = id(self)
+ 
+-        # Case 1: Lock is not held by current thread at all (empty stack or absent).
+         if not stack or not any(lock_id == my_id for _, _, lock_id in stack):
+             raise RuntimeError(
+                 f"Attempted to release unheld lock {self.name} "
+                 f"(not held by current thread {threading.current_thread().name})"
+             )
+ 
+-        # Case 2: Lock is held by current thread, but another lock sits above it (non-LIFO).
+         top_level, top_name, top_id = stack[-1]
+         if top_id != my_id:
+             raise LockReleaseOrderError(
+@@ -160,7 +160,6 @@
+                 f"while top of thread lock stack is {top_name} (level {top_level})"
+             )
+ 
+-        # Case 3: Top of stack matches this lock; release underlying RLock BEFORE popping stack.
+         self._lock.release()
+         stack.pop()
+ 
+@@ -213,15 +212,19 @@
+ 
+ 
+ class CleanupStateMachine:
+-    """Coordinator-owned cleanup lifecycle state machine with construction-time immutable binding.
++    """Coordinator-owned cleanup lifecycle state machine with atomic verified transitions and zero test injection.
+ 
+     Security invariants (explicit runtime checks; never relies on Python `assert`):
+       - Sealed against subclassing via `__init_subclass__`.
+       - Production mode MUST provide a valid Level 1 OrderedRLock at construction; deferred
+         binding (`bind_owner_lock`, `_bind_owner_lock_once`, `_binding_lock`) does not exist.
+-      - No arbitrary constructor callbacks (`_init_hook`, `_pre_commit_hook` removed).
+-      - Production mode and `standalone_test_mode` are mutually exclusive and immutable.
+-      - Half-initialized instances fail closed with `UninitializedStateMachineError`.
++      - Zero test-injection methods (`inject_state_for_test` permanently removed).
++      - `_state`, `_history`, `_corrupted` and all ownership fields are protected against
++        normal attribute writes and deletions.
++      - `_history` is stored as an immutable tuple of frozen `StateTransitionRecord`.
++      - All state changes pass through `_commit_transition()` with strict `ALLOWED_TRANSITIONS`
++        enforcement and atomic state+history rollback on failure.
++      - Corrupted state is terminal fail-closed; no boolean flag can clear `_corrupted`.
+     """
+ 
+     _PROTECTED_ATTRS = frozenset(
+@@ -236,6 +239,12 @@
+             "_initialized",
+             "is_initialized",
+             "_lock",
++            "_state",
++            "state",
++            "_history",
++            "history",
++            "_corrupted",
++            "is_corrupted",
+         }
+     )
+ 
+@@ -282,11 +291,11 @@
+             object.__setattr__(self, "_owner_bound", False)
+             object.__setattr__(self, "_standalone_test_mode", True)
+ 
+-        # 4. Initialize internal Level 2 lock, state, and history.
++        # 4. Initialize internal Level 2 lock, immutable history tuple, state, and corrupted flag.
+         object.__setattr__(self, "_lock", OrderedRLock(level=2, name="CleanupStateMachine._lock"))
+-        self._state: object = CleanupState.IDLE
+-        self._history: List[StateTransitionRecord] = []
+-        self._corrupted: bool = False
++        object.__setattr__(self, "_state", CleanupState.IDLE)
++        object.__setattr__(self, "_history", ())
++        object.__setattr__(self, "_corrupted", False)
+ 
+         # 5. Mark initialized ONLY at the very end after all invariants are established.
+         object.__setattr__(self, "_initialized", True)
+@@ -360,10 +369,10 @@
+     def is_corrupted(self) -> bool:
+         self._require_initialized("is_corrupted")
+         with self._lock.hold():
+-            return self._corrupted or not isinstance(self._state, CleanupState)
++            return bool(self._corrupted) or not isinstance(self._state, CleanupState)
+ 
+     def history(self) -> List[Dict[str, object]]:
+-        """Read-only copy of transition history (Level 2 lock only)."""
++        """Read-only deep copy of transition history (Level 2 lock only)."""
+         self._require_initialized("history")
+         with self._lock.hold():
+             return [
+@@ -380,198 +389,180 @@
+     def _state_str(self, val: object) -> str:
+         return val.value if isinstance(val, CleanupState) else f"UNKNOWN({val!r})"
+ 
+-    def transition(self, target: object, reason: str = "") -> CleanupState:
+-        """Attempt transition; requires Level 1 owner lock. Any illegal/unknown target moves to ABORTED."""
+-        self._require_owner_lock("transition")
+-        tid = threading.get_ident()
+-        with self._lock.hold():
+-            prev_str = self._state_str(self._state)
+-            if not isinstance(self._state, CleanupState):
+-                self._corrupted = True
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(), tid, prev_str, CleanupState.ABORTED.value, f"corrupted_current_state:{reason}"
+-                    )
+-                )
+-                return CleanupState.ABORTED
++    def _build_transition_record(
++        self,
++        thread_ident: int,
++        from_state: CleanupState,
++        to_state: CleanupState,
++        reason: str,
++    ) -> StateTransitionRecord:
++        return StateTransitionRecord(
++            timestamp_monotonic=time.monotonic(),
++            thread_ident=thread_ident,
++            from_state=from_state.value,
++            to_state=to_state.value,
++            reason=str(reason),
++        )
+ 
+-            if not isinstance(target, CleanupState):
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(), tid, prev_str, CleanupState.ABORTED.value, f"unknown_target:{target!r}"
+-                    )
+-                )
+-                return CleanupState.ABORTED
++    def _write_state_atomic(self, target: CleanupState) -> None:
++        object.__setattr__(self, "_state", target)
+ 
+-            if target not in ALLOWED_TRANSITIONS.get(self._state, set()):
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(),
+-                        tid,
+-                        prev_str,
+-                        CleanupState.ABORTED.value,
+-                        f"illegal_transition:{prev_str}->{target.value}:{reason}",
+-                    )
+-                )
+-                return CleanupState.ABORTED
++    def _write_history_atomic(self, new_history: Tuple[StateTransitionRecord, ...]) -> None:
++        object.__setattr__(self, "_history", new_history)
+ 
+-            self._state = target
+-            self._history.append(StateTransitionRecord(time.monotonic(), tid, prev_str, target.value, reason))
+-            return target
++    def _mark_corrupted_internal(self) -> None:
++        """Internal-only corruption latch triggered strictly when internal state integrity is violated."""
++        object.__setattr__(self, "_corrupted", True)
+ 
+-    def transition_or_raise(self, expected_from: CleanupState, target: CleanupState, reason: str = "") -> CleanupState:
+-        """Strict checked transition used by all critical cleanup paths."""
+-        self._require_owner_lock("transition_or_raise")
++    def _commit_transition(
++        self,
++        expected_from: Optional[CleanupState],
++        target: object,
++        reason: str,
++        *,
++        op_name: str,
++    ) -> CleanupState:
++        """Single controlled state+history commit point.
++
++        Guarantees:
++          - Requires valid Level 1 owner lock (or standalone_test_mode).
++          - Rejects corrupted/non-enum current state with `CorruptedStateMachineError` (no mutation).
++          - Rejects non-CleanupState targets, mismatched `expected_from`, or transitions absent from
++            `ALLOWED_TRANSITIONS` with `InvalidStateTransitionError` leaving `_state`, `_history`,
++            and `_corrupted` completely untouched.
++          - Commits `_state` and `_history` atomically under Level 2 `_lock`; if either write
++            raises an exception, rolls back both to `(prev_state, prev_history)` before re-raising.
++        """
++        self._require_owner_lock(op_name)
+         tid = threading.get_ident()
+         with self._lock.hold():
+             cur = self._state
+             cur_str = self._state_str(cur)
+-            if not isinstance(cur, CleanupState) or self._corrupted:
+-                self._corrupted = True
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(),
+-                        tid,
+-                        cur_str,
+-                        CleanupState.ABORTED.value,
+-                        f"corrupted_before_transition:{reason}",
+-                    )
+-                )
+-                raise InvalidStateTransitionError(
+-                    f"State machine corrupted/unknown ({cur_str}) before transition to {target!r}",
+-                    current_state=cur_str,
+-                    expected_from=expected_from.value if isinstance(expected_from, CleanupState) else str(expected_from),
+-                    target=target.value if isinstance(target, CleanupState) else str(target),
+-                )
+ 
+-            if not isinstance(expected_from, CleanupState) or cur != expected_from:
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(),
+-                        tid,
+-                        cur_str,
+-                        CleanupState.ABORTED.value,
+-                        f"unexpected_from_state:expected={expected_from!r},actual={cur_str}:{reason}",
+-                    )
+-                )
+-                raise InvalidStateTransitionError(
+-                    f"Expected state {expected_from!r}, found {cur_str} (attempted -> {target!r})",
++            if self._corrupted or not isinstance(cur, CleanupState):
++                if not self._corrupted:
++                    self._mark_corrupted_internal()
++                raise CorruptedStateMachineError(
++                    f"State machine is corrupted ({cur_str}); refusing {op_name} -> {target!r}",
+                     current_state=cur_str,
+-                    expected_from=expected_from.value if isinstance(expected_from, CleanupState) else str(expected_from),
++                    expected_from=expected_from.value if isinstance(expected_from, CleanupState) else (
++                        None if expected_from is None else str(expected_from)
++                    ),
+                     target=target.value if isinstance(target, CleanupState) else str(target),
+                 )
+ 
+-            if not isinstance(target, CleanupState) or target not in ALLOWED_TRANSITIONS.get(cur, set()):
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(),
+-                        tid,
+-                        cur_str,
+-                        CleanupState.ABORTED.value,
+-                        f"illegal_transition:{cur_str}->{target!r}:{reason}",
++            if expected_from is not None:
++                if not isinstance(expected_from, CleanupState) or cur != expected_from:
++                    raise InvalidStateTransitionError(
++                        f"Expected state {expected_from!r}, found {cur_str} (attempted -> {target!r})",
++                        current_state=cur_str,
++                        expected_from=expected_from.value if isinstance(expected_from, CleanupState) else str(expected_from),
++                        target=target.value if isinstance(target, CleanupState) else str(target),
+                     )
+-                )
++
++            if not isinstance(target, CleanupState):
+                 raise InvalidStateTransitionError(
+-                    f"Illegal state transition {cur_str} -> {target!r} ({reason})",
++                    f"Unknown/illegal target state {target!r} from {cur_str} ({reason})",
+                     current_state=cur_str,
+-                    expected_from=expected_from.value,
+-                    target=target.value if isinstance(target, CleanupState) else str(target),
++                    expected_from=cur_str,
++                    target=str(target),
+                 )
+ 
+-            self._state = target
+-            self._history.append(StateTransitionRecord(time.monotonic(), tid, cur_str, target.value, reason))
+-            if self._state != target or self._state == CleanupState.ABORTED:
++            allowed = ALLOWED_TRANSITIONS.get(cur, set())
++            if target not in allowed:
+                 raise InvalidStateTransitionError(
+-                    f"Post-transition invariant failed: expected {target.value}, got {self._state!r}",
+-                    current_state=self._state_str(self._state),
+-                    expected_from=expected_from.value,
++                    f"Illegal state transition {cur_str} -> {target.value} ({reason})",
++                    current_state=cur_str,
++                    expected_from=cur_str,
+                     target=target.value,
+                 )
++
++            prev_state = cur
++            prev_history: Tuple[StateTransitionRecord, ...] = self._history
++            record = self._build_transition_record(tid, cur, target, reason)
++            new_history = prev_history + (record,)
++
++            try:
++                self._write_state_atomic(target)
++                self._write_history_atomic(new_history)
++            except BaseException:
++                # Roll back both fields so _state and _history can never diverge.
++                object.__setattr__(self, "_state", prev_state)
++                object.__setattr__(self, "_history", prev_history)
++                raise
++
+             return target
+ 
++    def transition(self, target: object, reason: str = "") -> CleanupState:
++        """Verified transition from current state to `target`; fails closed with zero mutation on error."""
++        return self._commit_transition(None, target, reason, op_name="transition")
++
++    def transition_or_raise(self, expected_from: CleanupState, target: CleanupState, reason: str = "") -> CleanupState:
++        """Strict checked transition used by all critical cleanup paths."""
++        new_state = self._commit_transition(expected_from, target, reason, op_name="transition_or_raise")
++        if new_state != target or new_state == CleanupState.ABORTED:
++            raise InvalidStateTransitionError(
++                f"Post-transition invariant failed: expected {target.value}, got {new_state!r}",
++                current_state=self._state_str(new_state),
++                expected_from=expected_from.value if isinstance(expected_from, CleanupState) else str(expected_from),
++                target=target.value if isinstance(target, CleanupState) else str(target),
++            )
++        return new_state
++
+     def assert_state_is(self, expected: CleanupState, reason: str = "") -> None:
+-        """Verify current state is exactly `expected` (not ABORTED/UNKNOWN); else abort & raise."""
++        """Verify current state is exactly `expected` (not corrupted/other); fails closed without mutating state."""
+         self._require_owner_lock("assert_state_is")
+-        tid = threading.get_ident()
+         with self._lock.hold():
+             cur = self._state
+             cur_str = self._state_str(cur)
+-            if self._corrupted or not isinstance(cur, CleanupState) or cur != expected:
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(),
+-                        tid,
+-                        cur_str,
+-                        CleanupState.ABORTED.value,
+-                        f"state_assertion_failed:expected={expected.value},actual={cur_str}:{reason}",
+-                    )
++            if self._corrupted or not isinstance(cur, CleanupState):
++                if not self._corrupted:
++                    self._mark_corrupted_internal()
++                raise CorruptedStateMachineError(
++                    f"State assertion failed ({reason}): state machine is corrupted ({cur_str})",
++                    current_state=cur_str,
++                    expected_from=expected.value if isinstance(expected, CleanupState) else str(expected),
+                 )
++            if not isinstance(expected, CleanupState) or cur != expected:
+                 raise InvalidStateTransitionError(
+-                    f"State assertion failed ({reason}): expected {expected.value}, got {cur_str}",
++                    f"State assertion failed ({reason}): expected {expected!r}, got {cur_str}",
+                     current_state=cur_str,
+-                    expected_from=expected.value,
++                    expected_from=expected.value if isinstance(expected, CleanupState) else str(expected),
+                 )
+ 
+     def abort(self, reason: str) -> CleanupState:
+-        """Transition to ABORTED; requires Level 1 owner lock."""
++        """Transition from an active/idle state to ABORTED; idempotent if already ABORTED; fails closed if corrupted."""
+         self._require_owner_lock("abort")
+-        tid = threading.get_ident()
+         with self._lock.hold():
+-            prev_str = self._state_str(self._state)
+-            if self._state != CleanupState.ABORTED:
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(time.monotonic(), tid, prev_str, CleanupState.ABORTED.value, reason)
+-                )
+-            return CleanupState.ABORTED
+-
+-    def reset_to_idle(self, reason: str = "boundary_released", *, allow_corrupted_recovery: bool = False) -> CleanupState:
+-        """Reset from COMPLETED or ABORTED back to IDLE; requires Level 1 owner lock."""
+-        self._require_owner_lock("reset_to_idle")
+-        tid = threading.get_ident()
+-        with self._lock.hold():
+-            prev_str = self._state_str(self._state)
+-            if self._corrupted and not allow_corrupted_recovery:
+-                self._state = CleanupState.ABORTED
+-                self._history.append(
+-                    StateTransitionRecord(
+-                        time.monotonic(),
+-                        tid,
+-                        prev_str,
+-                        CleanupState.ABORTED.value,
+-                        f"refused_reset_while_corrupted:{reason}",
+-                    )
++            cur = self._state
++            if self._corrupted or not isinstance(cur, CleanupState):
++                if not self._corrupted:
++                    self._mark_corrupted_internal()
++                raise CorruptedStateMachineError(
++                    f"Cannot abort corrupted state machine ({self._state_str(cur)})",
++                    current_state=self._state_str(cur),
++                    target=CleanupState.ABORTED.value,
+                 )
++            if cur == CleanupState.ABORTED:
+                 return CleanupState.ABORTED
++            return self._commit_transition(cur, CleanupState.ABORTED, reason, op_name="abort")
+ 
+-            if self._state in (CleanupState.COMPLETED, CleanupState.ABORTED):
+-                self._corrupted = False
+-                self._state = CleanupState.IDLE
+-                self._history.append(
+-                    StateTransitionRecord(time.monotonic(), tid, prev_str, CleanupState.IDLE.value, reason)
+-                )
+-                return CleanupState.IDLE
+-
+-            return self._state if isinstance(self._state, CleanupState) else CleanupState.ABORTED
++    def reset_to_idle(self, reason: str = "boundary_released") -> CleanupState:
++        """Reset from COMPLETED or ABORTED back to IDLE.
+ 
+-    def inject_state_for_test(self, bogus_state: object, *, mark_corrupted: bool = False) -> None:
+-        """Test-only fault-injection hook (still requires Level 1 owner lock or standalone_test_mode)."""
+-        self._require_owner_lock("inject_state_for_test")
+-        tid = threading.get_ident()
++        Corrupted state is terminal fail-closed and CANNOT be cleared by `reset_to_idle()`.
++        """
++        self._require_owner_lock("reset_to_idle")
+         with self._lock.hold():
+-            prev_str = self._state_str(self._state)
+-            self._state = bogus_state
+-            if mark_corrupted or not isinstance(bogus_state, CleanupState):
+-                self._corrupted = True
+-            self._history.append(
+-                StateTransitionRecord(
+-                    time.monotonic(), tid, prev_str, self._state_str(bogus_state), "fault_injected_state"
++            cur = self._state
++            if self._corrupted or not isinstance(cur, CleanupState):
++                if not self._corrupted:
++                    self._mark_corrupted_internal()
++                raise CorruptedStateMachineError(
++                    f"Refused reset_to_idle while state machine is corrupted ({self._state_str(cur)}): {reason}",
++                    current_state=self._state_str(cur),
++                    target=CleanupState.IDLE.value,
+                 )
+-            )
++            if cur == CleanupState.IDLE:
++                return CleanupState.IDLE
++            return self._commit_transition(cur, CleanupState.IDLE, reason, op_name="reset_to_idle")

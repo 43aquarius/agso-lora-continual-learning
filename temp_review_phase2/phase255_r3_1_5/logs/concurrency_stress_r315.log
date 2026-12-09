@@ -1,0 +1,93 @@
+[PASS] 10.2.1_state_injection_attacks_16t_x_100r (0.012s)
+[PASS] 10.2.2_state_transition_race_16t_x_100r (0.056s)
+[PASS] 10.2.3_legal_state_ops_8t_x_1000r (0.436s)
+[PASS] 10.2.4_illegal_state_and_attr_attacks_8t_x_1000r (0.04s)
+[PASS] 10.2.5_cleanup_and_exception_recovery_8t_x_1000r (1.526s)
+{
+  "suite": "phase255_r3_1_5_concurrency_stress",
+  "seed": 20261208,
+  "all_passed": true,
+  "groups": [
+    {
+      "group": "10.2.1_state_injection_attacks_16t_x_100r",
+      "threads": 16,
+      "rounds": 100,
+      "seed": 20261208,
+      "elapsed_seconds": 0.012,
+      "attacker_successes": 0,
+      "blocked_attempts": 8000,
+      "final_state": "IDLE",
+      "history_len": 0,
+      "clear_api_call_count": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "10.2.2_state_transition_race_16t_x_100r",
+      "threads": 16,
+      "rounds": 100,
+      "seed": 20261208,
+      "elapsed_seconds": 0.056,
+      "stats": {
+        "legal_cycles": 800,
+        "illegal_blocked": 800,
+        "state_reads": 1600
+      },
+      "history_len": 3200,
+      "history_consistent": true,
+      "final_state": "IDLE",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "10.2.3_legal_state_ops_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "elapsed_seconds": 0.436,
+      "stats": {
+        "full_cycles": 2000,
+        "reads": 6000
+      },
+      "history_len": 14000,
+      "history_consistent": true,
+      "final_state": "IDLE",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "10.2.4_illegal_state_and_attr_attacks_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "elapsed_seconds": 0.04,
+      "stats": {
+        "attr_blocked": 5230,
+        "illegal_blocked": 2656,
+        "bm_ref_blocked": 2729
+      },
+      "final_state": "IDLE",
+      "history_len": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "10.2.5_cleanup_and_exception_recovery_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "elapsed_seconds": 1.526,
+      "stats": {
+        "clears_ok": 2394,
+        "hook_aborts": 786,
+        "auth_refused": 4820,
+        "lock_timeouts": 0
+      },
+      "clear_api_call_count": 2394,
+      "max_observed_clear_concurrency": 1,
+      "final_state": "IDLE",
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

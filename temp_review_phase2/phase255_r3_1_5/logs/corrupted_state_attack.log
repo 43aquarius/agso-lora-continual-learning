@@ -1,0 +1,6 @@
+test_a8_corrupted_flag_cannot_be_set_cleared_or_bypassed (tests.test_corrupted_state_authorization.TestCorruptedStateAuthorization.test_a8_corrupted_flag_cannot_be_set_cleared_or_bypassed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

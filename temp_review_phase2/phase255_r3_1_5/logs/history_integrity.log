@@ -1,0 +1,10 @@
+test_a7_history_storage_is_immutable_and_copy_mutation_isolated (tests.test_history_integrity.TestHistoryIntegrity.test_a7_history_storage_is_immutable_and_copy_mutation_isolated) ... ok
+test_a11_history_write_exception_rolls_back_state_atomically (tests.test_transition_exception_fail_closed.TestTransitionExceptionFailClosed.test_a11_history_write_exception_rolls_back_state_atomically) ... ok
+test_a11_pre_clear_hook_exception_blocks_clear_api_and_restores_cleanly (tests.test_transition_exception_fail_closed.TestTransitionExceptionFailClosed.test_a11_pre_clear_hook_exception_blocks_clear_api_and_restores_cleanly) ... ok
+test_a11_record_build_exception_leaves_state_and_history_unchanged (tests.test_transition_exception_fail_closed.TestTransitionExceptionFailClosed.test_a11_record_build_exception_leaves_state_and_history_unchanged) ... ok
+test_a11_state_write_exception_rolls_back_atomically (tests.test_transition_exception_fail_closed.TestTransitionExceptionFailClosed.test_a11_state_write_exception_rolls_back_atomically) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

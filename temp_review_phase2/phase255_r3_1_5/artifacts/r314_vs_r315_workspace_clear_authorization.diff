@@ -1,0 +1,52 @@
+--- ../phase255_r3_1_4/diagnostics/workspace_clear_authorization.py	2026-12-09 06:18:13.483905873 +0000
++++ diagnostics/workspace_clear_authorization.py	2026-12-09 06:22:35.002843942 +0000
+@@ -266,6 +266,11 @@
+             raise UninitializedStateMachineError(
+                 f"WorkspaceClearBoundaryManager.{op_name}() refused: instance is not fully initialized"
+             )
++        sm = getattr(self, "_state_machine", None)
++        if not isinstance(sm, CleanupStateMachine) or sm.is_standalone_test_mode:
++            raise UninitializedStateMachineError(
++                f"WorkspaceClearBoundaryManager.{op_name}() refused: invalid or non-production state machine"
++            )
+ 
+     @property
+     def is_initialized(self) -> bool:
+@@ -439,7 +444,11 @@
+                 self._active_token_id = None
+                 self._active_token_epoch = None
+                 self._unblock_all_admissions()
+-                self.state_machine.reset_to_idle("acquire_transition_failed")
++                if not self.state_machine.is_corrupted:
++                    if self.state_machine.state not in (CleanupState.IDLE, CleanupState.COMPLETED, CleanupState.ABORTED):
++                        self.state_machine.abort("acquire_transition_failed")
++                    if self.state_machine.state in (CleanupState.COMPLETED, CleanupState.ABORTED):
++                        self.state_machine.reset_to_idle("acquire_transition_failed")
+             return None, {"granted": False, "reason": f"state_transition_failed:{exc}"}
+         finally:
+             self._coord_lock.release()
+@@ -652,7 +661,10 @@
+             entered_cs = True
+             yield audit
+         except BaseException:
+-            if entered_cs and self.state_machine.state != CleanupState.ABORTED:
++            if entered_cs and not self.state_machine.is_corrupted and self.state_machine.state not in (
++                CleanupState.ABORTED,
++                CleanupState.COMPLETED,
++            ):
+                 self.state_machine.abort("exception_inside_critical_section")
+             raise
+         finally:
+@@ -660,7 +672,9 @@
+                 self._in_critical_section = False
+             if owns_active_lifecycle:
+                 self._consume_and_release_unlocked(token)
+-                if self.state_machine.state not in (CleanupState.COMPLETED, CleanupState.ABORTED):
+-                    self.state_machine.abort("exited_without_completion")
+-                self.state_machine.reset_to_idle("critical_section_exit")
++                if not self.state_machine.is_corrupted:
++                    if self.state_machine.state not in (CleanupState.COMPLETED, CleanupState.ABORTED, CleanupState.IDLE):
++                        self.state_machine.abort("exited_without_completion")
++                    if self.state_machine.state in (CleanupState.COMPLETED, CleanupState.ABORTED):
++                        self.state_machine.reset_to_idle("critical_section_exit")
+             self._coord_lock.release()

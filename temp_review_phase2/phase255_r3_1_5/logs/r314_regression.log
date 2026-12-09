@@ -1,0 +1,87 @@
+
+=== Part 1a: R3.1.5 test_r314_owner_lock_regression.py ===
+diagnostics package bound to: phase255_r3_1_5
+test_16_thread_owner_lock_hijack_zero_winners (cross_test_r314_owner_lock_regression.TestR314OwnerLockRegression.test_16_thread_owner_lock_hijack_zero_winners) ... ok
+test_standalone_mode_isolated_and_half_init_fail_closed (cross_test_r314_owner_lock_regression.TestR314OwnerLockRegression.test_standalone_mode_isolated_and_half_init_fail_closed) ... ok
+test_unbound_production_rejected_and_no_deferred_binding (cross_test_r314_owner_lock_regression.TestR314OwnerLockRegression.test_unbound_production_rejected_and_no_deferred_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+
+=== Part 1b: R3.1.5 test_r314_boundary_reference_regression.py ===
+diagnostics package bound to: phase255_r3_1_5
+test_boundary_manager_refs_immutable (cross_test_r314_boundary_reference_regression.TestR314BoundaryReferenceRegression.test_boundary_manager_refs_immutable) ... ok
+test_ordered_rlock_strict_lifo_and_reverse_acquire (cross_test_r314_boundary_reference_regression.TestR314BoundaryReferenceRegression.test_ordered_rlock_strict_lifo_and_reverse_acquire) ... ok
+test_token_revocation_replay_and_fi15_api_exception_split (cross_test_r314_boundary_reference_regression.TestR314BoundaryReferenceRegression.test_token_revocation_replay_and_fi15_api_exception_split) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+=== Part 2: R3.1.4 test_boundary_manager_reference_immutability.py on R3.1.5 diagnostics ===
+diagnostics package bound to: phase255_r3_1_5
+test_attack_j_concurrent_reference_reads_and_replacement_attacks (cross_test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_attack_j_concurrent_reference_reads_and_replacement_attacks)
+Attack J: 16 threads concurrently read state_machine/coord_lock while attacking references. ... ok
+test_g4_and_attack_h_state_machine_replacement_and_deletion_blocked (cross_test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_g4_and_attack_h_state_machine_replacement_and_deletion_blocked)
+G4 & Attack H: Attacker creates independent fake SM (standalone or with fake lock) and tries to install it. ... ok
+test_g5_coord_lock_replacement_and_deletion_blocked (cross_test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_g5_coord_lock_replacement_and_deletion_blocked)
+G5: Replacing or deleting bm._coord_lock or bm.coord_lock MUST fail; identity invariant holds. ... ok
+test_half_initialized_boundary_manager_fails_closed (cross_test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_half_initialized_boundary_manager_fails_closed)
+Half-initialized BoundaryManager (__new__ or __init__ exception) cannot be used. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
+
+=== Part 3: R3.1.3 test_ordered_rlock_strict_lifo.py on R3.1.5 diagnostics ===
+diagnostics package bound to: phase255_r3_1_5
+test_a_standard_reverse_release_blocked_without_side_effects (cross_test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_a_standard_reverse_release_blocked_without_side_effects)
+Test A: Acquire L1, acquire L2, attempt L1.release() -> LockReleaseOrderError; both remain held. ... ok
+test_b_recursive_reentrancy_and_recursion_depth (cross_test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_b_recursive_reentrancy_and_recursion_depth)
+Test B: Same thread acquires same lock twice; 1st release keeps depth=1, 2nd releases fully. ... ok
+test_c_nested_recursion_blocks_non_top_release (cross_test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_c_nested_recursion_blocks_non_top_release)
+Test C: L1 -> L1 -> L2; releasing non-top L1 fails; then L2 -> L1 -> L1 succeeds. ... ok
+test_d_cross_thread_erroneous_release_rejected (cross_test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_d_cross_thread_erroneous_release_rejected)
+Test D: Thread A holds lock; Thread B attempts release -> RuntimeError (not LockReleaseOrderError). ... ok
+test_e_exception_atomicity_on_underlying_release_failure (cross_test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_e_exception_atomicity_on_underlying_release_failure)
+Test E: Underlying RLock.release() failure leaves thread lock stack untouched; retry succeeds. ... ok
+test_f_multi_level_lock_stress_deterministic (cross_test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_f_multi_level_lock_stress_deterministic)
+Test F: 8 threads x 250 ops with valid acquire/release, recursion, and intentional non-LIFO. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.074s
+
+OK
+
+=== Part 4a: R3.1.2 test_concurrent_cleanup_state_isolation.py on R3.1.5 diagnostics ===
+diagnostics package bound to: phase255_r3_1_5
+test_concurrent_clear_vs_revoke_vs_reader_vs_timeout (cross_test_concurrent_cleanup_state_isolation.TestConcurrentCleanupStateIsolation.test_concurrent_clear_vs_revoke_vs_reader_vs_timeout) ... ok
+test_forged_token_cannot_sabotage_other_threads_valid_boundary (cross_test_concurrent_cleanup_state_isolation.TestConcurrentCleanupStateIsolation.test_forged_token_cannot_sabotage_other_threads_valid_boundary)
+Thread B calling safe_clear with a forged token while Thread A holds a valid token ... ok
+test_reentrant_clear_inside_critical_section_preserves_outer_state (cross_test_concurrent_cleanup_state_isolation.TestConcurrentCleanupStateIsolation.test_reentrant_clear_inside_critical_section_preserves_outer_state)
+Section 4 critical fix: reentrant clear_fn MUST NOT reset outer _in_critical_section or state machine! ... ok
+test_sequential_two_requests_and_recovery_after_api_exception (cross_test_concurrent_cleanup_state_isolation.TestConcurrentCleanupStateIsolation.test_sequential_two_requests_and_recovery_after_api_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.023s
+
+OK
+
+=== Part 4b: R3.1.2 test_lock_order_and_deadlock_r312.py on R3.1.5 diagnostics ===
+diagnostics package bound to: phase255_r3_1_5
+test_01_lock_hierarchy_levels_and_reverse_rejection (cross_test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_01_lock_hierarchy_levels_and_reverse_rejection) ... ok
+test_02_concurrent_worker_start_and_cleanup_no_deadlock (cross_test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_02_concurrent_worker_start_and_cleanup_no_deadlock) ... ok
+test_03_concurrent_stream_registration_and_cleanup_no_deadlock (cross_test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_03_concurrent_stream_registration_and_cleanup_no_deadlock) ... ok
+test_04_concurrent_transaction_start_and_cleanup_no_deadlock (cross_test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_04_concurrent_transaction_start_and_cleanup_no_deadlock) ... ok
+test_05_ordered_rlock_release_without_ownership_fails_safely (cross_test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_05_ordered_rlock_release_without_ownership_fails_safely) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK
+
+CROSS_REGRESSION_SUMMARY: {"r315_owner_lock_reg": 3, "r315_bm_ref_lifo_cleanup_reg": 3, "r314_bm_immutability_on_r315": 4, "r313_lifo_on_r315": 6, "r312_concurrent_iso_on_r315": 4, "r312_lock_order_on_r315": 5}

@@ -1,0 +1,15 @@
+test_a1_with_real_coord_lock_injection_api_absent_and_state_preserved (tests.test_production_state_injection_api_absent.TestProductionStateInjectionApiAbsent.test_a1_with_real_coord_lock_injection_api_absent_and_state_preserved) ... ok
+test_a2_without_coord_lock_injection_api_absent (tests.test_production_state_injection_api_absent.TestProductionStateInjectionApiAbsent.test_a2_without_coord_lock_injection_api_absent) ... ok
+test_reset_to_idle_has_no_allow_corrupted_recovery_param (tests.test_production_state_injection_api_absent.TestProductionStateInjectionApiAbsent.test_reset_to_idle_has_no_allow_corrupted_recovery_param) ... ok
+test_holding_real_coord_lock_still_blocks_disallowed_transitions (tests.test_production_state_write_guard.TestProductionStateWriteGuard.test_holding_real_coord_lock_still_blocks_disallowed_transitions) ... ok
+test_without_coord_lock_all_mutators_rejected (tests.test_production_state_write_guard.TestProductionStateWriteGuard.test_without_coord_lock_all_mutators_rejected) ... ok
+test_a6_forged_and_disallowed_transitions_leave_state_and_history_untouched (tests.test_illegal_transition_atomicity.TestIllegalTransitionAtomicity.test_a6_forged_and_disallowed_transitions_leave_state_and_history_untouched) ... ok
+test_a5_isolated_fixture_and_standalone_cannot_be_installed_on_bm (tests.test_test_fixture_production_isolation.TestTestFixtureProductionIsolation.test_a5_isolated_fixture_and_standalone_cannot_be_installed_on_bm) ... ok
+test_a10_normal_production_cleanup_end_to_end (tests.test_state_injection_attack_matrix.TestStateInjectionAttackMatrix.test_a10_normal_production_cleanup_end_to_end) ... ok
+test_a1_through_a8_combined_attack_matrix_zero_effect (tests.test_state_injection_attack_matrix.TestStateInjectionAttackMatrix.test_a1_through_a8_combined_attack_matrix_zero_effect) ... ok
+test_a9_16_threads_concurrent_state_pollution_and_legal_cycles (tests.test_state_transition_concurrency.TestStateTransitionConcurrency.test_a9_16_threads_concurrent_state_pollution_and_legal_cycles) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.024s
+
+OK

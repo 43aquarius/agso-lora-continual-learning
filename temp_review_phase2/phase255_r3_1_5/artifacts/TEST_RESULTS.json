@@ -1,0 +1,207 @@
+{
+  "phase": "2.5.5-R3.1.5",
+  "verdict": "READY_FOR_INDEPENDENT_REVIEW",
+  "execution_mode": "CPU_ONLY_AUDIT",
+  "gpu_used": false,
+  "cuda_certification_completed": false,
+  "pytest_installed": false,
+  "test_runner": "python3 -m unittest",
+  "seed": 20261208,
+  "r314_vulnerability_reproduction": {
+    "reproduced": true,
+    "inject_state_for_test_existed_on_r314_prod": true,
+    "allow_corrupted_recovery_cleared_corrupted_on_r314": true,
+    "direct_attr_overwrite_succeeded_on_r314": true,
+    "log_file": "logs/vulnerability_reproduction.log"
+  },
+  "unit_and_attack_suites": {
+    "full_unittest_discover": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "log": "logs/full_test_execution.log"
+    },
+    "state_injection_attack_matrix": {
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "log": "logs/state_injection_attack_matrix.log"
+    },
+    "attribute_write_attack": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "log": "logs/attribute_write_attack.log"
+    },
+    "history_integrity": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "log": "logs/history_integrity.log"
+    },
+    "corrupted_state_attack": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "log": "logs/corrupted_state_attack.log"
+    }
+  },
+  "cross_version_regressions": {
+    "counts": {
+      "r315_owner_lock_reg": 3,
+      "r315_bm_ref_lifo_cleanup_reg": 3,
+      "r314_bm_immutability_on_r315": 4,
+      "r313_lifo_on_r315": 6,
+      "r312_concurrent_iso_on_r315": 4,
+      "r312_lock_order_on_r315": 5
+    },
+    "total_cross_version_tests": 25,
+    "all_passed": true,
+    "log": "logs/r314_regression.log"
+  },
+  "fault_injections_r315": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "all_passed": true,
+    "log": "logs/fault_injection_r315.log",
+    "scenarios": [
+      {
+        "id": "R315-FI-01",
+        "title": "状态验证异常（非法目标状态）",
+        "passed": true,
+        "duration_ms": 0.15
+      },
+      {
+        "id": "R315-FI-02",
+        "title": "迁移矩阵异常（不允许的状态迁移）",
+        "passed": true,
+        "duration_ms": 0.07
+      },
+      {
+        "id": "R315-FI-03",
+        "title": "状态提交写入异常（_write_state_atomic）",
+        "passed": true,
+        "duration_ms": 0.31
+      },
+      {
+        "id": "R315-FI-04",
+        "title": "历史记录提交异常（_write_history_atomic 原子回滚）",
+        "passed": true,
+        "duration_ms": 0.24
+      },
+      {
+        "id": "R315-FI-05",
+        "title": "corrupted 终态锁死与绕过拒绝",
+        "passed": true,
+        "duration_ms": 0.09
+      },
+      {
+        "id": "R315-FI-06",
+        "title": "清理回调异常与清理 API 异常（FI-15 拆分口径）",
+        "passed": true,
+        "duration_ms": 1.04
+      },
+      {
+        "id": "R315-FI-07",
+        "title": "线程竞争异常与状态历史一致性",
+        "passed": true,
+        "duration_ms": 9.09
+      },
+      {
+        "id": "R315-FI-08",
+        "title": "对象初始化异常（半初始化 fail-closed）",
+        "passed": true,
+        "duration_ms": 0.26
+      }
+    ]
+  },
+  "concurrency_stress_r315": {
+    "all_passed": true,
+    "log": "logs/concurrency_stress_r315.log",
+    "groups": [
+      {
+        "group": "10.2.1_state_injection_attacks_16t_x_100r",
+        "threads": 16,
+        "rounds": 100,
+        "seed": 20261208,
+        "elapsed_seconds": 0.012,
+        "attacker_successes": 0,
+        "blocked_attempts": 8000,
+        "final_state": "IDLE",
+        "history_len": 0,
+        "clear_api_call_count": 0,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "group": "10.2.2_state_transition_race_16t_x_100r",
+        "threads": 16,
+        "rounds": 100,
+        "seed": 20261208,
+        "elapsed_seconds": 0.056,
+        "stats": {
+          "legal_cycles": 800,
+          "illegal_blocked": 800,
+          "state_reads": 1600
+        },
+        "history_len": 3200,
+        "history_consistent": true,
+        "final_state": "IDLE",
+        "errors": [],
+        "passed": true
+      },
+      {
+        "group": "10.2.3_legal_state_ops_8t_x_1000r",
+        "threads": 8,
+        "rounds_per_thread": 1000,
+        "seed": 20261208,
+        "elapsed_seconds": 0.436,
+        "stats": {
+          "full_cycles": 2000,
+          "reads": 6000
+        },
+        "history_len": 14000,
+        "history_consistent": true,
+        "final_state": "IDLE",
+        "errors": [],
+        "passed": true
+      },
+      {
+        "group": "10.2.4_illegal_state_and_attr_attacks_8t_x_1000r",
+        "threads": 8,
+        "rounds_per_thread": 1000,
+        "seed": 20261208,
+        "elapsed_seconds": 0.04,
+        "stats": {
+          "attr_blocked": 5230,
+          "illegal_blocked": 2656,
+          "bm_ref_blocked": 2729
+        },
+        "final_state": "IDLE",
+        "history_len": 0,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "group": "10.2.5_cleanup_and_exception_recovery_8t_x_1000r",
+        "threads": 8,
+        "rounds_per_thread": 1000,
+        "seed": 20261208,
+        "elapsed_seconds": 1.526,
+        "stats": {
+          "clears_ok": 2394,
+          "hook_aborts": 786,
+          "auth_refused": 4820,
+          "lock_timeouts": 0
+        },
+        "clear_api_call_count": 2394,
+        "max_observed_clear_concurrency": 1,
+        "final_state": "IDLE",
+        "errors": [],
+        "passed": true
+      }
+    ]
+  },
+  "zero_attacker_successes_verified": true
+}

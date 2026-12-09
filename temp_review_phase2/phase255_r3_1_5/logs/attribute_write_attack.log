@@ -1,0 +1,6 @@
+test_a3_and_a4_attribute_overwrite_and_delete_all_blocked (tests.test_production_state_machine_attribute_guard.TestProductionStateMachineAttributeGuard.test_a3_and_a4_attribute_overwrite_and_delete_all_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
