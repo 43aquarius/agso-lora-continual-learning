@@ -1,0 +1,280 @@
+{
+  "phase": "2.5.5-R3.1.2",
+  "title": "Cleanup State Machine Concurrency Isolation, Lock-Timeout Safety & Atomic Clear Authorization",
+  "final_status": "PASS_R3_1_2_CPU_STATE_MACHINE_CONCURRENCY",
+  "scope_disclaimer": "CPU-only deterministic unit, fault-injection, lock-order/deadlock, and 3x1000-iteration concurrency stress verification using FakeCudaHarnessV3. Does NOT certify real CUDA multi-stream, third-party C++/CUDA library streams, DDP/FSDP, or production GPU safety.",
+  "generated_at_utc": "2026-12-09T04:06:48.533080+00:00",
+  "parent_commit": "0e573f1211217462d3eef84be356466b5723207e",
+  "r311_bug_reproduction": {
+    "reproduced": true,
+    "log_file": "logs/r311_bug_reproduction.log",
+    "evidence_summary": {
+      "target": "Phase 2.5.5-R3.1.1 (read-only reproduction)",
+      "bug_reproduced": true,
+      "a_observed_state_while_inside_cs_after_b_timeout": [
+        "IDLE"
+      ],
+      "clear_api_call_count": 1,
+      "thread_a_result": {
+        "status": "PASS_WORKSPACE_CLEARED",
+        "executed": true,
+        "succeeded": true
+      },
+      "thread_b_result": {
+        "status": "REFUSED_LOCK_TIMEOUT",
+        "executed": false
+      },
+      "events": [
+        "A:acquire_authorization granted=True state=VALIDATING",
+        "A:entered_cs state=CRITICAL_SECTION",
+        "B:calling_safe_clear_with_20ms_timeout state_before=CRITICAL_SECTION",
+        "B:returned status=REFUSED_LOCK_TIMEOUT state_after=IDLE",
+        "A:resuming_inside_cs_after_B_timeout observed_shared_state=IDLE",
+        "A:finished status=PASS_WORKSPACE_CLEARED executed=True succeeded=True final_state=IDLE"
+      ],
+      "state_machine_history": [
+        {
+          "timestamp_monotonic": 1896.230835464,
+          "from": "IDLE",
+          "to": "ACQUIRING",
+          "reason": "acquire:cuda:0"
+        },
+        {
+          "timestamp_monotonic": 1896.230899742,
+          "from": "ACQUIRING",
+          "to": "VALIDATING",
+          "reason": "token_issued:tok-1-1e555a79ec39"
+        },
+        {
+          "timestamp_monotonic": 1896.231549523,
+          "from": "VALIDATING",
+          "to": "QUIESCING",
+          "reason": "pre_critical_section"
+        },
+        {
+          "timestamp_monotonic": 1896.231555191,
+          "from": "QUIESCING",
+          "to": "CRITICAL_SECTION",
+          "reason": "entered_cs:tok-1-1e555a79ec39"
+        },
+        {
+          "timestamp_monotonic": 1896.251735592,
+          "from": "CRITICAL_SECTION",
+          "to": "ABORTED",
+          "reason": "lock_timeout:0.02s"
+        },
+        {
+          "timestamp_monotonic": 1896.251750746,
+          "from": "ABORTED",
+          "to": "IDLE",
+          "reason": "lock_timeout"
+        },
+        {
+          "timestamp_monotonic": 1896.251911542,
+          "from": "IDLE",
+          "to": "ABORTED",
+          "reason": "illegal_transition:IDLE->CLEARING:invoke_clear_api"
+        },
+        {
+          "timestamp_monotonic": 1896.251954028,
+          "from": "ABORTED",
+          "to": "ABORTED",
+          "reason": "illegal_transition:ABORTED->COMPLETED:clear_completed"
+        },
+        {
+          "timestamp_monotonic": 1896.25198777,
+          "from": "ABORTED",
+          "to": "IDLE",
+          "reason": "critical_section_exit"
+        }
+      ]
+    }
+  },
+  "r312_suites": {
+    "state_machine_concurrency_unit_tests": {
+      "modules": [
+        "tests/test_state_machine_lock_timeout_isolation.py",
+        "tests/test_state_machine_coordinator_ownership.py",
+        "tests/test_invalid_state_transition_blocks_clear.py",
+        "tests/test_concurrent_cleanup_state_isolation.py"
+      ],
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "log_file": "logs/state_machine_concurrency.log"
+    },
+    "lock_order_and_deadlock_unit_tests": {
+      "modules": [
+        "tests/test_lock_order_and_deadlock_r312.py"
+      ],
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "log_file": "logs/deadlock_tests.log"
+    },
+    "r312_unit_tests_deduplicated_total": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "note": "Exact deduplicated count across the 5 unittest modules in phase255_r3_1_2/tests/."
+    },
+    "fault_injection_suite": {
+      "script": "tests/run_fault_injections_r312.py",
+      "baseline_scenarios": "FI-01..FI-18 (18 scenarios, FI-15 reporting fixed)",
+      "new_r312_scenarios": "FI-19..FI-27 (9 new Section 5.E scenarios)",
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "all_passed": true,
+      "fi_15_call_vs_success_audit": {
+        "scenario_id": "FI-15",
+        "title": "清理 API 抛出异常（含口径修正）",
+        "test_input": "clear_fn raises RuntimeError",
+        "event_order": [
+          "acquire",
+          "enter_cs",
+          "clear_api_invoked_and_raised",
+          "aborted_and_reset_to_idle"
+        ],
+        "expected_result": "api_call_count==1, api_succeeded==False, final_state==IDLE, locks_released==True",
+        "actual_result": "api_invoked=True, api_succeeded=False, call_count=1",
+        "clear_api_call_count": 1,
+        "clear_api_succeeded_count": 0,
+        "all_threads_exited": true,
+        "all_locks_released": true,
+        "all_gates_unblocked": true,
+        "final_state_machine_state": "IDLE",
+        "duration_ms": 0.84,
+        "passed": true
+      },
+      "log_file": "logs/fault_injection.log"
+    },
+    "concurrency_stress_suite": {
+      "script": "tests/run_concurrency_stress_r312.py",
+      "groups_total": 3,
+      "groups_passed": 3,
+      "all_passed": true,
+      "groups": [
+        {
+          "group": "group1_base_concurrency_1000",
+          "iterations": 1000,
+          "elapsed_seconds": 0.277,
+          "stats": {
+            "auth_attempts": 1000,
+            "auth_granted": 1000,
+            "clear_succeeded": 1000,
+            "clear_refused": 0,
+            "tx_completed": 1000,
+            "worker_completed": 200,
+            "stream_ops": 1000,
+            "revokes": 1000
+          },
+          "clear_api_call_count": 1000,
+          "max_observed_clear_concurrency": 1,
+          "consumed_tokens": 1000,
+          "revoked_tokens": 0,
+          "illegal_transitions": 0,
+          "final_state_machine_state": "IDLE",
+          "all_threads_exited": true,
+          "all_locks_released": true,
+          "all_gates_unblocked": true,
+          "errors": [],
+          "passed": true
+        },
+        {
+          "group": "group2_state_machine_competition_1000",
+          "iterations": 1000,
+          "elapsed_seconds": 0.062,
+          "stats": {
+            "clear_attempts": 1000,
+            "clear_succeeded": 490,
+            "clear_api_exceptions": 10,
+            "unauthorized_sm_blocked": 1000,
+            "state_reads": 1000
+          },
+          "clear_api_call_count": 500,
+          "clear_api_succeeded_count": 490,
+          "max_observed_clear_concurrency": 1,
+          "consumed_tokens": 500,
+          "revoked_tokens": 0,
+          "illegal_transitions": 0,
+          "final_state_machine_state": "IDLE",
+          "all_threads_exited": true,
+          "all_locks_released": true,
+          "all_gates_unblocked": true,
+          "errors": [],
+          "passed": true
+        },
+        {
+          "group": "group3_lock_timeout_vs_cleanup_1000",
+          "iterations": 1000,
+          "elapsed_seconds": 0.711,
+          "stats": {
+            "owner_clears_ok": 1000,
+            "competitor_lock_timeouts": 3930,
+            "competitor_other_refusals": 1070
+          },
+          "clear_api_call_count": 1000,
+          "clear_api_succeeded_count": 1000,
+          "max_observed_clear_concurrency": 1,
+          "consumed_tokens": 1000,
+          "revoked_tokens": 0,
+          "illegal_transitions": 0,
+          "final_state_machine_state": "IDLE",
+          "all_threads_exited": true,
+          "all_locks_released": true,
+          "all_gates_unblocked": true,
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "log_file": "logs/concurrency_stress.log"
+    }
+  },
+  "historical_regressions": {
+    "log_file": "logs/regression.log",
+    "phase255_r3_cpu_tests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "phase255_r3_1_cpu_unit_tests": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0
+    },
+    "phase255_r3_1_fault_injection_and_mutations": {
+      "fault_injections": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      "mutations": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      }
+    },
+    "phase255_r3_1_1_cpu_unit_tests": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "phase255_r3_1_1_fault_injections": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "phase255_r3_1_1_concurrency_stress": {
+      "iterations": 1000,
+      "passed": true
+    },
+    "note": "Each historical suite is reported separately without mechanically summing overlapping categories."
+  },
+  "protection_boundaries": {
+    "main_branch_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+    "main_branch_protected_on_github": false,
+    "train_loop4_git_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "historical_directories_unmodified": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "target": "Phase 2.5.5-R3.1.1 (read-only reproduction)",
+  "bug_reproduced": true,
+  "a_observed_state_while_inside_cs_after_b_timeout": [
+    "IDLE"
+  ],
+  "clear_api_call_count": 1,
+  "thread_a_result": {
+    "status": "PASS_WORKSPACE_CLEARED",
+    "executed": true,
+    "succeeded": true
+  },
+  "thread_b_result": {
+    "status": "REFUSED_LOCK_TIMEOUT",
+    "executed": false
+  },
+  "events": [
+    "A:acquire_authorization granted=True state=VALIDATING",
+    "A:entered_cs state=CRITICAL_SECTION",
+    "B:calling_safe_clear_with_20ms_timeout state_before=CRITICAL_SECTION",
+    "B:returned status=REFUSED_LOCK_TIMEOUT state_after=IDLE",
+    "A:resuming_inside_cs_after_B_timeout observed_shared_state=IDLE",
+    "A:finished status=PASS_WORKSPACE_CLEARED executed=True succeeded=True final_state=IDLE"
+  ],
+  "state_machine_history": [
+    {
+      "timestamp_monotonic": 1896.230835464,
+      "from": "IDLE",
+      "to": "ACQUIRING",
+      "reason": "acquire:cuda:0"
+    },
+    {
+      "timestamp_monotonic": 1896.230899742,
+      "from": "ACQUIRING",
+      "to": "VALIDATING",
+      "reason": "token_issued:tok-1-1e555a79ec39"
+    },
+    {
+      "timestamp_monotonic": 1896.231549523,
+      "from": "VALIDATING",
+      "to": "QUIESCING",
+      "reason": "pre_critical_section"
+    },
+    {
+      "timestamp_monotonic": 1896.231555191,
+      "from": "QUIESCING",
+      "to": "CRITICAL_SECTION",
+      "reason": "entered_cs:tok-1-1e555a79ec39"
+    },
+    {
+      "timestamp_monotonic": 1896.251735592,
+      "from": "CRITICAL_SECTION",
+      "to": "ABORTED",
+      "reason": "lock_timeout:0.02s"
+    },
+    {
+      "timestamp_monotonic": 1896.251750746,
+      "from": "ABORTED",
+      "to": "IDLE",
+      "reason": "lock_timeout"
+    },
+    {
+      "timestamp_monotonic": 1896.251911542,
+      "from": "IDLE",
+      "to": "ABORTED",
+      "reason": "illegal_transition:IDLE->CLEARING:invoke_clear_api"
+    },
+    {
+      "timestamp_monotonic": 1896.251954028,
+      "from": "ABORTED",
+      "to": "ABORTED",
+      "reason": "illegal_transition:ABORTED->COMPLETED:clear_completed"
+    },
+    {
+      "timestamp_monotonic": 1896.25198777,
+      "from": "ABORTED",
+      "to": "IDLE",
+      "reason": "critical_section_exit"
+    }
+  ]
+}

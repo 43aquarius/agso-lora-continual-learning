@@ -1,0 +1,16 @@
+{
+  "phase": "2.5.5-R3.1.2",
+  "generated_at_utc": "2026-12-09T04:06:48.525810+00:00",
+  "execution_mode": "CPU_ONLY_DETERMINISTIC_AND_CONCURRENCY_SIMULATION",
+  "gpu_used": false,
+  "cuda_available_in_test_env": false,
+  "python_version": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "python_executable": "python3",
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "git_branch": "review/phase-2-2-temp",
+  "git_parent_head": "0e573f1211217462d3eef84be356466b5723207e",
+  "main_branch_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+  "train_loop4_git_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5"
+}

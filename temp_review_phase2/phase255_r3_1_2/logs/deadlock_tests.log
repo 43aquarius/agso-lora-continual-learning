@@ -1,0 +1,10 @@
+test_01_lock_hierarchy_levels_and_reverse_rejection (tests.test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_01_lock_hierarchy_levels_and_reverse_rejection) ... ok
+test_02_concurrent_worker_start_and_cleanup_no_deadlock (tests.test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_02_concurrent_worker_start_and_cleanup_no_deadlock) ... ok
+test_03_concurrent_stream_registration_and_cleanup_no_deadlock (tests.test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_03_concurrent_stream_registration_and_cleanup_no_deadlock) ... ok
+test_04_concurrent_transaction_start_and_cleanup_no_deadlock (tests.test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_04_concurrent_transaction_start_and_cleanup_no_deadlock) ... ok
+test_05_ordered_rlock_release_without_ownership_fails_safely (tests.test_lock_order_and_deadlock_r312.TestLockOrderAndDeadlockR312.test_05_ordered_rlock_release_without_ownership_fails_safely) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK

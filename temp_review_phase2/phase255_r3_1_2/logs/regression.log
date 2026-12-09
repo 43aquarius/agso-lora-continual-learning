@@ -1,0 +1,644 @@
+=== [1/6] Phase 2.5.5-R3 Original CPU Tests ===
+test_01_capability_detection (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_01_capability_detection) ... ok
+test_02_api_unavailable_fail_closed (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_02_api_unavailable_fail_closed) ... ok
+test_03_api_exception_recorded (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_03_api_exception_recorded) ... ok
+test_04_idempotency_repeated_calls (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_04_idempotency_repeated_calls) ... ok
+test_05_stats_schema_and_snapshot_classification (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_05_stats_schema_and_snapshot_classification) ... ok
+test_06_reject_concurrent_threads_or_active_tx_or_unauthorized (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_06_reject_concurrent_threads_or_active_tx_or_unauthorized) ... ok
+test_07_reject_sticky_cuda_error_or_graph_capture (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_07_reject_sticky_cuda_error_or_graph_capture) ... ok
+test_08_original_8mib_threshold_unchanged (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_08_original_8mib_threshold_unchanged) ... ok
+test_09_clear_failure_never_fakes_p5_pass (test_workspace_clear_cpu.TestWorkspaceClearCPU.test_09_clear_failure_never_fakes_p5_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.109s
+
+OK
+
+=== [2/6] Phase 2.5.5-R3.1 Original CPU Unit Tests ===
+test_01_no_token_or_boolean_true_rejected (test_authorization_token.TestAuthorizationToken.test_01_no_token_or_boolean_true_rejected) ... ok
+test_02_forged_token_rejected (test_authorization_token.TestAuthorizationToken.test_02_forged_token_rejected) ... ok
+test_03_expired_token_rejected (test_authorization_token.TestAuthorizationToken.test_03_expired_token_rejected) ... ok
+test_04_consumed_token_cannot_be_reused (test_authorization_token.TestAuthorizationToken.test_04_consumed_token_cannot_be_reused) ... ok
+test_05_device_mismatch_rejected (test_authorization_token.TestAuthorizationToken.test_05_device_mismatch_rejected) ... ok
+test_06_midflight_revocation_blocks_clear (test_authorization_token.TestAuthorizationToken.test_06_midflight_revocation_blocks_clear) ... ok
+test_01_concurrent_threads_never_overlap_clear_execution (test_concurrent_clear_requests.TestConcurrentClearRequests.test_01_concurrent_threads_never_overlap_clear_execution) ... ok
+test_01_sync_success_and_healthy_allows_clear (test_cuda_health_gate.TestCudaHealthGate.test_01_sync_success_and_healthy_allows_clear) ... ok
+test_02_sync_raises_blocks_clear_zero_calls (test_cuda_health_gate.TestCudaHealthGate.test_02_sync_raises_blocks_clear_zero_calls) ... ok
+test_03_cuda_unhealthy_state_blocks_clear (test_cuda_health_gate.TestCudaHealthGate.test_03_cuda_unhealthy_state_blocks_clear) ... ok
+test_04_cuda_health_probe_missing_blocks_clear (test_cuda_health_gate.TestCudaHealthGate.test_04_cuda_health_probe_missing_blocks_clear) ... ok
+test_05_cuda_health_probe_raises_blocks_clear (test_cuda_health_gate.TestCudaHealthGate.test_05_cuda_health_probe_raises_blocks_clear) ... ok
+test_06_managed_stream_sync_failure_blocks_clear (test_cuda_health_gate.TestCudaHealthGate.test_06_managed_stream_sync_failure_blocks_clear) ... ok
+test_01_not_capturing_allows_clear (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_01_not_capturing_allows_clear) ... ok
+test_02_capturing_true_refuses_and_zero_calls (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_02_capturing_true_refuses_and_zero_calls) ... ok
+test_03_probe_missing_refuses_unknown_and_zero_calls (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_03_probe_missing_refuses_unknown_and_zero_calls) ... ok
+test_04_probe_raises_exception_fail_closed_zero_calls (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_04_probe_raises_exception_fail_closed_zero_calls) ... ok
+test_05_probe_invalid_return_types_fail_closed (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_05_probe_invalid_return_types_fail_closed) ... ok
+test_06_multi_stream_any_capturing_refuses (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_06_multi_stream_any_capturing_refuses) ... ok
+test_07_multi_stream_any_unknown_refuses (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_07_multi_stream_any_unknown_refuses) ... ok
+test_08_untrusted_stream_registry_refuses (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_08_untrusted_stream_registry_refuses) ... ok
+test_09_unmanaged_external_streams_possible_refuses (test_graph_capture_fail_closed.TestGraphCaptureFailClosed.test_09_unmanaged_external_streams_possible_refuses) ... ok
+test_01_full_r3_happy_path_with_new_token_per_clear (test_r3_regression.TestR3Regression.test_01_full_r3_happy_path_with_new_token_per_clear) ... ok
+test_01_active_transaction_blocks_authorization (test_transaction_boundary.TestTransactionBoundary.test_01_active_transaction_blocks_authorization) ... ok
+test_02_idle_transaction_allows_clear (test_transaction_boundary.TestTransactionBoundary.test_02_idle_transaction_allows_clear) ... ok
+test_03_unknown_transaction_state_blocks_clear (test_transaction_boundary.TestTransactionBoundary.test_03_unknown_transaction_state_blocks_clear) ... ok
+test_04_transaction_inspect_exception_blocks_clear (test_transaction_boundary.TestTransactionBoundary.test_04_transaction_inspect_exception_blocks_clear) ... ok
+test_05_new_transaction_blocked_while_boundary_active (test_transaction_boundary.TestTransactionBoundary.test_05_new_transaction_blocked_while_boundary_active) ... ok
+test_06_bypassed_tx_restart_after_issuance_revokes_token_and_blocks_clear (test_transaction_boundary.TestTransactionBoundary.test_06_bypassed_tx_restart_after_issuance_revokes_token_and_blocks_clear) ... ok
+test_01_worker_joins_cleanly_allows_clear (test_worker_join_timeout.TestWorkerJoinTimeout.test_01_worker_joins_cleanly_allows_clear) ... ok
+test_02_worker_timeout_marks_still_running_and_blocks_clear (test_worker_join_timeout.TestWorkerJoinTimeout.test_02_worker_timeout_marks_still_running_and_blocks_clear) ... ok
+test_03_worker_join_exception_blocks_clear (test_worker_join_timeout.TestWorkerJoinTimeout.test_03_worker_join_exception_blocks_clear) ... ok
+test_04_worker_raises_exception_blocks_clear (test_worker_join_timeout.TestWorkerJoinTimeout.test_04_worker_raises_exception_blocks_clear) ... ok
+test_01_worker_alive_before_authorization_blocks_boundary (test_worker_registry.TestWorkerRegistry.test_01_worker_alive_before_authorization_blocks_boundary) ... ok
+test_02_new_worker_blocked_during_active_clear_boundary (test_worker_registry.TestWorkerRegistry.test_02_new_worker_blocked_during_active_clear_boundary) ... ok
+test_03_worker_exited_without_explicit_join_still_blocked (test_worker_registry.TestWorkerRegistry.test_03_worker_exited_without_explicit_join_still_blocked) ... ok
+test_04_inconsistent_registry_blocks_clear (test_worker_registry.TestWorkerRegistry.test_04_inconsistent_registry_blocks_clear) ... ok
+test_05_unknown_worker_state_blocks_clear (test_worker_registry.TestWorkerRegistry.test_05_unknown_worker_state_blocks_clear) ... ok
+test_06_worker_unregisters_in_finally_on_exception (test_worker_registry.TestWorkerRegistry.test_06_worker_unregisters_in_finally_on_exception) ... ok
+test_01_api_absent_blocked_and_never_calls_empty_cache (test_workspace_api_failure.TestWorkspaceApiFailure.test_01_api_absent_blocked_and_never_calls_empty_cache) ... ok
+test_02_api_not_callable_blocked (test_workspace_api_failure.TestWorkspaceApiFailure.test_02_api_not_callable_blocked) ... ok
+test_03_api_raises_records_failure_without_faking_success (test_workspace_api_failure.TestWorkspaceApiFailure.test_03_api_raises_records_failure_without_faking_success) ... ok
+test_04_workspace_clear_separated_from_empty_cache (test_workspace_api_failure.TestWorkspaceApiFailure.test_04_workspace_clear_separated_from_empty_cache) ... ok
+test_05_noop_clear_not_reported_as_real_release (test_workspace_api_failure.TestWorkspaceApiFailure.test_05_noop_clear_not_reported_as_real_release) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.310s
+
+OK
+
+=== [3/6] Phase 2.5.5-R3.1 Original Fault Injection & Mutation Suite ===
+{
+  "total_scenarios": 12,
+  "passed_scenarios": 12,
+  "total_mutations": 3,
+  "passed_mutations": 3,
+  "all_passed": true,
+  "scenarios": [
+    {
+      "scenario_id": "FI-01",
+      "injection": "Graph Capture detection API removed (None)",
+      "expected": "REFUSED_GRAPH_CAPTURE_UNKNOWN & call_count==0",
+      "actual": "REFUSED_GRAPH_CAPTURE_UNKNOWN",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-02",
+      "injection": "Graph Capture detection API raises RuntimeError",
+      "expected": "REFUSED_GRAPH_CAPTURE_UNKNOWN & call_count==0",
+      "actual": "REFUSED_GRAPH_CAPTURE_UNKNOWN",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-03",
+      "injection": "Worker thread sleeps past join timeout",
+      "expected": "WORKER_STILL_RUNNING & call_count==0",
+      "actual": "WORKER_STILL_RUNNING",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-04",
+      "injection": "Worker registry returns UNKNOWN state",
+      "expected": "REFUSED_WORKER_STATE_UNKNOWN & call_count==0",
+      "actual": "REFUSED_WORKER_STATE_UNKNOWN",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-05",
+      "injection": "Transaction state inspection raises RuntimeError",
+      "expected": "REFUSED_TRANSACTION_NOT_IDLE & call_count==0",
+      "actual": "REFUSED_TRANSACTION_NOT_IDLE",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-06",
+      "injection": "CUDA synchronize fails with illegal memory access",
+      "expected": "REFUSED_CUDA_SYNC_FAILED & call_count==0",
+      "actual": "REFUSED_CUDA_SYNC_FAILED",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-07",
+      "injection": "Workspace clear API deleted (None)",
+      "expected": "BLOCKED_CUBLAS_WORKSPACE_CLEAR_API_UNAVAILABLE & call_count==0",
+      "actual": "BLOCKED_CUBLAS_WORKSPACE_CLEAR_API_UNAVAILABLE",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-08",
+      "injection": "Workspace clear API raises RuntimeError",
+      "expected": "FAIL_WORKSPACE_CLEAR & succeeded==False",
+      "actual": "FAIL_WORKSPACE_CLEAR",
+      "clear_api_call_count": 1,
+      "clear_blocked": false,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-09",
+      "injection": "Authorization revoked mid-flight before Step 8",
+      "expected": "REFUSED_BOUNDARY_INVALIDATED & call_count==0",
+      "actual": "REFUSED_BOUNDARY_INVALIDATED",
+      "clear_api_call_count": 0,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-10",
+      "injection": "New worker launch attempted during active clear boundary",
+      "expected": "WorkerAdmissionError raised; clear succeeds cleanly",
+      "actual": "admission_blocked=True,clear=PASS_WORKSPACE_CLEARED",
+      "clear_api_call_count": 1,
+      "clear_blocked": false,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-11",
+      "injection": "Attempt to reuse consumed token",
+      "expected": "REFUSED_UNAUTHORIZED & call_count stays 1",
+      "actual": "r1=PASS_WORKSPACE_CLEARED,r2=REFUSED_UNAUTHORIZED:token_already_consumed",
+      "clear_api_call_count": 1,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    },
+    {
+      "scenario_id": "FI-12",
+      "injection": "6 threads simultaneously contend for clear boundary",
+      "expected": "max_observed_clear_concurrency<=1 & >=1 granted & rest rejected",
+      "actual": "granted=1,max_concurrency=1",
+      "clear_api_call_count": 1,
+      "clear_blocked": true,
+      "passed": true,
+      "details": null
+    }
+  ],
+  "mutations": [
+    {
+      "mutation_id": "MUT-01",
+      "description": "Mutate Graph Capture probe return to non-bool -> must fail safe gate",
+      "detected_and_blocked": true
+    },
+    {
+      "mutation_id": "MUT-02",
+      "description": "Mutate worker join to timeout (ALIVE) -> must fail safe gate",
+      "detected_and_blocked": true
+    },
+    {
+      "mutation_id": "MUT-03",
+      "description": "Mutate authorization token to raw bool True -> must fail safe gate",
+      "detected_and_blocked": true
+    }
+  ]
+}
+
+=== [4/6] Phase 2.5.5-R3.1.1 Original CPU Unit Tests ===
+test_clear_api_exception_releases_locks_and_recovers_state (test_cleanup_atomic_critical_section.TestCleanupAtomicCriticalSection.test_clear_api_exception_releases_locks_and_recovers_state) ... ok
+test_concurrent_clear_requests_only_one_succeeds (test_cleanup_atomic_critical_section.TestCleanupAtomicCriticalSection.test_concurrent_clear_requests_only_one_succeeds) ... ok
+test_reentrant_clear_inside_critical_section_is_blocked (test_cleanup_atomic_critical_section.TestCleanupAtomicCriticalSection.test_reentrant_clear_inside_critical_section_is_blocked) ... ok
+test_safe_path_executes_clear_exactly_once_and_holds_coord_lock (test_cleanup_atomic_critical_section.TestCleanupAtomicCriticalSection.test_safe_path_executes_clear_exactly_once_and_holds_coord_lock) ... ok
+test_token_cannot_be_reused_after_consumption (test_cleanup_atomic_critical_section.TestCleanupAtomicCriticalSection.test_token_cannot_be_reused_after_consumption) ... ok
+test_boundary_manager_drives_state_machine_through_all_states (test_cleanup_state_machine.TestCleanupStateMachine.test_boundary_manager_drives_state_machine_through_all_states) ... ok
+test_full_valid_lifecycle_transitions (test_cleanup_state_machine.TestCleanupStateMachine.test_full_valid_lifecycle_transitions) ... ok
+test_illegal_transition_and_unknown_state_go_to_aborted (test_cleanup_state_machine.TestCleanupStateMachine.test_illegal_transition_and_unknown_state_go_to_aborted) ... ok
+test_unsafe_path_records_aborted_and_resets_to_idle (test_cleanup_state_machine.TestCleanupStateMachine.test_unsafe_path_records_aborted_and_resets_to_idle) ... ok
+test_differential_before_r31_has_toctou_window_after_r311_blocks_it (test_cleanup_toctou_race.TestCleanupToctouRace.test_differential_before_r31_has_toctou_window_after_r311_blocks_it)
+Section 9.B differential proof: ... ok
+test_mutations_cannot_penetrate_critical_section (test_cleanup_toctou_race.TestCleanupToctouRace.test_mutations_cannot_penetrate_critical_section) ... ok
+test_revocation_before_critical_section_blocks_clear (test_cleanup_toctou_race.TestCleanupToctouRace.test_revocation_before_critical_section_blocks_clear) ... ok
+test_all_mutations_simultaneous_with_clear_and_revoke (test_concurrent_state_mutation.TestConcurrentStateMutation.test_all_mutations_simultaneous_with_clear_and_revoke) ... ok
+test_concurrent_stream_registration_and_acquire_authorization_no_deadlock (test_deadlock_stream_registration.TestDeadlockStreamRegistration.test_concurrent_stream_registration_and_acquire_authorization_no_deadlock) ... ok
+test_concurrent_transaction_start_and_acquire_authorization_no_deadlock (test_deadlock_transaction_start.TestDeadlockTransactionStart.test_concurrent_transaction_start_and_acquire_authorization_no_deadlock) ... ok
+test_concurrent_worker_start_and_acquire_authorization_no_deadlock (test_deadlock_worker_start.TestDeadlockWorkerStart.test_concurrent_worker_start_and_acquire_authorization_no_deadlock) ... ok
+test_differential_r31_ab_ba_cycle_detected_vs_r311_no_cycle (test_lock_order_invariants.TestLockOrderInvariants.test_differential_r31_ab_ba_cycle_detected_vs_r311_no_cycle)
+Section 9.D differential proof: ... ok
+test_ordered_rlock_rejects_level2_to_level1_inversion (test_lock_order_invariants.TestLockOrderInvariants.test_ordered_rlock_rejects_level2_to_level1_inversion) ... ok
+test_ordered_rlock_timeout_raises (test_lock_order_invariants.TestLockOrderInvariants.test_ordered_rlock_timeout_raises) ... ok
+test_forged_and_expired_and_wrong_device_tokens_rejected (test_r31_regression.TestR31Regression.test_forged_and_expired_and_wrong_device_tokens_rejected) ... ok
+test_graph_capture_fail_closed_current_stream (test_r31_regression.TestR31Regression.test_graph_capture_fail_closed_current_stream) ... ok
+test_original_8mib_threshold_preserved_unchanged (test_r31_regression.TestR31Regression.test_original_8mib_threshold_preserved_unchanged) ... ok
+test_workspace_api_unavailable_refuses_cleanly (test_r31_regression.TestR31Regression.test_workspace_api_unavailable_refuses_cleanly) ... ok
+test_all_stream_mutations_blocked_during_active_boundary (test_stream_epoch_invalidation.TestStreamEpochInvalidation.test_all_stream_mutations_blocked_during_active_boundary) ... ok
+test_bypass_stream_mutation_after_authorization_invalidates_token (test_stream_epoch_invalidation.TestStreamEpochInvalidation.test_bypass_stream_mutation_after_authorization_invalidates_token) ... ok
+test_register_replace_unregister_advance_epoch_and_version (test_stream_epoch_invalidation.TestStreamEpochInvalidation.test_register_replace_unregister_advance_epoch_and_version) ... ok
+test_untrusted_stream_registry_blocks_clear (test_stream_epoch_invalidation.TestStreamEpochInvalidation.test_untrusted_stream_registry_blocks_clear) ... ok
+test_conservative_default_blocks_clear_when_external_streams_possible (test_stream_registry_boundary.TestStreamRegistryBoundary.test_conservative_default_blocks_clear_when_external_streams_possible) ... ok
+test_differential_before_r31_vs_after_r311_stream_race (test_stream_registry_boundary.TestStreamRegistryBoundary.test_differential_before_r31_vs_after_r311_stream_race)
+Section 9.A differential proof: ... ok
+test_stream_capturing_blocks_clear (test_stream_registry_boundary.TestStreamRegistryBoundary.test_stream_capturing_blocks_clear) ... ok
+test_stream_registration_blocked_during_active_boundary (test_stream_registry_boundary.TestStreamRegistryBoundary.test_stream_registration_blocked_during_active_boundary) ... ok
+test_stream_unknown_and_unavailable_block_clear (test_stream_registry_boundary.TestStreamRegistryBoundary.test_stream_unknown_and_unavailable_block_clear) ... ok
+test_differential_before_r31_vs_after_r311_errored_worker (test_worker_exception_blocks_clear.TestWorkerExceptionBlocksClear.test_differential_before_r31_vs_after_r311_errored_worker)
+Section 9.C differential proof: ... ok
+test_errored_and_joined_worker_blocks_authorization_and_clear (test_worker_exception_blocks_clear.TestWorkerExceptionBlocksClear.test_errored_and_joined_worker_blocks_authorization_and_clear) ... ok
+test_guarded_worker_exception_refuses_clear (test_worker_exception_blocks_clear.TestWorkerExceptionBlocksClear.test_guarded_worker_exception_refuses_clear) ... ok
+test_normal_worker_allows_clear_once (test_worker_exception_blocks_clear.TestWorkerExceptionBlocksClear.test_normal_worker_allows_clear_once) ... ok
+test_improper_unregistration_and_inconsistent_state_block_clear (test_worker_registry_consistency.TestWorkerRegistryConsistency.test_improper_unregistration_and_inconsistent_state_block_clear) ... ok
+test_join_exception_marks_join_failed_and_blocks_clear (test_worker_registry_consistency.TestWorkerRegistryConsistency.test_join_exception_marks_join_failed_and_blocks_clear) ... ok
+test_join_timeout_marks_alive_and_blocks_clear (test_worker_registry_consistency.TestWorkerRegistryConsistency.test_join_timeout_marks_alive_and_blocks_clear) ... ok
+test_missing_exception_info_blocks_clear (test_worker_registry_consistency.TestWorkerRegistryConsistency.test_missing_exception_info_blocks_clear) ... ok
+test_new_worker_blocked_during_active_boundary (test_worker_registry_consistency.TestWorkerRegistryConsistency.test_new_worker_blocked_during_active_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.360s
+
+OK
+
+=== [5/6] Phase 2.5.5-R3.1.1 Original Fault Injection Suite ===
+[PASS] FI-01 (Stream 注册 API 异常): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['register_stream_with_raising_probe', 'acquire_authorization', 'safe_clear'] | actual=clear_executed=False, reason=managed_stream_unknown:s_err:graph_capture_probe_exception
+[PASS] FI-02 (Stream 注册表状态未知): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['set_stream_registry_unavailable', 'acquire_authorization'] | actual=authorized=False, reasons=stream_registry_unavailable_or_untrusted
+[PASS] FI-03 (外部 Stream 可能存在): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['default_unmanaged_external_streams_possible=True', 'acquire_authorization'] | actual=authorized=False, reasons=unmanaged_external_streams_cannot_be_proven_quiescent
+[PASS] FI-04 (token 在最终检查前撤销): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'revoke_before_final_check', 'enter_critical_section'] | actual=clear_executed=False, reason=token_revoked:revoked_before_check
+[PASS] FI-05 (token 在最终检查后尝试撤销): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_entered_after_final_check', 'attacker_attempts_revoke_during_cs', 'cs_exiting'] | actual=clear_executed=True, attacker_revoked_mid_cs=[False]
+[PASS] FI-06 (清理临界区中启动新线程): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_enter', 'cs_exit', 'worker_started_after_cs'] | actual=ordered_strictly_after_cs=True
+[PASS] FI-07 (清理临界区中启动新事务): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_enter', 'cs_exit', 'tx_started_after_cs'] | actual=ordered_strictly_after_cs=True
+[PASS] FI-08 (清理临界区中注册新 Stream): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_enter', 'cs_exit', 'stream_registered_after_cs'] | actual=ordered_strictly_after_cs=True
+[PASS] FI-09 (Worker 线程异常): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['start_errored_worker', 'join_worker', 'acquire_authorization'] | actual=exit_state=JOINED_WITH_EXCEPTION, authorized=False
+[PASS] FI-10 (Worker 线程 join 超时): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['start_slow_worker', 'join_timeout', 'acquire_authorization', 'release_worker'] | actual=exit_state=ALIVE, authorized=False
+[PASS] FI-11 (Worker Registry 状态损坏): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['inject_inconsistent_worker_state', 'acquire_authorization'] | actual=authorized=False, reasons=workers_not_safe:WORKER_REGISTRY_INCONSISTENT:inconsistent_record:corrupt_fi11
+[PASS] FI-12 (Transaction Coordinator 状态未知): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['inject_unknown_tx_state', 'acquire_authorization'] | actual=authorized=False, reasons=transaction_not_idle:UNKNOWN:tx_coord_unknown
+[PASS] FI-13 (锁获取超时): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['holder_acquires_coord_lock', 'acquire_authorization_timeout', 'holder_releases_lock'] | actual=authorized=False, reasons=lock_timeout_after_0.03s
+[PASS] FI-14 (回调抛出异常): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'pre_critical_section_hook_raises'] | actual=clear_executed=False, reason=RuntimeError: callback_exc
+[PASS] FI-15 (清理 API 抛出异常): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'enter_cs', 'clear_api_raises', 'recover_to_idle'] | actual=clear_executed=True, reason=RuntimeError: cublas_internal_error
+[PASS] FI-16 (两个清理请求同时执行): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['req1_authorized', 'req2_refused', 'req1_cleared'] | actual=second_req={'token_is_none': True, 'granted': False, 'reason': 'clear_boundary_already_active'}, total_clears=1
+[PASS] FI-17 (清理授权重复使用): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'first_clear_ok', 'replay_same_token_refused'] | actual=first=True, second=False, total_clears=1
+[PASS] FI-18 (清理过程中尝试重入): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'enter_cs', 'reentrant_clear_refused', 'outer_clear_completed'] | actual=outer=True, inner=False, total_clears=1
+SUMMARY_JSON_START
+{
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "scenarios": [
+    {
+      "scenario_id": "FI-01",
+      "title": "Stream 注册 API 异常",
+      "test_input": "stream capture probe raises RuntimeError",
+      "event_order": [
+        "register_stream_with_raising_probe",
+        "acquire_authorization",
+        "safe_clear"
+      ],
+      "expected_result": "refuse clear, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=managed_stream_unknown:s_err:graph_capture_probe_exception",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 1.04,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-02",
+      "title": "Stream 注册表状态未知",
+      "test_input": "stream_registry.set_registry_available(False)",
+      "event_order": [
+        "set_stream_registry_unavailable",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=stream_registry_unavailable_or_untrusted",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.31,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-03",
+      "title": "外部 Stream 可能存在",
+      "test_input": "unmanaged_external_streams_possible=True",
+      "event_order": [
+        "default_unmanaged_external_streams_possible=True",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=unmanaged_external_streams_cannot_be_proven_quiescent",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.24,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-04",
+      "title": "token 在最终检查前撤销",
+      "test_input": "revoke_active_boundary in pre_critical_section_hook",
+      "event_order": [
+        "acquire_authorization",
+        "revoke_before_final_check",
+        "enter_critical_section"
+      ],
+      "expected_result": "refuse clear, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=token_revoked:revoked_before_check",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.32,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-05",
+      "title": "token 在最终检查后尝试撤销",
+      "test_input": "concurrent revoke_active_boundary while inside critical section",
+      "event_order": [
+        "cs_entered_after_final_check",
+        "attacker_attempts_revoke_during_cs",
+        "cs_exiting"
+      ],
+      "expected_result": "revoke blocked by _coord_lock; atomic clear_api_call_count==1",
+      "actual_result": "clear_executed=True, attacker_revoked_mid_cs=[False]",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 21.38,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-06",
+      "title": "清理临界区中启动新线程",
+      "test_input": "start_managed_worker concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "worker_started_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 41.55,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-07",
+      "title": "清理临界区中启动新事务",
+      "test_input": "begin_transaction concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "tx_started_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 40.96,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-08",
+      "title": "清理临界区中注册新 Stream",
+      "test_input": "register_stream concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "stream_registered_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 41.02,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-09",
+      "title": "Worker 线程异常",
+      "test_input": "managed worker raises RuntimeError",
+      "event_order": [
+        "start_errored_worker",
+        "join_worker",
+        "acquire_authorization"
+      ],
+      "expected_result": "JOINED_WITH_EXCEPTION blocks clear, clear_api_call_count==0",
+      "actual_result": "exit_state=JOINED_WITH_EXCEPTION, authorized=False",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.55,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-10",
+      "title": "Worker 线程 join 超时",
+      "test_input": "join_worker(timeout=0.02) on blocked worker",
+      "event_order": [
+        "start_slow_worker",
+        "join_timeout",
+        "acquire_authorization",
+        "release_worker"
+      ],
+      "expected_result": "ALIVE blocks clear, clear_api_call_count==0",
+      "actual_result": "exit_state=ALIVE, authorized=False",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 20.81,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-11",
+      "title": "Worker Registry 状态损坏",
+      "test_input": "worker_registry.inject_inconsistent_state()",
+      "event_order": [
+        "inject_inconsistent_worker_state",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=workers_not_safe:WORKER_REGISTRY_INCONSISTENT:inconsistent_record:corrupt_fi11",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.31,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-12",
+      "title": "Transaction Coordinator 状态未知",
+      "test_input": "tx_coordinator.inject_unknown_state(True)",
+      "event_order": [
+        "inject_unknown_tx_state",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=transaction_not_idle:UNKNOWN:tx_coord_unknown",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.22,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-13",
+      "title": "锁获取超时",
+      "test_input": "coord_lock held by another thread, lock_timeout=0.03s",
+      "event_order": [
+        "holder_acquires_coord_lock",
+        "acquire_authorization_timeout",
+        "holder_releases_lock"
+      ],
+      "expected_result": "fail-closed refusal, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=lock_timeout_after_0.03s",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 30.72,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-14",
+      "title": "回调抛出异常",
+      "test_input": "pre_critical_section_hook raises RuntimeError",
+      "event_order": [
+        "acquire_authorization",
+        "pre_critical_section_hook_raises"
+      ],
+      "expected_result": "abort cleanly, release boundary, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=RuntimeError: callback_exc",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.32,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-15",
+      "title": "清理 API 抛出异常",
+      "test_input": "backend.clear_cublas_workspaces raises RuntimeError",
+      "event_order": [
+        "acquire_authorization",
+        "enter_cs",
+        "clear_api_raises",
+        "recover_to_idle"
+      ],
+      "expected_result": "exception caught, state reset to IDLE, clear_api_call_count==0",
+      "actual_result": "clear_executed=True, reason=RuntimeError: cublas_internal_error",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.35,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-16",
+      "title": "两个清理请求同时执行",
+      "test_input": "req2 calls acquire_authorization while req1 holds active boundary",
+      "event_order": [
+        "req1_authorized",
+        "req2_refused",
+        "req1_cleared"
+      ],
+      "expected_result": "req2 refused, req1 clears once (clear_api_call_count==1)",
+      "actual_result": "second_req={'token_is_none': True, 'granted': False, 'reason': 'clear_boundary_already_active'}, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 1.05,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-17",
+      "title": "清理授权重复使用",
+      "test_input": "call safe_clear_cublas_workspaces_v3 twice with same token",
+      "event_order": [
+        "acquire_authorization",
+        "first_clear_ok",
+        "replay_same_token_refused"
+      ],
+      "expected_result": "second call refused, clear_api_call_count==1",
+      "actual_result": "first=True, second=False, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.46,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-18",
+      "title": "清理过程中尝试重入",
+      "test_input": "reentrant safe_clear_cublas_workspaces_v3 inside critical section",
+      "event_order": [
+        "acquire_authorization",
+        "enter_cs",
+        "reentrant_clear_refused",
+        "outer_clear_completed"
+      ],
+      "expected_result": "inner call refused, clear_api_call_count==1",
+      "actual_result": "outer=True, inner=False, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.34,
+      "passed": true
+    }
+  ]
+}
+SUMMARY_JSON_END
+
+=== [6/6] Phase 2.5.5-R3.1.1 Original Concurrency Stress Suite ===
+{
+  "iterations": 1000,
+  "elapsed_seconds": 0.093,
+  "stats": {
+    "iterations_target": 1000,
+    "auth_attempts": 1000,
+    "auth_granted": 3,
+    "auth_refused": 997,
+    "clear_executed": 3,
+    "clear_refused": 0,
+    "tx_completed": 827,
+    "tx_blocked": 173,
+    "worker_completed": 82,
+    "worker_blocked": 168,
+    "stream_ops": 991,
+    "stream_blocked": 9,
+    "revokes": 1000
+  },
+  "harness_clear_calls": 3,
+  "final_state_machine_state": "IDLE",
+  "all_threads_exited": true,
+  "all_locks_released": true,
+  "errors": [],
+  "passed": true
+}

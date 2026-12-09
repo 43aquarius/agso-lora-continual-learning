@@ -1,0 +1,77 @@
+{
+  "all_passed": true,
+  "groups": [
+    {
+      "group": "group1_base_concurrency_1000",
+      "iterations": 1000,
+      "elapsed_seconds": 0.277,
+      "stats": {
+        "auth_attempts": 1000,
+        "auth_granted": 1000,
+        "clear_succeeded": 1000,
+        "clear_refused": 0,
+        "tx_completed": 1000,
+        "worker_completed": 200,
+        "stream_ops": 1000,
+        "revokes": 1000
+      },
+      "clear_api_call_count": 1000,
+      "max_observed_clear_concurrency": 1,
+      "consumed_tokens": 1000,
+      "revoked_tokens": 0,
+      "illegal_transitions": 0,
+      "final_state_machine_state": "IDLE",
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "all_gates_unblocked": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "group2_state_machine_competition_1000",
+      "iterations": 1000,
+      "elapsed_seconds": 0.062,
+      "stats": {
+        "clear_attempts": 1000,
+        "clear_succeeded": 490,
+        "clear_api_exceptions": 10,
+        "unauthorized_sm_blocked": 1000,
+        "state_reads": 1000
+      },
+      "clear_api_call_count": 500,
+      "clear_api_succeeded_count": 490,
+      "max_observed_clear_concurrency": 1,
+      "consumed_tokens": 500,
+      "revoked_tokens": 0,
+      "illegal_transitions": 0,
+      "final_state_machine_state": "IDLE",
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "all_gates_unblocked": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "group3_lock_timeout_vs_cleanup_1000",
+      "iterations": 1000,
+      "elapsed_seconds": 0.711,
+      "stats": {
+        "owner_clears_ok": 1000,
+        "competitor_lock_timeouts": 3930,
+        "competitor_other_refusals": 1070
+      },
+      "clear_api_call_count": 1000,
+      "clear_api_succeeded_count": 1000,
+      "max_observed_clear_concurrency": 1,
+      "consumed_tokens": 1000,
+      "revoked_tokens": 0,
+      "illegal_transitions": 0,
+      "final_state_machine_state": "IDLE",
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "all_gates_unblocked": true,
+      "errors": [],
+      "passed": true
+    }
+  ]
+}
