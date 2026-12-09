@@ -1,0 +1,7 @@
+test_a3_no_inject_methods_no_bypass_param_and_sealed (tests.test_transaction_coordinator_production_api.TestTransactionCoordinatorProductionApi.test_a3_no_inject_methods_no_bypass_param_and_sealed) ... ok
+test_a4_begin_transaction_blocked_and_bypass_param_rejected (tests.test_transaction_admission_no_bypass.TestTransactionAdmissionNoBypass.test_a4_begin_transaction_blocked_and_bypass_param_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

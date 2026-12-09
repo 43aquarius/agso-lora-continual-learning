@@ -1,0 +1,8 @@
+test_a9_production_bm_rejects_test_doubles_at_construction_and_setattr (tests.test_test_fixture_production_isolation.TestTestFixtureProductionIsolation.test_a9_production_bm_rejects_test_doubles_at_construction_and_setattr) ... ok
+test_a10_combined_component_attacks_fail_and_legitimate_clear_succeeds (tests.test_cross_component_injection_attacks.TestCrossComponentInjectionAttacks.test_a10_combined_component_attacks_fail_and_legitimate_clear_succeeds) ... ok
+test_a13_all_four_components_consistent_across_lifecycle (tests.test_cross_component_state_consistency.TestCrossComponentStateConsistency.test_a13_all_four_components_consistent_across_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

@@ -1,0 +1,6 @@
+test_a11_holding_real_coord_lock_does_not_grant_injection_or_bypass (tests.test_real_lock_injection_attacks.TestRealLockInjectionAttacks.test_a11_holding_real_coord_lock_does_not_grant_injection_or_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

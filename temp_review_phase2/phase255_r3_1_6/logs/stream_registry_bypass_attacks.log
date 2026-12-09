@@ -1,0 +1,8 @@
+test_a5_no_bypass_params_in_signatures_and_class_sealed (tests.test_stream_registry_no_bypass.TestStreamRegistryNoBypass.test_a5_no_bypass_params_in_signatures_and_class_sealed) ... ok
+test_a6_a7_all_external_mutations_blocked_when_gate_closed (tests.test_stream_registry_admission_integrity.TestStreamRegistryAdmissionIntegrity.test_a6_a7_all_external_mutations_blocked_when_gate_closed) ... ok
+test_a8_genuine_capability_succeeds_forged_and_revoked_rejected (tests.test_stream_internal_cleanup_capability.TestStreamInternalCleanupCapability.test_a8_genuine_capability_succeeds_forged_and_revoked_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

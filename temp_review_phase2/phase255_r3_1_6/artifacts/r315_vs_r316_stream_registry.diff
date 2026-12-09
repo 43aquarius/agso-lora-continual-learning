@@ -1,0 +1,229 @@
+--- a/phase255_r3_1_5/diagnostics/stream_registry.py
++++ b/phase255_r3_1_6/diagnostics/stream_registry.py
+@@ -52,23 +52,67 @@
+     }
+ 
+ 
++@dataclass(frozen=True)
++class InternalCleanupCapability:
++    """Unforgeable capability minted exclusively by an active WorkspaceClearBoundaryManager cleanup boundary."""
++
++    token_id: str
++    coordinator_id: str
++    epoch: int
++    _issuer_nonce: str
++
++    def __init_subclass__(cls, **kwargs: Any) -> None:
++        raise TypeError("InternalCleanupCapability is sealed and cannot be subclassed")
++
++
+ class ManagedStreamRegistry:
+-    """Deadlock-free stream registry with conservative default `unmanaged_external_streams_possible=True`."""
++    """Deadlock-free stream registry with strict admission enforcement, capability-gated cleanup, and protected attrs."""
++
++    _PROTECTED_ATTRS = frozenset(
++        {
++            "_lock",
++            "_coordinator",
++            "_streams",
++            "_unmanaged_external_streams_possible",
++            "_registry_available",
++            "_registry_trusted",
++            "_untrusted_reason",
++            "_admission_blocked",
++            "_block_reason",
++            "_version",
++            "_initialized",
++        }
++    )
++
++    def __init_subclass__(cls, **kwargs: Any) -> None:
++        raise TypeError(f"ManagedStreamRegistry is sealed and cannot be subclassed ({cls.__name__})")
+ 
+     def __init__(self, *, unmanaged_external_streams_possible: bool = True) -> None:
+-        self._lock = OrderedRLock(level=2, name="ManagedStreamRegistry._lock")
+-        self._coordinator: Any = None
+-        self._streams: Dict[str, ManagedStreamRecord] = {}
+-        self._unmanaged_external_streams_possible: bool = bool(unmanaged_external_streams_possible)
+-        self._registry_available: bool = True
+-        self._registry_trusted: bool = True
+-        self._untrusted_reason: Optional[str] = None
+-        self._admission_blocked: bool = False
+-        self._block_reason: Optional[str] = None
+-        self._version: int = 0
++        object.__setattr__(self, "_initialized", False)
++        object.__setattr__(self, "_lock", OrderedRLock(level=2, name="ManagedStreamRegistry._lock"))
++        object.__setattr__(self, "_coordinator", None)
++        object.__setattr__(self, "_streams", {})
++        object.__setattr__(self, "_unmanaged_external_streams_possible", bool(unmanaged_external_streams_possible))
++        object.__setattr__(self, "_registry_available", True)
++        object.__setattr__(self, "_registry_trusted", True)
++        object.__setattr__(self, "_untrusted_reason", None)
++        object.__setattr__(self, "_admission_blocked", False)
++        object.__setattr__(self, "_block_reason", None)
++        object.__setattr__(self, "_version", 0)
++        object.__setattr__(self, "_initialized", True)
++
++    def __setattr__(self, name: str, value: Any) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"ManagedStreamRegistry.{name} is protected and cannot be modified directly")
++        object.__setattr__(self, name, value)
++
++    def __delattr__(self, name: str) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"ManagedStreamRegistry.{name} is protected and cannot be deleted")
++        object.__delattr__(self, name)
+ 
+     def bind_coordinator(self, coordinator: Any) -> None:
+-        self._coordinator = coordinator
++        object.__setattr__(self, "_coordinator", coordinator)
+ 
+     @property
+     def unmanaged_external_streams_possible(self) -> bool:
+@@ -91,13 +135,13 @@
+ 
+     def block_stream_mutations(self, reason: str = "clear_boundary_active") -> None:
+         with self._lock.hold():
+-            self._admission_blocked = True
+-            self._block_reason = reason
++            object.__setattr__(self, "_admission_blocked", True)
++            object.__setattr__(self, "_block_reason", reason)
+ 
+     def unblock_stream_mutations(self) -> None:
+         with self._lock.hold():
+-            self._admission_blocked = False
+-            self._block_reason = None
++            object.__setattr__(self, "_admission_blocked", False)
++            object.__setattr__(self, "_block_reason", None)
+ 
+     def _run_coordinated(self, fn: Callable[[], Any], mutation_event: Optional[str] = None) -> Any:
+         if self._coordinator is not None:
+@@ -112,11 +156,10 @@
+         device_str: str = "cuda:0",
+         is_capturing_fn: Optional[Callable[[], Any]] = None,
+         synchronize_fn: Optional[Callable[[], Any]] = None,
+-        bypass_admission_for_test: bool = False,
+     ) -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                if self._admission_blocked and not bypass_admission_for_test:
++                if self._admission_blocked:
+                     raise StreamAdmissionError(
+                         f"StreamRegistry mutations blocked ({self._block_reason}): cannot register '{stream_id}'"
+                     )
+@@ -128,7 +171,7 @@
+                     synchronize_fn=synchronize_fn,
+                     registered_at_monotonic=time.monotonic(),
+                 )
+-                self._version += 1
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_registered:{stream_id}")
+ 
+@@ -140,11 +183,10 @@
+         device_str: str = "cuda:0",
+         is_capturing_fn: Optional[Callable[[], Any]] = None,
+         synchronize_fn: Optional[Callable[[], Any]] = None,
+-        bypass_admission_for_test: bool = False,
+     ) -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                if self._admission_blocked and not bypass_admission_for_test:
++                if self._admission_blocked:
+                     raise StreamAdmissionError(
+                         f"StreamRegistry mutations blocked ({self._block_reason}): cannot replace '{stream_id}'"
+                     )
+@@ -156,67 +198,75 @@
+                     synchronize_fn=synchronize_fn,
+                     registered_at_monotonic=time.monotonic(),
+                 )
+-                self._version += 1
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_replaced:{stream_id}")
+ 
+-    def unregister_stream(self, stream_id: str, *, bypass_admission_for_test: bool = False) -> None:
++    def unregister_stream(self, stream_id: str) -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                if self._admission_blocked and not bypass_admission_for_test:
++                if self._admission_blocked:
+                     raise StreamAdmissionError(
+                         f"StreamRegistry mutations blocked ({self._block_reason}): cannot unregister '{stream_id}'"
+                     )
+                 self._streams.pop(stream_id, None)
+-                self._version += 1
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_unregistered:{stream_id}")
+ 
++    def unregister_stream_authorized(self, stream_id: str, *, cleanup_capability: InternalCleanupCapability) -> None:
++        """Unregister a stream during an active cleanup boundary ONLY with a verified InternalCleanupCapability."""
++        if not isinstance(cleanup_capability, InternalCleanupCapability):
++            raise StreamAdmissionError("Internal stream cleanup requires a genuine InternalCleanupCapability")
++        if self._coordinator is None or not self._coordinator.verify_internal_cleanup_capability(cleanup_capability):
++            raise StreamAdmissionError("Invalid, revoked, or foreign InternalCleanupCapability refused")
++        with self._lock.hold():
++            self._streams.pop(stream_id, None)
++            object.__setattr__(self, "_version", self._version + 1)
++
+     def update_stream_capture_probe(
+         self,
+         stream_id: str,
+         is_capturing_fn: Optional[Callable[[], Any]],
+-        *,
+-        bypass_admission_for_test: bool = False,
+     ) -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                if self._admission_blocked and not bypass_admission_for_test:
++                if self._admission_blocked:
+                     raise StreamAdmissionError(
+                         f"StreamRegistry mutations blocked ({self._block_reason}): cannot mutate '{stream_id}'"
+                     )
+                 rec = self._streams.get(stream_id)
+                 if rec is not None:
+                     rec.is_capturing_fn = is_capturing_fn
+-                self._version += 1
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_probe_updated:{stream_id}")
+ 
+-    def set_unmanaged_external_streams_possible(self, possible: bool, *, bypass_admission_for_test: bool = False) -> None:
++    def set_unmanaged_external_streams_possible(self, possible: bool) -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                if self._admission_blocked and not bypass_admission_for_test:
++                if self._admission_blocked:
+                     raise StreamAdmissionError("StreamRegistry mutations blocked during active boundary")
+-                self._unmanaged_external_streams_possible = bool(possible)
+-                self._version += 1
++                object.__setattr__(self, "_unmanaged_external_streams_possible", bool(possible))
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"external_streams_flag:{possible}")
+ 
+     def set_registry_available(self, available: bool, reason: str = "stream_registry_unavailable") -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                self._registry_available = bool(available)
+-                self._untrusted_reason = None if available else reason
+-                self._version += 1
++                object.__setattr__(self, "_registry_available", bool(available))
++                object.__setattr__(self, "_untrusted_reason", None if available else reason)
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_registry_available:{available}")
+ 
+     def set_registry_trusted(self, trusted: bool, reason: str = "") -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                self._registry_trusted = bool(trusted)
+-                self._untrusted_reason = None if trusted else (reason or "stream_registry_untrusted")
+-                self._version += 1
++                object.__setattr__(self, "_registry_trusted", bool(trusted))
++                object.__setattr__(self, "_untrusted_reason", None if trusted else (reason or "stream_registry_untrusted"))
++                object.__setattr__(self, "_version", self._version + 1)
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_registry_trusted:{trusted}")
+ 

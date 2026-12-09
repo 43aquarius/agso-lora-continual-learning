@@ -1,0 +1,169 @@
+{
+  "seed": 20261208,
+  "cpu_only": true,
+  "total_suites": 8,
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "suite": "S1_16x100_worker_illegal_state_attacks",
+      "status": "PASS",
+      "elapsed_sec": 0.0045,
+      "details": {
+        "threads": 16,
+        "rounds": 100,
+        "rejected": 1600,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 0,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S2_16x100_tx_admission_bypass_attacks",
+      "status": "PASS",
+      "elapsed_sec": 0.0098,
+      "details": {
+        "threads": 16,
+        "rounds": 100,
+        "rejected": 1600,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 0,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S3_16x100_stream_register_replace_race",
+      "status": "PASS",
+      "elapsed_sec": 0.034,
+      "details": {
+        "threads": 16,
+        "rounds": 100,
+        "ops": 4800,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 0,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S4_16x100_cross_component_pollution_attacks",
+      "status": "PASS",
+      "elapsed_sec": 0.0035,
+      "details": {
+        "threads": 16,
+        "rounds": 100,
+        "rejected": 1600,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 0,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S5_8x1000_legit_worker_lifecycle",
+      "status": "PASS",
+      "elapsed_sec": 0.2322,
+      "details": {
+        "threads": 8,
+        "rounds": 1000,
+        "completed": 8000,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 0,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S6_8x1000_legit_stream_lifecycle",
+      "status": "PASS",
+      "elapsed_sec": 0.2005,
+      "details": {
+        "threads": 8,
+        "rounds": 1000,
+        "completed": 8000,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 0,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S7_8x1000_tx_begin_end_and_recovery",
+      "status": "PASS",
+      "elapsed_sec": 0.8571,
+      "details": {
+        "threads": 8,
+        "rounds": 1000,
+        "completed": 8000,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 16000,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    },
+    {
+      "suite": "S8_cleanup_vs_admission_race",
+      "status": "PASS",
+      "elapsed_sec": 0.0075,
+      "details": {
+        "cleanup_ok": 20,
+        "allowed_admissions": 200,
+        "blocked_admissions": 0,
+        "post": {
+          "residual_threads": 0,
+          "lock_stack_empty": true,
+          "identities_preserved": true,
+          "gates_open": true,
+          "cleanup_state": "IDLE",
+          "tx_history_len": 400,
+          "workers_safe": true,
+          "streams_trusted": true
+        }
+      }
+    }
+  ]
+}

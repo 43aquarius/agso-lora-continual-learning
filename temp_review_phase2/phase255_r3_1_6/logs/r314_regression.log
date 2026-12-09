@@ -1,0 +1,7 @@
+test_r314_and_lifo_and_cleanup_preserved (tests.test_r314_regression.TestR314Regression.test_r314_and_lifo_and_cleanup_preserved) ... ok
+test_a15_recovery_across_all_four_components (tests.test_exception_recovery.TestExceptionRecovery.test_a15_recovery_across_all_four_components) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK

@@ -1,0 +1,131 @@
+{
+  "seed": 20261208,
+  "cpu_only": true,
+  "total_scenarios": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "id": "FI-01",
+      "title": "Worker registration exception (closed gate)",
+      "status": "PASS",
+      "elapsed_sec": 0.0011,
+      "details": {
+        "error_captured": "ManagedWorkerRegistry admission blocked (clear_boundary_active:cuda:0): cannot start 'fi01'"
+      }
+    },
+    {
+      "id": "FI-02",
+      "title": "Worker unregistration exception (unsafe hook removed & attr guarded)",
+      "status": "PASS",
+      "elapsed_sec": 0.0006,
+      "details": {
+        "error_captured": "ManagedWorkerRegistry._workers is protected and cannot be modified directly"
+      }
+    },
+    {
+      "id": "FI-03",
+      "title": "Worker join timeout fail-closed",
+      "status": "PASS",
+      "elapsed_sec": 0.051,
+      "details": {
+        "join_exit_state": "ALIVE",
+        "auth_refusal_reason": "workers_not_safe:WORKER_ALIVE:alive_workers=['worker-1']"
+      }
+    },
+    {
+      "id": "FI-04",
+      "title": "Stream registration exception (closed gate)",
+      "status": "PASS",
+      "elapsed_sec": 0.0004,
+      "details": {
+        "error_captured": "StreamRegistry mutations blocked (clear_boundary_active:cuda:0): cannot register 'fi04_s'"
+      }
+    },
+    {
+      "id": "FI-05",
+      "title": "Stream replacement exception (closed gate)",
+      "status": "PASS",
+      "elapsed_sec": 0.0003,
+      "details": {
+        "error_captured": "StreamRegistry mutations blocked (clear_boundary_active:cuda:0): cannot replace 'fi05_s'"
+      }
+    },
+    {
+      "id": "FI-06",
+      "title": "Stream authorized unregistration exception (forged capability)",
+      "status": "PASS",
+      "elapsed_sec": 0.0005,
+      "details": {
+        "error_captured": "Invalid, revoked, or foreign InternalCleanupCapability refused"
+      }
+    },
+    {
+      "id": "FI-07",
+      "title": "Transaction begin exception (closed gate)",
+      "status": "PASS",
+      "elapsed_sec": 0.0003,
+      "details": {
+        "error_captured": "TransactionCoordinator admission blocked (clear_boundary_active:cuda:0)"
+      }
+    },
+    {
+      "id": "FI-08",
+      "title": "Transaction commit/end exception (unknown tx)",
+      "status": "PASS",
+      "elapsed_sec": 0.0002,
+      "details": {
+        "unknown_tx_noop_preserved_idle": true,
+        "history_len": 0
+      }
+    },
+    {
+      "id": "FI-09",
+      "title": "Transaction rollback/active-tx boundary refusal",
+      "status": "PASS",
+      "elapsed_sec": 0.0002,
+      "details": {
+        "refusal_during_active_tx": "transaction_not_idle:ACTIVE:active_transactions=1"
+      }
+    },
+    {
+      "id": "FI-10",
+      "title": "AdmissionGate direct state tamper exception",
+      "status": "PASS",
+      "elapsed_sec": 0.0002,
+      "details": {
+        "error_captured": "ManagedStreamRegistry._admission_blocked is protected and cannot be modified directly"
+      }
+    },
+    {
+      "id": "FI-11",
+      "title": "Cleanup callback exception & token replay refusal",
+      "status": "PASS",
+      "elapsed_sec": 0.0005,
+      "details": {
+        "first_status": "REFUSED_CRITICAL_SECTION_EXCEPTION",
+        "replay_status": "REFUSED_UNAUTHORIZED"
+      }
+    },
+    {
+      "id": "FI-12",
+      "title": "History update tamper exception (TX & SM)",
+      "status": "PASS",
+      "elapsed_sec": 0.0002,
+      "details": {
+        "tx_err": "TransactionCoordinator._history is protected and cannot be modified directly",
+        "sm_err": "CleanupStateMachine._history is immutable and cannot be modified"
+      }
+    },
+    {
+      "id": "FI-13",
+      "title": "Cross-component recovery exception (worker crash fail-closed)",
+      "status": "PASS",
+      "elapsed_sec": 0.0005,
+      "details": {
+        "worker_exit_state": "JOINED_WITH_EXCEPTION",
+        "fail_closed_reason": "workers_not_safe:WORKER_JOINED_WITH_EXCEPTION:errored_workers=['worker-1']"
+      }
+    }
+  ]
+}

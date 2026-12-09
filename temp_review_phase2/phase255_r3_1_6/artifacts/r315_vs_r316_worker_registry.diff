@@ -1,0 +1,240 @@
+--- a/phase255_r3_1_5/diagnostics/worker_registry.py
++++ b/phase255_r3_1_6/diagnostics/worker_registry.py
+@@ -53,21 +53,51 @@
+ 
+ 
+ class ManagedWorkerRegistry:
+-    """Deadlock-free worker registry (Level 2b lock, zero callbacks under lock)."""
++    """Deadlock-free worker registry (Level 2b lock; zero test injection, sealed, protected attrs)."""
++
++    _PROTECTED_ATTRS = frozenset(
++        {
++            "_lock",
++            "_coordinator",
++            "_workers",
++            "_counter",
++            "_admission_blocked",
++            "_block_reason",
++            "_version",
++            "_state_trusted",
++            "_untrusted_reason",
++            "_initialized",
++        }
++    )
++
++    def __init_subclass__(cls, **kwargs: Any) -> None:
++        raise TypeError(f"ManagedWorkerRegistry is sealed and cannot be subclassed ({cls.__name__})")
+ 
+     def __init__(self) -> None:
+-        self._lock = OrderedRLock(level=2, name="ManagedWorkerRegistry._lock")
+-        self._coordinator: Any = None
+-        self._workers: Dict[str, ManagedWorkerRecord] = {}
+-        self._counter = 0
+-        self._admission_blocked = False
+-        self._block_reason: Optional[str] = None
+-        self._version = 0
+-        self._state_trusted = True
+-        self._untrusted_reason: Optional[str] = None
++        object.__setattr__(self, "_initialized", False)
++        object.__setattr__(self, "_lock", OrderedRLock(level=2, name="ManagedWorkerRegistry._lock"))
++        object.__setattr__(self, "_coordinator", None)
++        object.__setattr__(self, "_workers", {})
++        object.__setattr__(self, "_counter", 0)
++        object.__setattr__(self, "_admission_blocked", False)
++        object.__setattr__(self, "_block_reason", None)
++        object.__setattr__(self, "_version", 0)
++        object.__setattr__(self, "_state_trusted", True)
++        object.__setattr__(self, "_untrusted_reason", None)
++        object.__setattr__(self, "_initialized", True)
++
++    def __setattr__(self, name: str, value: Any) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"ManagedWorkerRegistry.{name} is protected and cannot be modified directly")
++        object.__setattr__(self, name, value)
++
++    def __delattr__(self, name: str) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"ManagedWorkerRegistry.{name} is protected and cannot be deleted")
++        object.__delattr__(self, name)
+ 
+     def bind_coordinator(self, coordinator: Any) -> None:
+-        self._coordinator = coordinator
++        object.__setattr__(self, "_coordinator", coordinator)
+ 
+     @property
+     def version(self) -> int:
+@@ -81,13 +111,13 @@
+ 
+     def block_new_workers(self, reason: str = "clear_boundary_active") -> None:
+         with self._lock.hold():
+-            self._admission_blocked = True
+-            self._block_reason = reason
++            object.__setattr__(self, "_admission_blocked", True)
++            object.__setattr__(self, "_block_reason", reason)
+ 
+     def unblock_new_workers(self) -> None:
+         with self._lock.hold():
+-            self._admission_blocked = False
+-            self._block_reason = None
++            object.__setattr__(self, "_admission_blocked", False)
++            object.__setattr__(self, "_block_reason", None)
+ 
+     def _run_coordinated(self, fn: Callable[[], Any], mutation_event: Optional[str] = None) -> Any:
+         if self._coordinator is not None:
+@@ -116,9 +146,9 @@
+                     wid = worker_id_holder[0]
+                     rec = self._workers.get(wid)
+                     if rec is None:
+-                        self._state_trusted = False
+-                        self._untrusted_reason = f"worker_missing_on_exit:{wid}"
+-                        self._version += 1
++                        object.__setattr__(self, "_state_trusted", False)
++                        object.__setattr__(self, "_untrusted_reason", f"worker_missing_on_exit:{wid}")
++                        object.__setattr__(self, "_version", self._version + 1)
+                         return
+                     if exc_caught is not None:
+                         rec.completed_cleanly = False
+@@ -132,7 +162,7 @@
+                         rec.exception_recorded = False
+                         if rec.joined:
+                             rec.exit_state = WorkerExitState.JOINED_SUCCESSFULLY
+-                    self._version += 1
++                    object.__setattr__(self, "_version", self._version + 1)
+ 
+             self._run_coordinated(_record_exit, mutation_event="worker_exited")
+ 
+@@ -142,7 +172,7 @@
+                     raise WorkerAdmissionError(
+                         f"ManagedWorkerRegistry admission blocked ({self._block_reason}): cannot start '{name}'"
+                     )
+-                self._counter += 1
++                object.__setattr__(self, "_counter", self._counter + 1)
+                 wid = f"worker-{self._counter}"
+                 worker_id_holder.append(wid)
+                 t = threading.Thread(target=_wrapped, name=f"{name}_{wid}", daemon=daemon)
+@@ -155,7 +185,7 @@
+                 )
+                 self._workers[wid] = rec
+                 rec_holder.append(rec)
+-                self._version += 1
++                object.__setattr__(self, "_version", self._version + 1)
+                 t.start()
+                 return wid, t
+ 
+@@ -196,9 +226,9 @@
+             with self._lock.hold():
+                 r = self._workers.get(worker_id)
+                 if r is None:
+-                    self._state_trusted = False
+-                    self._untrusted_reason = f"worker_removed_during_join:{worker_id}"
+-                    self._version += 1
++                    object.__setattr__(self, "_state_trusted", False)
++                    object.__setattr__(self, "_untrusted_reason", f"worker_removed_during_join:{worker_id}")
++                    object.__setattr__(self, "_version", self._version + 1)
+                     return WorkerJoinResult(
+                         worker_id=worker_id,
+                         exit_state=WorkerExitState.UNKNOWN,
+@@ -215,7 +245,7 @@
+                     r.joined = False
+                     r.join_error = f"{type(join_exc).__name__}: {join_exc}"
+                     r.exit_state = WorkerExitState.JOIN_FAILED
+-                    self._version += 1
++                    object.__setattr__(self, "_version", self._version + 1)
+                     return WorkerJoinResult(
+                         worker_id=worker_id,
+                         exit_state=WorkerExitState.JOIN_FAILED,
+@@ -230,7 +260,7 @@
+                 if still_alive:
+                     r.joined = False
+                     r.exit_state = WorkerExitState.ALIVE
+-                    self._version += 1
++                    object.__setattr__(self, "_version", self._version + 1)
+                     return WorkerJoinResult(
+                         worker_id=worker_id,
+                         exit_state=WorkerExitState.ALIVE,
+@@ -245,7 +275,7 @@
+                 r.joined = True
+                 if r.missing_exception_info or r.unregistered_improperly:
+                     r.exit_state = WorkerExitState.UNKNOWN
+-                    self._version += 1
++                    object.__setattr__(self, "_version", self._version + 1)
+                     return WorkerJoinResult(
+                         worker_id=worker_id,
+                         exit_state=WorkerExitState.UNKNOWN,
+@@ -258,7 +288,7 @@
+                     )
+                 if r.exception_recorded:
+                     r.exit_state = WorkerExitState.JOINED_WITH_EXCEPTION
+-                    self._version += 1
++                    object.__setattr__(self, "_version", self._version + 1)
+                     return WorkerJoinResult(
+                         worker_id=worker_id,
+                         exit_state=WorkerExitState.JOINED_WITH_EXCEPTION,
+@@ -271,7 +301,7 @@
+                     )
+                 if r.completed_cleanly:
+                     r.exit_state = WorkerExitState.JOINED_SUCCESSFULLY
+-                    self._version += 1
++                    object.__setattr__(self, "_version", self._version + 1)
+                     return WorkerJoinResult(
+                         worker_id=worker_id,
+                         exit_state=WorkerExitState.JOINED_SUCCESSFULLY,
+@@ -283,7 +313,7 @@
+                         join_error=None,
+                     )
+                 r.exit_state = WorkerExitState.UNKNOWN
+-                self._version += 1
++                object.__setattr__(self, "_version", self._version + 1)
+                 return WorkerJoinResult(
+                     worker_id=worker_id,
+                     exit_state=WorkerExitState.UNKNOWN,
+@@ -378,49 +408,3 @@
+                 "version": self._version,
+                 "total_registered": len(self._workers),
+             }
+-
+-    # --- Fault-injection helpers ---
+-    def inject_unknown_state(self, enabled: bool = True, reason: str = "injected_unknown_worker_state") -> None:
+-        def _op() -> None:
+-            with self._lock.hold():
+-                self._state_trusted = not enabled
+-                self._untrusted_reason = reason if enabled else None
+-                self._version += 1
+-
+-        self._run_coordinated(_op, mutation_event="worker_unknown_injected")
+-
+-    def inject_inconsistent_state(self, worker_id: str = "ghost_worker") -> None:
+-        def _op() -> None:
+-            with self._lock.hold():
+-                self._state_trusted = False
+-                self._untrusted_reason = f"inconsistent_worker_registry:{worker_id}"
+-                self._version += 1
+-
+-        self._run_coordinated(_op, mutation_event="worker_inconsistent_injected")
+-
+-    def inject_missing_exception_info(self, worker_id: str) -> None:
+-        def _op() -> None:
+-            with self._lock.hold():
+-                rec = self._workers.get(worker_id)
+-                if rec is not None:
+-                    rec.missing_exception_info = True
+-                    rec.exit_state = WorkerExitState.UNKNOWN
+-                else:
+-                    self._state_trusted = False
+-                    self._untrusted_reason = f"missing_worker:{worker_id}"
+-                self._version += 1
+-
+-        self._run_coordinated(_op, mutation_event="worker_missing_exc_info")
+-
+-    def force_unregister_worker_unsafe(self, worker_id: str) -> None:
+-        def _op() -> None:
+-            with self._lock.hold():
+-                rec = self._workers.get(worker_id)
+-                if rec is not None:
+-                    rec.unregistered_improperly = True
+-                    rec.exit_state = WorkerExitState.UNKNOWN
+-                self._state_trusted = False
+-                self._untrusted_reason = f"improper_unregistration:{worker_id}"
+-                self._version += 1
+-
+-        self._run_coordinated(_op, mutation_event="worker_improper_unreg")

@@ -1,0 +1,6 @@
+test_a12_midflight_concurrent_admission_and_injection_attacks_all_blocked (tests.test_cleanup_midflight_attacks.TestCleanupMidflightAttacks.test_a12_midflight_concurrent_admission_and_injection_attacks_all_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

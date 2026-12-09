@@ -1,0 +1,32 @@
+{
+  "phase": "phase2.5.5-r3.1.6",
+  "timestamp_utc": "2026-12-09T07:14:25.778279+00:00",
+  "seed": 20261208,
+  "cpu_only": true,
+  "cuda_safety_certified": false,
+  "ast_inventory_r315_public_forbidden_count": 12,
+  "ast_inventory_r316_public_forbidden_count": 0,
+  "ast_inventory_r316_direct_state_writes_count": 0,
+  "unit_and_attack_suites": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "log": "logs/full_test_execution.log"
+  },
+  "fault_injection_scenarios": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "log": "logs/fault_injection_r316.log"
+  },
+  "concurrency_stress_suites": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "log": "logs/concurrency_stress_r316.log"
+  },
+  "total_checks": 36,
+  "total_passed": 36,
+  "total_failed": 0,
+  "verdict": "READY_FOR_INDEPENDENT_REVIEW"
+}

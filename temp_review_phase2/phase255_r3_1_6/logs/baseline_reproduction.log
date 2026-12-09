@@ -1,0 +1,52 @@
+{
+  "target_baseline": "temp_review_phase2/phase255_r3_1_5",
+  "repro_5_1_worker_registry": {
+    "methods_present": {
+      "inject_unknown_state": true,
+      "inject_inconsistent_state": true,
+      "inject_missing_exception_info": true,
+      "force_unregister_worker_unsafe": true
+    },
+    "after_missing_exc_status": "WORKER_STATE_UNKNOWN",
+    "after_force_unreg_trusted": false,
+    "after_unknown_status": "WORKER_REGISTRY_UNTRUSTED",
+    "after_inconsistent_status": "WORKER_REGISTRY_UNTRUSTED"
+  },
+  "repro_5_2_transaction_coordinator": {
+    "methods_present": {
+      "inject_unknown_state": true,
+      "inject_inspect_exception": true
+    },
+    "normal_begin_blocked_when_gate_closed": true,
+    "bypass_begin_succeeded_when_gate_closed": true,
+    "after_inject_unknown_state": "UNKNOWN",
+    "after_inject_inspect_exception": "RuntimeError: repro_tx_exc"
+  },
+  "repro_5_3_stream_registry": {
+    "register_stream": {
+      "normal_blocked": true,
+      "bypass_succeeded": true
+    },
+    "replace_stream": {
+      "normal_blocked": true,
+      "bypass_succeeded": true
+    },
+    "update_stream_capture_probe": {
+      "normal_blocked": true,
+      "bypass_succeeded": true
+    },
+    "set_unmanaged_external_streams_possible": {
+      "normal_blocked": true,
+      "bypass_succeeded": true
+    },
+    "unregister_stream": {
+      "normal_blocked": true,
+      "bypass_succeeded": true
+    }
+  },
+  "repro_5_4_cross_component": {
+    "worker_poison_denies_legitimate_auth": true,
+    "auth_reason": "workers_not_safe:WORKER_REGISTRY_UNTRUSTED:cc_poison"
+  },
+  "all_r315_vulnerabilities_reproduced": true
+}

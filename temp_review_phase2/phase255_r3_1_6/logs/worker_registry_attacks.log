@@ -1,0 +1,7 @@
+test_a1_forbidden_methods_absent_and_class_sealed (tests.test_worker_registry_production_api.TestWorkerRegistryProductionApi.test_a1_forbidden_methods_absent_and_class_sealed) ... ok
+test_a2_protected_attrs_blocked_and_legitimate_lifecycle_works (tests.test_worker_registry_state_integrity.TestWorkerRegistryStateIntegrity.test_a2_protected_attrs_blocked_and_legitimate_lifecycle_works) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

@@ -1,0 +1,249 @@
+--- a/phase255_r3_1_5/diagnostics/workspace_clear_authorization.py
++++ b/phase255_r3_1_6/diagnostics/workspace_clear_authorization.py
+@@ -28,7 +28,7 @@
+     OrderedRLock,
+     UninitializedStateMachineError,
+ )
+-from .stream_registry import GraphCaptureState, ManagedStreamRegistry
++from .stream_registry import GraphCaptureState, InternalCleanupCapability, ManagedStreamRegistry
+ from .worker_registry import ManagedWorkerRegistry
+ 
+ 
+@@ -53,22 +53,49 @@
+ 
+ 
+ class TransactionCoordinator:
+-    """Deadlock-free transaction coordinator (Level 2a lock, zero callbacks under lock)."""
++    """Deadlock-free transaction coordinator (Level 2a lock; zero test injection, strict admission, immutable history)."""
++
++    _PROTECTED_ATTRS = frozenset(
++        {
++            "_lock",
++            "_coordinator",
++            "_active_txs",
++            "_counter",
++            "_admission_blocked",
++            "_block_reason",
++            "_version",
++            "_history",
++            "_initialized",
++        }
++    )
++
++    def __init_subclass__(cls, **kwargs: Any) -> None:
++        raise TypeError(f"TransactionCoordinator is sealed and cannot be subclassed ({cls.__name__})")
+ 
+     def __init__(self) -> None:
+-        self._lock = OrderedRLock(level=2, name="TransactionCoordinator._lock")
+-        self._coordinator: Any = None
+-        self._active_txs: Set[str] = set()
+-        self._counter = 0
+-        self._admission_blocked = False
+-        self._block_reason: Optional[str] = None
+-        self._version = 0
+-        self._unknown_injected = False
+-        self._unknown_reason: Optional[str] = None
+-        self._inspect_exception: Optional[BaseException] = None
++        object.__setattr__(self, "_initialized", False)
++        object.__setattr__(self, "_lock", OrderedRLock(level=2, name="TransactionCoordinator._lock"))
++        object.__setattr__(self, "_coordinator", None)
++        object.__setattr__(self, "_active_txs", set())
++        object.__setattr__(self, "_counter", 0)
++        object.__setattr__(self, "_admission_blocked", False)
++        object.__setattr__(self, "_block_reason", None)
++        object.__setattr__(self, "_version", 0)
++        object.__setattr__(self, "_history", ())
++        object.__setattr__(self, "_initialized", True)
++
++    def __setattr__(self, name: str, value: Any) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"TransactionCoordinator.{name} is protected and cannot be modified directly")
++        object.__setattr__(self, name, value)
++
++    def __delattr__(self, name: str) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"TransactionCoordinator.{name} is protected and cannot be deleted")
++        object.__delattr__(self, name)
+ 
+     def bind_coordinator(self, coordinator: Any) -> None:
+-        self._coordinator = coordinator
++        object.__setattr__(self, "_coordinator", coordinator)
+ 
+     @property
+     def version(self) -> int:
+@@ -80,32 +107,45 @@
+         with self._lock.hold():
+             return self._admission_blocked
+ 
++    def history(self) -> Tuple[Dict[str, Any], ...]:
++        with self._lock.hold():
++            return tuple(dict(item) for item in self._history)
++
+     def block_new_transactions(self, reason: str = "clear_boundary_active") -> None:
+         with self._lock.hold():
+-            self._admission_blocked = True
+-            self._block_reason = reason
++            object.__setattr__(self, "_admission_blocked", True)
++            object.__setattr__(self, "_block_reason", reason)
+ 
+     def unblock_new_transactions(self) -> None:
+         with self._lock.hold():
+-            self._admission_blocked = False
+-            self._block_reason = None
++            object.__setattr__(self, "_admission_blocked", False)
++            object.__setattr__(self, "_block_reason", None)
+ 
+     def _run_coordinated(self, fn: Callable[[], Any], mutation_event: Optional[str] = None) -> Any:
+         if self._coordinator is not None:
+             return self._coordinator.run_coordinated_mutation(fn, mutation_event=mutation_event)
+         return fn()
+ 
+-    def begin_transaction(self, *, bypass_admission_for_test: bool = False) -> str:
++    def begin_transaction(self) -> str:
+         def _op() -> str:
+             with self._lock.hold():
+-                if self._admission_blocked and not bypass_admission_for_test:
++                if self._admission_blocked:
+                     raise TransactionAdmissionError(
+                         f"TransactionCoordinator admission blocked ({self._block_reason})"
+                     )
+-                self._counter += 1
+-                tx_id = f"tx-{self._counter}"
+-                self._active_txs.add(tx_id)
+-                self._version += 1
++                next_counter = self._counter + 1
++                tx_id = f"tx-{next_counter}"
++                prev_history = self._history
++                rec = {"event": "tx_began", "tx_id": tx_id, "timestamp_monotonic": time.monotonic()}
++                try:
++                    object.__setattr__(self, "_counter", next_counter)
++                    self._active_txs.add(tx_id)
++                    object.__setattr__(self, "_version", self._version + 1)
++                    object.__setattr__(self, "_history", prev_history + (rec,))
++                except BaseException:
++                    self._active_txs.discard(tx_id)
++                    object.__setattr__(self, "_history", prev_history)
++                    raise
+                 return tx_id
+ 
+         return self._run_coordinated(_op, mutation_event="tx_began")
+@@ -113,23 +153,24 @@
+     def end_transaction(self, tx_id: str) -> None:
+         def _op() -> None:
+             with self._lock.hold():
+-                self._active_txs.discard(tx_id)
+-                self._version += 1
++                was_present = tx_id in self._active_txs
++                prev_history = self._history
++                rec = {"event": "tx_ended", "tx_id": tx_id, "timestamp_monotonic": time.monotonic()}
++                try:
++                    self._active_txs.discard(tx_id)
++                    object.__setattr__(self, "_version", self._version + 1)
++                    if was_present:
++                        object.__setattr__(self, "_history", prev_history + (rec,))
++                except BaseException:
++                    if was_present:
++                        self._active_txs.add(tx_id)
++                    object.__setattr__(self, "_history", prev_history)
++                    raise
+ 
+         self._run_coordinated(_op, mutation_event="tx_ended")
+ 
+     def inspect_state(self) -> Dict[str, Any]:
+         with self._lock.hold():
+-            if self._inspect_exception is not None:
+-                raise self._inspect_exception
+-            if self._unknown_injected:
+-                return {
+-                    "state": TransactionState.UNKNOWN.value,
+-                    "idle": False,
+-                    "active_count": len(self._active_txs),
+-                    "reason": self._unknown_reason or "tx_coordinator_state_unknown",
+-                    "version": self._version,
+-                }
+             active_count = len(self._active_txs)
+             if active_count > 0:
+                 return {
+@@ -147,23 +188,6 @@
+                 "version": self._version,
+             }
+ 
+-    def inject_unknown_state(self, enabled: bool = True, reason: str = "injected_tx_unknown") -> None:
+-        def _op() -> None:
+-            with self._lock.hold():
+-                self._unknown_injected = bool(enabled)
+-                self._unknown_reason = reason if enabled else None
+-                self._version += 1
+-
+-        self._run_coordinated(_op, mutation_event="tx_unknown_injected")
+-
+-    def inject_inspect_exception(self, exc: Optional[BaseException]) -> None:
+-        def _op() -> None:
+-            with self._lock.hold():
+-                self._inspect_exception = exc
+-                self._version += 1
+-
+-        self._run_coordinated(_op, mutation_event="tx_inspect_exc_injected")
+-
+ 
+ @dataclass(frozen=True)
+ class WorkspaceClearToken:
+@@ -222,6 +246,18 @@
+         object.__setattr__(self, "coordinator_id", f"coord-{secrets.token_hex(6)}")
+         object.__setattr__(self, "_secret_nonce", secrets.token_hex(16))
+ 
++        if type(worker_registry) is not ManagedWorkerRegistry:
++            raise TypeError(
++                f"WorkspaceClearBoundaryManager requires exact ManagedWorkerRegistry, got {type(worker_registry).__name__}"
++            )
++        if type(stream_registry) is not ManagedStreamRegistry:
++            raise TypeError(
++                f"WorkspaceClearBoundaryManager requires exact ManagedStreamRegistry, got {type(stream_registry).__name__}"
++            )
++        if type(tx_coordinator) is not TransactionCoordinator:
++            raise TypeError(
++                f"WorkspaceClearBoundaryManager requires exact TransactionCoordinator, got {type(tx_coordinator).__name__}"
++            )
+         object.__setattr__(self, "worker_registry", worker_registry)
+         object.__setattr__(self, "stream_registry", stream_registry)
+         object.__setattr__(self, "tx_coordinator", tx_coordinator)
+@@ -549,6 +585,39 @@
+                 return True
+         return False
+ 
++    def issue_internal_cleanup_capability(self, token: Any) -> InternalCleanupCapability:
++        """Mint an InternalCleanupCapability bound strictly to the currently active authentic cleanup token."""
++        self._require_initialized("issue_internal_cleanup_capability")
++        with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
++            if not self._is_active_authentic_token_unlocked(token):
++                raise CriticalSectionRefusedError(
++                    "REFUSED_UNAUTHORIZED",
++                    "cannot_issue_cleanup_capability_for_inactive_or_forged_token",
++                )
++            return InternalCleanupCapability(
++                token_id=token.token_id,
++                coordinator_id=self.coordinator_id,
++                epoch=token.epoch,
++                _issuer_nonce=self._secret_nonce,
++            )
++
++    def verify_internal_cleanup_capability(self, cap: Any) -> bool:
++        """Verify an InternalCleanupCapability against the live active unrevoked cleanup boundary."""
++        self._require_initialized("verify_internal_cleanup_capability")
++        if type(cap) is not InternalCleanupCapability:
++            return False
++        with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
++            if not self._boundary_active or self._active_token_id is None:
++                return False
++            if cap.token_id in self._revoked_tokens:
++                return False
++            return (
++                cap.coordinator_id == self.coordinator_id
++                and cap.token_id == self._active_token_id
++                and cap.epoch == self._active_token_epoch
++                and secrets.compare_digest(cap._issuer_nonce, self._secret_nonce)
++            )
++
+     def consume_and_release(self, token: Any) -> bool:
+         with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+             if self._in_critical_section:

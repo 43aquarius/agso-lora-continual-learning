@@ -1,0 +1,49 @@
+--- a/phase255_r3_1_5/diagnostics/cleanup_state_machine.py
++++ b/phase255_r3_1_6/diagnostics/cleanup_state_machine.py
+@@ -410,10 +410,6 @@
+     def _write_history_atomic(self, new_history: Tuple[StateTransitionRecord, ...]) -> None:
+         object.__setattr__(self, "_history", new_history)
+ 
+-    def _mark_corrupted_internal(self) -> None:
+-        """Internal-only corruption latch triggered strictly when internal state integrity is violated."""
+-        object.__setattr__(self, "_corrupted", True)
+-
+     def _commit_transition(
+         self,
+         expected_from: Optional[CleanupState],
+@@ -441,7 +437,7 @@
+ 
+             if self._corrupted or not isinstance(cur, CleanupState):
+                 if not self._corrupted:
+-                    self._mark_corrupted_internal()
++                    object.__setattr__(self, "_corrupted", True)
+                 raise CorruptedStateMachineError(
+                     f"State machine is corrupted ({cur_str}); refusing {op_name} -> {target!r}",
+                     current_state=cur_str,
+@@ -517,7 +513,7 @@
+             cur_str = self._state_str(cur)
+             if self._corrupted or not isinstance(cur, CleanupState):
+                 if not self._corrupted:
+-                    self._mark_corrupted_internal()
++                    object.__setattr__(self, "_corrupted", True)
+                 raise CorruptedStateMachineError(
+                     f"State assertion failed ({reason}): state machine is corrupted ({cur_str})",
+                     current_state=cur_str,
+@@ -537,7 +533,7 @@
+             cur = self._state
+             if self._corrupted or not isinstance(cur, CleanupState):
+                 if not self._corrupted:
+-                    self._mark_corrupted_internal()
++                    object.__setattr__(self, "_corrupted", True)
+                 raise CorruptedStateMachineError(
+                     f"Cannot abort corrupted state machine ({self._state_str(cur)})",
+                     current_state=self._state_str(cur),
+@@ -557,7 +553,7 @@
+             cur = self._state
+             if self._corrupted or not isinstance(cur, CleanupState):
+                 if not self._corrupted:
+-                    self._mark_corrupted_internal()
++                    object.__setattr__(self, "_corrupted", True)
+                 raise CorruptedStateMachineError(
+                     f"Refused reset_to_idle while state machine is corrupted ({self._state_str(cur)}): {reason}",
+                     current_state=self._state_str(cur),

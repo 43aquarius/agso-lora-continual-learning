@@ -1,0 +1,119 @@
+{
+  "scanned_dir": "diagnostics",
+  "forbidden_interface_findings_count": 13,
+  "forbidden_interface_findings": [
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/cleanup_state_machine.py",
+      "line": 413,
+      "name": "_mark_corrupted_internal",
+      "matched_rule": "mark_corrupted",
+      "visibility": "private"
+    },
+    {
+      "kind": "parameter",
+      "file": "diagnostics/stream_registry.py",
+      "line": 107,
+      "name": "register_stream(bypass_admission_for_test)",
+      "matched_rule": "_for_test",
+      "visibility": "public"
+    },
+    {
+      "kind": "parameter",
+      "file": "diagnostics/stream_registry.py",
+      "line": 135,
+      "name": "replace_stream(bypass_admission_for_test)",
+      "matched_rule": "_for_test",
+      "visibility": "public"
+    },
+    {
+      "kind": "parameter",
+      "file": "diagnostics/stream_registry.py",
+      "line": 163,
+      "name": "unregister_stream(bypass_admission_for_test)",
+      "matched_rule": "_for_test",
+      "visibility": "public"
+    },
+    {
+      "kind": "parameter",
+      "file": "diagnostics/stream_registry.py",
+      "line": 175,
+      "name": "update_stream_capture_probe(bypass_admission_for_test)",
+      "matched_rule": "_for_test",
+      "visibility": "public"
+    },
+    {
+      "kind": "parameter",
+      "file": "diagnostics/stream_registry.py",
+      "line": 195,
+      "name": "set_unmanaged_external_streams_possible(bypass_admission_for_test)",
+      "matched_rule": "_for_test",
+      "visibility": "public"
+    },
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/worker_registry.py",
+      "line": 383,
+      "name": "inject_unknown_state",
+      "matched_rule": "inject_",
+      "visibility": "public"
+    },
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/worker_registry.py",
+      "line": 392,
+      "name": "inject_inconsistent_state",
+      "matched_rule": "inject_",
+      "visibility": "public"
+    },
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/worker_registry.py",
+      "line": 401,
+      "name": "inject_missing_exception_info",
+      "matched_rule": "inject_",
+      "visibility": "public"
+    },
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/worker_registry.py",
+      "line": 415,
+      "name": "force_unregister_worker_unsafe",
+      "matched_rule": "force_",
+      "visibility": "public"
+    },
+    {
+      "kind": "parameter",
+      "file": "diagnostics/workspace_clear_authorization.py",
+      "line": 98,
+      "name": "begin_transaction(bypass_admission_for_test)",
+      "matched_rule": "_for_test",
+      "visibility": "public"
+    },
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/workspace_clear_authorization.py",
+      "line": 150,
+      "name": "inject_unknown_state",
+      "matched_rule": "inject_",
+      "visibility": "public"
+    },
+    {
+      "kind": "method_or_function",
+      "file": "diagnostics/workspace_clear_authorization.py",
+      "line": 159,
+      "name": "inject_inspect_exception",
+      "matched_rule": "inject_",
+      "visibility": "public"
+    }
+  ],
+  "direct_state_writes_count": 0,
+  "direct_state_writes": []
+}
+{
+  "scanned_dir": "diagnostics",
+  "forbidden_interface_findings_count": 0,
+  "forbidden_interface_findings": [],
+  "direct_state_writes_count": 0,
+  "direct_state_writes": []
+}
