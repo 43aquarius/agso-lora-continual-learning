@@ -1,0 +1,22 @@
+--- a/phase255_r3_1_6/diagnostics/worker_registry.py
++++ b/phase255_r3_1_7/diagnostics/worker_registry.py
+@@ -196,7 +196,6 @@
+         worker_id: str,
+         *,
+         timeout: float = 60.0,
+-        join_fn_override: Optional[Callable[[threading.Thread, float], None]] = None,
+     ) -> WorkerJoinResult:
+         with self._lock.hold():
+             rec = self._workers.get(worker_id)
+@@ -215,10 +214,7 @@
+ 
+         join_exc: Optional[BaseException] = None
+         try:
+-            if join_fn_override is not None:
+-                join_fn_override(thread_obj, float(timeout))
+-            else:
+-                thread_obj.join(timeout=float(timeout))
++            thread_obj.join(timeout=float(timeout))
+         except BaseException as exc:
+             join_exc = exc
+ 

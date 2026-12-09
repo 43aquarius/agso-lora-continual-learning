@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-09T11:32:36.663517+00:00",
+  "phase": "phase2.5.5-r3.1.7",
+  "execution_mode": "CPU_ONLY",
+  "gpu_used": false,
+  "cuda_available": false,
+  "cuda_safety_certified": false,
+  "kaggle_gpu_hours_used": 0.0,
+  "random_seed": 20261208,
+  "python_version": "3.11.2",
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "os": "Linux",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "torch_version": "2.15.0+cpu",
+  "pytest_available": false,
+  "pytest_version": null,
+  "test_runner": "python3 -m unittest (stdlib; pytest not installed)",
+  "security_env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

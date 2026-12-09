@@ -1,0 +1,77 @@
+{
+  "seed": 20261208,
+  "cpu_only": true,
+  "total_suites": 8,
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "suite": "S1_toctou_revoke_vs_unregister_stress",
+      "status": "PASS",
+      "elapsed_sec": 0.0496,
+      "details": {
+        "trials": 50,
+        "refused": 150
+      }
+    },
+    {
+      "suite": "S2_double_unregister_contention",
+      "status": "PASS",
+      "elapsed_sec": 0.0421,
+      "details": {
+        "rounds": 25,
+        "contender_refused": 200
+      }
+    },
+    {
+      "suite": "S3_worker_illegal_attacks_16x100",
+      "status": "PASS",
+      "elapsed_sec": 0.004,
+      "details": {
+        "rejected": 1600
+      }
+    },
+    {
+      "suite": "S4_tx_admission_bypass_16x100",
+      "status": "PASS",
+      "elapsed_sec": 0.0095,
+      "details": {
+        "rejected": 1600
+      }
+    },
+    {
+      "suite": "S5_cross_component_attr_tamper_16x100",
+      "status": "PASS",
+      "elapsed_sec": 0.0036,
+      "details": {
+        "rejected": 1600
+      }
+    },
+    {
+      "suite": "S6_legit_stream_lifecycle_8x1000",
+      "status": "PASS",
+      "elapsed_sec": 0.3233,
+      "details": {
+        "completed": 8000
+      }
+    },
+    {
+      "suite": "S7_legit_tx_lifecycle_8x1000",
+      "status": "PASS",
+      "elapsed_sec": 0.4635,
+      "details": {
+        "completed": 8000,
+        "history_len": 16000
+      }
+    },
+    {
+      "suite": "S8_cleanup_vs_admission_race",
+      "status": "PASS",
+      "elapsed_sec": 0.007,
+      "details": {
+        "cleanup_ok": 20,
+        "blocked_admissions": 0
+      }
+    }
+  ]
+}

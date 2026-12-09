@@ -1,0 +1,185 @@
+--- a/phase255_r3_1_6/diagnostics/workspace_clear_authorization.py
++++ b/phase255_r3_1_7/diagnostics/workspace_clear_authorization.py
+@@ -17,6 +17,7 @@
+ from dataclasses import dataclass
+ from enum import Enum
+ import secrets
++import threading
+ import time
+ from typing import Any, Callable, Dict, Iterator, Optional, Set, Tuple
+ 
+@@ -28,7 +29,7 @@
+     OrderedRLock,
+     UninitializedStateMachineError,
+ )
+-from .stream_registry import GraphCaptureState, InternalCleanupCapability, ManagedStreamRegistry
++from .stream_registry import GraphCaptureState, InternalCleanupCapability, ManagedStreamRegistry, StreamAdmissionError
+ from .worker_registry import ManagedWorkerRegistry
+ 
+ 
+@@ -219,6 +220,10 @@
+             "worker_registry",
+             "stream_registry",
+             "tx_coordinator",
++            "_atomic_unregister_active",
++            "_active_owner_thread_id",
++            "_in_critical_section",
++            "_boundary_active",
+         }
+     )
+ 
+@@ -277,8 +282,10 @@
+         self.tx_coordinator.bind_coordinator(self)
+ 
+         self._epoch: int = 0
+-        self._boundary_active: bool = False
+-        self._in_critical_section: bool = False
++        object.__setattr__(self, "_boundary_active", False)
++        object.__setattr__(self, "_in_critical_section", False)
++        object.__setattr__(self, "_active_owner_thread_id", None)
++        object.__setattr__(self, "_atomic_unregister_active", False)
+         self._active_token_id: Optional[str] = None
+         self._active_token_epoch: Optional[int] = None
+         self._consumed_tokens: Set[str] = set()
+@@ -463,7 +470,7 @@
+                 expires_at_monotonic=now + float(ttl_seconds),
+                 _issuer_nonce=self._secret_nonce,
+             )
+-            self._boundary_active = True
++            object.__setattr__(self, "_boundary_active", True)
+             self._active_token_id = token_id
+             self._active_token_epoch = self._epoch
+             self.state_machine.transition_or_raise(CleanupState.ACQUIRING, CleanupState.VALIDATING, f"token_issued:{token_id}")
+@@ -476,7 +483,7 @@
+             }
+         except InvalidStateTransitionError as exc:
+             if entered_acquiring:
+-                self._boundary_active = False
++                object.__setattr__(self, "_boundary_active", False)
+                 self._active_token_id = None
+                 self._active_token_epoch = None
+                 self._unblock_all_admissions()
+@@ -497,7 +504,7 @@
+                 return False
+             if self._active_token_id is not None:
+                 self._revoked_tokens[self._active_token_id] = reason
+-            self._boundary_active = False
++            object.__setattr__(self, "_boundary_active", False)
+             self._active_token_id = None
+             self._active_token_epoch = None
+             self._unblock_all_admissions()
+@@ -520,7 +527,7 @@
+                 and self._active_token_id == token.token_id
+             ):
+                 self._revoked_tokens[token.token_id] = reason
+-                self._boundary_active = False
++                object.__setattr__(self, "_boundary_active", False)
+                 self._active_token_id = None
+                 self._active_token_epoch = None
+                 self._unblock_all_admissions()
+@@ -578,7 +585,7 @@
+         ):
+             self._consumed_tokens.add(token.token_id)
+             if self._active_token_id == token.token_id:
+-                self._boundary_active = False
++                object.__setattr__(self, "_boundary_active", False)
+                 self._active_token_id = None
+                 self._active_token_epoch = None
+                 self._unblock_all_admissions()
+@@ -601,22 +608,64 @@
+                 _issuer_nonce=self._secret_nonce,
+             )
+ 
+-    def verify_internal_cleanup_capability(self, cap: Any) -> bool:
+-        """Verify an InternalCleanupCapability against the live active unrevoked cleanup boundary."""
+-        self._require_initialized("verify_internal_cleanup_capability")
++    def _verify_internal_cleanup_capability_unlocked(
++        self, cap: Any, *, require_critical_section: bool = True
++    ) -> bool:
++        """Caller MUST hold Level 1 `_coord_lock`. Verifies live boundary, critical section, thread, epoch, and nonce."""
+         if type(cap) is not InternalCleanupCapability:
+             return False
+-        with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+-            if not self._boundary_active or self._active_token_id is None:
++        if not self._boundary_active or self._active_token_id is None:
++            return False
++        if require_critical_section:
++            if not self._in_critical_section:
+                 return False
+-            if cap.token_id in self._revoked_tokens:
++            if self._active_owner_thread_id != threading.get_ident():
+                 return False
+-            return (
+-                cap.coordinator_id == self.coordinator_id
+-                and cap.token_id == self._active_token_id
+-                and cap.epoch == self._active_token_epoch
+-                and secrets.compare_digest(cap._issuer_nonce, self._secret_nonce)
+-            )
++            if self.state_machine.state not in (CleanupState.CRITICAL_SECTION, CleanupState.CLEARING):
++                return False
++        if cap.token_id in self._revoked_tokens or cap.token_id in self._consumed_tokens:
++            return False
++        return (
++            cap.coordinator_id == self.coordinator_id
++            and cap.token_id == self._active_token_id
++            and cap.epoch == self._active_token_epoch
++            and secrets.compare_digest(cap._issuer_nonce, self._secret_nonce)
++        )
++
++    def _is_authorized_atomic_unregister_in_progress(self) -> bool:
++        return (
++            self._coord_lock.is_held_by_current_thread()
++            and self._atomic_unregister_active is True
++            and self._in_critical_section is True
++            and self._active_owner_thread_id == threading.get_ident()
++        )
++
++    def verify_internal_cleanup_capability(self, cap: Any) -> bool:
++        """Read-only check of whether an InternalCleanupCapability is currently valid inside an active critical section."""
++        self._require_initialized("verify_internal_cleanup_capability")
++        with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
++            return self._verify_internal_cleanup_capability_unlocked(cap, require_critical_section=True)
++
++    def execute_authorized_stream_unregister(
++        self,
++        cap: Any,
++        stream_id: str,
++        *,
++        lock_timeout: Optional[float] = None,
++    ) -> bool:
++        """Atomically verify capability AND unregister stream under continuous Level 1 `_coord_lock` -> Level 2 `StreamRegistry._lock`."""
++        self._require_initialized("execute_authorized_stream_unregister")
++        to = self.lock_timeout_seconds if lock_timeout is None else float(lock_timeout)
++        with self._coord_lock.hold(timeout=to):
++            if not self._verify_internal_cleanup_capability_unlocked(cap, require_critical_section=True):
++                raise StreamAdmissionError(
++                    "Invalid, revoked, expired, foreign, or outside-critical-section InternalCleanupCapability refused"
++                )
++            object.__setattr__(self, "_atomic_unregister_active", True)
++            try:
++                return self.stream_registry._atomic_unregister_under_coordinator_lock(stream_id)
++            finally:
++                object.__setattr__(self, "_atomic_unregister_active", False)
+ 
+     def consume_and_release(self, token: Any) -> bool:
+         with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+@@ -726,7 +775,8 @@
+                 audit["state_transition_error"] = str(exc)
+                 raise CriticalSectionRefusedError("REFUSED_INVALID_STATE_TRANSITION", str(exc), audit) from exc
+ 
+-            self._in_critical_section = True
++            object.__setattr__(self, "_in_critical_section", True)
++            object.__setattr__(self, "_active_owner_thread_id", threading.get_ident())
+             entered_cs = True
+             yield audit
+         except BaseException:
+@@ -738,7 +788,8 @@
+             raise
+         finally:
+             if entered_cs:
+-                self._in_critical_section = False
++                object.__setattr__(self, "_in_critical_section", False)
++                object.__setattr__(self, "_active_owner_thread_id", None)
+             if owns_active_lifecycle:
+                 self._consume_and_release_unlocked(token)
+                 if not self.state_machine.is_corrupted:

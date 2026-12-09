@@ -1,0 +1,31 @@
+{
+  "phase": "phase2.5.5-r3.1.7",
+  "timestamp_utc": "2026-12-09T11:32:36.663517+00:00",
+  "seed": 20261208,
+  "cpu_only": true,
+  "cuda_safety_certified": false,
+  "baseline_r316_all_three_blockers_reproduced": true,
+  "ast_scanner": {
+    "r316_high_risk_detected": 4,
+    "r317_high_risk": 0,
+    "r317_medium_risk": 0,
+    "r317_allowlisted_business_callables": 8,
+    "r317_direct_state_writes": 0
+  },
+  "unit_and_security_tests": {
+    "total": 82,
+    "passed": 82,
+    "failed": 0,
+    "log": "logs/full_test_execution.log"
+  },
+  "concurrency_stress_suites": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "log": "logs/concurrency_stress.log"
+  },
+  "total_checks": 90,
+  "total_passed": 90,
+  "total_failed": 0,
+  "verdict": "READY_FOR_INDEPENDENT_REVIEW"
+}

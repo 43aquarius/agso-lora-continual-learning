@@ -1,0 +1,38 @@
+--- a/phase255_r3_1_6/diagnostics/stream_registry.py
++++ b/phase255_r3_1_7/diagnostics/stream_registry.py
+@@ -214,15 +214,29 @@
+ 
+         self._run_coordinated(_op, mutation_event=f"stream_unregistered:{stream_id}")
+ 
+-    def unregister_stream_authorized(self, stream_id: str, *, cleanup_capability: InternalCleanupCapability) -> None:
+-        """Unregister a stream during an active cleanup boundary ONLY with a verified InternalCleanupCapability."""
+-        if not isinstance(cleanup_capability, InternalCleanupCapability):
+-            raise StreamAdmissionError("Internal stream cleanup requires a genuine InternalCleanupCapability")
+-        if self._coordinator is None or not self._coordinator.verify_internal_cleanup_capability(cleanup_capability):
+-            raise StreamAdmissionError("Invalid, revoked, or foreign InternalCleanupCapability refused")
++    def unregister_stream_authorized(self, stream_id: str, *, cleanup_capability: InternalCleanupCapability) -> bool:
++        """Atomically verify InternalCleanupCapability inside active cleanup_critical_section and unregister stream.
++
++        Lock order: delegates to WorkspaceClearBoundaryManager.execute_authorized_stream_unregister(),
++        which holds Level 1 `_coord_lock` continuously across authorization verification and Level 2
++        `StreamRegistry._lock` stream removal (eliminating TOCTOU between verify and mutate).
++        """
++        if type(cleanup_capability) is not InternalCleanupCapability:
++            raise StreamAdmissionError("Internal stream cleanup requires an exact InternalCleanupCapability")
++        if self._coordinator is None:
++            raise StreamAdmissionError("StreamRegistry is not bound to a WorkspaceClearBoundaryManager")
++        return self._coordinator.execute_authorized_stream_unregister(cleanup_capability, stream_id)
++
++    def _atomic_unregister_under_coordinator_lock(self, stream_id: str) -> bool:
++        """Internal helper invokable ONLY while coordinator holds Level 1 `_coord_lock` during authorized unregister."""
++        if self._coordinator is None or not self._coordinator._is_authorized_atomic_unregister_in_progress():
++            raise StreamAdmissionError("Direct invocation of internal atomic stream unregister is forbidden")
+         with self._lock.hold():
++            if stream_id not in self._streams:
++                return False
+             self._streams.pop(stream_id, None)
+             object.__setattr__(self, "_version", self._version + 1)
++            return True
+ 
+     def update_stream_capture_probe(
+         self,

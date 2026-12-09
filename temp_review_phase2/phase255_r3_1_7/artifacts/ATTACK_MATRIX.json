@@ -1,0 +1,68 @@
+{
+  "phase": "phase2.5.5-r3.1.7",
+  "categories": [
+    {
+      "category": "Worker injection & join_fn_override attacks",
+      "suite": "tests/test_worker_production_api.py",
+      "cases": 12,
+      "status": "PASS"
+    },
+    {
+      "category": "Adapter test hook & kwargs attacks",
+      "suite": "tests/test_adapter_hook_removal.py",
+      "cases": 11,
+      "status": "PASS"
+    },
+    {
+      "category": "AST scanner false-negative regression",
+      "suite": "tests/test_ast_scanner_regression.py",
+      "cases": 9,
+      "status": "PASS"
+    },
+    {
+      "category": "Capability atomicity & boundary attacks",
+      "suite": "tests/test_capability_atomicity.py",
+      "cases": 16,
+      "status": "PASS"
+    },
+    {
+      "category": "Capability replay & cross-coordinator attacks",
+      "suite": "tests/test_capability_replay.py",
+      "cases": 6,
+      "status": "PASS"
+    },
+    {
+      "category": "Deterministic TOCTOU & linearization attacks",
+      "suite": "tests/test_capability_toctou.py",
+      "cases": 7,
+      "status": "PASS"
+    },
+    {
+      "category": "Midflight cleanup attacks (zero production hooks)",
+      "suite": "tests/test_cleanup_midflight_attacks.py",
+      "cases": 1,
+      "status": "PASS"
+    },
+    {
+      "category": "Cross-component security & exception recovery",
+      "suite": "tests/test_cross_component_security.py",
+      "cases": 16,
+      "status": "PASS"
+    },
+    {
+      "category": "R3.1.4 / R3.1.5 / R3.1.6 regression",
+      "suite": "tests/test_r316_regression.py",
+      "cases": 4,
+      "status": "PASS"
+    },
+    {
+      "category": "Deterministic concurrency stress (8 suites)",
+      "suite": "tests/run_concurrency_stress_r317.py",
+      "cases": 8,
+      "status": "PASS"
+    }
+  ],
+  "total_unit_cases": 82,
+  "total_concurrency_suites": 8,
+  "total_failed": 0
+}

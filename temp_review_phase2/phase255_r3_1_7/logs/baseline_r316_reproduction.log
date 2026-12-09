@@ -1,0 +1,23 @@
+{
+  "bug1_production_hooks_reproduced": {
+    "join_fn_override_in_worker_registry": true,
+    "pre_critical_section_hook_in_adapter": true,
+    "inside_critical_section_hook_in_adapter": true,
+    "join_fn_override_in_guarded_adapter": true,
+    "hooks_executed_in_r316": {
+      "join_override": true,
+      "pre_hook": true,
+      "inside_hook": true
+    },
+    "clear_succeeded": true
+  },
+  "bug2_scanner_false_negative_reproduced": {
+    "r316_scanner_forbidden_count": 0,
+    "missed_hooks_confirmed": true
+  },
+  "bug3_capability_toctou_reproduced": {
+    "outside_critical_section_deleted_stream_in_r316": true,
+    "toctou_deleted_stream_after_revocation_in_r316": true
+  },
+  "all_three_r316_blockers_reproduced": true
+}

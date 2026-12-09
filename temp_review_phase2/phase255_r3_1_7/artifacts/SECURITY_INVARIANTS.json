@@ -1,0 +1,61 @@
+{
+  "phase": "phase2.5.5-r3.1.7",
+  "invariants": [
+    {
+      "id": "INV-1",
+      "name": "Zero production test hooks",
+      "rule": "No join_fn_override, pre_critical_section_hook, inside_critical_section_hook, bypass_admission_for_test, or **kwargs in production APIs",
+      "verified_by": [
+        "test_worker_production_api.py",
+        "test_adapter_hook_removal.py",
+        "production_test_interface_inventory.py"
+      ]
+    },
+    {
+      "id": "INV-2",
+      "name": "Atomic capability verify+mutate",
+      "rule": "InternalCleanupCapability verification and stream deletion execute atomically under continuous Level 1 _coord_lock -> Level 2 StreamRegistry._lock",
+      "verified_by": [
+        "test_capability_atomicity.py",
+        "test_capability_toctou.py",
+        "additional_audit_scripts.py"
+      ]
+    },
+    {
+      "id": "INV-3",
+      "name": "Strict critical-section and thread binding",
+      "rule": "Capability is valid ONLY when _boundary_active=True, _in_critical_section=True, _active_owner_thread_id==current_thread, state in (CRITICAL_SECTION, CLEARING), token unrevoked/unconsumed, matching coordinator_id/epoch/nonce",
+      "verified_by": [
+        "test_capability_atomicity.py",
+        "test_capability_replay.py"
+      ]
+    },
+    {
+      "id": "INV-4",
+      "name": "Revocation/unregister strict linearization",
+      "rule": "revoke_active_boundary() and execute_authorized_stream_unregister() both serialize on Level 1 _coord_lock; post-revocation deletion is impossible",
+      "verified_by": [
+        "test_capability_toctou.py",
+        "run_concurrency_stress_r317.py"
+      ]
+    },
+    {
+      "id": "INV-5",
+      "name": "Holding lock != business authorization",
+      "rule": "Holding _coord_lock never grants state injection, admission bypass, or direct _atomic_unregister_under_coordinator_lock access",
+      "verified_by": [
+        "test_capability_atomicity.py",
+        "test_cross_component_security.py"
+      ]
+    },
+    {
+      "id": "INV-6",
+      "name": "Production/test-fixture isolation",
+      "rule": "All 6 security classes sealed via __init_subclass__; BoundaryManager enforces exact production types; test fixtures stay in tests/",
+      "verified_by": [
+        "test_cross_component_security.py",
+        "test_cleanup_midflight_attacks.py"
+      ]
+    }
+  ]
+}

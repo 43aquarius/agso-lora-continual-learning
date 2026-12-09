@@ -1,0 +1,55 @@
+--- a/phase255_r3_1_6/diagnostics/workspace_clear_adapter.py
++++ b/phase255_r3_1_7/diagnostics/workspace_clear_adapter.py
+@@ -78,8 +78,6 @@
+     device_str: str = "cuda:0",
+     backend: CudaRuntimeBackend,
+     run_empty_cache: bool = False,
+-    pre_critical_section_hook: Optional[Callable[[], None]] = None,
+-    inside_critical_section_hook: Optional[Callable[[], None]] = None,
+     lock_timeout: Optional[float] = None,
+ ) -> Dict[str, Any]:
+     """Atomic Fail-Closed workspace clear executing inside `cleanup_critical_section`."""
+@@ -127,19 +125,6 @@
+     if not isinstance(boundary_manager, WorkspaceClearBoundaryManager):
+         return _refuse("REFUSED_INVALID_BOUNDARY_MANAGER", "step2_authorization", "missing_boundary_manager", cap)
+ 
+-    # Pre-critical-section hook (e.g. deterministic revocation before CS entry)
+-    if pre_critical_section_hook is not None:
+-        try:
+-            pre_critical_section_hook()
+-        except BaseException as exc:
+-            try:
+-                boundary_manager.revoke_token_if_active(
+-                    token, f"pre_critical_section_hook_exception:{type(exc).__name__}", lock_timeout=lock_timeout
+-                )
+-            except BaseException:
+-                pass
+-            return _refuse("REFUSED_PRE_HOOK_EXCEPTION", "pre_critical_section_hook", f"{type(exc).__name__}: {exc}", cap)
+-
+     # Step 2..11: Atomic cleanup critical section holding Level 1 `_coord_lock` continuously
+     try:
+         with boundary_manager.cleanup_critical_section(
+@@ -181,10 +166,6 @@
+                 boundary_manager.abort_active_state(f"managed_stream_sync_failed:{ms_sync['error']}")
+                 return _refuse("REFUSED_MANAGED_STREAM_SYNC_FAILED", "managed_streams_sync", str(ms_sync["error"]), cap)
+ 
+-            # Optional deterministic hook INSIDE critical section (while `_coord_lock` is held)
+-            if inside_critical_section_hook is not None:
+-                inside_critical_section_hook()
+-
+             # R3.1.2 CRITICAL GUARD: Strictly verify CRITICAL_SECTION -> CLEARING before calling clear_fn()!
+             try:
+                 new_state = boundary_manager.transition_state_or_raise(
+@@ -352,11 +333,10 @@
+     join_timeout: float = 60.0,
+     device_str: str = "cuda:0",
+     backend: CudaRuntimeBackend,
+-    join_fn_override: Optional[Callable[[Any, float], None]] = None,
+     run_empty_cache: bool = True,
+ ) -> Dict[str, Any]:
+     wid, _ = boundary_manager.worker_registry.start_managed_worker(worker_target, name="r3_1_2_guarded_worker")
+-    join_res = boundary_manager.worker_registry.join_worker(wid, timeout=join_timeout, join_fn_override=join_fn_override)
++    join_res = boundary_manager.worker_registry.join_worker(wid, timeout=join_timeout)
+ 
+     if join_res.exit_state != WorkerExitState.JOINED_SUCCESSFULLY:
+         return {

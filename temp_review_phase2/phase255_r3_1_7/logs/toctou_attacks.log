@@ -1,0 +1,19 @@
+test_c3_01_revoke_vs_stream_unregister_strict_linearization (tests.test_capability_toctou.TestCapabilityToctou.test_c3_01_revoke_vs_stream_unregister_strict_linearization)
+Test 1: Deterministic barrier race between revocation and authorized unregister. ... ok
+test_c3_02_outside_critical_section_capability_refused_and_stream_preserved (tests.test_capability_toctou.TestCapabilityToctou.test_c3_02_outside_critical_section_capability_refused_and_stream_preserved)
+Test 2: Valid capability obtained before CS entry MUST be refused outside CS. ... ok
+test_c3_03_post_critical_section_replay_refused (tests.test_capability_toctou.TestCapabilityToctou.test_c3_03_post_critical_section_replay_refused)
+Test 3: Capability used legitimately inside CS MUST be refused once CS exits. ... ok
+test_c3_04_post_revocation_replay_refused (tests.test_capability_toctou.TestCapabilityToctou.test_c3_04_post_revocation_replay_refused)
+Test 4: Capability minted before revocation MUST be refused after revocation. ... ok
+test_c3_05_cross_coordinator_replay_refused (tests.test_capability_toctou.TestCapabilityToctou.test_c3_05_cross_coordinator_replay_refused)
+Test 5: Capability minted by Coordinator A MUST be refused by Coordinator B even inside B's CS. ... ok
+test_c3_06_concurrent_double_unregister_race (tests.test_capability_toctou.TestCapabilityToctou.test_c3_06_concurrent_double_unregister_race)
+Test 6: Owner inside CS unregisters s_dup while 4 concurrent threads attempt to double-unregister with same cap. ... ok
+test_c3_07_mid_critical_section_revocation_linearized_and_no_split_brain (tests.test_capability_toctou.TestCapabilityToctou.test_c3_07_mid_critical_section_revocation_linearized_and_no_split_brain)
+Test 7: Another thread attempts revoke_active_boundary() while owner is inside active CS. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.061s
+
+OK
