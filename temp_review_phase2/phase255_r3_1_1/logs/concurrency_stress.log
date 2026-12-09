@@ -1,0 +1,25 @@
+{
+  "iterations": 1000,
+  "elapsed_seconds": 0.095,
+  "stats": {
+    "iterations_target": 1000,
+    "auth_attempts": 1000,
+    "auth_granted": 1,
+    "auth_refused": 999,
+    "clear_executed": 1,
+    "clear_refused": 0,
+    "tx_completed": 999,
+    "tx_blocked": 1,
+    "worker_completed": 248,
+    "worker_blocked": 2,
+    "stream_ops": 996,
+    "stream_blocked": 4,
+    "revokes": 1000
+  },
+  "harness_clear_calls": 1,
+  "final_state_machine_state": "IDLE",
+  "all_threads_exited": true,
+  "all_locks_released": true,
+  "errors": [],
+  "passed": true
+}

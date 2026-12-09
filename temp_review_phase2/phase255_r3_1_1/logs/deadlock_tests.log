@@ -1,0 +1,13 @@
+test_differential_r31_ab_ba_cycle_detected_vs_r311_no_cycle (tests.test_lock_order_invariants.TestLockOrderInvariants.test_differential_r31_ab_ba_cycle_detected_vs_r311_no_cycle)
+Section 9.D differential proof: ... ok
+test_ordered_rlock_rejects_level2_to_level1_inversion (tests.test_lock_order_invariants.TestLockOrderInvariants.test_ordered_rlock_rejects_level2_to_level1_inversion) ... ok
+test_ordered_rlock_timeout_raises (tests.test_lock_order_invariants.TestLockOrderInvariants.test_ordered_rlock_timeout_raises) ... ok
+test_concurrent_worker_start_and_acquire_authorization_no_deadlock (tests.test_deadlock_worker_start.TestDeadlockWorkerStart.test_concurrent_worker_start_and_acquire_authorization_no_deadlock) ... ok
+test_concurrent_transaction_start_and_acquire_authorization_no_deadlock (tests.test_deadlock_transaction_start.TestDeadlockTransactionStart.test_concurrent_transaction_start_and_acquire_authorization_no_deadlock) ... ok
+test_concurrent_stream_registration_and_acquire_authorization_no_deadlock (tests.test_deadlock_stream_registration.TestDeadlockStreamRegistration.test_concurrent_stream_registration_and_acquire_authorization_no_deadlock) ... ok
+test_all_mutations_simultaneous_with_clear_and_revoke (tests.test_concurrent_state_mutation.TestConcurrentStateMutation.test_all_mutations_simultaneous_with_clear_and_revoke) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.143s
+
+OK

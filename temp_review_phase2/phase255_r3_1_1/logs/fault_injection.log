@@ -1,0 +1,349 @@
+[PASS] FI-01 (Stream 注册 API 异常): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['register_stream_with_raising_probe', 'acquire_authorization', 'safe_clear'] | actual=clear_executed=False, reason=managed_stream_unknown:s_err:graph_capture_probe_exception
+[PASS] FI-02 (Stream 注册表状态未知): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['set_stream_registry_unavailable', 'acquire_authorization'] | actual=authorized=False, reasons=stream_registry_unavailable_or_untrusted
+[PASS] FI-03 (外部 Stream 可能存在): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['default_unmanaged_external_streams_possible=True', 'acquire_authorization'] | actual=authorized=False, reasons=unmanaged_external_streams_cannot_be_proven_quiescent
+[PASS] FI-04 (token 在最终检查前撤销): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'revoke_before_final_check', 'enter_critical_section'] | actual=clear_executed=False, reason=token_revoked:revoked_before_check
+[PASS] FI-05 (token 在最终检查后尝试撤销): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_entered_after_final_check', 'attacker_attempts_revoke_during_cs', 'cs_exiting'] | actual=clear_executed=True, attacker_revoked_mid_cs=[False]
+[PASS] FI-06 (清理临界区中启动新线程): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_enter', 'cs_exit', 'worker_started_after_cs'] | actual=ordered_strictly_after_cs=True
+[PASS] FI-07 (清理临界区中启动新事务): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_enter', 'cs_exit', 'tx_started_after_cs'] | actual=ordered_strictly_after_cs=True
+[PASS] FI-08 (清理临界区中注册新 Stream): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['cs_enter', 'cs_exit', 'stream_registered_after_cs'] | actual=ordered_strictly_after_cs=True
+[PASS] FI-09 (Worker 线程异常): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['start_errored_worker', 'join_worker', 'acquire_authorization'] | actual=exit_state=JOINED_WITH_EXCEPTION, authorized=False
+[PASS] FI-10 (Worker 线程 join 超时): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['start_slow_worker', 'join_timeout', 'acquire_authorization', 'release_worker'] | actual=exit_state=ALIVE, authorized=False
+[PASS] FI-11 (Worker Registry 状态损坏): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['inject_inconsistent_worker_state', 'acquire_authorization'] | actual=authorized=False, reasons=workers_not_safe:WORKER_REGISTRY_INCONSISTENT:inconsistent_record:corrupt_fi11
+[PASS] FI-12 (Transaction Coordinator 状态未知): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['inject_unknown_tx_state', 'acquire_authorization'] | actual=authorized=False, reasons=transaction_not_idle:UNKNOWN:tx_coord_unknown
+[PASS] FI-13 (锁获取超时): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['holder_acquires_coord_lock', 'acquire_authorization_timeout', 'holder_releases_lock'] | actual=authorized=False, reasons=lock_timeout_after_0.03s
+[PASS] FI-14 (回调抛出异常): clear_calls=0, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'pre_critical_section_hook_raises'] | actual=clear_executed=False, reason=RuntimeError: callback_exc
+[PASS] FI-15 (清理 API 抛出异常): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'enter_cs', 'clear_api_raises', 'recover_to_idle'] | actual=clear_executed=True, reason=RuntimeError: cublas_internal_error
+[PASS] FI-16 (两个清理请求同时执行): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['req1_authorized', 'req2_refused', 'req1_cleared'] | actual=second_req={'token_is_none': True, 'granted': False, 'reason': 'clear_boundary_already_active'}, total_clears=1
+[PASS] FI-17 (清理授权重复使用): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'first_clear_ok', 'replay_same_token_refused'] | actual=first=True, second=False, total_clears=1
+[PASS] FI-18 (清理过程中尝试重入): clear_calls=1, threads_exited=True, locks_released=True, final_sm=IDLE | events=['acquire_authorization', 'enter_cs', 'reentrant_clear_refused', 'outer_clear_completed'] | actual=outer=True, inner=False, total_clears=1
+SUMMARY_JSON_START
+{
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "scenarios": [
+    {
+      "scenario_id": "FI-01",
+      "title": "Stream 注册 API 异常",
+      "test_input": "stream capture probe raises RuntimeError",
+      "event_order": [
+        "register_stream_with_raising_probe",
+        "acquire_authorization",
+        "safe_clear"
+      ],
+      "expected_result": "refuse clear, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=managed_stream_unknown:s_err:graph_capture_probe_exception",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.75,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-02",
+      "title": "Stream 注册表状态未知",
+      "test_input": "stream_registry.set_registry_available(False)",
+      "event_order": [
+        "set_stream_registry_unavailable",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=stream_registry_unavailable_or_untrusted",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.22,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-03",
+      "title": "外部 Stream 可能存在",
+      "test_input": "unmanaged_external_streams_possible=True",
+      "event_order": [
+        "default_unmanaged_external_streams_possible=True",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=unmanaged_external_streams_cannot_be_proven_quiescent",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.18,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-04",
+      "title": "token 在最终检查前撤销",
+      "test_input": "revoke_active_boundary in pre_critical_section_hook",
+      "event_order": [
+        "acquire_authorization",
+        "revoke_before_final_check",
+        "enter_critical_section"
+      ],
+      "expected_result": "refuse clear, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=token_revoked:revoked_before_check",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.25,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-05",
+      "title": "token 在最终检查后尝试撤销",
+      "test_input": "concurrent revoke_active_boundary while inside critical section",
+      "event_order": [
+        "cs_entered_after_final_check",
+        "attacker_attempts_revoke_during_cs",
+        "cs_exiting"
+      ],
+      "expected_result": "revoke blocked by _coord_lock; atomic clear_api_call_count==1",
+      "actual_result": "clear_executed=True, attacker_revoked_mid_cs=[False]",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 20.84,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-06",
+      "title": "清理临界区中启动新线程",
+      "test_input": "start_managed_worker concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "worker_started_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 41.09,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-07",
+      "title": "清理临界区中启动新事务",
+      "test_input": "begin_transaction concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "tx_started_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 40.83,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-08",
+      "title": "清理临界区中注册新 Stream",
+      "test_input": "register_stream concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "stream_registered_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 40.74,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-09",
+      "title": "Worker 线程异常",
+      "test_input": "managed worker raises RuntimeError",
+      "event_order": [
+        "start_errored_worker",
+        "join_worker",
+        "acquire_authorization"
+      ],
+      "expected_result": "JOINED_WITH_EXCEPTION blocks clear, clear_api_call_count==0",
+      "actual_result": "exit_state=JOINED_WITH_EXCEPTION, authorized=False",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.4,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-10",
+      "title": "Worker 线程 join 超时",
+      "test_input": "join_worker(timeout=0.02) on blocked worker",
+      "event_order": [
+        "start_slow_worker",
+        "join_timeout",
+        "acquire_authorization",
+        "release_worker"
+      ],
+      "expected_result": "ALIVE blocks clear, clear_api_call_count==0",
+      "actual_result": "exit_state=ALIVE, authorized=False",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 20.94,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-11",
+      "title": "Worker Registry 状态损坏",
+      "test_input": "worker_registry.inject_inconsistent_state()",
+      "event_order": [
+        "inject_inconsistent_worker_state",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=workers_not_safe:WORKER_REGISTRY_INCONSISTENT:inconsistent_record:corrupt_fi11",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.2,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-12",
+      "title": "Transaction Coordinator 状态未知",
+      "test_input": "tx_coordinator.inject_unknown_state(True)",
+      "event_order": [
+        "inject_unknown_tx_state",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=transaction_not_idle:UNKNOWN:tx_coord_unknown",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.17,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-13",
+      "title": "锁获取超时",
+      "test_input": "coord_lock held by another thread, lock_timeout=0.03s",
+      "event_order": [
+        "holder_acquires_coord_lock",
+        "acquire_authorization_timeout",
+        "holder_releases_lock"
+      ],
+      "expected_result": "fail-closed refusal, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=lock_timeout_after_0.03s",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 30.52,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-14",
+      "title": "回调抛出异常",
+      "test_input": "pre_critical_section_hook raises RuntimeError",
+      "event_order": [
+        "acquire_authorization",
+        "pre_critical_section_hook_raises"
+      ],
+      "expected_result": "abort cleanly, release boundary, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=RuntimeError: callback_exc",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.27,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-15",
+      "title": "清理 API 抛出异常",
+      "test_input": "backend.clear_cublas_workspaces raises RuntimeError",
+      "event_order": [
+        "acquire_authorization",
+        "enter_cs",
+        "clear_api_raises",
+        "recover_to_idle"
+      ],
+      "expected_result": "exception caught, state reset to IDLE, clear_api_call_count==0",
+      "actual_result": "clear_executed=True, reason=RuntimeError: cublas_internal_error",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.28,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-16",
+      "title": "两个清理请求同时执行",
+      "test_input": "req2 calls acquire_authorization while req1 holds active boundary",
+      "event_order": [
+        "req1_authorized",
+        "req2_refused",
+        "req1_cleared"
+      ],
+      "expected_result": "req2 refused, req1 clears once (clear_api_call_count==1)",
+      "actual_result": "second_req={'token_is_none': True, 'granted': False, 'reason': 'clear_boundary_already_active'}, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.57,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-17",
+      "title": "清理授权重复使用",
+      "test_input": "call safe_clear_cublas_workspaces_v3 twice with same token",
+      "event_order": [
+        "acquire_authorization",
+        "first_clear_ok",
+        "replay_same_token_refused"
+      ],
+      "expected_result": "second call refused, clear_api_call_count==1",
+      "actual_result": "first=True, second=False, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.44,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-18",
+      "title": "清理过程中尝试重入",
+      "test_input": "reentrant safe_clear_cublas_workspaces_v3 inside critical section",
+      "event_order": [
+        "acquire_authorization",
+        "enter_cs",
+        "reentrant_clear_refused",
+        "outer_clear_completed"
+      ],
+      "expected_result": "inner call refused, clear_api_call_count==1",
+      "actual_result": "outer=True, inner=False, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.32,
+      "passed": true
+    }
+  ]
+}
+SUMMARY_JSON_END

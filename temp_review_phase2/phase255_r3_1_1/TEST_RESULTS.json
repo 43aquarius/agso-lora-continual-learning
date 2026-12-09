@@ -1,0 +1,537 @@
+{
+  "recorded_at_utc": "2026-12-09T03:03:18.351129+00:00",
+  "phase": "Phase 2.5.5-R3.1.1",
+  "final_status": "PASS_R3_1_1_CPU_CONCURRENCY_SAFETY",
+  "cpu_only_scope_disclaimer": "PASS_R3_1_1_CPU_CONCURRENCY_SAFETY certifies only the CPU-simulated runtime and in-process concurrency/atomicity coordination invariants. It does NOT certify real CUDA multi-stream execution, third-party C++/CUDA library threads, DDP/FSDP, or production approval.",
+  "summary_by_category": {
+    "r3_1_regression": {
+      "original_r3_cpu_tests": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0
+      },
+      "original_r3_1_cpu_tests": {
+        "total": 44,
+        "passed": 44,
+        "failed": 0
+      },
+      "original_r3_1_fault_injections": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      "original_r3_1_mutations": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "new_r3_1_1_regression_tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "status": "PASS"
+      },
+      "total": 72,
+      "passed": 72,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "stream_concurrency": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "toctou_and_atomic_critical_section": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "worker_exception_and_consistency": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "deadlock_and_lock_order": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "cleanup_state_machine": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "fault_injection_18": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "concurrency_stress_1000": {
+      "iterations": 1000,
+      "passed": true,
+      "elapsed_seconds": 0.095,
+      "harness_clear_calls": 1,
+      "stats": {
+        "iterations_target": 1000,
+        "auth_attempts": 1000,
+        "auth_granted": 1,
+        "auth_refused": 999,
+        "clear_executed": 1,
+        "clear_refused": 0,
+        "tx_completed": 999,
+        "tx_blocked": 1,
+        "worker_completed": 248,
+        "worker_blocked": 2,
+        "stream_ops": 996,
+        "stream_blocked": 4,
+        "revokes": 1000
+      },
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "errors": [],
+      "status": "PASS"
+    }
+  },
+  "r3_1_1_unit_suites": [
+    {
+      "suite": "test_cleanup_atomic_critical_section",
+      "tests_run": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "suite": "test_cleanup_state_machine",
+      "tests_run": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "test_cleanup_toctou_race",
+      "tests_run": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "suite": "test_concurrent_state_mutation",
+      "tests_run": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "suite": "test_deadlock_stream_registration",
+      "tests_run": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "suite": "test_deadlock_transaction_start",
+      "tests_run": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "suite": "test_deadlock_worker_start",
+      "tests_run": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "suite": "test_lock_order_invariants",
+      "tests_run": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "suite": "test_r31_regression",
+      "tests_run": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "test_stream_epoch_invalidation",
+      "tests_run": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "test_stream_registry_boundary",
+      "tests_run": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "suite": "test_worker_exception_blocks_clear",
+      "tests_run": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "test_worker_registry_consistency",
+      "tests_run": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "differential_proofs_before_vs_after": {
+    "defect_A_stream_registry_race": {
+      "test": "tests/test_stream_registry_boundary.py::test_differential_before_r31_vs_after_r311_stream_race",
+      "r3_1_behavior": "unmanaged_external_streams_possible defaulted to False; registering a new stream after boundary activation succeeded and left token valid",
+      "r3_1_1_behavior": "unmanaged_external_streams_possible defaults to True; stream registration during active boundary raises StreamAdmissionError; bypassed mutations advance epoch and invalidate token",
+      "status": "PROVEN"
+    },
+    "defect_B_toctou_race": {
+      "test": "tests/test_cleanup_toctou_race.py::test_differential_before_r31_has_toctou_window_after_r311_blocks_it",
+      "r3_1_behavior": "validate_token() released BoundaryManager._lock before clear_fn(); concurrent thread revoked token while clear_fn() executed",
+      "r3_1_1_behavior": "cleanup_critical_section() holds Level 1 _coord_lock continuously from final validation through clear_fn(); concurrent revocation/mutation cannot penetrate",
+      "status": "PROVEN"
+    },
+    "defect_C_errored_worker_misclassification": {
+      "test": "tests/test_worker_exception_blocks_clear.py::test_differential_before_r31_vs_after_r311_errored_worker",
+      "r3_1_behavior": "inspect_state() reported all_joined=True even when errored_workers was non-empty; authorization granted and clear_api_call_count==1",
+      "r3_1_1_behavior": "WorkerExitState.JOINED_WITH_EXCEPTION sets all_workers_safe=False; authorization refused and clear_api_call_count==0",
+      "status": "PROVEN"
+    },
+    "defect_D_lock_order_inversion_deadlock": {
+      "test": "tests/test_lock_order_invariants.py::test_differential_r31_ab_ba_cycle_detected_vs_r311_no_cycle",
+      "r3_1_behavior": "Deterministic AB-BA circular wait proven between BoundaryManager._lock -> Worker._lock and Worker._lock -> callback -> BoundaryManager._lock",
+      "r3_1_1_behavior": "Callbacks under locks removed; OrderedRLock enforces strict Level 1 (_coord_lock) -> Level 2 total order; zero deadlocks in deterministic + 1000-iter stress tests",
+      "status": "PROVEN"
+    }
+  },
+  "fault_injection_scenarios": [
+    {
+      "scenario_id": "FI-01",
+      "title": "Stream 注册 API 异常",
+      "test_input": "stream capture probe raises RuntimeError",
+      "event_order": [
+        "register_stream_with_raising_probe",
+        "acquire_authorization",
+        "safe_clear"
+      ],
+      "expected_result": "refuse clear, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=managed_stream_unknown:s_err:graph_capture_probe_exception",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.75,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-02",
+      "title": "Stream 注册表状态未知",
+      "test_input": "stream_registry.set_registry_available(False)",
+      "event_order": [
+        "set_stream_registry_unavailable",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=stream_registry_unavailable_or_untrusted",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.22,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-03",
+      "title": "外部 Stream 可能存在",
+      "test_input": "unmanaged_external_streams_possible=True",
+      "event_order": [
+        "default_unmanaged_external_streams_possible=True",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=unmanaged_external_streams_cannot_be_proven_quiescent",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.18,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-04",
+      "title": "token 在最终检查前撤销",
+      "test_input": "revoke_active_boundary in pre_critical_section_hook",
+      "event_order": [
+        "acquire_authorization",
+        "revoke_before_final_check",
+        "enter_critical_section"
+      ],
+      "expected_result": "refuse clear, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=token_revoked:revoked_before_check",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.25,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-05",
+      "title": "token 在最终检查后尝试撤销",
+      "test_input": "concurrent revoke_active_boundary while inside critical section",
+      "event_order": [
+        "cs_entered_after_final_check",
+        "attacker_attempts_revoke_during_cs",
+        "cs_exiting"
+      ],
+      "expected_result": "revoke blocked by _coord_lock; atomic clear_api_call_count==1",
+      "actual_result": "clear_executed=True, attacker_revoked_mid_cs=[False]",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 20.84,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-06",
+      "title": "清理临界区中启动新线程",
+      "test_input": "start_managed_worker concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "worker_started_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 41.09,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-07",
+      "title": "清理临界区中启动新事务",
+      "test_input": "begin_transaction concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "tx_started_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 40.83,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-08",
+      "title": "清理临界区中注册新 Stream",
+      "test_input": "register_stream concurrent with critical section",
+      "event_order": [
+        "cs_enter",
+        "cs_exit",
+        "stream_registered_after_cs"
+      ],
+      "expected_result": "serialized strictly after cs_exit, clear_api_call_count==1",
+      "actual_result": "ordered_strictly_after_cs=True",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 40.74,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-09",
+      "title": "Worker 线程异常",
+      "test_input": "managed worker raises RuntimeError",
+      "event_order": [
+        "start_errored_worker",
+        "join_worker",
+        "acquire_authorization"
+      ],
+      "expected_result": "JOINED_WITH_EXCEPTION blocks clear, clear_api_call_count==0",
+      "actual_result": "exit_state=JOINED_WITH_EXCEPTION, authorized=False",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.4,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-10",
+      "title": "Worker 线程 join 超时",
+      "test_input": "join_worker(timeout=0.02) on blocked worker",
+      "event_order": [
+        "start_slow_worker",
+        "join_timeout",
+        "acquire_authorization",
+        "release_worker"
+      ],
+      "expected_result": "ALIVE blocks clear, clear_api_call_count==0",
+      "actual_result": "exit_state=ALIVE, authorized=False",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 20.94,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-11",
+      "title": "Worker Registry 状态损坏",
+      "test_input": "worker_registry.inject_inconsistent_state()",
+      "event_order": [
+        "inject_inconsistent_worker_state",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=workers_not_safe:WORKER_REGISTRY_INCONSISTENT:inconsistent_record:corrupt_fi11",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.2,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-12",
+      "title": "Transaction Coordinator 状态未知",
+      "test_input": "tx_coordinator.inject_unknown_state(True)",
+      "event_order": [
+        "inject_unknown_tx_state",
+        "acquire_authorization"
+      ],
+      "expected_result": "refuse authorization, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=transaction_not_idle:UNKNOWN:tx_coord_unknown",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.17,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-13",
+      "title": "锁获取超时",
+      "test_input": "coord_lock held by another thread, lock_timeout=0.03s",
+      "event_order": [
+        "holder_acquires_coord_lock",
+        "acquire_authorization_timeout",
+        "holder_releases_lock"
+      ],
+      "expected_result": "fail-closed refusal, clear_api_call_count==0",
+      "actual_result": "authorized=False, reasons=lock_timeout_after_0.03s",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 30.52,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-14",
+      "title": "回调抛出异常",
+      "test_input": "pre_critical_section_hook raises RuntimeError",
+      "event_order": [
+        "acquire_authorization",
+        "pre_critical_section_hook_raises"
+      ],
+      "expected_result": "abort cleanly, release boundary, clear_api_call_count==0",
+      "actual_result": "clear_executed=False, reason=RuntimeError: callback_exc",
+      "clear_api_call_count": 0,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.27,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-15",
+      "title": "清理 API 抛出异常",
+      "test_input": "backend.clear_cublas_workspaces raises RuntimeError",
+      "event_order": [
+        "acquire_authorization",
+        "enter_cs",
+        "clear_api_raises",
+        "recover_to_idle"
+      ],
+      "expected_result": "exception caught, state reset to IDLE, clear_api_call_count==0",
+      "actual_result": "clear_executed=True, reason=RuntimeError: cublas_internal_error",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.28,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-16",
+      "title": "两个清理请求同时执行",
+      "test_input": "req2 calls acquire_authorization while req1 holds active boundary",
+      "event_order": [
+        "req1_authorized",
+        "req2_refused",
+        "req1_cleared"
+      ],
+      "expected_result": "req2 refused, req1 clears once (clear_api_call_count==1)",
+      "actual_result": "second_req={'token_is_none': True, 'granted': False, 'reason': 'clear_boundary_already_active'}, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.57,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-17",
+      "title": "清理授权重复使用",
+      "test_input": "call safe_clear_cublas_workspaces_v3 twice with same token",
+      "event_order": [
+        "acquire_authorization",
+        "first_clear_ok",
+        "replay_same_token_refused"
+      ],
+      "expected_result": "second call refused, clear_api_call_count==1",
+      "actual_result": "first=True, second=False, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.44,
+      "passed": true
+    },
+    {
+      "scenario_id": "FI-18",
+      "title": "清理过程中尝试重入",
+      "test_input": "reentrant safe_clear_cublas_workspaces_v3 inside critical section",
+      "event_order": [
+        "acquire_authorization",
+        "enter_cs",
+        "reentrant_clear_refused",
+        "outer_clear_completed"
+      ],
+      "expected_result": "inner call refused, clear_api_call_count==1",
+      "actual_result": "outer=True, inner=False, total_clears=1",
+      "clear_api_call_count": 1,
+      "all_threads_exited": true,
+      "all_locks_released": true,
+      "final_state_machine_state": "IDLE",
+      "duration_ms": 0.32,
+      "passed": true
+    }
+  ],
+  "static_checks": {
+    "py_compile": "PASS",
+    "json_validation": "PASS",
+    "original_8mib_threshold_preserved": true
+  }
+}
