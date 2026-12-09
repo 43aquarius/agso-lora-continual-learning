@@ -1,0 +1,21 @@
+test_attack_a_duplicate_binding_rejected_and_identity_preserved (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_a_duplicate_binding_rejected_and_identity_preserved)
+Attack A: Re-calling bind_owner_lock() on a bound production instance fails (new lock & same lock). ... ok
+test_attack_b_forged_coord_lock_cannot_bind_or_pass_ownership (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_b_forged_coord_lock_cannot_bind_or_pass_ownership)
+Attack B: Attacker's Level 1 OrderedRLock cannot be bound or pass ownership verification. ... ok
+test_attack_c_lockless_rebind_while_thread_a_holds_real_coord_lock (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_c_lockless_rebind_while_thread_a_holds_real_coord_lock)
+Attack C: Thread B without real _coord_lock attempts rebind while Thread A actively uses state machine. ... ok
+test_attack_d_holding_forged_lock_rejected_on_all_mutators (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_d_holding_forged_lock_rejected_on_all_mutators)
+Attack D: Thread B holding a forged Level 1 lock is rejected on EVERY mutating method. ... ok
+test_attack_e_production_mode_downgrade_and_subclass_blocked (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_e_production_mode_downgrade_and_subclass_blocked)
+Attack E: Cannot downgrade production mode to standalone_test_mode, mutate/delete attrs, or subclass. ... ok
+test_attack_f_half_initialized_object_cannot_execute_operations (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_f_half_initialized_object_cannot_execute_operations)
+Attack F: Exception during construction or __new__ bypass leaves object unusable (fail-closed). ... ok
+test_attack_g_cross_thread_racing_bind_zero_toctou (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_g_cross_thread_racing_bind_zero_toctou)
+Attack G: 16 threads race to bind distinct Level 1 locks; exactly 1 wins with zero TOCTOU. ... ok
+test_production_cleanup_still_works_end_to_end_with_immutable_owner (tests.test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_production_cleanup_still_works_end_to_end_with_immutable_owner)
+Sanity check: legitimate BoundaryManager clear succeeds with immutable owner_lock. ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+OK

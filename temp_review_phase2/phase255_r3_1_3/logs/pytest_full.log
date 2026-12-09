@@ -1,0 +1,43 @@
+pytest not installed in VM; executed python3 -m unittest discover -v as full suite runner:
+test_a_standard_reverse_release_blocked_without_side_effects (test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_a_standard_reverse_release_blocked_without_side_effects)
+Test A: Acquire L1, acquire L2, attempt L1.release() -> LockReleaseOrderError; both remain held. ... ok
+test_b_recursive_reentrancy_and_recursion_depth (test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_b_recursive_reentrancy_and_recursion_depth)
+Test B: Same thread acquires same lock twice; 1st release keeps depth=1, 2nd releases fully. ... ok
+test_c_nested_recursion_blocks_non_top_release (test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_c_nested_recursion_blocks_non_top_release)
+Test C: L1 -> L1 -> L2; releasing non-top L1 fails; then L2 -> L1 -> L1 succeeds. ... ok
+test_d_cross_thread_erroneous_release_rejected (test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_d_cross_thread_erroneous_release_rejected)
+Test D: Thread A holds lock; Thread B attempts release -> RuntimeError (not LockReleaseOrderError). ... ok
+test_e_exception_atomicity_on_underlying_release_failure (test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_e_exception_atomicity_on_underlying_release_failure)
+Test E: Underlying RLock.release() failure leaves thread lock stack untouched; retry succeeds. ... ok
+test_f_multi_level_lock_stress_deterministic (test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_f_multi_level_lock_stress_deterministic)
+Test F: 8 threads x 250 ops with valid acquire/release, recursion, and intentional non-LIFO. ... ok
+test_attack_a_duplicate_binding_rejected_and_identity_preserved (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_a_duplicate_binding_rejected_and_identity_preserved)
+Attack A: Re-calling bind_owner_lock() on a bound production instance fails (new lock & same lock). ... ok
+test_attack_b_forged_coord_lock_cannot_bind_or_pass_ownership (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_b_forged_coord_lock_cannot_bind_or_pass_ownership)
+Attack B: Attacker's Level 1 OrderedRLock cannot be bound or pass ownership verification. ... ok
+test_attack_c_lockless_rebind_while_thread_a_holds_real_coord_lock (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_c_lockless_rebind_while_thread_a_holds_real_coord_lock)
+Attack C: Thread B without real _coord_lock attempts rebind while Thread A actively uses state machine. ... ok
+test_attack_d_holding_forged_lock_rejected_on_all_mutators (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_d_holding_forged_lock_rejected_on_all_mutators)
+Attack D: Thread B holding a forged Level 1 lock is rejected on EVERY mutating method. ... ok
+test_attack_e_production_mode_downgrade_and_subclass_blocked (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_e_production_mode_downgrade_and_subclass_blocked)
+Attack E: Cannot downgrade production mode to standalone_test_mode, mutate/delete attrs, or subclass. ... ok
+test_attack_f_half_initialized_object_cannot_execute_operations (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_f_half_initialized_object_cannot_execute_operations)
+Attack F: Exception during construction or __new__ bypass leaves object unusable (fail-closed). ... ok
+test_attack_g_cross_thread_racing_bind_zero_toctou (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_attack_g_cross_thread_racing_bind_zero_toctou)
+Attack G: 16 threads race to bind distinct Level 1 locks; exactly 1 wins with zero TOCTOU. ... ok
+test_production_cleanup_still_works_end_to_end_with_immutable_owner (test_owner_lock_immutability_attacks.TestOwnerLockImmutabilityAttacks.test_production_cleanup_still_works_end_to_end_with_immutable_owner)
+Sanity check: legitimate BoundaryManager clear succeeds with immutable owner_lock. ... ok
+test_01_lock_timeout_thread_cannot_mutate_shared_state_machine (test_r312_regression_on_r313.TestR312RegressionOnR313.test_01_lock_timeout_thread_cannot_mutate_shared_state_machine) ... ok
+test_02_coord_lock_ownership_check_still_active (test_r312_regression_on_r313.TestR312RegressionOnR313.test_02_coord_lock_ownership_check_still_active) ... ok
+test_03_and_04_illegal_transition_fails_and_blocks_clear_fn (test_r312_regression_on_r313.TestR312RegressionOnR313.test_03_and_04_illegal_transition_fails_and_blocks_clear_fn) ... ok
+test_05_unauthorized_token_refused_with_zero_clear_calls (test_r312_regression_on_r313.TestR312RegressionOnR313.test_05_unauthorized_token_refused_with_zero_clear_calls) ... ok
+test_06_unjoined_running_worker_blocks_authorization_not_all_joined (test_r312_regression_on_r313.TestR312RegressionOnR313.test_06_unjoined_running_worker_blocks_authorization_not_all_joined) ... ok
+test_07_boundary_worker_tx_lock_order_enforced (test_r312_regression_on_r313.TestR312RegressionOnR313.test_07_boundary_worker_tx_lock_order_enforced) ... ok
+test_08_transaction_exception_path_leaves_no_lock_residue (test_r312_regression_on_r313.TestR312RegressionOnR313.test_08_transaction_exception_path_leaves_no_lock_residue) ... ok
+test_09_repeated_clear_calls_do_not_corrupt_state (test_r312_regression_on_r313.TestR312RegressionOnR313.test_09_repeated_clear_calls_do_not_corrupt_state) ... ok
+test_10_fi15_call_count_and_success_count_strictly_separated (test_r312_regression_on_r313.TestR312RegressionOnR313.test_10_fi15_call_count_and_success_count_strictly_separated) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.128s
+
+OK

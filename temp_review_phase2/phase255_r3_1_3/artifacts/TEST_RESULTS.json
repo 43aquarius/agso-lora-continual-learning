@@ -1,0 +1,157 @@
+{
+  "phase": "2.5.5-R3.1.3",
+  "title": "Immutable Owner-Lock Binding & Strict LIFO OrderedRLock Release",
+  "verdict": "READY_FOR_INDEPENDENT_REVIEW",
+  "cuda_certification_status": "NOT_COMPLETED_CPU_ONLY",
+  "scope_disclaimer": "All verification in Phase 2.5.5-R3.1.3 is CPU-only (unit, attack, fault-injection, concurrency stress, and R3.1.2 regression). Real CUDA multi-stream, cuBLAS/cuBLASLt hardware execution, DDP/FSDP, and production GPU safety are NOT certified here.",
+  "generated_at_utc": "2026-12-09T04:54:08.201891+00:00",
+  "baseline_commit": "3b191498e5bff4c25a43cceffb7659af561fe4f9",
+  "r312_vulnerability_reproduction": {
+    "reproduced_on_r312": true,
+    "vuln1": {
+      "vulnerability": "V1_owner_lock_rebind_hijack",
+      "target": "temp_review_phase2/phase255_r3_1_2/diagnostics/cleanup_state_machine.py",
+      "original_owner_lock_id": 138632030546512,
+      "real_coord_lock_id": 138632030546512,
+      "attacker_lock_id": 138632030547408,
+      "rebound_owner_lock_id": 138632030547408,
+      "hijacked": true,
+      "attacker_mutated_state_without_real_coord_lock": "ABORTED",
+      "real_coord_lock_held": false
+    },
+    "vuln2": {
+      "vulnerability": "V2_ordered_rlock_non_lifo_release",
+      "target": "temp_review_phase2/phase255_r3_1_2/diagnostics/cleanup_state_machine.py",
+      "sequence": [
+        "L1.acquire()",
+        "L2.acquire()",
+        "L1.release()"
+      ],
+      "non_lifo_release_erroneously_allowed": true
+    }
+  },
+  "r313_suites": {
+    "owner_lock_immutability_attacks": {
+      "module": "tests/test_owner_lock_immutability_attacks.py",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "log_file": "logs/owner_lock_attacks.log"
+    },
+    "ordered_rlock_strict_lifo": {
+      "module": "tests/test_ordered_rlock_strict_lifo.py",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "log_file": "logs/ordered_rlock_lifo.log"
+    },
+    "r313_explicit_r312_regression": {
+      "module": "tests/test_r312_regression_on_r313.py",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "log_file": "logs/r312_regression_on_r313.log"
+    },
+    "r313_unittest_discover_deduplicated_total": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "runner": "python3 -m unittest discover (pytest not installed in VM)",
+      "log_file": "logs/pytest_full.log"
+    },
+    "r313_fault_injection_suite": {
+      "script": "tests/run_fault_injections_r313.py",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "all_passed": true,
+      "log_file": "logs/fault_injection_r313.log"
+    },
+    "r313_concurrency_and_attack_stress": {
+      "script": "tests/run_concurrency_and_attack_stress_r313.py",
+      "seed": 20261208,
+      "all_passed": true,
+      "groups": [
+        {
+          "group": "6.1_binding_race_16t_x_100r",
+          "threads": 16,
+          "rounds": 100,
+          "seed": 20261208,
+          "timeout_seconds": 10.0,
+          "elapsed_seconds": 0.235,
+          "total_winners": 100,
+          "total_failures_blocked": 1500,
+          "errors": [],
+          "passed": true
+        },
+        {
+          "group": "6.2_lock_order_stress_8t_x_1000r",
+          "threads": 8,
+          "rounds_per_thread": 1000,
+          "seed": 20261208,
+          "timeout_seconds": 30.0,
+          "elapsed_seconds": 0.114,
+          "stats": {
+            "total_ops": 8000,
+            "valid_lifo_cycles": 3952,
+            "recursive_cycles": 2000,
+            "non_lifo_blocked": 3973,
+            "reverse_acquire_blocked": 2048
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "group": "6.3_state_machine_concurrency_8t_x_1000r",
+          "threads": 8,
+          "rounds_per_thread": 1000,
+          "seed": 20261208,
+          "timeout_seconds": 60.0,
+          "elapsed_seconds": 0.39,
+          "stats": {
+            "total_ops": 8000,
+            "clears_succeeded": 933,
+            "clears_refused": 3623,
+            "lock_timeouts": 191,
+            "rebind_attacks_blocked": 1687,
+            "ownership_attacks_blocked": 1566,
+            "illegal_transitions_blocked": 0
+          },
+          "owner_lock_identity_preserved": true,
+          "clear_api_call_count": 933,
+          "clear_api_succeeded_count": 933,
+          "max_observed_clear_concurrency": 1,
+          "illegal_transitions_recorded": 0,
+          "final_state": "IDLE",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "log_file": "logs/concurrency_stress_r313.log"
+    }
+  },
+  "r312_full_regression_on_r313_diagnostics": {
+    "log_file": "logs/r312_regression_on_r313.log",
+    "r312_unit_and_deadlock_tests": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0
+    },
+    "r312_fault_injections_fi01_to_fi27": {
+      "total": 27,
+      "passed": 27,
+      "failed": 0
+    },
+    "r312_concurrency_stress_3x1000": {
+      "groups_total": 3,
+      "groups_passed": 3,
+      "all_passed": true
+    }
+  },
+  "protection_boundaries": {
+    "main_branch_head": "58ffeba94d0aaae8f331a9e1c18ee2f022a5839f",
+    "main_branch_protected_on_github": false,
+    "train_loop4_git_blob_sha": "9462f2c5aeb8509f52223ebb381a3fecaab4bab5",
+    "historical_directories_unmodified": true
+  }
+}

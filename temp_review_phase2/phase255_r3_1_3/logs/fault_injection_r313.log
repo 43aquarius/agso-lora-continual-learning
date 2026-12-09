@@ -1,0 +1,134 @@
+[PASS] R313-FI-01 (获取锁前异常): {'caught': 'injected_pre_acquire_error', 'stack_after_fail': [], 'recovery_acquire_ok': True}
+[PASS] R313-FI-02 (获取锁后异常): {'caught': 'injected_post_acquire_body_error', 'still_held': False, 'stack_after': []}
+[PASS] R313-FI-03 (状态迁移异常与损坏阻断): {'status': 'REFUSED_INVALID_STATE_TRANSITION', 'clear_api_call_count': 0, 'final_state': 'CleanupState.ABORTED', 'is_corrupted': True}
+[PASS] R313-FI-04 (绑定过程异常): {'caught': 'injected_binding_commit_crash', 'still_unbound_after_error': True, 'refused_mutate_while_unbound': True, 'bound_after_clean_retry': True}
+[PASS] R313-FI-05 (释放锁前非 LIFO 异常): {'caught_lock_release_order_error': True, 'stack_preserved': True, 'both_still_held': True}
+[PASS] R313-FI-06 (底层 RLock 释放异常): {'caught': 'injected_underlying_release_error', 'stack_preserved_on_error': True, 'stack_empty_after_retry': True}
+[PASS] R313-FI-07 (Worker join 超时): {'worker_is_alive': True, 'exit_state': 'ALIVE', 'auth_granted': False}
+[PASS] R313-FI-08 (清理 API 抛异常（FI-15 分离记账）): {'clear_api_invoked': True, 'succeeded': False, 'clear_api_call_count': 1, 'clear_api_succeeded_count': 0, 'final_state': 'IDLE'}
+[PASS] R313-FI-09 (多线程重绑定攻击 + 锁超时竞争): {'rebind_blocked': 4, 'timeout_refused': 1, 'owner_preserved': True, 'clear_api_call_count': 1}
+[PASS] R313-FI-10 (非法锁顺序获取): {'caught_lock_order_violation': True, 'stack_preserved': True, 'stack_clean_after_exit': True}
+{
+  "suite": "phase255_r3_1_3_fault_injections",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "R313-FI-01",
+      "title": "获取锁前异常",
+      "passed": true,
+      "duration_ms": 0.04,
+      "detail": {
+        "caught": "injected_pre_acquire_error",
+        "stack_after_fail": [],
+        "recovery_acquire_ok": true
+      }
+    },
+    {
+      "id": "R313-FI-02",
+      "title": "获取锁后异常",
+      "passed": true,
+      "duration_ms": 0.02,
+      "detail": {
+        "caught": "injected_post_acquire_body_error",
+        "still_held": false,
+        "stack_after": []
+      }
+    },
+    {
+      "id": "R313-FI-03",
+      "title": "状态迁移异常与损坏阻断",
+      "passed": true,
+      "duration_ms": 0.88,
+      "detail": {
+        "status": "REFUSED_INVALID_STATE_TRANSITION",
+        "clear_api_call_count": 0,
+        "final_state": "CleanupState.ABORTED",
+        "is_corrupted": true
+      }
+    },
+    {
+      "id": "R313-FI-04",
+      "title": "绑定过程异常",
+      "passed": true,
+      "duration_ms": 0.03,
+      "detail": {
+        "caught": "injected_binding_commit_crash",
+        "still_unbound_after_error": true,
+        "refused_mutate_while_unbound": true,
+        "bound_after_clean_retry": true
+      }
+    },
+    {
+      "id": "R313-FI-05",
+      "title": "释放锁前非 LIFO 异常",
+      "passed": true,
+      "duration_ms": 0.01,
+      "detail": {
+        "caught_lock_release_order_error": true,
+        "stack_preserved": true,
+        "both_still_held": true
+      }
+    },
+    {
+      "id": "R313-FI-06",
+      "title": "底层 RLock 释放异常",
+      "passed": true,
+      "duration_ms": 0.01,
+      "detail": {
+        "caught": "injected_underlying_release_error",
+        "stack_preserved_on_error": true,
+        "stack_empty_after_retry": true
+      }
+    },
+    {
+      "id": "R313-FI-07",
+      "title": "Worker join 超时",
+      "passed": true,
+      "duration_ms": 21.07,
+      "detail": {
+        "worker_is_alive": true,
+        "exit_state": "ALIVE",
+        "auth_granted": false
+      }
+    },
+    {
+      "id": "R313-FI-08",
+      "title": "清理 API 抛异常（FI-15 分离记账）",
+      "passed": true,
+      "duration_ms": 0.51,
+      "detail": {
+        "clear_api_invoked": true,
+        "succeeded": false,
+        "clear_api_call_count": 1,
+        "clear_api_succeeded_count": 0,
+        "final_state": "IDLE"
+      }
+    },
+    {
+      "id": "R313-FI-09",
+      "title": "多线程重绑定攻击 + 锁超时竞争",
+      "passed": true,
+      "duration_ms": 22.2,
+      "detail": {
+        "rebind_blocked": 4,
+        "timeout_refused": 1,
+        "owner_preserved": true,
+        "clear_api_call_count": 1
+      }
+    },
+    {
+      "id": "R313-FI-10",
+      "title": "非法锁顺序获取",
+      "passed": true,
+      "duration_ms": 0.02,
+      "detail": {
+        "caught_lock_order_violation": true,
+        "stack_preserved": true,
+        "stack_clean_after_exit": true
+      }
+    }
+  ]
+}

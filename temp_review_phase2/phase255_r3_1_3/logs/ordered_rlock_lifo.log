@@ -1,0 +1,17 @@
+test_a_standard_reverse_release_blocked_without_side_effects (tests.test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_a_standard_reverse_release_blocked_without_side_effects)
+Test A: Acquire L1, acquire L2, attempt L1.release() -> LockReleaseOrderError; both remain held. ... ok
+test_b_recursive_reentrancy_and_recursion_depth (tests.test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_b_recursive_reentrancy_and_recursion_depth)
+Test B: Same thread acquires same lock twice; 1st release keeps depth=1, 2nd releases fully. ... ok
+test_c_nested_recursion_blocks_non_top_release (tests.test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_c_nested_recursion_blocks_non_top_release)
+Test C: L1 -> L1 -> L2; releasing non-top L1 fails; then L2 -> L1 -> L1 succeeds. ... ok
+test_d_cross_thread_erroneous_release_rejected (tests.test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_d_cross_thread_erroneous_release_rejected)
+Test D: Thread A holds lock; Thread B attempts release -> RuntimeError (not LockReleaseOrderError). ... ok
+test_e_exception_atomicity_on_underlying_release_failure (tests.test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_e_exception_atomicity_on_underlying_release_failure)
+Test E: Underlying RLock.release() failure leaves thread lock stack untouched; retry succeeds. ... ok
+test_f_multi_level_lock_stress_deterministic (tests.test_ordered_rlock_strict_lifo.TestOrderedRLockStrictLIFO.test_f_multi_level_lock_stress_deterministic)
+Test F: 8 threads x 250 ops with valid acquire/release, recursion, and intentional non-LIFO. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.077s
+
+OK

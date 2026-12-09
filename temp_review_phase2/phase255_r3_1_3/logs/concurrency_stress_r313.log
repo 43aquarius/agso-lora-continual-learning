@@ -1,0 +1,64 @@
+[PASS] 6.1_binding_race_16t_x_100r (0.235s)
+[PASS] 6.2_lock_order_stress_8t_x_1000r (0.114s)
+[PASS] 6.3_state_machine_concurrency_8t_x_1000r (0.39s)
+{
+  "suite": "phase255_r3_1_3_concurrency_and_attack_stress",
+  "seed": 20261208,
+  "all_passed": true,
+  "groups": [
+    {
+      "group": "6.1_binding_race_16t_x_100r",
+      "threads": 16,
+      "rounds": 100,
+      "seed": 20261208,
+      "timeout_seconds": 10.0,
+      "elapsed_seconds": 0.235,
+      "total_winners": 100,
+      "total_failures_blocked": 1500,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "6.2_lock_order_stress_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "timeout_seconds": 30.0,
+      "elapsed_seconds": 0.114,
+      "stats": {
+        "total_ops": 8000,
+        "valid_lifo_cycles": 3952,
+        "recursive_cycles": 2000,
+        "non_lifo_blocked": 3973,
+        "reverse_acquire_blocked": 2048
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "6.3_state_machine_concurrency_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "timeout_seconds": 60.0,
+      "elapsed_seconds": 0.39,
+      "stats": {
+        "total_ops": 8000,
+        "clears_succeeded": 933,
+        "clears_refused": 3623,
+        "lock_timeouts": 191,
+        "rebind_attacks_blocked": 1687,
+        "ownership_attacks_blocked": 1566,
+        "illegal_transitions_blocked": 0
+      },
+      "owner_lock_identity_preserved": true,
+      "clear_api_call_count": 933,
+      "clear_api_succeeded_count": 933,
+      "max_observed_clear_concurrency": 1,
+      "illegal_transitions_recorded": 0,
+      "final_state": "IDLE",
+      "errors": [],
+      "passed": true
+    }
+  ]
+}
