@@ -1,0 +1,143 @@
+{
+  "phase": "2.5.5-R3.1.9",
+  "generated_at_utc": "2026-12-09T13:01:43.484573+00:00",
+  "cuda_available": false,
+  "gpu_used": false,
+  "kaggle_gpu_hours_used": 0.0,
+  "random_seed": 20261208,
+  "all_commands_passed": true,
+  "runs": [
+    {
+      "name": "01_clear_api_ttl_guard",
+      "command": "python3 -m unittest -v tests/test_clear_api_ttl_guard.py",
+      "start_utc": "2026-12-09T13:01:41.976007+00:00",
+      "end_utc": "2026-12-09T13:01:42.066625+00:00",
+      "exit_code": 0,
+      "test_count": 8,
+      "pass_count": 8,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/01_clear_api_ttl_guard.log"
+    },
+    {
+      "name": "02_stream_lock_ttl_race",
+      "command": "python3 -m unittest -v tests/test_stream_lock_ttl_race.py",
+      "start_utc": "2026-12-09T13:01:42.067128+00:00",
+      "end_utc": "2026-12-09T13:01:42.163721+00:00",
+      "exit_code": 0,
+      "test_count": 6,
+      "pass_count": 6,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/02_stream_lock_ttl_race.log"
+    },
+    {
+      "name": "03_ttl_semantics",
+      "command": "python3 -m unittest -v tests/test_capability_ttl_semantics.py",
+      "start_utc": "2026-12-09T13:01:42.163983+00:00",
+      "end_utc": "2026-12-09T13:01:42.262955+00:00",
+      "exit_code": 0,
+      "test_count": 10,
+      "pass_count": 10,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/03_ttl_semantics.log"
+    },
+    {
+      "name": "04_revocation_linearization",
+      "command": "python3 -m unittest -v tests/test_capability_toctou.py",
+      "start_utc": "2026-12-09T13:01:42.267517+00:00",
+      "end_utc": "2026-12-09T13:01:42.502758+00:00",
+      "exit_code": 0,
+      "test_count": 9,
+      "pass_count": 9,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/04_revocation_linearization.log"
+    },
+    {
+      "name": "05_capability_attacks_24",
+      "command": "python3 -m unittest -v tests/test_capability_attacks_24.py",
+      "start_utc": "2026-12-09T13:01:42.503177+00:00",
+      "end_utc": "2026-12-09T13:01:42.596532+00:00",
+      "exit_code": 0,
+      "test_count": 24,
+      "pass_count": 24,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/05_capability_attacks_24.log"
+    },
+    {
+      "name": "06_ast_scanner_regression",
+      "command": "python3 -m unittest -v tests/test_ast_scanner_regression.py",
+      "start_utc": "2026-12-09T13:01:42.600926+00:00",
+      "end_utc": "2026-12-09T13:01:42.709788+00:00",
+      "exit_code": 0,
+      "test_count": 7,
+      "pass_count": 7,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/06_ast_scanner_regression.log"
+    },
+    {
+      "name": "07_cross_component_regression",
+      "command": "python3 -m unittest -v tests/test_cross_component_regression.py",
+      "start_utc": "2026-12-09T13:01:42.710155+00:00",
+      "end_utc": "2026-12-09T13:01:42.811128+00:00",
+      "exit_code": 0,
+      "test_count": 11,
+      "pass_count": 11,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/07_cross_component_regression.log"
+    },
+    {
+      "name": "08_full_unittest_discover",
+      "command": "python3 -m unittest discover -s tests -p test_*.py -v",
+      "start_utc": "2026-12-09T13:01:42.811450+00:00",
+      "end_utc": "2026-12-09T13:01:43.156053+00:00",
+      "exit_code": 0,
+      "test_count": 75,
+      "pass_count": 75,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/08_full_unittest_discover.log"
+    },
+    {
+      "name": "09_ast_inventory_cli",
+      "command": "python3 diagnostics/production_test_interface_inventory.py diagnostics",
+      "start_utc": "2026-12-09T13:01:43.160921+00:00",
+      "end_utc": "2026-12-09T13:01:43.216414+00:00",
+      "exit_code": 0,
+      "test_count": null,
+      "pass_count": null,
+      "fail_count": null,
+      "skip_count": null,
+      "log_file": "logs/09_ast_inventory_cli.log"
+    },
+    {
+      "name": "10_structural_audit_cli",
+      "command": "python3 diagnostics/additional_audit_scripts.py",
+      "start_utc": "2026-12-09T13:01:43.216795+00:00",
+      "end_utc": "2026-12-09T13:01:43.286354+00:00",
+      "exit_code": 0,
+      "test_count": null,
+      "pass_count": null,
+      "fail_count": null,
+      "skip_count": null,
+      "log_file": "logs/10_structural_audit_cli.log"
+    },
+    {
+      "name": "11_concurrency_stress_r319",
+      "command": "python3 tests/run_concurrency_stress_r319.py",
+      "start_utc": "2026-12-09T13:01:43.286685+00:00",
+      "end_utc": "2026-12-09T13:01:43.479668+00:00",
+      "exit_code": 0,
+      "test_count": null,
+      "pass_count": null,
+      "fail_count": null,
+      "skip_count": null,
+      "log_file": "logs/11_concurrency_stress_r319.log"
+    }
+  ]
+}

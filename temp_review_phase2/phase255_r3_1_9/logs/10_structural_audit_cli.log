@@ -1,0 +1,24 @@
+COMMAND: python3 diagnostics/additional_audit_scripts.py
+START_UTC: 2026-12-09T13:01:43.216795+00:00
+END_UTC: 2026-12-09T13:01:43.286354+00:00
+EXIT_CODE: 0
+
+--- STDOUT ---
+{
+  "all_classes_sealed": true,
+  "post_l2_lock_reverify_verified": true,
+  "final_clear_gate_verified": true,
+  "sealing_results": {
+    "ManagedWorkerRegistry": true,
+    "ManagedStreamRegistry": true,
+    "InternalCleanupCapability": true,
+    "TransactionCoordinator": true,
+    "WorkspaceClearBoundaryManager": true,
+    "CleanupStateMachine": true
+  },
+  "signature_violations": [],
+  "atomic_capability_delegation_verified": true,
+  "passed": true
+}
+
+--- STDERR ---

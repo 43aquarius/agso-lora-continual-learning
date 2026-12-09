@@ -1,0 +1,6 @@
+=== R3.1.8 Baseline P1 Forensics & Reproduction ===
+Timestamp UTC: 2026-12-09T12:57:15.554222+00:00
+Target (read-only): temp_review_phase2/phase255_r3_1_8/
+
+[P1-A REPRODUCED] R3.1.8 safe_clear_cublas_workspaces_v3 after TTL expired during synchronize_device: clear_fn_calls=1, clear_api_invoked=True, status=PASS_NOOP_ALREADY_EMPTY
+[P1-B REPRODUCED] R3.1.8 execute_authorized_stream_unregister after TTL expired while waiting for Level 2 lock: deleted=True, stream_still_present=False

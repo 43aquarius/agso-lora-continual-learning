@@ -1,0 +1,25 @@
+COMMAND: python3 -m unittest -v tests/test_cross_component_regression.py
+START_UTC: 2026-12-09T13:01:42.710155+00:00
+END_UTC: 2026-12-09T13:01:42.811128+00:00
+EXIT_CODE: 0
+COUNTS: total=11, pass=11, fail=0, skip=0
+
+--- STDOUT ---
+
+--- STDERR ---
+test_e01_state_machine_illegal_transition_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e01_state_machine_illegal_transition_refused) ... ok
+test_e02_state_machine_corrupted_fail_closed (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e02_state_machine_corrupted_fail_closed) ... ok
+test_e03_e04_e05_e06_e07_token_and_capability_lifecycle_invariants (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e03_e04_e05_e06_e07_token_and_capability_lifecycle_invariants) ... ok
+test_e08_mid_cleanup_exception_recovery (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e08_mid_cleanup_exception_recovery) ... ok
+test_e09_e10_concurrent_revocation_and_unregistration (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e09_e10_concurrent_revocation_and_unregistration) ... ok
+test_e11_worker_not_exited_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e11_worker_not_exited_refused) ... ok
+test_e12_stream_sync_failure_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e12_stream_sync_failure_refused) ... ok
+test_e13_graph_capture_unknown_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e13_graph_capture_unknown_refused) ... ok
+test_e14_admission_gates_closed_during_boundary (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e14_admission_gates_closed_during_boundary) ... ok
+test_e15_e16_lock_acquisition_and_release_order_violations (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e15_e16_lock_acquisition_and_release_order_violations) ... ok
+test_e17_e18_guarded_worker_and_clear_end_to_end_cpu (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e17_e18_guarded_worker_and_clear_end_to_end_cpu) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK

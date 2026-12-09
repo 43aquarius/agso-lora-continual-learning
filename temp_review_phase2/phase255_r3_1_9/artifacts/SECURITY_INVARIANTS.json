@@ -1,0 +1,50 @@
+{
+  "phase": "2.5.5-R3.1.9",
+  "ttl_policy": "OPTION_2_STRICT_FAIL_CLOSED_END_TO_END_WITH_FINAL_API_AND_L2_LOCK_GATES",
+  "ttl_validity_predicate": "time.monotonic() < expires_at_monotonic",
+  "lock_order_invariant": "Level 1 BoundaryManager._coord_lock -> Level 2 StreamRegistry._lock / WorkerRegistry._lock / TransactionCoordinator._lock",
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "Final authorization & TTL gate immediately before clear_fn()",
+      "status": "PASS",
+      "verified_by": "tests/test_clear_api_ttl_guard.py (A1-A8)"
+    },
+    {
+      "id": "INV-02",
+      "name": "Post-Level-2-lock Capability & TTL re-verification before stream pop",
+      "status": "PASS",
+      "verified_by": "tests/test_stream_lock_ttl_race.py (Primary + B1-B5)"
+    },
+    {
+      "id": "INV-03",
+      "name": "Exact boundary (now == expires_at) fail-closed across CS entry, L2 lock wait, and clear_fn gate",
+      "status": "PASS",
+      "verified_by": "test_a5, test_b2, test_ttl_02"
+    },
+    {
+      "id": "INV-04",
+      "name": "Per-transaction cleanup_tx_id binding & 24-attack Capability matrix",
+      "status": "PASS",
+      "verified_by": "tests/test_capability_attacks_24.py (24/24)"
+    },
+    {
+      "id": "INV-05",
+      "name": "Real-CS revocation vs unregistration strict bidirectional linearization",
+      "status": "PASS",
+      "verified_by": "tests/test_capability_toctou.py (9/9)"
+    },
+    {
+      "id": "INV-06",
+      "name": "Zero production test hooks / zero clock_override / 6/6 sealed classes",
+      "status": "PASS",
+      "verified_by": "diagnostics/production_test_interface_inventory.py + additional_audit_scripts.py"
+    },
+    {
+      "id": "INV-07",
+      "name": "Zero deadlocks, zero orphan threads, zero split-brain across 10 concurrency stress suites",
+      "status": "PASS",
+      "verified_by": "tests/run_concurrency_stress_r319.py (10/10)"
+    }
+  ]
+}

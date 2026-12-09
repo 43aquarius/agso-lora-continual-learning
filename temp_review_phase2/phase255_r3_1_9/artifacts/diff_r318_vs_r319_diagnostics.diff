@@ -1,0 +1,250 @@
+diff '--color=auto' -ruN temp_review_phase2/phase255_r3_1_8/diagnostics/additional_audit_scripts.py temp_review_phase2/phase255_r3_1_9/diagnostics/additional_audit_scripts.py
+--- temp_review_phase2/phase255_r3_1_8/diagnostics/additional_audit_scripts.py	2026-12-09 12:56:41.627646511 +0000
++++ temp_review_phase2/phase255_r3_1_9/diagnostics/additional_audit_scripts.py	2026-12-09 13:00:41.608644210 +0000
+@@ -1,4 +1,4 @@
+-"""Phase 2.5.5-R3.1.8 Additional Structural & Security Audit Utilities.
++"""Phase 2.5.5-R3.1.9 Additional Structural & Security Audit Utilities.
+ 
+ Verifies:
+ 1. Class sealing (__init_subclass__) across all 6 production security classes.
+@@ -71,6 +71,7 @@
+         "WorkspaceClearBoundaryManager.issue_internal_cleanup_capability": WorkspaceClearBoundaryManager.issue_internal_cleanup_capability,
+         "WorkspaceClearBoundaryManager.execute_authorized_stream_unregister": WorkspaceClearBoundaryManager.execute_authorized_stream_unregister,
+         "WorkspaceClearBoundaryManager.verify_internal_cleanup_capability": WorkspaceClearBoundaryManager.verify_internal_cleanup_capability,
++        "WorkspaceClearBoundaryManager.verify_final_clear_authorization_unlocked": WorkspaceClearBoundaryManager.verify_final_clear_authorization_unlocked,
+     }
+     signature_violations: List[str] = []
+     for name, fn in checked_callables.items():
+@@ -87,8 +88,37 @@
+         and "self._lock.hold" not in src_unreg
+     )
+ 
++    import ast as _ast, textwrap as _tw
++
++    def _call_lines(fn_obj, target_name: str) -> List[int]:
++        tree = _ast.parse(_tw.dedent(inspect.getsource(fn_obj)))
++        lines: List[int] = []
++        for node in _ast.walk(tree):
++            if isinstance(node, _ast.Call):
++                if isinstance(node.func, _ast.Attribute) and node.func.attr == target_name:
++                    lines.append(node.lineno)
++                elif isinstance(node.func, _ast.Name) and node.func.id == target_name:
++                    lines.append(node.lineno)
++        return sorted(lines)
++
++    l2_hold_lines = _call_lines(ManagedStreamRegistry._atomic_unregister_under_coordinator_lock, "hold")
++    reverify_lines = _call_lines(ManagedStreamRegistry._atomic_unregister_under_coordinator_lock, "_verify_internal_cleanup_capability_lockfree_under_l2")
++    pop_lines = _call_lines(ManagedStreamRegistry._atomic_unregister_under_coordinator_lock, "pop")
++    post_l2_lock_reverify = bool(
++        l2_hold_lines and reverify_lines and pop_lines and (l2_hold_lines[0] < reverify_lines[0] < pop_lines[0])
++    )
++
++    get_api_lines = _call_lines(safe_clear_cublas_workspaces_v3, "get_clear_api")
++    final_gate_lines = _call_lines(safe_clear_cublas_workspaces_v3, "verify_final_clear_authorization_unlocked")
++    clear_call_lines = _call_lines(safe_clear_cublas_workspaces_v3, "clear_fn")
++    final_clear_gate_verified = bool(
++        get_api_lines and final_gate_lines and clear_call_lines and (get_api_lines[-1] < final_gate_lines[0] < clear_call_lines[0])
++    )
++
+     return {
+         "all_classes_sealed": all(sealing_results.values()),
++        "post_l2_lock_reverify_verified": post_l2_lock_reverify,
++        "final_clear_gate_verified": final_clear_gate_verified,
+         "sealing_results": sealing_results,
+         "signature_violations": signature_violations,
+         "atomic_capability_delegation_verified": atomic_delegation_verified,
+@@ -96,6 +126,8 @@
+             all(sealing_results.values())
+             and len(signature_violations) == 0
+             and atomic_delegation_verified
++            and post_l2_lock_reverify
++            and final_clear_gate_verified
+         ),
+     }
+ 
+diff '--color=auto' -ruN temp_review_phase2/phase255_r3_1_8/diagnostics/production_test_interface_inventory.py temp_review_phase2/phase255_r3_1_9/diagnostics/production_test_interface_inventory.py
+--- temp_review_phase2/phase255_r3_1_8/diagnostics/production_test_interface_inventory.py	2026-12-09 12:56:41.627646511 +0000
++++ temp_review_phase2/phase255_r3_1_9/diagnostics/production_test_interface_inventory.py	2026-12-09 12:58:01.945645745 +0000
+@@ -1,4 +1,4 @@
+-"""Phase 2.5.5-R3.1.8 Production Interface & Test-Hook AST Scanner.
++"""Phase 2.5.5-R3.1.9 Production Interface & Test-Hook AST Scanner.
+ 
+ Performs deep Python AST analysis (name patterns + structural callable/kwargs/alias/setattr analysis)
+ across production diagnostics modules, classifying every finding with explicit risk levels and an
+diff '--color=auto' -ruN temp_review_phase2/phase255_r3_1_8/diagnostics/stream_registry.py temp_review_phase2/phase255_r3_1_9/diagnostics/stream_registry.py
+--- temp_review_phase2/phase255_r3_1_8/diagnostics/stream_registry.py	2026-12-09 12:56:41.627646511 +0000
++++ temp_review_phase2/phase255_r3_1_9/diagnostics/stream_registry.py	2026-12-09 13:00:41.604644210 +0000
+@@ -235,11 +235,27 @@
+             raise StreamAdmissionError("StreamRegistry is not bound to a WorkspaceClearBoundaryManager")
+         return self._coordinator.execute_authorized_stream_unregister(cleanup_capability, stream_id)
+ 
+-    def _atomic_unregister_under_coordinator_lock(self, stream_id: str) -> bool:
+-        """Internal helper invokable ONLY while coordinator holds Level 1 `_coord_lock` during authorized unregister."""
++    def _atomic_unregister_under_coordinator_lock(
++        self, stream_id: str, *, cleanup_capability: Any = None
++    ) -> bool:
++        """Internal helper invokable ONLY while coordinator holds Level 1 `_coord_lock` during authorized unregister.
++
++        R3.1.9 Lock-Wait TTL Closure:
++        Preserves strict `Level 1 _coord_lock -> Level 2 StreamRegistry._lock` order.
++        AFTER acquiring Level 2 `self._lock` and strictly BEFORE popping `stream_id`, re-verifies the
++        full `InternalCleanupCapability` binding and monotonic TTL (`now < expires_at_monotonic`) via
++        `_verify_internal_cleanup_capability_unlocked` (which acquires ZERO additional locks).
++        """
+         if self._coordinator is None or not self._coordinator._is_authorized_atomic_unregister_in_progress():
+             raise StreamAdmissionError("Direct invocation of internal atomic stream unregister is forbidden")
+         with self._lock.hold():
++            # Final post-Level-2-lock verification: closes TTL expiry window while waiting for Level 2 lock.
++            if not self._coordinator._verify_internal_cleanup_capability_lockfree_under_l2(
++                cleanup_capability
++            ):
++                raise StreamAdmissionError(
++                    "InternalCleanupCapability expired or invalidated while waiting for Level 2 StreamRegistry._lock"
++                )
+             if stream_id not in self._streams:
+                 return False
+             self._streams.pop(stream_id, None)
+diff '--color=auto' -ruN temp_review_phase2/phase255_r3_1_8/diagnostics/workspace_clear_adapter.py temp_review_phase2/phase255_r3_1_9/diagnostics/workspace_clear_adapter.py
+--- temp_review_phase2/phase255_r3_1_8/diagnostics/workspace_clear_adapter.py	2026-12-09 12:56:41.628646511 +0000
++++ temp_review_phase2/phase255_r3_1_9/diagnostics/workspace_clear_adapter.py	2026-12-09 12:58:01.937645745 +0000
+@@ -190,6 +190,20 @@
+                 boundary_manager.abort_active_state("clear_fn_disappeared_before_call")
+                 return _refuse("BLOCKED_CUBLAS_WORKSPACE_CLEAR_API_UNAVAILABLE", "pre_clear_api_fetch", "clear_fn_unavailable", cap)
+ 
++            # R3.1.9 FINAL AUTHORIZATION & TTL GATE (strictly after health, sync, managed stream sync,
++            # CLEARING transition, allocator stats, and get_clear_api; zero intervening waits before clear_fn).
++            final_auth = boundary_manager.verify_final_clear_authorization_unlocked(token, device_str)
++            step_audit["final_clear_api_authorization_gate"] = final_auth
++            if not final_auth["valid"]:
++                fail_reason = str(final_auth.get("reason") or "final_clear_authorization_failed")
++                boundary_manager.abort_active_state(f"final_clear_gate_refused:{fail_reason}")
++                refusal_status = (
++                    "REFUSED_TOKEN_EXPIRED_BEFORE_CLEAR_API"
++                    if fail_reason == "token_expired"
++                    else "REFUSED_UNAUTHORIZED_BEFORE_CLEAR_API"
++                )
++                return _refuse(refusal_status, "final_clear_api_authorization_gate", fail_reason, cap)
++
+             t_clr0 = time.perf_counter()
+             clear_exc = None
+             try:
+diff '--color=auto' -ruN temp_review_phase2/phase255_r3_1_8/diagnostics/workspace_clear_authorization.py temp_review_phase2/phase255_r3_1_9/diagnostics/workspace_clear_authorization.py
+--- temp_review_phase2/phase255_r3_1_8/diagnostics/workspace_clear_authorization.py	2026-12-09 12:56:41.628646511 +0000
++++ temp_review_phase2/phase255_r3_1_9/diagnostics/workspace_clear_authorization.py	2026-12-09 13:00:41.604644210 +0000
+@@ -710,6 +710,43 @@
+             return False
+         return True
+ 
++    def _verify_internal_cleanup_capability_lockfree_under_l2(self, cap: Any) -> bool:
++        """Lock-free post-Level-2-lock Capability & TTL re-verification (R3.1.9).
++
++        Caller MUST already hold Level 1 `_coord_lock` AND Level 2 `ManagedStreamRegistry._lock`.
++        Acquires ZERO locks (specifically does NOT touch `CleanupStateMachine._lock` which is Level 2,
++        avoiding any Level 2 -> Level 2 OrderedRLock violation; state machine immutability is already
++        guaranteed by continuous ownership of Level 1 `_coord_lock`).
++        """
++        if not self._coord_lock.is_held_by_current_thread():
++            return False
++        if type(cap) is not InternalCleanupCapability:
++            return False
++        if (
++            not self._boundary_active
++            or not self._in_critical_section
++            or self._atomic_unregister_active is not True
++            or self._active_owner_thread_id != threading.get_ident()
++            or self._active_token_id is None
++            or self._active_cleanup_tx_id is None
++            or self._active_token_expires_at_monotonic is None
++        ):
++            return False
++        if cap.token_id in self._revoked_tokens or cap.token_id in self._consumed_tokens:
++            return False
++        if not (
++            cap.coordinator_id == self.coordinator_id
++            and cap.token_id == self._active_token_id
++            and cap.epoch == self._active_token_epoch
++            and cap.cleanup_tx_id == self._active_cleanup_tx_id
++            and cap.expires_at_monotonic == self._active_token_expires_at_monotonic
++            and secrets.compare_digest(cap._issuer_nonce, self._secret_nonce)
++        ):
++            return False
++        if time.monotonic() >= self._active_token_expires_at_monotonic:
++            return False
++        return True
++
+     def _is_authorized_atomic_unregister_in_progress(self) -> bool:
+         return (
+             self._coord_lock.is_held_by_current_thread()
+@@ -741,10 +778,71 @@
+                 )
+             object.__setattr__(self, "_atomic_unregister_active", True)
+             try:
+-                return self.stream_registry._atomic_unregister_under_coordinator_lock(stream_id)
++                return self.stream_registry._atomic_unregister_under_coordinator_lock(
++                    stream_id, cleanup_capability=cap
++                )
+             finally:
+                 object.__setattr__(self, "_atomic_unregister_active", False)
+ 
++    def verify_final_clear_authorization_unlocked(self, token: Any, device_str: str) -> Dict[str, Any]:
++        """R3.1.9 Final Authorization & TTL Gate immediately before invoking irreversible `clear_fn()`.
++
++        Caller MUST already hold Level 1 `_coord_lock` inside an active `cleanup_critical_section()`.
++        Performs ZERO lock acquisitions, ZERO I/O, and ZERO external callbacks.
++        Checks all 11 invariants including strict `time.monotonic() < expires_at_monotonic`.
++        """
++        self._require_initialized("verify_final_clear_authorization_unlocked")
++        if not self._coord_lock.is_held_by_current_thread():
++            return {"valid": False, "reason": "coord_lock_not_held_by_current_thread"}
++        if not self._in_critical_section or self._active_owner_thread_id != threading.get_ident():
++            return {"valid": False, "reason": "caller_not_critical_section_owner"}
++        if (
++            not self._boundary_active
++            or self._active_token_id is None
++            or self._active_cleanup_tx_id is None
++            or self._active_token_expires_at_monotonic is None
++        ):
++            return {"valid": False, "reason": "cleanup_boundary_not_active"}
++        if type(token) is not WorkspaceClearToken:
++            return {"valid": False, "reason": f"invalid_token_type:{type(token).__name__}"}
++        if token.coordinator_id != self.coordinator_id or not secrets.compare_digest(
++            token._issuer_nonce, self._secret_nonce
++        ):
++            return {"valid": False, "reason": "forged_or_foreign_token"}
++        if token.token_id != self._active_token_id:
++            return {"valid": False, "reason": "active_token_id_mismatch"}
++        if token.device_str != str(device_str):
++            return {"valid": False, "reason": f"device_mismatch:token={token.device_str},requested={device_str}"}
++        if token.epoch != self._active_token_epoch or token.epoch != self._epoch:
++            return {"valid": False, "reason": "epoch_mismatch"}
++        if not token.cleanup_tx_id or token.cleanup_tx_id != self._active_cleanup_tx_id:
++            return {"valid": False, "reason": "cleanup_tx_id_mismatch"}
++        if token.token_id in self._consumed_tokens:
++            return {"valid": False, "reason": "token_already_consumed"}
++        if token.token_id in self._revoked_tokens:
++            return {"valid": False, "reason": f"token_revoked:{self._revoked_tokens[token.token_id]}"}
++        if self.state_machine.is_corrupted or self.state_machine.state != CleanupState.CLEARING:
++            return {"valid": False, "reason": f"invalid_state_for_clear_api:{self.state_machine.state!r}"}
++        if token.expires_at_monotonic != self._active_token_expires_at_monotonic:
++            return {"valid": False, "reason": "token_expiry_mismatch"}
++        now = time.monotonic()
++        if now >= self._active_token_expires_at_monotonic:
++            return {
++                "valid": False,
++                "reason": "token_expired",
++                "now_monotonic": now,
++                "expires_at_monotonic": self._active_token_expires_at_monotonic,
++            }
++        return {
++            "valid": True,
++            "reason": None,
++            "token_id": token.token_id,
++            "cleanup_tx_id": token.cleanup_tx_id,
++            "epoch": token.epoch,
++            "now_monotonic": now,
++            "expires_at_monotonic": self._active_token_expires_at_monotonic,
++        }
++
+     def consume_and_release(self, token: Any) -> bool:
+         with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+             if self._in_critical_section:

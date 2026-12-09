@@ -1,0 +1,34 @@
+COMMAND: python3 -m unittest -v tests/test_capability_ttl_semantics.py
+START_UTC: 2026-12-09T13:01:42.163983+00:00
+END_UTC: 2026-12-09T13:01:42.262955+00:00
+EXIT_CODE: 0
+COUNTS: total=10, pass=10, fail=0, skip=0
+
+--- STDOUT ---
+
+--- STDERR ---
+test_ttl_01_expired_1s_before_cs_entry_refused (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_01_expired_1s_before_cs_entry_refused)
+A3-1: Token expired 1.0s before entering critical section MUST be refused fail-closed. ... ok
+test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed)
+A3-2: Exact boundary (now == expires_at_monotonic) MUST be refused fail-closed. ... ok
+test_ttl_03_valid_before_cs_entry_allowed (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_03_valid_before_cs_entry_allowed)
+A3-3: Strictly before expiry (now < expires_at_monotonic) MUST allow CS entry and authorized unregister. ... ok
+test_ttl_04_expired_after_entering_cs_refuses_stream_unregister_option2 (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_04_expired_after_entering_cs_refuses_stream_unregister_option2)
+A3-4: Under Option 2, TTL expiring AFTER entering CS MUST refuse new authorized stream unregisters. ... ok
+test_ttl_05_ttl_expiry_vs_stream_unregister_deterministic_both_orders (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_05_ttl_expiry_vs_stream_unregister_deterministic_both_orders)
+A3-5: Deterministic Barrier/Event control of both orders between TTL expiry and stream unregister. ... ok
+test_ttl_06_ttl_expiry_vs_revocation_deterministic_linearization (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_06_ttl_expiry_vs_revocation_deterministic_linearization)
+A3-6: TTL expiry racing with revoke_active_boundary linearizes cleanly under Level 1 _coord_lock. ... ok
+test_ttl_07_expired_token_reentering_cs_refused (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_07_expired_token_reentering_cs_refused)
+A3-7: An expired token rejected once MUST also be refused on any subsequent CS entry attempt. ... ok
+test_ttl_08_expired_capability_replayed_in_another_transaction_refused (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_08_expired_capability_replayed_in_another_transaction_refused)
+A3-8: Capability from an expired/completed transaction MUST be refused inside a brand-new active CS. ... ok
+test_ttl_09_issue_capability_refused_when_token_expired (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_09_issue_capability_refused_when_token_expired)
+Minting a capability after token TTL expiry MUST be refused fail-closed. ... ok
+test_ttl_10_no_clock_override_or_time_provider_in_production_signatures (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_10_no_clock_override_or_time_provider_in_production_signatures)
+Verify zero clock_override / time_provider_for_test parameters exist in production APIs. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK
