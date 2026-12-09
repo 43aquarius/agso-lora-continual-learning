@@ -1,0 +1,169 @@
+--- ../phase255_r3_1_3/diagnostics/workspace_clear_authorization.py	2026-12-09 05:40:04.234455956 +0000
++++ diagnostics/workspace_clear_authorization.py	2026-12-09 05:41:41.679433255 +0000
+@@ -26,6 +26,7 @@
+     InvalidStateTransitionError,
+     LockAcquisitionTimeoutError,
+     OrderedRLock,
++    UninitializedStateMachineError,
+ )
+ from .stream_registry import GraphCaptureState, ManagedStreamRegistry
+ from .worker_registry import ManagedWorkerRegistry
+@@ -179,7 +180,29 @@
+ 
+ 
+ class WorkspaceClearBoundaryManager:
+-    """Single top-level Level 1 coordinator owning the cleanup state machine and atomic critical section."""
++    """Single top-level Level 1 coordinator owning immutable _coord_lock and _state_machine references (R3.1.4)."""
++
++    _PROTECTED_ATTRS = frozenset(
++        {
++            "_coord_lock",
++            "coord_lock",
++            "_state_machine",
++            "state_machine",
++            "_initialized",
++            "is_initialized",
++            "coordinator_id",
++            "_secret_nonce",
++            "worker_registry",
++            "stream_registry",
++            "tx_coordinator",
++        }
++    )
++
++    def __init_subclass__(cls, **kwargs: Any) -> None:
++        raise TypeError(
++            f"WorkspaceClearBoundaryManager is sealed and cannot be subclassed ({cls.__name__}) "
++            "to prevent replacing _coord_lock or _state_machine references"
++        )
+ 
+     def __init__(
+         self,
+@@ -189,16 +212,29 @@
+         *,
+         lock_timeout_seconds: float = 5.0,
+     ) -> None:
+-        self._coord_lock = OrderedRLock(level=1, name="BoundaryManager._coord_lock")
+-        self.lock_timeout_seconds = float(lock_timeout_seconds)
+-        self.coordinator_id = f"coord-{secrets.token_hex(6)}"
+-        self._secret_nonce = secrets.token_hex(16)
+-
+-        self.worker_registry = worker_registry
+-        self.stream_registry = stream_registry
+-        self.tx_coordinator = tx_coordinator
+-        # R3.1.2: State machine is strictly bound to Level 1 _coord_lock
+-        self.state_machine = CleanupStateMachine(owner_lock=self._coord_lock)
++        # 1. Mark uninitialized FIRST so any exception during __init__ leaves object fail-closed.
++        object.__setattr__(self, "_initialized", False)
++
++        # 2. Create immutable Level 1 coordinator lock and construction-bound production state machine.
++        coord_lock = OrderedRLock(level=1, name="BoundaryManager._coord_lock")
++        object.__setattr__(self, "_coord_lock", coord_lock)
++        object.__setattr__(self, "lock_timeout_seconds", float(lock_timeout_seconds))
++        object.__setattr__(self, "coordinator_id", f"coord-{secrets.token_hex(6)}")
++        object.__setattr__(self, "_secret_nonce", secrets.token_hex(16))
++
++        object.__setattr__(self, "worker_registry", worker_registry)
++        object.__setattr__(self, "stream_registry", stream_registry)
++        object.__setattr__(self, "tx_coordinator", tx_coordinator)
++
++        sm = CleanupStateMachine(owner_lock=coord_lock)
++        if (
++            not sm.is_initialized
++            or not sm.is_owner_bound
++            or sm.is_standalone_test_mode
++            or sm.owner_lock is not coord_lock
++        ):
++            raise RuntimeError("Failed to bind production CleanupStateMachine to BoundaryManager._coord_lock")
++        object.__setattr__(self, "_state_machine", sm)
+ 
+         self.worker_registry.bind_coordinator(self)
+         self.stream_registry.bind_coordinator(self)
+@@ -212,6 +248,39 @@
+         self._consumed_tokens: Set[str] = set()
+         self._revoked_tokens: Dict[str, str] = {}
+ 
++        # 3. Mark initialized ONLY after all bindings and invariants succeed.
++        object.__setattr__(self, "_initialized", True)
++
++    def __setattr__(self, name: str, value: Any) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"WorkspaceClearBoundaryManager.{name} is immutable and cannot be modified")
++        object.__setattr__(self, name, value)
++
++    def __delattr__(self, name: str) -> None:
++        if name in self._PROTECTED_ATTRS:
++            raise AttributeError(f"WorkspaceClearBoundaryManager.{name} is immutable and cannot be deleted")
++        object.__delattr__(self, name)
++
++    def _require_initialized(self, op_name: str) -> None:
++        if getattr(self, "_initialized", False) is not True:
++            raise UninitializedStateMachineError(
++                f"WorkspaceClearBoundaryManager.{op_name}() refused: instance is not fully initialized"
++            )
++
++    @property
++    def is_initialized(self) -> bool:
++        return getattr(self, "_initialized", False) is True
++
++    @property
++    def coord_lock(self) -> OrderedRLock:
++        self._require_initialized("coord_lock")
++        return self._coord_lock
++
++    @property
++    def state_machine(self) -> CleanupStateMachine:
++        self._require_initialized("state_machine")
++        return self._state_machine
++
+     @property
+     def epoch(self) -> int:
+         with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+@@ -228,6 +297,7 @@
+             return len(self._revoked_tokens)
+ 
+     def admission_gates_snapshot(self) -> Dict[str, bool]:
++        self._require_initialized("admission_gates_snapshot")
+         with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+             return {
+                 "tx_blocked": self.tx_coordinator.admission_blocked,
+@@ -238,6 +308,7 @@
+             }
+ 
+     def run_coordinated_mutation(self, fn: Callable[[], Any], mutation_event: Optional[str] = None) -> Any:
++        self._require_initialized("run_coordinated_mutation")
+         """Executes a registry mutation under Level 1 `_coord_lock`, advancing epoch atomically."""
+         with self._coord_lock.hold(timeout=self.lock_timeout_seconds):
+             res = fn()
+@@ -261,12 +332,15 @@
+ 
+     # --- Coordinator-owned state machine wrappers (require holding _coord_lock) ---
+     def transition_state_or_raise(self, expected_from: CleanupState, target: CleanupState, reason: str = "") -> CleanupState:
++        self._require_initialized("transition_state_or_raise")
+         return self.state_machine.transition_or_raise(expected_from, target, reason)
+ 
+     def assert_state_is(self, expected: CleanupState, reason: str = "") -> None:
++        self._require_initialized("assert_state_is")
+         self.state_machine.assert_state_is(expected, reason)
+ 
+     def abort_active_state(self, reason: str) -> CleanupState:
++        self._require_initialized("abort_active_state")
+         return self.state_machine.abort(reason)
+ 
+     def acquire_authorization(
+@@ -276,6 +350,7 @@
+         ttl_seconds: float = 5.0,
+         lock_timeout: Optional[float] = None,
+     ) -> Tuple[Optional[WorkspaceClearToken], Dict[str, Any]]:
++        self._require_initialized("acquire_authorization")
+         to = self.lock_timeout_seconds if lock_timeout is None else float(lock_timeout)
+         if not self._coord_lock.acquire(timeout=to):
+             # R3.1.2: NEVER mutate shared state machine on lock acquisition timeout!
+@@ -491,6 +566,7 @@
+         - Foreign/forged/stale token: raises immediately WITHOUT touching another thread's active boundary/state machine.
+         - All state transitions use `transition_or_raise(...)` so any illegal/corrupted state aborts before `yield`.
+         """
++        self._require_initialized("cleanup_critical_section")
+         to = self.lock_timeout_seconds if lock_timeout is None else float(lock_timeout)
+         if not self._coord_lock.acquire(timeout=to):
+             # R3.1.2 CRITICAL FIX: Do NOT touch self.state_machine when we do NOT own _coord_lock!

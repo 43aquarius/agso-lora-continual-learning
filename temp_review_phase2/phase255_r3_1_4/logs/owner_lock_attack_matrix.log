@@ -1,0 +1,19 @@
+test_attack_i_constructor_parameter_pollution_rejected (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_attack_i_constructor_parameter_pollution_rejected)
+Attack I: Every invalid constructor parameter combination fails closed. ... ok
+test_g1_production_without_owner_lock_rejected_at_construction (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_g1_production_without_owner_lock_rejected_at_construction)
+G1: CleanupStateMachine() MUST fail immediately; no unbound production instance can exist. ... ok
+test_g2_no_deferred_binding_entry_points_exist (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_g2_no_deferred_binding_entry_points_exist)
+G2: bind_owner_lock, _bind_owner_lock_once, _binding_lock, _init_hook, _pre_commit_hook do not exist. ... ok
+test_g3_16_threads_concurrent_attack_all_fail_zero_winners (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_g3_16_threads_concurrent_attack_all_fail_zero_winners)
+G3: 16 threads attack production state machine concurrently; ALL 16 MUST fail (0 winners). ... ok
+test_g6_constructor_failure_injection_and_half_initialized_fail_closed (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_g6_constructor_failure_injection_and_half_initialized_fail_closed)
+G6: Controlled failure injection during __init__ (no production hooks!) leaves half-init object unusable. ... ok
+test_g7_legitimate_production_cleanup_end_to_end (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_g7_legitimate_production_cleanup_end_to_end)
+G7: Normal BoundaryManager construction, auth, cleanup, lock/gate restoration all pass. ... ok
+test_standalone_and_production_strict_separation (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_standalone_and_production_strict_separation)
+Standalone test mode works independently and cannot convert to/from production mode. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK

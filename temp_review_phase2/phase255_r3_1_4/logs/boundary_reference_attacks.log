@@ -1,0 +1,13 @@
+test_attack_j_concurrent_reference_reads_and_replacement_attacks (tests.test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_attack_j_concurrent_reference_reads_and_replacement_attacks)
+Attack J: 16 threads concurrently read state_machine/coord_lock while attacking references. ... ok
+test_g4_and_attack_h_state_machine_replacement_and_deletion_blocked (tests.test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_g4_and_attack_h_state_machine_replacement_and_deletion_blocked)
+G4 & Attack H: Attacker creates independent fake SM (standalone or with fake lock) and tries to install it. ... ok
+test_g5_coord_lock_replacement_and_deletion_blocked (tests.test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_g5_coord_lock_replacement_and_deletion_blocked)
+G5: Replacing or deleting bm._coord_lock or bm.coord_lock MUST fail; identity invariant holds. ... ok
+test_half_initialized_boundary_manager_fails_closed (tests.test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_half_initialized_boundary_manager_fails_closed)
+Half-initialized BoundaryManager (__new__ or __init__ exception) cannot be used. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK

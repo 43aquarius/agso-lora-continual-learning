@@ -1,0 +1,130 @@
+[PASS] R314-FI-01 (构造参数校验异常): {'caught_unbound': True, 'caught_both': True, 'caught_level2': True}
+[PASS] R314-FI-02 (owner lock 初始化异常): {'is_initialized': False, 'refused': True}
+[PASS] R314-FI-03 (内部状态机锁初始化异常): {'is_initialized': False, 'refused': True}
+[PASS] R314-FI-04 (初始化完成前异常（半初始化 BM）): {'is_initialized': False, 'refused': True}
+[PASS] R314-FI-05 (正常清理临界区中异常): {'succeeded': False, 'clear_api_invoked': False, 'clear_api_call_count': 0, 'final_state': 'IDLE', 'error_captured': True}
+[PASS] R314-FI-06 (底层锁释放异常): {'caught': True, 'stack_preserved': True, 'stack_clean_after_retry': True}
+[PASS] R314-FI-07 (多线程构造竞争): {'count': 16, 'all_ok': True, 'unique_locks': True}
+[PASS] R314-FI-08 (错误状态机引用替换): {'public_blocked': True, 'private_blocked': True, 'identity_preserved': True}
+[PASS] R314-FI-09 (错误协调锁引用替换): {'private_blocked': True, 'public_blocked': True, 'invariant_preserved': True}
+[PASS] R314-FI-10 (清理 API 异常（FI-15 口径）): {'clear_api_invoked': True, 'succeeded': False, 'clear_api_call_count': 1, 'clear_api_succeeded_count': 0, 'final_state': 'IDLE'}
+{
+  "suite": "phase255_r3_1_4_fault_injections",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "R314-FI-01",
+      "title": "构造参数校验异常",
+      "passed": true,
+      "duration_ms": 0.02,
+      "detail": {
+        "caught_unbound": true,
+        "caught_both": true,
+        "caught_level2": true
+      }
+    },
+    {
+      "id": "R314-FI-02",
+      "title": "owner lock 初始化异常",
+      "passed": true,
+      "duration_ms": 0.41,
+      "detail": {
+        "is_initialized": false,
+        "refused": true
+      }
+    },
+    {
+      "id": "R314-FI-03",
+      "title": "内部状态机锁初始化异常",
+      "passed": true,
+      "duration_ms": 0.18,
+      "detail": {
+        "is_initialized": false,
+        "refused": true
+      }
+    },
+    {
+      "id": "R314-FI-04",
+      "title": "初始化完成前异常（半初始化 BM）",
+      "passed": true,
+      "duration_ms": 0.18,
+      "detail": {
+        "is_initialized": false,
+        "refused": true
+      }
+    },
+    {
+      "id": "R314-FI-05",
+      "title": "正常清理临界区中异常",
+      "passed": true,
+      "duration_ms": 0.88,
+      "detail": {
+        "succeeded": false,
+        "clear_api_invoked": false,
+        "clear_api_call_count": 0,
+        "final_state": "IDLE",
+        "error_captured": true
+      }
+    },
+    {
+      "id": "R314-FI-06",
+      "title": "底层锁释放异常",
+      "passed": true,
+      "duration_ms": 0.02,
+      "detail": {
+        "caught": true,
+        "stack_preserved": true,
+        "stack_clean_after_retry": true
+      }
+    },
+    {
+      "id": "R314-FI-07",
+      "title": "多线程构造竞争",
+      "passed": true,
+      "duration_ms": 3.24,
+      "detail": {
+        "count": 16,
+        "all_ok": true,
+        "unique_locks": true
+      }
+    },
+    {
+      "id": "R314-FI-08",
+      "title": "错误状态机引用替换",
+      "passed": true,
+      "duration_ms": 0.04,
+      "detail": {
+        "public_blocked": true,
+        "private_blocked": true,
+        "identity_preserved": true
+      }
+    },
+    {
+      "id": "R314-FI-09",
+      "title": "错误协调锁引用替换",
+      "passed": true,
+      "duration_ms": 0.02,
+      "detail": {
+        "private_blocked": true,
+        "public_blocked": true,
+        "invariant_preserved": true
+      }
+    },
+    {
+      "id": "R314-FI-10",
+      "title": "清理 API 异常（FI-15 口径）",
+      "passed": true,
+      "duration_ms": 0.48,
+      "detail": {
+        "clear_api_invoked": true,
+        "succeeded": false,
+        "clear_api_call_count": 1,
+        "clear_api_succeeded_count": 0,
+        "final_state": "IDLE"
+      }
+    }
+  ]
+}

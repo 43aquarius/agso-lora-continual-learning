@@ -1,0 +1,80 @@
+[PASS] 11.3.1_construction_and_attack_16t_x_100r (0.27s)
+[PASS] 11.3.2_bm_normal_state_machine_8t_x_1000r (0.44s)
+[PASS] 11.3.3_lock_lifo_recursion_8t_x_1000r (0.103s)
+[PASS] 11.3.4_cleanup_ref_attacks_and_timeouts_8t_x_1000r (0.469s)
+{
+  "suite": "phase255_r3_1_4_concurrency_stress",
+  "seed": 20261208,
+  "all_passed": true,
+  "groups": [
+    {
+      "group": "11.3.1_construction_and_attack_16t_x_100r",
+      "threads": 16,
+      "rounds": 100,
+      "seed": 20261208,
+      "timeout_seconds": 10.0,
+      "elapsed_seconds": 0.27,
+      "attacker_successes": 0,
+      "blocked_attempts": 11200,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "11.3.2_bm_normal_state_machine_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "timeout_seconds": 60.0,
+      "elapsed_seconds": 0.44,
+      "stats": {
+        "clears_ok": 1256,
+        "auth_refused": 6744,
+        "state_reads": 8000
+      },
+      "clear_api_call_count": 1256,
+      "max_observed_clear_concurrency": 1,
+      "final_state": "IDLE",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "11.3.3_lock_lifo_recursion_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "timeout_seconds": 30.0,
+      "elapsed_seconds": 0.103,
+      "stats": {
+        "valid_cycles": 4009,
+        "recursive_cycles": 1982,
+        "non_lifo_blocked": 4014,
+        "reverse_acquire_blocked": 2009
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "group": "11.3.4_cleanup_ref_attacks_and_timeouts_8t_x_1000r",
+      "threads": 8,
+      "rounds_per_thread": 1000,
+      "seed": 20261208,
+      "timeout_seconds": 60.0,
+      "elapsed_seconds": 0.469,
+      "stats": {
+        "clears_succeeded": 1319,
+        "clears_refused": 3310,
+        "lock_timeouts": 186,
+        "ref_replace_blocked": 6388,
+        "ownership_blocked": 1588
+      },
+      "owner_and_sm_identity_preserved": true,
+      "clear_api_call_count": 1319,
+      "clear_api_succeeded_count": 1319,
+      "max_observed_clear_concurrency": 1,
+      "illegal_transitions_recorded": 0,
+      "final_state": "IDLE",
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

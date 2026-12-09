@@ -1,0 +1,259 @@
+--- ../phase255_r3_1_3/diagnostics/cleanup_state_machine.py	2026-12-09 05:40:04.233455956 +0000
++++ diagnostics/cleanup_state_machine.py	2026-12-09 05:41:34.228434998 +0000
+@@ -1,33 +1,32 @@
+-"""Coordinator-owned cleanup state machine with immutable owner-lock binding and strict LIFO OrderedRLock (Phase 2.5.5-R3.1.3).
++"""Coordinator-owned cleanup state machine with construction-time immutable owner binding and strict LIFO OrderedRLock (Phase 2.5.5-R3.1.4).
+ 
+ Strict global lock hierarchy:
+   Level 1: BoundaryManager._coord_lock
+   Level 2: Leaf locks (TransactionCoordinator, ManagedWorkerRegistry, ManagedStreamRegistry, CleanupStateMachine)
+ 
+-Hardened invariants (R3.1.3):
+-  1. Immutable One-Time Owner Binding:
+-     - Production CleanupStateMachine instances bind a Level 1 OrderedRLock at most once
+-       (either at construction or via a single atomic bind_owner_lock() call protected by
+-       a dedicated _binding_lock).
+-     - Once bound, bind_owner_lock() unconditionally raises OwnerLockBindingError (even for
+-       the same lock object) so single-assignment immutability has zero ambiguity.
+-     - Standalone test mode and production mode are strictly separated: a production instance
+-       cannot be downgraded to standalone_test_mode, and a standalone test instance cannot be
+-       rebound into a production instance.
+-     - Direct attribute mutation/deletion of ownership or initialization fields is blocked by
+-       __setattr__ / __delattr__, and subclassing CleanupStateMachine is sealed via
+-       __init_subclass__.
+-     - Half-initialized instances (e.g., exception during __init__ or __new__ bypass) are
+-       rejected fail-closed with UninitializedStateMachineError.
+-  2. Strict LIFO Lock Release on OrderedRLock:
+-     - OrderedRLock.release() distinguishes unheld/cross-thread release (RuntimeError) from
+-       held-but-non-top release (LockReleaseOrderError, subclass of LockOrderViolationError).
+-     - Non-LIFO release raises BEFORE invoking underlying RLock.release() and leaves both the
+-       underlying RLock and the thread-local lock stack completely unmodified.
+-     - Underlying RLock.release() is invoked BEFORE popping the thread-local lock stack so any
+-       underlying release failure never desynchronizes stack vs. lock state.
+-     - Reentrant acquisitions of the same lock push/pop individually in strict LIFO order,
+-       keeping recursion depth and thread-local stack exact.
++Hardened invariants (R3.1.4):
++  1. Zero Deferred Binding in Production:
++     - Production CleanupStateMachine instances MUST receive a valid Level 1 OrderedRLock
++       at construction time (`CleanupStateMachine(owner_lock=real_coord_lock)`).
++     - `CleanupStateMachine()` with no `owner_lock` and `standalone_test_mode=False` is
++       unconditionally rejected with `OwnerLockBindingError`.
++     - `bind_owner_lock()`, `_bind_owner_lock_once()`, `_binding_lock`, `_init_hook`, and
++       `_pre_commit_hook` have been permanently removed; no deferred binding or arbitrary
++       constructor callback exists.
++  2. Strict Production vs. Standalone Separation:
++     - `CleanupStateMachine(standalone_test_mode=True)` creates an explicitly isolated
++       test-only instance with `owner_lock is None`.
++     - Production and standalone modes are mutually exclusive and permanently immutable:
++       neither can be converted into the other.
++     - Protected attributes cannot be overwritten or deleted via normal attribute access,
++       and subclassing `CleanupStateMachine` is sealed via `__init_subclass__`.
++     - Half-initialized instances (constructor exception or `__new__` bypass) fail closed
++       with `UninitializedStateMachineError`.
++  3. Strict LIFO Lock Release on OrderedRLock (preserved from R3.1.3):
++     - Non-LIFO release raises `LockReleaseOrderError` BEFORE touching underlying RLock
++       or thread-local lock stack.
++     - Underlying RLock.release() executes BEFORE popping the stack so release errors
++       never desynchronize lock state vs. thread-local stack.
+ """
+ 
+ from __future__ import annotations
+@@ -37,7 +36,7 @@
+ from enum import Enum
+ import threading
+ import time
+-from typing import Any, Callable, Dict, Iterator, List, Optional, Set, Tuple
++from typing import Any, Dict, Iterator, List, Optional, Set, Tuple
+ 
+ 
+ class LockOrderViolationError(RuntimeError):
+@@ -57,11 +56,11 @@
+ 
+ 
+ class OwnerLockBindingError(StateMachineOwnershipError):
+-    """Raised on any duplicate, unauthorized, or mode-violating owner-lock binding attempt."""
++    """Raised when a production CleanupStateMachine is constructed without a valid Level 1 owner lock."""
+ 
+ 
+ class UninitializedStateMachineError(StateMachineOwnershipError):
+-    """Raised when a half-initialized CleanupStateMachine is used before __init__ completes."""
++    """Raised when a half-initialized CleanupStateMachine or BoundaryManager is used before __init__ completes."""
+ 
+ 
+ class InvalidStateTransitionError(RuntimeError):
+@@ -142,19 +141,11 @@
+         return ok
+ 
+     def release(self) -> None:
+-        """Release the lock strictly in LIFO order.
+-
+-        Distinguishes:
+-          1. Lock not held by current thread -> RuntimeError (no lock/stack mutation).
+-          2. Lock held by current thread, but not at top of stack -> LockReleaseOrderError
+-             BEFORE touching underlying RLock or stack (zero side effects).
+-          3. Top of stack matches this lock -> calls underlying RLock.release() first,
+-             then pops top of stack only if underlying release succeeded.
+-        """
++        """Release the lock strictly in LIFO order."""
+         stack = _held_stack()
+         my_id = id(self)
+ 
+-        # Case 1: Lock is not held by the current thread at all (empty stack or absent).
++        # Case 1: Lock is not held by current thread at all (empty stack or absent).
+         if not stack or not any(lock_id == my_id for _, _, lock_id in stack):
+             raise RuntimeError(
+                 f"Attempted to release unheld lock {self.name} "
+@@ -169,8 +160,7 @@
+                 f"while top of thread lock stack is {top_name} (level {top_level})"
+             )
+ 
+-        # Case 3: Top of stack matches this lock (valid recursive or final release).
+-        # Release underlying RLock BEFORE popping stack so any underlying error leaves stack intact.
++        # Case 3: Top of stack matches this lock; release underlying RLock BEFORE popping stack.
+         self._lock.release()
+         stack.pop()
+ 
+@@ -223,15 +213,14 @@
+ 
+ 
+ class CleanupStateMachine:
+-    """Coordinator-owned cleanup lifecycle state machine with immutable one-time owner binding.
++    """Coordinator-owned cleanup lifecycle state machine with construction-time immutable binding.
+ 
+-    Security invariants (never relying on Python `assert`):
++    Security invariants (explicit runtime checks; never relies on Python `assert`):
+       - Sealed against subclassing via `__init_subclass__`.
+-      - Protected attributes cannot be overwritten or deleted via normal attribute access.
+-      - Production instances bind a Level 1 OrderedRLock at most once; rebinding is always
+-        rejected with `OwnerLockBindingError` (even with the identical lock object).
+-      - Production instances cannot be downgraded to `standalone_test_mode=True`, and
+-        standalone test instances cannot be promoted/rebound to production.
++      - Production mode MUST provide a valid Level 1 OrderedRLock at construction; deferred
++        binding (`bind_owner_lock`, `_bind_owner_lock_once`, `_binding_lock`) does not exist.
++      - No arbitrary constructor callbacks (`_init_hook`, `_pre_commit_hook` removed).
++      - Production mode and `standalone_test_mode` are mutually exclusive and immutable.
+       - Half-initialized instances fail closed with `UninitializedStateMachineError`.
+     """
+ 
+@@ -246,7 +235,6 @@
+             "is_standalone_test_mode",
+             "_initialized",
+             "is_initialized",
+-            "_binding_lock",
+             "_lock",
+         }
+     )
+@@ -262,31 +250,45 @@
+         *,
+         owner_lock: Optional[OrderedRLock] = None,
+         standalone_test_mode: bool = False,
+-        _init_hook: Optional[Callable[[CleanupStateMachine], None]] = None,
+     ) -> None:
+-        # Mark uninitialized FIRST so any exception during construction leaves object unusable.
++        # 1. Mark uninitialized FIRST so any exception during construction leaves object unusable.
+         object.__setattr__(self, "_initialized", False)
+-        object.__setattr__(self, "_binding_lock", threading.Lock())
+         object.__setattr__(self, "_owner_lock", None)
+         object.__setattr__(self, "_owner_bound", False)
+         object.__setattr__(self, "_standalone_test_mode", False)
+-        object.__setattr__(self, "_lock", OrderedRLock(level=2, name="CleanupStateMachine._lock"))
+-        self._state: object = CleanupState.IDLE
+-        self._history: List[StateTransitionRecord] = []
+-        self._corrupted: bool = False
+ 
+-        if owner_lock is not None and bool(standalone_test_mode):
++        # 2. Strict type & mode validation (explicit runtime checks, never `assert`).
++        if not isinstance(standalone_test_mode, bool):
++            raise TypeError(f"standalone_test_mode must be a bool, got {type(standalone_test_mode).__name__}")
++
++        if owner_lock is not None and standalone_test_mode:
+             raise ValueError("Cannot enable standalone_test_mode=True when owner_lock is provided")
+ 
+-        if _init_hook is not None:
+-            _init_hook(self)
++        if owner_lock is None and not standalone_test_mode:
++            raise OwnerLockBindingError(
++                "Production CleanupStateMachine requires a valid Level 1 OrderedRLock at construction; "
++                "deferred binding is permanently prohibited"
++            )
+ 
+-        if owner_lock is not None:
+-            self._bind_owner_lock_once(owner_lock)
+-        elif bool(standalone_test_mode):
++        # 3. Validate and bind owner_lock OR enable isolated standalone test mode.
++        if not standalone_test_mode:
++            if not isinstance(owner_lock, OrderedRLock) or owner_lock.level != 1:
++                raise ValueError("owner_lock must be a Level 1 OrderedRLock")
++            object.__setattr__(self, "_owner_lock", owner_lock)
++            object.__setattr__(self, "_owner_bound", True)
++            object.__setattr__(self, "_standalone_test_mode", False)
++        else:
++            object.__setattr__(self, "_owner_lock", None)
++            object.__setattr__(self, "_owner_bound", False)
+             object.__setattr__(self, "_standalone_test_mode", True)
+ 
+-        # Mark initialized ONLY after all validation and binding succeed completely.
++        # 4. Initialize internal Level 2 lock, state, and history.
++        object.__setattr__(self, "_lock", OrderedRLock(level=2, name="CleanupStateMachine._lock"))
++        self._state: object = CleanupState.IDLE
++        self._history: List[StateTransitionRecord] = []
++        self._corrupted: bool = False
++
++        # 5. Mark initialized ONLY at the very end after all invariants are established.
+         object.__setattr__(self, "_initialized", True)
+ 
+     def __setattr__(self, name: str, value: Any) -> None:
+@@ -305,53 +307,6 @@
+                 f"CleanupStateMachine.{op_name}() refused: instance is not fully initialized"
+             )
+ 
+-    def _bind_owner_lock_once(
+-        self,
+-        owner_lock: OrderedRLock,
+-        *,
+-        _pre_commit_hook: Optional[Callable[[], None]] = None,
+-    ) -> None:
+-        """Atomically perform one-time binding of the Level 1 coordinator lock."""
+-        binding_lock = getattr(self, "_binding_lock", None)
+-        if binding_lock is None:
+-            raise UninitializedStateMachineError("CleanupStateMachine binding lock missing (uninitialized instance)")
+-
+-        with binding_lock:
+-            if getattr(self, "_standalone_test_mode", False) is True:
+-                raise OwnerLockBindingError(
+-                    "Cannot bind owner_lock on a standalone_test_mode CleanupStateMachine; "
+-                    "construct a separate production instance"
+-                )
+-            if getattr(self, "_owner_bound", False) is True:
+-                existing = getattr(self, "_owner_lock", None)
+-                existing_name = existing.name if isinstance(existing, OrderedRLock) else "<unknown>"
+-                raise OwnerLockBindingError(
+-                    f"CleanupStateMachine owner_lock is already immutably bound to {existing_name}; "
+-                    "rebinding is permanently prohibited"
+-                )
+-            if not isinstance(owner_lock, OrderedRLock) or owner_lock.level != 1:
+-                raise ValueError("owner_lock must be a Level 1 OrderedRLock")
+-            if _pre_commit_hook is not None:
+-                _pre_commit_hook()
+-            object.__setattr__(self, "_owner_lock", owner_lock)
+-            object.__setattr__(self, "_owner_bound", True)
+-            object.__setattr__(self, "_standalone_test_mode", False)
+-
+-    def bind_owner_lock(
+-        self,
+-        owner_lock: OrderedRLock,
+-        *,
+-        _pre_commit_hook: Optional[Callable[[], None]] = None,
+-    ) -> None:
+-        """One-time atomic binding for deferred-bind production instances.
+-
+-        Once bound (at construction or via a single successful call), any subsequent
+-        call raises OwnerLockBindingError — even if passed the same lock object — so
+-        that ownership is strictly single-assignment and permanently immutable.
+-        """
+-        self._require_initialized("bind_owner_lock")
+-        self._bind_owner_lock_once(owner_lock, _pre_commit_hook=_pre_commit_hook)
+-
+     @property
+     def owner_lock(self) -> Optional[OrderedRLock]:
+         self._require_initialized("owner_lock")

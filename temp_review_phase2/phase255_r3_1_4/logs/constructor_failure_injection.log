@@ -1,0 +1,9 @@
+test_g6_constructor_failure_injection_and_half_initialized_fail_closed (tests.test_first_binding_attack_matrix.TestFirstBindingAttackMatrix.test_g6_constructor_failure_injection_and_half_initialized_fail_closed)
+G6: Controlled failure injection during __init__ (no production hooks!) leaves half-init object unusable. ... ok
+test_half_initialized_boundary_manager_fails_closed (tests.test_boundary_manager_reference_immutability.TestBoundaryManagerReferenceImmutability.test_half_initialized_boundary_manager_fails_closed)
+Half-initialized BoundaryManager (__new__ or __init__ exception) cannot be used. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
