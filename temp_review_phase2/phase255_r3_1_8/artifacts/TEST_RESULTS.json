@@ -1,0 +1,118 @@
+{
+  "phase": "2.5.5-R3.1.8",
+  "generated_at_utc": "2026-12-09T12:13:05.432442+00:00",
+  "cuda_available": false,
+  "gpu_used": false,
+  "random_seed": 20261208,
+  "all_commands_passed": true,
+  "runs": [
+    {
+      "name": "01_ttl_semantics",
+      "command": "python3 -m unittest -v tests/test_capability_ttl_semantics.py",
+      "start_utc": "2026-12-09T12:13:04.170872+00:00",
+      "end_utc": "2026-12-09T12:13:04.272535+00:00",
+      "exit_code": 0,
+      "test_count": 10,
+      "pass_count": 10,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/01_ttl_semantics.log"
+    },
+    {
+      "name": "02_revocation_linearization",
+      "command": "python3 -m unittest -v tests/test_capability_toctou.py",
+      "start_utc": "2026-12-09T12:13:04.273122+00:00",
+      "end_utc": "2026-12-09T12:13:04.501461+00:00",
+      "exit_code": 0,
+      "test_count": 9,
+      "pass_count": 9,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/02_revocation_linearization.log"
+    },
+    {
+      "name": "03_capability_attacks_24",
+      "command": "python3 -m unittest -v tests/test_capability_attacks_24.py",
+      "start_utc": "2026-12-09T12:13:04.501741+00:00",
+      "end_utc": "2026-12-09T12:13:04.601336+00:00",
+      "exit_code": 0,
+      "test_count": 24,
+      "pass_count": 24,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/03_capability_attacks_24.log"
+    },
+    {
+      "name": "04_ast_scanner_regression",
+      "command": "python3 -m unittest -v tests/test_ast_scanner_regression.py",
+      "start_utc": "2026-12-09T12:13:04.601614+00:00",
+      "end_utc": "2026-12-09T12:13:04.700634+00:00",
+      "exit_code": 0,
+      "test_count": 7,
+      "pass_count": 7,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/04_ast_scanner_regression.log"
+    },
+    {
+      "name": "05_cross_component_regression",
+      "command": "python3 -m unittest -v tests/test_cross_component_regression.py",
+      "start_utc": "2026-12-09T12:13:04.700877+00:00",
+      "end_utc": "2026-12-09T12:13:04.796260+00:00",
+      "exit_code": 0,
+      "test_count": 11,
+      "pass_count": 11,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/05_cross_component_regression.log"
+    },
+    {
+      "name": "06_full_unittest_discover",
+      "command": "python3 -m unittest discover -s tests -p test_*.py -v",
+      "start_utc": "2026-12-09T12:13:04.803777+00:00",
+      "end_utc": "2026-12-09T12:13:05.121946+00:00",
+      "exit_code": 0,
+      "test_count": 61,
+      "pass_count": 61,
+      "fail_count": 0,
+      "skip_count": 0,
+      "log_file": "logs/06_full_unittest_discover.log"
+    },
+    {
+      "name": "07_ast_inventory_cli",
+      "command": "python3 diagnostics/production_test_interface_inventory.py diagnostics",
+      "start_utc": "2026-12-09T12:13:05.122260+00:00",
+      "end_utc": "2026-12-09T12:13:05.176208+00:00",
+      "exit_code": 0,
+      "test_count": null,
+      "pass_count": null,
+      "fail_count": null,
+      "skip_count": null,
+      "log_file": "logs/07_ast_inventory_cli.log"
+    },
+    {
+      "name": "08_structural_audit_cli",
+      "command": "python3 diagnostics/additional_audit_scripts.py",
+      "start_utc": "2026-12-09T12:13:05.176598+00:00",
+      "end_utc": "2026-12-09T12:13:05.234928+00:00",
+      "exit_code": 0,
+      "test_count": null,
+      "pass_count": null,
+      "fail_count": null,
+      "skip_count": null,
+      "log_file": "logs/08_structural_audit_cli.log"
+    },
+    {
+      "name": "09_concurrency_stress_r318",
+      "command": "python3 tests/run_concurrency_stress_r318.py",
+      "start_utc": "2026-12-09T12:13:05.235193+00:00",
+      "end_utc": "2026-12-09T12:13:05.432188+00:00",
+      "exit_code": 0,
+      "test_count": null,
+      "pass_count": null,
+      "fail_count": null,
+      "skip_count": null,
+      "log_file": "logs/09_concurrency_stress_r318.log"
+    }
+  ]
+}

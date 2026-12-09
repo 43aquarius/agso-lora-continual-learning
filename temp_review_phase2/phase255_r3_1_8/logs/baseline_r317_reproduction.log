@@ -1,0 +1,9 @@
+=== R3.1.7 Baseline Forensics & Gap Reproduction ===
+Timestamp UTC: 2026-12-09T12:06:38.576971+00:00
+Target (read-only): temp_review_phase2/phase255_r3_1_7/
+
+[Gap 1a] R3.1.7 validate_token at exact boundary (now == expires_at == 1005.0): {'valid': True, 'reason': None, 'token_id': 'tok-1-9c61311a6b7d', 'epoch': 1}
+[Gap 1b] R3.1.7 inside CS at now=3000.0 (995s past expires_at=2005.0): verify_internal_cleanup_capability=True, unregister_stream_authorized=True, stream_still_present=False
+[Gap 1c] R3.1.7 InternalCleanupCapability fields: ['token_id', 'coordinator_id', 'epoch', '_issuer_nonce'] (missing cleanup_tx_id, expires_at_monotonic)
+[Gap 1d] R3.1.7 _PROTECTED_ATTRS contains _active_token_id: False
+[Gap 2] R3.1.7 test_c3_01 uses cleanup_critical_section: False (only tests outside-CS refusal racing with revoke)

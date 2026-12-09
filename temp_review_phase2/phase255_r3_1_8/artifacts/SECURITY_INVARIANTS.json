@@ -1,0 +1,56 @@
+{
+  "phase": "2.5.5-R3.1.8",
+  "ttl_policy": "OPTION_2_STRICT_FAIL_CLOSED_END_TO_END",
+  "ttl_validity_predicate": "time.monotonic() < expires_at_monotonic",
+  "lock_order_invariant": "Level 1 BoundaryManager._coord_lock -> Level 2 StreamRegistry._lock / WorkerRegistry._lock / TransactionCoordinator._lock",
+  "invariants": [
+    {
+      "id": "INV-01",
+      "name": "Strict end-to-end monotonic TTL",
+      "status": "PASS",
+      "verified_by": "tests/test_capability_ttl_semantics.py"
+    },
+    {
+      "id": "INV-02",
+      "name": "Exact boundary (now == expires_at) fail-closed",
+      "status": "PASS",
+      "verified_by": "test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed"
+    },
+    {
+      "id": "INV-03",
+      "name": "Per-transaction cleanup_tx_id binding across token, boundary, capability",
+      "status": "PASS",
+      "verified_by": "test_ttl_08, test_atk_12"
+    },
+    {
+      "id": "INV-04",
+      "name": "Real-CS revocation vs unregistration strict linearization",
+      "status": "PASS",
+      "verified_by": "tests/test_capability_toctou.py"
+    },
+    {
+      "id": "INV-05",
+      "name": "Protected authorization attributes immutable against external setattr/delattr",
+      "status": "PASS",
+      "verified_by": "test_atk_15..20"
+    },
+    {
+      "id": "INV-06",
+      "name": "Zero production test hooks / zero clock_override / zero direct writes",
+      "status": "PASS",
+      "verified_by": "diagnostics/production_test_interface_inventory.py"
+    },
+    {
+      "id": "INV-07",
+      "name": "All 6 security classes sealed via __init_subclass__",
+      "status": "PASS",
+      "verified_by": "diagnostics/additional_audit_scripts.py"
+    },
+    {
+      "id": "INV-08",
+      "name": "Zero deadlocks, zero orphan threads, zero split-brain under 8 concurrency stress suites",
+      "status": "PASS",
+      "verified_by": "tests/run_concurrency_stress_r318.py"
+    }
+  ]
+}

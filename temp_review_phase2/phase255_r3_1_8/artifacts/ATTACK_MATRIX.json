@@ -1,0 +1,199 @@
+{
+  "phase": "2.5.5-R3.1.8",
+  "total_attacks": 24,
+  "all_passed": true,
+  "attacks": [
+    {
+      "id": "ATK-01",
+      "scenario": "Use Capability outside critical section",
+      "test_method": "test_atk_01_use_capability_outside_critical_section",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-02",
+      "scenario": "Use Capability outside CS while holding _coord_lock",
+      "test_method": "test_atk_02_use_capability_outside_cs_while_holding_coord_lock",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-03",
+      "scenario": "Forged InternalCleanupCapability object",
+      "test_method": "test_atk_03_forged_capability_object",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-04",
+      "scenario": "Wrong _issuer_nonce",
+      "test_method": "test_atk_04_wrong_nonce",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-05",
+      "scenario": "Wrong epoch",
+      "test_method": "test_atk_05_wrong_epoch",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-06",
+      "scenario": "Wrong token_id",
+      "test_method": "test_atk_06_wrong_token_id",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-07",
+      "scenario": "Wrong coordinator_id",
+      "test_method": "test_atk_07_wrong_coordinator_id",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-08",
+      "scenario": "Cross-thread replay",
+      "test_method": "test_atk_08_cross_thread_replay",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-09",
+      "scenario": "Replay after critical section exit",
+      "test_method": "test_atk_09_replay_after_critical_section_exit",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-10",
+      "scenario": "Replay after revocation",
+      "test_method": "test_atk_10_replay_after_revocation",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-11",
+      "scenario": "Replay after TTL expiry inside CS (Option 2)",
+      "test_method": "test_atk_11_replay_after_ttl_expiry",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-12",
+      "scenario": "Old Capability replayed in new transaction",
+      "test_method": "test_atk_12_old_capability_used_in_new_transaction",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-13",
+      "scenario": "Concurrent double unregister",
+      "test_method": "test_atk_13_concurrent_double_unregister",
+      "expected_refusal": "StreamAdmissionError (foreign) / False (idempotent owner)",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-14",
+      "scenario": "Direct call to _atomic_unregister_under_coordinator_lock",
+      "test_method": "test_atk_14_direct_call_internal_atomic_unregister",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-15",
+      "scenario": "Forge _atomic_unregister_active",
+      "test_method": "test_atk_15_forge_atomic_unregister_active",
+      "expected_refusal": "AttributeError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-16",
+      "scenario": "Forge _in_critical_section",
+      "test_method": "test_atk_16_forge_in_critical_section",
+      "expected_refusal": "AttributeError + StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-17",
+      "scenario": "Replace _coordinator on StreamRegistry",
+      "test_method": "test_atk_17_replace_coordinator_on_stream_registry",
+      "expected_refusal": "AttributeError + StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-18",
+      "scenario": "Replace stream_registry on BoundaryManager",
+      "test_method": "test_atk_18_replace_stream_registry_on_boundary_manager",
+      "expected_refusal": "AttributeError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-19",
+      "scenario": "Modify protected authorization attributes",
+      "test_method": "test_atk_19_modify_protected_object_attributes",
+      "expected_refusal": "AttributeError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-20",
+      "scenario": "Delete protected authorization attributes",
+      "test_method": "test_atk_20_delete_protected_object_attributes",
+      "expected_refusal": "AttributeError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-21",
+      "scenario": "Subclass override/inheritance bypass",
+      "test_method": "test_atk_21_subclass_override_bypass",
+      "expected_refusal": "TypeError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-22",
+      "scenario": "Object alias and duck-typing bypass",
+      "test_method": "test_atk_22_object_alias_and_duck_typing_bypass",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-23",
+      "scenario": "Lock holder state forgery",
+      "test_method": "test_atk_23_lock_holder_state_forgery",
+      "expected_refusal": "AttributeError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    },
+    {
+      "id": "ATK-24",
+      "scenario": "Dynamic attribute injection bypass",
+      "test_method": "test_atk_24_dynamic_attribute_injection_bypass",
+      "expected_refusal": "StreamAdmissionError",
+      "post_attack_state_checked": true,
+      "result": "PASS"
+    }
+  ]
+}
