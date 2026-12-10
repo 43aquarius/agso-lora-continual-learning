@@ -1,0 +1,29 @@
+$ python3 -m unittest -v tests/test_ast_control_flow_closure.py
+# cwd: temp_review_phase2/phase255_r3_1_12
+# start_utc: 2026-12-10T13:31:24.002276+00:00
+# end_utc: 2026-12-10T13:31:24.088798+00:00
+# exit_code: 0
+=== STDOUT ===
+
+=== STDERR ===
+test_c01_one_branch_reaches_clear_fn_other_branch_sleeps (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c01_one_branch_reaches_clear_fn_other_branch_sleeps)
+C01: `if cond: clear_fn()` followed by `time.sleep(1); clear_fn()` MUST FAIL. ... ok
+test_c02_one_branch_reaches_clear_fn_else_branch_acquires_lock (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c02_one_branch_reaches_clear_fn_else_branch_acquires_lock)
+C02: `if cond: clear_fn() else: extra_lock.acquire(); clear_fn()` MUST FAIL. ... ok
+test_c03_final_auth_reassigned_to_valid_dict (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c03_final_auth_reassigned_to_valid_dict)
+C03: Direct reassignment `final_auth = {'valid': True}` MUST FAIL. ... ok
+test_c04_final_auth_valid_field_directly_mutated (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c04_final_auth_valid_field_directly_mutated)
+C04: Direct mutation `final_auth['valid'] = True` and `final_auth.update(...)` MUST FAIL. ... ok
+test_c05_final_auth_mutated_via_alias (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c05_final_auth_mutated_via_alias)
+C05: Alias mutation `auth_alias = final_auth; auth_alias['valid'] = True` MUST FAIL. ... ok
+test_c06_final_auth_passed_to_unknown_external_callback (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c06_final_auth_passed_to_unknown_external_callback)
+C06: Passing `final_auth` to `modify_auth_result(final_auth)` MUST FAIL. ... ok
+test_c07_unknown_with_context_manager_implicit_enter_exit (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c07_unknown_with_context_manager_implicit_enter_exit)
+C07: `with arbitrary_context_manager: pass` (no explicit Call) MUST FAIL. ... ok
+test_c08_legitimate_production_adapter_and_refusal_branch_pass (tests.test_ast_control_flow_closure.TestAstControlFlowClosureR3112.test_c08_legitimate_production_adapter_and_refusal_branch_pass)
+C08: Original R3.1.11 production `safe_clear_cublas_workspaces_v3` + gate MUST PASS. ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK
