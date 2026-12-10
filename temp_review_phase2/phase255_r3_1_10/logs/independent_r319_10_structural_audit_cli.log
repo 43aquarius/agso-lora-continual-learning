@@ -1,0 +1,25 @@
+$ python3 diagnostics/additional_audit_scripts.py
+# cwd: temp_review_phase2/phase255_r3_1_9
+# start_utc: 2026-12-10T12:48:32.946495+00:00
+# end_utc: 2026-12-10T12:48:33.006649+00:00
+# exit_code: 0
+
+=== STDOUT ===
+{
+  "all_classes_sealed": true,
+  "post_l2_lock_reverify_verified": true,
+  "final_clear_gate_verified": true,
+  "sealing_results": {
+    "ManagedWorkerRegistry": true,
+    "ManagedStreamRegistry": true,
+    "InternalCleanupCapability": true,
+    "TransactionCoordinator": true,
+    "WorkspaceClearBoundaryManager": true,
+    "CleanupStateMachine": true
+  },
+  "signature_violations": [],
+  "atomic_capability_delegation_verified": true,
+  "passed": true
+}
+
+=== STDERR ===

@@ -1,0 +1,137 @@
+{
+  "phase": "phase255_r3_1_10",
+  "captured_utc": "2026-12-10T12:51:50.318359+00:00",
+  "scenario_expired_during_l2_wait": {
+    "initial_time": 1000.0,
+    "ttl_seconds": 5.0,
+    "expires_at": 1005.0,
+    "clock_advanced_to": 1008.0,
+    "expect_delete": false,
+    "events": [
+      {
+        "seq": 1,
+        "event": "CLEANUP_ENTERED_LEVEL1",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      },
+      {
+        "seq": 2,
+        "event": "L2_LOCK_ACQUIRED_BY_HOLDER",
+        "thread_ident": 134955768850112,
+        "thread_name": "l2_holder_s_trace_expired"
+      },
+      {
+        "seq": 3,
+        "event": "CLEANUP_NONBLOCKING_L2_PROBE_FAILED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread",
+        "probe_result": false
+      },
+      {
+        "seq": 4,
+        "event": "CONTENDED_LOCK_CONFIRMED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread",
+        "probe_result": false
+      },
+      {
+        "seq": 5,
+        "event": "CLOCK_ADVANCED_TO_EXPIRY",
+        "thread_ident": 134955768850112,
+        "thread_name": "l2_holder_s_trace_expired",
+        "clock_value": 1008.0
+      },
+      {
+        "seq": 6,
+        "event": "L2_LOCK_RELEASED_BY_HOLDER",
+        "thread_ident": 134955768850112,
+        "thread_name": "l2_holder_s_trace_expired"
+      },
+      {
+        "seq": 7,
+        "event": "CLEANUP_ACQUIRED_LEVEL2",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      },
+      {
+        "seq": 8,
+        "event": "POST_L2_TTL_RECHECK_FAILED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      },
+      {
+        "seq": 9,
+        "event": "STREAM_REMAINS_PRESENT",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread",
+        "stream_version": 1
+      },
+      {
+        "seq": 10,
+        "event": "CLEANUP_FINISHED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      }
+    ]
+  },
+  "scenario_valid_during_l2_wait": {
+    "initial_time": 2000.0,
+    "ttl_seconds": 5.0,
+    "expires_at": 2005.0,
+    "clock_advanced_to": 2004.5,
+    "expect_delete": true,
+    "events": [
+      {
+        "seq": 1,
+        "event": "CLEANUP_ENTERED_LEVEL1",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      },
+      {
+        "seq": 2,
+        "event": "L2_LOCK_ACQUIRED_BY_HOLDER",
+        "thread_ident": 134955768850112,
+        "thread_name": "l2_holder_s_trace_valid"
+      },
+      {
+        "seq": 3,
+        "event": "CLEANUP_NONBLOCKING_L2_PROBE_FAILED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread",
+        "probe_result": false
+      },
+      {
+        "seq": 4,
+        "event": "CONTENDED_LOCK_CONFIRMED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread",
+        "probe_result": false
+      },
+      {
+        "seq": 5,
+        "event": "CLOCK_ADVANCED_TO_EXPIRY",
+        "thread_ident": 134955768850112,
+        "thread_name": "l2_holder_s_trace_valid",
+        "clock_value": 2004.5
+      },
+      {
+        "seq": 6,
+        "event": "L2_LOCK_RELEASED_BY_HOLDER",
+        "thread_ident": 134955768850112,
+        "thread_name": "l2_holder_s_trace_valid"
+      },
+      {
+        "seq": 7,
+        "event": "CLEANUP_ACQUIRED_LEVEL2",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      },
+      {
+        "seq": 8,
+        "event": "CLEANUP_FINISHED",
+        "thread_ident": 134955784372928,
+        "thread_name": "MainThread"
+      }
+    ]
+  }
+}

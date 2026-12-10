@@ -1,0 +1,38 @@
+$ python3 -m unittest -v tests/test_capability_attacks_24.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T12:51:49.406683+00:00
+# end_utc: 2026-12-10T12:51:49.492437+00:00
+# exit_code: 0
+
+=== STDOUT ===
+
+=== STDERR ===
+test_atk_01_use_capability_outside_critical_section (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_01_use_capability_outside_critical_section) ... ok
+test_atk_02_use_capability_outside_cs_while_holding_coord_lock (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_02_use_capability_outside_cs_while_holding_coord_lock) ... ok
+test_atk_03_forged_capability_object (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_03_forged_capability_object) ... ok
+test_atk_04_wrong_nonce (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_04_wrong_nonce) ... ok
+test_atk_05_wrong_epoch (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_05_wrong_epoch) ... ok
+test_atk_06_wrong_token_id (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_06_wrong_token_id) ... ok
+test_atk_07_wrong_coordinator_id (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_07_wrong_coordinator_id) ... ok
+test_atk_08_cross_thread_replay (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_08_cross_thread_replay) ... ok
+test_atk_09_replay_after_critical_section_exit (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_09_replay_after_critical_section_exit) ... ok
+test_atk_10_replay_after_revocation (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_10_replay_after_revocation) ... ok
+test_atk_11_replay_after_ttl_expiry (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_11_replay_after_ttl_expiry) ... ok
+test_atk_12_old_capability_used_in_new_transaction (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_12_old_capability_used_in_new_transaction) ... ok
+test_atk_13_concurrent_double_unregister (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_13_concurrent_double_unregister) ... ok
+test_atk_14_direct_call_internal_atomic_unregister (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_14_direct_call_internal_atomic_unregister) ... ok
+test_atk_15_forge_atomic_unregister_active (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_15_forge_atomic_unregister_active) ... ok
+test_atk_16_forge_in_critical_section (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_16_forge_in_critical_section) ... ok
+test_atk_17_replace_coordinator_on_stream_registry (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_17_replace_coordinator_on_stream_registry) ... ok
+test_atk_18_replace_stream_registry_on_boundary_manager (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_18_replace_stream_registry_on_boundary_manager) ... ok
+test_atk_19_modify_protected_object_attributes (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_19_modify_protected_object_attributes) ... ok
+test_atk_20_delete_protected_object_attributes (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_20_delete_protected_object_attributes) ... ok
+test_atk_21_subclass_override_bypass (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_21_subclass_override_bypass) ... ok
+test_atk_22_object_alias_and_duck_typing_bypass (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_22_object_alias_and_duck_typing_bypass) ... ok
+test_atk_23_lock_holder_state_forgery (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_23_lock_holder_state_forgery) ... ok
+test_atk_24_dynamic_attribute_injection_bypass (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_24_dynamic_attribute_injection_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.007s
+
+OK

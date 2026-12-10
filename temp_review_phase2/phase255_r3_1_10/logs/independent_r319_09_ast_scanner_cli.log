@@ -1,0 +1,282 @@
+$ python3 diagnostics/production_test_interface_inventory.py diagnostics
+# cwd: temp_review_phase2/phase255_r3_1_9
+# start_utc: 2026-12-10T12:48:32.896104+00:00
+# end_utc: 2026-12-10T12:48:32.946263+00:00
+# exit_code: 0
+
+=== STDOUT ===
+{
+  "scanned_directory": "diagnostics",
+  "scanned_files": [
+    "__init__.py",
+    "cleanup_state_machine.py",
+    "stream_registry.py",
+    "worker_registry.py",
+    "workspace_clear_adapter.py",
+    "workspace_clear_authorization.py"
+  ],
+  "high_risk_count": 0,
+  "medium_risk_count": 0,
+  "allowlisted_count": 8,
+  "direct_state_writes_count": 0,
+  "high_risk_findings": [],
+  "medium_risk_findings": [],
+  "allowlisted_findings": [
+    {
+      "file": "cleanup_state_machine.py",
+      "line": 257,
+      "symbol": "CleanupStateMachine.__init__",
+      "matched_pattern": "param_name:test_hook_or_callback",
+      "param_name": "standalone_test_mode",
+      "accepts_external_callable": false,
+      "invokes_external_callable": false,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_ISOLATED_TEST_MODE",
+      "reason": "Explicitly rejected by WorkspaceClearBoundaryManager._require_initialized() and __init__(); preserved for R3.1.4/R3.1.5 regression compatibility"
+    },
+    {
+      "file": "cleanup_state_machine.py",
+      "line": 329,
+      "symbol": "CleanupStateMachine.is_standalone_test_mode",
+      "matched_pattern": "func_name:test_hook_or_callback",
+      "param_name": null,
+      "accepts_external_callable": false,
+      "invokes_external_callable": false,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_API",
+      "reason": "Defense-in-depth read-only guard; cannot mutate state or enable test mode"
+    },
+    {
+      "file": "stream_registry.py",
+      "line": 33,
+      "symbol": "evaluate_single_graph_capture_probe",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "probe_fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Pure read-only safety probe; fails closed to UNKNOWN on exception"
+    },
+    {
+      "file": "stream_registry.py",
+      "line": 154,
+      "symbol": "ManagedStreamRegistry._run_coordinated",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "file": "worker_registry.py",
+      "line": 122,
+      "symbol": "ManagedWorkerRegistry._run_coordinated",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "file": "worker_registry.py",
+      "line": 127,
+      "symbol": "ManagedWorkerRegistry.start_managed_worker",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "target",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Core API for launching managed worker threads; does not bypass admission or mutate internal state directly"
+    },
+    {
+      "file": "workspace_clear_authorization.py",
+      "line": 125,
+      "symbol": "TransactionCoordinator._run_coordinated",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal coordinator mutations"
+    },
+    {
+      "file": "workspace_clear_authorization.py",
+      "line": 369,
+      "symbol": "WorkspaceClearBoundaryManager.run_coordinated_mutation",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Executes registry mutation closure under Level 1 _coord_lock while preserving AdmissionGate checks"
+    }
+  ],
+  "direct_state_writes": [],
+  "audited_allowlist_registry": [
+    {
+      "symbol": "CleanupStateMachine.__init__",
+      "param": "allow_standalone_for_test",
+      "owner": "cleanup_state_machine",
+      "scope": "R3.1.4/R3.1.5 standalone unit-test isolation mode",
+      "reason": "Explicitly rejected by WorkspaceClearBoundaryManager (production path enforces owner_lock binding and is_standalone_test_mode=False)"
+    },
+    {
+      "symbol": "CleanupStateMachine.__init__",
+      "param": "standalone_test_mode",
+      "owner": "cleanup_state_machine",
+      "scope": "R3.1.4/R3.1.5 standalone unit-test isolation mode (rejected by production BoundaryManager)",
+      "reason": "Explicitly rejected by WorkspaceClearBoundaryManager._require_initialized() and __init__(); preserved for R3.1.4/R3.1.5 regression compatibility"
+    },
+    {
+      "symbol": "CleanupStateMachine.is_standalone_test_mode",
+      "param": null,
+      "owner": "cleanup_state_machine",
+      "scope": "Read-only boolean property queried by BoundaryManager to reject non-production state machines",
+      "reason": "Defense-in-depth read-only guard; cannot mutate state or enable test mode"
+    },
+    {
+      "symbol": "ManagedStreamRegistry._run_coordinated",
+      "param": "fn",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "symbol": "ManagedStreamRegistry._run_coordinated",
+      "param": "op",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Internal closure wrapper enforcing Level 1 -> Level 2 lock order"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.inspect_all_streams_graph_capture",
+      "param": "current_stream_capture_probe",
+      "owner": "stream_registry",
+      "scope": "Read-only current-stream CUDA graph capture probe",
+      "reason": "Read-only safety check with fail-closed behavior"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.register_stream",
+      "param": "is_capturing_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream graph-capture probe delegate",
+      "reason": "Read-only probe invoked during safety inspection; fail-closed on exception"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.register_stream",
+      "param": "synchronize_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream synchronize delegate",
+      "reason": "Required stream synchronization operation before workspace clear"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.replace_stream",
+      "param": null,
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream replacement lifecycle method",
+      "reason": "Gated by AdmissionGate; raises StreamAdmissionError when cleanup boundary is active"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.replace_stream",
+      "param": "is_capturing_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream graph-capture probe delegate",
+      "reason": "Read-only probe delegate on legitimate stream replacement (gated by AdmissionGate)"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.replace_stream",
+      "param": "synchronize_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream synchronize delegate",
+      "reason": "Stream synchronize delegate on legitimate stream replacement (gated by AdmissionGate)"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.update_stream_capture_probe",
+      "param": "is_capturing_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream capture probe update (gated by AdmissionGate)",
+      "reason": "Allows updating capture probe only when AdmissionGate is open"
+    },
+    {
+      "symbol": "ManagedWorkerRegistry._run_coordinated",
+      "param": "fn",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "symbol": "ManagedWorkerRegistry._run_coordinated",
+      "param": "op",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Internal closure wrapper enforcing Level 1 -> Level 2 lock order"
+    },
+    {
+      "symbol": "ManagedWorkerRegistry.start_managed_worker",
+      "param": "target",
+      "owner": "worker_registry",
+      "scope": "Legitimate business worker thread target function",
+      "reason": "Core API for launching managed worker threads; does not bypass admission or mutate internal state directly"
+    },
+    {
+      "symbol": "TransactionCoordinator._run_coordinated",
+      "param": "fn",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal coordinator mutations"
+    },
+    {
+      "symbol": "TransactionCoordinator._run_coordinated",
+      "param": "op",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Internal closure wrapper enforcing Level 1 -> Level 2 lock order"
+    },
+    {
+      "symbol": "WorkspaceClearBoundaryManager.cleanup_critical_section",
+      "param": "current_stream_capture_probe",
+      "owner": "boundary_manager",
+      "scope": "Read-only current-stream CUDA graph capture probe",
+      "reason": "Read-only safety check during critical section entry"
+    },
+    {
+      "symbol": "WorkspaceClearBoundaryManager.run_coordinated_mutation",
+      "param": "fn",
+      "owner": "boundary_manager",
+      "scope": "Internal coordinator lock-order wrapper",
+      "reason": "Executes registry mutation closure under Level 1 _coord_lock while preserving AdmissionGate checks"
+    },
+    {
+      "symbol": "evaluate_single_graph_capture_probe",
+      "param": "probe_fn",
+      "owner": "stream_registry",
+      "scope": "Read-only CUDA stream graph-capture probe evaluation helper",
+      "reason": "Pure read-only safety probe; fails closed to UNKNOWN on exception"
+    },
+    {
+      "symbol": "run_guarded_worker_and_clear_v3",
+      "param": "worker_target",
+      "owner": "workspace_clear_adapter",
+      "scope": "Legitimate business worker thread target forwarded to start_managed_worker",
+      "reason": "Standard guarded worker execution entrypoint; subject to worker AdmissionGate"
+    }
+  ]
+}
+
+=== STDERR ===

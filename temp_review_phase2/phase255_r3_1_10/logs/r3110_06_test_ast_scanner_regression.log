@@ -1,0 +1,21 @@
+$ python3 -m unittest -v tests/test_ast_scanner_regression.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T12:51:49.492671+00:00
+# end_utc: 2026-12-10T12:51:49.588717+00:00
+# exit_code: 0
+
+=== STDOUT ===
+
+=== STDERR ===
+test_d01_catches_r316_bypass_and_state_set_hooks (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d01_catches_r316_bypass_and_state_set_hooks) ... ok
+test_d02_catches_r317_override_and_cs_hooks (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d02_catches_r317_override_and_cs_hooks) ... ok
+test_d03_catches_r318_clock_override_and_time_provider_hooks (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d03_catches_r318_clock_override_and_time_provider_hooks) ... ok
+test_d04_catches_unconstrained_kwargs_dynamic_setattr_and_alias_callable (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d04_catches_unconstrained_kwargs_dynamic_setattr_and_alias_callable) ... ok
+test_d05_legitimate_business_callable_not_flagged_high_or_medium (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d05_legitimate_business_callable_not_flagged_high_or_medium) ... ok
+test_d06_live_r318_diagnostics_zero_high_medium_direct_writes (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d06_live_r318_diagnostics_zero_high_medium_direct_writes) ... ok
+test_d07_structural_audit_passes_on_r318 (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d07_structural_audit_passes_on_r318) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.034s
+
+OK

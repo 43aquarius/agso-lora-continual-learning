@@ -1,0 +1,34 @@
+$ python3 -m unittest -v tests/test_clear_api_ttl_guard.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T12:51:48.931869+00:00
+# end_utc: 2026-12-10T12:51:49.018326+00:00
+# exit_code: 0
+
+=== STDOUT ===
+
+=== STDERR ===
+test_a1_ttl_expires_during_device_sync_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a1_ttl_expires_during_device_sync_refuses_clear_fn)
+A1: Token valid on CS entry, expires during synchronize_device() -> clear_fn MUST NOT run. ... ok
+test_a2_ttl_expires_during_managed_stream_sync_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a2_ttl_expires_during_managed_stream_sync_refuses_clear_fn)
+A2: Token expires during ManagedStreamRegistry.synchronize_managed_streams() -> clear_fn MUST NOT run. ... ok
+test_a3_ttl_expires_during_allocator_stats_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a3_ttl_expires_during_allocator_stats_refuses_clear_fn)
+A3: Token expires during get_allocator_stats() right before get_clear_api() -> clear_fn MUST NOT run. ... ok
+test_a4_ttl_expires_during_get_clear_api_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a4_ttl_expires_during_get_clear_api_refuses_clear_fn)
+A4: Token expires during the final get_clear_api() call inside CS -> clear_fn MUST NOT run. ... ok
+test_a5_exact_boundary_now_equals_expires_at_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a5_exact_boundary_now_equals_expires_at_refuses_clear_fn)
+A5: Exact boundary (now == expires_at_monotonic) at final gate -> MUST fail-closed. ... ok
+test_a6_strictly_before_expiry_invokes_clear_fn_once (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a6_strictly_before_expiry_invokes_clear_fn_once)
+A6: Strictly before expiry (now < expires_at_monotonic) at final gate -> executes clear_fn exactly once. ... ok
+test_a7_reentry_with_expired_token_after_refusal_still_refused (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a7_reentry_with_expired_token_after_refusal_still_refused)
+A7: After expiry refusal at final gate, reusing old token MUST still be refused. ... ok
+test_a8_exception_near_final_gate_recovers_cleanly (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a8_exception_near_final_gate_recovers_cleanly)
+A8: Controlled exception raised at final gate -> clear_fn NOT called, full clean state recovery. ... ok
+test_a9_final_gate_to_clear_fn_linearization_and_post_start_no_abort (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a9_final_gate_to_clear_fn_linearization_and_post_start_no_abort)
+A9: Proves zero blocking ops/locks between final gate pass and clear_fn() start, ... ok
+test_c1_final_clear_gate_real_lock_count_and_l1_to_l2_order (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_c1_final_clear_gate_real_lock_count_and_l1_to_l2_order)
+C1 (Task C): Forensic runtime verification of `verify_final_clear_authorization_unlocked()` lock behavior. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK

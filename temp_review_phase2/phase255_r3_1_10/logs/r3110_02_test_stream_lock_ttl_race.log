@@ -1,0 +1,28 @@
+$ python3 -m unittest -v tests/test_stream_lock_ttl_race.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T12:51:49.018749+00:00
+# end_utc: 2026-12-10T12:51:49.099721+00:00
+# exit_code: 0
+
+=== STDOUT ===
+
+=== STDERR ===
+test_b1_level2_lock_wait_does_not_expire_allows_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b1_level2_lock_wait_does_not_expire_allows_unregister)
+B1: REAL L2 lock contention finishes while TTL is still valid (now < expires_at) -> MUST succeed. ... ok
+test_b2_exact_boundary_upon_acquiring_level2_lock_refuses_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b2_exact_boundary_upon_acquiring_level2_lock_refuses_unregister)
+B2: REAL L2 lock contention where clock reaches exact boundary (now == expires_at) -> MUST refuse. ... ok
+test_b3_already_expired_upon_acquiring_level2_lock_refuses_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b3_already_expired_upon_acquiring_level2_lock_refuses_unregister)
+B3: REAL L2 lock contention where clock is far past expiry -> MUST refuse. ... ok
+test_b4_uncontended_normal_unregister_deletes_once_and_bumps_version_once (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b4_uncontended_normal_unregister_deletes_once_and_bumps_version_once)
+B4: Uncontended legitimate unregister deletes once, bumps version once; second call returns False. ... ok
+test_b5_two_threads_racing_same_capability_single_authorized_outcome (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b5_two_threads_racing_same_capability_single_authorized_outcome)
+B5: Owner inside CS and contender thread racing with identical capability -> single delete, zero split-brain. ... ok
+test_b6_proxy_preserves_ordered_rlock_order_violation_check (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b6_proxy_preserves_ordered_rlock_order_violation_check)
+B6: Verify test-only underlying lock proxy NEVER bypasses OrderedRLock L2->L1 lock-order enforcement. ... ok
+test_ttl_expiry_while_waiting_for_level2_stream_lock_refuses_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_ttl_expiry_while_waiting_for_level2_stream_lock_refuses_unregister)
+Primary Task B test: REAL underlying L2 lock contention + TTL expiry during wait -> MUST refuse. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

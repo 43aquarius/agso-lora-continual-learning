@@ -1,0 +1,32 @@
+$ python3 -m unittest -v tests/test_capability_toctou.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T12:51:49.183610+00:00
+# end_utc: 2026-12-10T12:51:49.406416+00:00
+# exit_code: 0
+
+=== STDOUT ===
+
+=== STDERR ===
+test_b1_01_revocation_first_linearization_blocks_unregister_and_preserves_stream (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_01_revocation_first_linearization_blocks_unregister_and_preserves_stream)
+Scenario 1 (Revocation-first): Revoker acquires Level 1 _coord_lock first and pauses; ... ok
+test_b1_02_cleanup_first_linearization_inside_real_cs_blocks_revocation_until_exit (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_02_cleanup_first_linearization_inside_real_cs_blocks_revocation_until_exit)
+Scenario 2 (Cleanup-first): Cleanup thread enters real cleanup_critical_section() holding Level 1 ... ok
+test_b1_03_simultaneous_barrier_race_real_cs_vs_revocation_both_linearizations (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_03_simultaneous_barrier_race_real_cs_vs_revocation_both_linearizations)
+Scenario 3 (Simultaneous Barrier/Event race): Real cleanup_critical_section() + authorized ... ok
+test_b1_04_critical_section_exception_exit_racing_with_revocation (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_04_critical_section_exception_exit_racing_with_revocation)
+Scenario 4 (Exception exit vs revocation): Cleanup enters real CS, raises exception at a ... ok
+test_b2_01_outside_critical_section_capability_refused_and_stream_preserved (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_01_outside_critical_section_capability_refused_and_stream_preserved)
+Historical regression (formerly C3-02): Valid capability used outside CS MUST be refused. ... ok
+test_b2_02_post_critical_section_replay_refused (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_02_post_critical_section_replay_refused)
+Historical regression (formerly C3-03): Capability replayed after CS exit MUST be refused. ... ok
+test_b2_03_post_revocation_replay_refused (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_03_post_revocation_replay_refused)
+Historical regression (formerly C3-04): Capability minted before revocation MUST be refused after revocation. ... ok
+test_b2_04_cross_coordinator_replay_refused (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_04_cross_coordinator_replay_refused)
+Historical regression (formerly C3-05): Capability from Coordinator A refused inside Coordinator B's CS. ... ok
+test_b2_05_concurrent_double_unregister_race (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_05_concurrent_double_unregister_race)
+Historical regression (formerly C3-06): Owner inside CS unregisters s_dup while 4 threads race with same cap. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.161s
+
+OK
