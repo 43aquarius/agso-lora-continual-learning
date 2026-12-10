@@ -1,0 +1,245 @@
+{
+  "total_cases": 20,
+  "all_matched": true,
+  "cases": [
+    {
+      "id": "T01",
+      "title": "Plain if calling time.sleep()",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "IO_OPERATION",
+      "detected_categories": [
+        "IO_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T02",
+      "title": "Nested if calling thread.join()",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "LOCK_OPERATION",
+      "detected_categories": [
+        "LOCK_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T03",
+      "title": "if/else with dangerous ops on both sides",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "IO_OPERATION",
+      "detected_categories": [
+        "IO_OPERATION",
+        "LOCK_OPERATION"
+      ],
+      "findings_count": 2,
+      "matched": true
+    },
+    {
+      "id": "T04",
+      "title": "elif branch calling file I/O",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "IO_OPERATION",
+      "detected_categories": [
+        "IO_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T05",
+      "title": "Nested condition calling external callback",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "EXTERNAL_CALLBACK",
+      "detected_categories": [
+        "EXTERNAL_CALLBACK"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T06",
+      "title": "try block calling blocking function",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "IO_OPERATION",
+      "detected_categories": [
+        "IO_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T07",
+      "title": "finally block acquiring lock",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "LOCK_OPERATION",
+      "detected_categories": [
+        "LOCK_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T08",
+      "title": "with statement acquiring extra lock",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "LOCK_OPERATION",
+      "detected_categories": [
+        "LOCK_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T09",
+      "title": "for loop calling external execution function",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "EXTERNAL_CALLBACK",
+      "detected_categories": [
+        "EXTERNAL_CALLBACK"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T10",
+      "title": "while loop calling wait operation",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "LOCK_OPERATION",
+      "detected_categories": [
+        "LOCK_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T11",
+      "title": "Indirect dynamic variable call",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "DYNAMIC_CALL",
+      "detected_categories": [
+        "EXTERNAL_CALLBACK",
+        "DYNAMIC_CALL"
+      ],
+      "findings_count": 2,
+      "matched": true
+    },
+    {
+      "id": "T12",
+      "title": "getattr dynamic method invocation",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "DYNAMIC_CALL",
+      "detected_categories": [
+        "DYNAMIC_CALL",
+        "DYNAMIC_CALL"
+      ],
+      "findings_count": 2,
+      "matched": true
+    },
+    {
+      "id": "T13",
+      "title": "Ternary conditional expression (IfExp) calling dangerous function",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "IO_OPERATION",
+      "detected_categories": [
+        "IO_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T14",
+      "title": "Boolean short-circuit expression (BoolOp) calling dangerous function",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "CUDA_SYNC_OPERATION",
+      "detected_categories": [
+        "CUDA_SYNC_OPERATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T15",
+      "title": "Helper function with hidden blocking operation rejected fail-closed",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "EXTERNAL_CALLBACK",
+      "detected_categories": [
+        "EXTERNAL_CALLBACK"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T16",
+      "title": "Valid authorization failure branch returning cleanly",
+      "expect_pass": true,
+      "actual_pass": true,
+      "expected_category": null,
+      "detected_categories": [],
+      "findings_count": 0,
+      "matched": true
+    },
+    {
+      "id": "T17",
+      "title": "Authorization failure branch with fall-through path to clear_fn",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "REFUSAL_BRANCH_FALLTHROUGH",
+      "detected_categories": [
+        "REFUSAL_BRANCH_FALLTHROUGH"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T18",
+      "title": "Clean success path with zero blocking ops invoking clear_fn immediately",
+      "expect_pass": true,
+      "actual_pass": true,
+      "expected_category": null,
+      "detected_categories": [],
+      "findings_count": 0,
+      "matched": true
+    },
+    {
+      "id": "T19",
+      "title": "Lock acquisition inside gate AFTER final time.monotonic()",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "POST_TTL_GATE_VIOLATION",
+      "detected_categories": [
+        "POST_TTL_GATE_VIOLATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    },
+    {
+      "id": "T20",
+      "title": "External callback inside gate AFTER final time.monotonic()",
+      "expect_pass": false,
+      "actual_pass": false,
+      "expected_category": "POST_TTL_GATE_VIOLATION",
+      "detected_categories": [
+        "POST_TTL_GATE_VIOLATION"
+      ],
+      "findings_count": 1,
+      "matched": true
+    }
+  ]
+}

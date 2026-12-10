@@ -1,0 +1,80 @@
+$ python3 diagnostics/additional_audit_scripts.py
+# cwd: temp_review_phase2/phase255_r3_1_11
+# start_utc: 2026-12-10T13:15:46.081598+00:00
+# end_utc: 2026-12-10T13:15:46.147234+00:00
+# exit_code: 0
+=== STDOUT ===
+{
+  "all_classes_sealed": true,
+  "post_l2_lock_reverify_verified": true,
+  "final_clear_gate_verified": true,
+  "final_clear_gate_lock_audit": {
+    "order_verified": true,
+    "clear_fn_reached_via_cfg": true,
+    "auth_var_detected": "final_auth",
+    "verified_refusal_branch_lines": [
+      124
+    ],
+    "get_clear_api_lines": [
+      115
+    ],
+    "final_gate_lines": [
+      122
+    ],
+    "clear_fn_lines": [
+      137
+    ],
+    "post_gate_to_clear_fn_blocking_ops": [],
+    "verified": true,
+    "level1_lock_verified_held": true,
+    "level1_lock_check_lines": [
+      14
+    ],
+    "legal_level2_lock_reads": [
+      {
+        "expr": "self.state_machine.is_corrupted",
+        "lock": "CleanupStateMachine._lock",
+        "level": 2,
+        "order": "L1->L2",
+        "lineno": 43
+      },
+      {
+        "expr": "self.state_machine.state",
+        "lock": "CleanupStateMachine._lock",
+        "level": 2,
+        "order": "L1->L2",
+        "lineno": 43
+      },
+      {
+        "expr": "self.state_machine.state",
+        "lock": "CleanupStateMachine._lock",
+        "level": 2,
+        "order": "L1->L2",
+        "lineno": 44
+      }
+    ],
+    "valid_path_level2_lock_count": 2,
+    "all_level2_reads_strictly_before_final_ttl": true,
+    "final_ttl_check_lines": [
+      47
+    ],
+    "reverse_lock_acquisitions": [],
+    "extra_lock_acquisitions": [],
+    "io_calls": [],
+    "external_callbacks": [],
+    "post_ttl_gate_violations": [],
+    "docstring_false_zero_lock_claim_present": false
+  },
+  "sealing_results": {
+    "ManagedWorkerRegistry": true,
+    "ManagedStreamRegistry": true,
+    "InternalCleanupCapability": true,
+    "TransactionCoordinator": true,
+    "WorkspaceClearBoundaryManager": true,
+    "CleanupStateMachine": true
+  },
+  "signature_violations": [],
+  "atomic_capability_delegation_verified": true,
+  "passed": true
+}
+=== STDERR ===

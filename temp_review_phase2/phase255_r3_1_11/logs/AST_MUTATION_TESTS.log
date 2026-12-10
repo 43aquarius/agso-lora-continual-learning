@@ -1,0 +1,14 @@
+$ python3 -m unittest -v tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_mutation_testing_against_real_production_adapter
+# cwd: temp_review_phase2/phase255_r3_1_11
+# start_utc: 2026-12-10T13:15:45.547831+00:00
+# end_utc: 2026-12-10T13:15:45.646817+00:00
+# exit_code: 0
+=== STDOUT ===
+
+=== STDERR ===
+test_mutation_testing_against_real_production_adapter (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_mutation_testing_against_real_production_adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK

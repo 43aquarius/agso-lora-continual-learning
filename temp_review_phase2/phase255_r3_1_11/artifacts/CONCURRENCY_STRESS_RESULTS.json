@@ -1,0 +1,62 @@
+{
+  "seed": 20261208,
+  "threads_before": 1,
+  "suites": {
+    "suite_1_real_cs_vs_revocation_barrier": {
+      "passed": true,
+      "trials": 30,
+      "cleanup_wins": 0,
+      "revoke_wins": 30
+    },
+    "suite_2_ttl_expiry_vs_unregister_concurrent": {
+      "passed": true,
+      "trials": 25,
+      "deleted_before_expiry": 25,
+      "refused_at_or_after_expiry": 0
+    },
+    "suite_3_concurrent_double_unregister": {
+      "passed": true,
+      "trials": 20
+    },
+    "suite_4_admission_flood_during_clear": {
+      "passed": true,
+      "trials": 15,
+      "blocked_total": 45
+    },
+    "suite_5_multi_acquire_contention": {
+      "passed": true,
+      "trials": 15
+    },
+    "suite_6_exception_exit_vs_revocation": {
+      "passed": true,
+      "trials": 20
+    },
+    "suite_7_cross_tx_replay_stress": {
+      "passed": true,
+      "trials": 20,
+      "distinct_tx_caps": 20
+    },
+    "suite_8_full_adapter_clear_cycles": {
+      "passed": true,
+      "trials": 20,
+      "cleared": 20
+    },
+    "suite_9_clear_api_ttl_final_gate_stress": {
+      "passed": true,
+      "trials": 20,
+      "expired_refused": 10,
+      "valid_allowed": 10
+    },
+    "suite_10_level2_stream_lock_wait_ttl_expiry_stress": {
+      "passed": true,
+      "trials": 20,
+      "expired_refused": 10,
+      "valid_deleted": 10,
+      "true_contention_confirmed": 20
+    }
+  },
+  "threads_after": 1,
+  "orphan_threads": 0,
+  "elapsed_seconds": 0.095,
+  "all_passed": true
+}

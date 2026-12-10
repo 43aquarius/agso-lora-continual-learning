@@ -1,0 +1,62 @@
+{
+  "baseline_legitimate_pass": true,
+  "total_mutations": 6,
+  "mutations_caught": 6,
+  "all_passed": true,
+  "mutations": [
+    {
+      "mutation_id": "M01_if_lock",
+      "mutated_pass": false,
+      "caught": true,
+      "detected_ast_node": "Call",
+      "detected_category": "LOCK_OPERATION",
+      "detected_call": "boundary_manager._coord_lock.acquire",
+      "reason": "Lock or thread-wait primitive 'boundary_manager._coord_lock.acquire' detected"
+    },
+    {
+      "mutation_id": "M02_nested_if_sleep",
+      "mutated_pass": false,
+      "caught": true,
+      "detected_ast_node": "Call",
+      "detected_category": "IO_OPERATION",
+      "detected_call": "time.sleep",
+      "reason": "Blocking I/O or sleep operation 'time.sleep' detected"
+    },
+    {
+      "mutation_id": "M03_finally_callback",
+      "mutated_pass": false,
+      "caught": true,
+      "detected_ast_node": "Call",
+      "detected_category": "EXTERNAL_CALLBACK",
+      "detected_call": "external_audit_hook",
+      "reason": "Unverified external/helper call 'external_audit_hook' rejected fail-closed"
+    },
+    {
+      "mutation_id": "M04_ternary_dynamic_call",
+      "mutated_pass": false,
+      "caught": true,
+      "detected_ast_node": "Call",
+      "detected_category": "DYNAMIC_CALL",
+      "detected_call": "getattr(...)()",
+      "reason": "Dynamic invocation via nested call (getattr) cannot be proven non-blocking"
+    },
+    {
+      "mutation_id": "M05_post_gate_cuda_sync",
+      "mutated_pass": false,
+      "caught": true,
+      "detected_ast_node": "Call",
+      "detected_category": "CUDA_SYNC_OPERATION",
+      "detected_call": "backend.synchronize_device",
+      "reason": "CUDA/runtime synchronization call 'backend.synchronize_device' detected"
+    },
+    {
+      "mutation_id": "M06_boolop_io",
+      "mutated_pass": false,
+      "caught": true,
+      "detected_ast_node": "Call",
+      "detected_category": "IO_OPERATION",
+      "detected_call": "open",
+      "reason": "Blocking I/O or sleep operation 'open' detected"
+    }
+  ]
+}

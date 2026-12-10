@@ -1,0 +1,779 @@
+====================================================================
+[01_test_clear_api_ttl_guard] $ python3 -m unittest -v tests/test_clear_api_ttl_guard.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:13.426530+00:00
+# end_utc: 2026-12-10T13:13:13.539664+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_a1_ttl_expires_during_device_sync_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a1_ttl_expires_during_device_sync_refuses_clear_fn)
+A1: Token valid on CS entry, expires during synchronize_device() -> clear_fn MUST NOT run. ... ok
+test_a2_ttl_expires_during_managed_stream_sync_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a2_ttl_expires_during_managed_stream_sync_refuses_clear_fn)
+A2: Token expires during ManagedStreamRegistry.synchronize_managed_streams() -> clear_fn MUST NOT run. ... ok
+test_a3_ttl_expires_during_allocator_stats_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a3_ttl_expires_during_allocator_stats_refuses_clear_fn)
+A3: Token expires during get_allocator_stats() right before get_clear_api() -> clear_fn MUST NOT run. ... ok
+test_a4_ttl_expires_during_get_clear_api_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a4_ttl_expires_during_get_clear_api_refuses_clear_fn)
+A4: Token expires during the final get_clear_api() call inside CS -> clear_fn MUST NOT run. ... ok
+test_a5_exact_boundary_now_equals_expires_at_refuses_clear_fn (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a5_exact_boundary_now_equals_expires_at_refuses_clear_fn)
+A5: Exact boundary (now == expires_at_monotonic) at final gate -> MUST fail-closed. ... ok
+test_a6_strictly_before_expiry_invokes_clear_fn_once (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a6_strictly_before_expiry_invokes_clear_fn_once)
+A6: Strictly before expiry (now < expires_at_monotonic) at final gate -> executes clear_fn exactly once. ... ok
+test_a7_reentry_with_expired_token_after_refusal_still_refused (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a7_reentry_with_expired_token_after_refusal_still_refused)
+A7: After expiry refusal at final gate, reusing old token MUST still be refused. ... ok
+test_a8_exception_near_final_gate_recovers_cleanly (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a8_exception_near_final_gate_recovers_cleanly)
+A8: Controlled exception raised at final gate -> clear_fn NOT called, full clean state recovery. ... ok
+test_a9_final_gate_to_clear_fn_linearization_and_post_start_no_abort (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a9_final_gate_to_clear_fn_linearization_and_post_start_no_abort)
+A9: Proves zero blocking ops/locks between final gate pass and clear_fn() start, ... ok
+test_c1_final_clear_gate_real_lock_count_and_l1_to_l2_order (tests.test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_c1_final_clear_gate_real_lock_count_and_l1_to_l2_order)
+C1 (Task C): Forensic runtime verification of `verify_final_clear_authorization_unlocked()` lock behavior. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+
+====================================================================
+[02_test_stream_lock_ttl_race] $ python3 -m unittest -v tests/test_stream_lock_ttl_race.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:13.539892+00:00
+# end_utc: 2026-12-10T13:13:13.626471+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_b1_level2_lock_wait_does_not_expire_allows_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b1_level2_lock_wait_does_not_expire_allows_unregister)
+B1: REAL L2 lock contention finishes while TTL is still valid (now < expires_at) -> MUST succeed. ... ok
+test_b2_exact_boundary_upon_acquiring_level2_lock_refuses_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b2_exact_boundary_upon_acquiring_level2_lock_refuses_unregister)
+B2: REAL L2 lock contention where clock reaches exact boundary (now == expires_at) -> MUST refuse. ... ok
+test_b3_already_expired_upon_acquiring_level2_lock_refuses_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b3_already_expired_upon_acquiring_level2_lock_refuses_unregister)
+B3: REAL L2 lock contention where clock is far past expiry -> MUST refuse. ... ok
+test_b4_uncontended_normal_unregister_deletes_once_and_bumps_version_once (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b4_uncontended_normal_unregister_deletes_once_and_bumps_version_once)
+B4: Uncontended legitimate unregister deletes once, bumps version once; second call returns False. ... ok
+test_b5_two_threads_racing_same_capability_single_authorized_outcome (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b5_two_threads_racing_same_capability_single_authorized_outcome)
+B5: Owner inside CS and contender thread racing with identical capability -> single delete, zero split-brain. ... ok
+test_b6_proxy_preserves_ordered_rlock_order_violation_check (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b6_proxy_preserves_ordered_rlock_order_violation_check)
+B6: Verify test-only underlying lock proxy NEVER bypasses OrderedRLock L2->L1 lock-order enforcement. ... ok
+test_ttl_expiry_while_waiting_for_level2_stream_lock_refuses_unregister (tests.test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_ttl_expiry_while_waiting_for_level2_stream_lock_refuses_unregister)
+Primary Task B test: REAL underlying L2 lock contention + TTL expiry during wait -> MUST refuse. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK
+
+====================================================================
+[03_test_capability_ttl_semantics] $ python3 -m unittest -v tests/test_capability_ttl_semantics.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:13.626513+00:00
+# end_utc: 2026-12-10T13:13:13.713450+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_ttl_01_expired_1s_before_cs_entry_refused (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_01_expired_1s_before_cs_entry_refused)
+A3-1: Token expired 1.0s before entering critical section MUST be refused fail-closed. ... ok
+test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed)
+A3-2: Exact boundary (now == expires_at_monotonic) MUST be refused fail-closed. ... ok
+test_ttl_03_valid_before_cs_entry_allowed (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_03_valid_before_cs_entry_allowed)
+A3-3: Strictly before expiry (now < expires_at_monotonic) MUST allow CS entry and authorized unregister. ... ok
+test_ttl_04_expired_after_entering_cs_refuses_stream_unregister_option2 (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_04_expired_after_entering_cs_refuses_stream_unregister_option2)
+A3-4: Under Option 2, TTL expiring AFTER entering CS MUST refuse new authorized stream unregisters. ... ok
+test_ttl_05_ttl_expiry_vs_stream_unregister_deterministic_both_orders (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_05_ttl_expiry_vs_stream_unregister_deterministic_both_orders)
+A3-5: Deterministic Barrier/Event control of both orders between TTL expiry and stream unregister. ... ok
+test_ttl_06_ttl_expiry_vs_revocation_deterministic_linearization (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_06_ttl_expiry_vs_revocation_deterministic_linearization)
+A3-6: TTL expiry racing with revoke_active_boundary linearizes cleanly under Level 1 _coord_lock. ... ok
+test_ttl_07_expired_token_reentering_cs_refused (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_07_expired_token_reentering_cs_refused)
+A3-7: An expired token rejected once MUST also be refused on any subsequent CS entry attempt. ... ok
+test_ttl_08_expired_capability_replayed_in_another_transaction_refused (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_08_expired_capability_replayed_in_another_transaction_refused)
+A3-8: Capability from an expired/completed transaction MUST be refused inside a brand-new active CS. ... ok
+test_ttl_09_issue_capability_refused_when_token_expired (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_09_issue_capability_refused_when_token_expired)
+Minting a capability after token TTL expiry MUST be refused fail-closed. ... ok
+test_ttl_10_no_clock_override_or_time_provider_in_production_signatures (tests.test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_10_no_clock_override_or_time_provider_in_production_signatures)
+Verify zero clock_override / time_provider_for_test parameters exist in production APIs. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+
+====================================================================
+[04_test_capability_toctou] $ python3 -m unittest -v tests/test_capability_toctou.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:13.713497+00:00
+# end_utc: 2026-12-10T13:13:13.940182+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_b1_01_revocation_first_linearization_blocks_unregister_and_preserves_stream (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_01_revocation_first_linearization_blocks_unregister_and_preserves_stream)
+Scenario 1 (Revocation-first): Revoker acquires Level 1 _coord_lock first and pauses; ... ok
+test_b1_02_cleanup_first_linearization_inside_real_cs_blocks_revocation_until_exit (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_02_cleanup_first_linearization_inside_real_cs_blocks_revocation_until_exit)
+Scenario 2 (Cleanup-first): Cleanup thread enters real cleanup_critical_section() holding Level 1 ... ok
+test_b1_03_simultaneous_barrier_race_real_cs_vs_revocation_both_linearizations (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_03_simultaneous_barrier_race_real_cs_vs_revocation_both_linearizations)
+Scenario 3 (Simultaneous Barrier/Event race): Real cleanup_critical_section() + authorized ... ok
+test_b1_04_critical_section_exception_exit_racing_with_revocation (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_04_critical_section_exception_exit_racing_with_revocation)
+Scenario 4 (Exception exit vs revocation): Cleanup enters real CS, raises exception at a ... ok
+test_b2_01_outside_critical_section_capability_refused_and_stream_preserved (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_01_outside_critical_section_capability_refused_and_stream_preserved)
+Historical regression (formerly C3-02): Valid capability used outside CS MUST be refused. ... ok
+test_b2_02_post_critical_section_replay_refused (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_02_post_critical_section_replay_refused)
+Historical regression (formerly C3-03): Capability replayed after CS exit MUST be refused. ... ok
+test_b2_03_post_revocation_replay_refused (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_03_post_revocation_replay_refused)
+Historical regression (formerly C3-04): Capability minted before revocation MUST be refused after revocation. ... ok
+test_b2_04_cross_coordinator_replay_refused (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_04_cross_coordinator_replay_refused)
+Historical regression (formerly C3-05): Capability from Coordinator A refused inside Coordinator B's CS. ... ok
+test_b2_05_concurrent_double_unregister_race (tests.test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_05_concurrent_double_unregister_race)
+Historical regression (formerly C3-06): Owner inside CS unregisters s_dup while 4 threads race with same cap. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.164s
+
+OK
+
+====================================================================
+[05_test_capability_attacks_24] $ python3 -m unittest -v tests/test_capability_attacks_24.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:13.940257+00:00
+# end_utc: 2026-12-10T13:13:14.030813+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_atk_01_use_capability_outside_critical_section (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_01_use_capability_outside_critical_section) ... ok
+test_atk_02_use_capability_outside_cs_while_holding_coord_lock (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_02_use_capability_outside_cs_while_holding_coord_lock) ... ok
+test_atk_03_forged_capability_object (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_03_forged_capability_object) ... ok
+test_atk_04_wrong_nonce (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_04_wrong_nonce) ... ok
+test_atk_05_wrong_epoch (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_05_wrong_epoch) ... ok
+test_atk_06_wrong_token_id (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_06_wrong_token_id) ... ok
+test_atk_07_wrong_coordinator_id (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_07_wrong_coordinator_id) ... ok
+test_atk_08_cross_thread_replay (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_08_cross_thread_replay) ... ok
+test_atk_09_replay_after_critical_section_exit (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_09_replay_after_critical_section_exit) ... ok
+test_atk_10_replay_after_revocation (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_10_replay_after_revocation) ... ok
+test_atk_11_replay_after_ttl_expiry (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_11_replay_after_ttl_expiry) ... ok
+test_atk_12_old_capability_used_in_new_transaction (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_12_old_capability_used_in_new_transaction) ... ok
+test_atk_13_concurrent_double_unregister (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_13_concurrent_double_unregister) ... ok
+test_atk_14_direct_call_internal_atomic_unregister (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_14_direct_call_internal_atomic_unregister) ... ok
+test_atk_15_forge_atomic_unregister_active (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_15_forge_atomic_unregister_active) ... ok
+test_atk_16_forge_in_critical_section (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_16_forge_in_critical_section) ... ok
+test_atk_17_replace_coordinator_on_stream_registry (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_17_replace_coordinator_on_stream_registry) ... ok
+test_atk_18_replace_stream_registry_on_boundary_manager (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_18_replace_stream_registry_on_boundary_manager) ... ok
+test_atk_19_modify_protected_object_attributes (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_19_modify_protected_object_attributes) ... ok
+test_atk_20_delete_protected_object_attributes (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_20_delete_protected_object_attributes) ... ok
+test_atk_21_subclass_override_bypass (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_21_subclass_override_bypass) ... ok
+test_atk_22_object_alias_and_duck_typing_bypass (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_22_object_alias_and_duck_typing_bypass) ... ok
+test_atk_23_lock_holder_state_forgery (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_23_lock_holder_state_forgery) ... ok
+test_atk_24_dynamic_attribute_injection_bypass (tests.test_capability_attacks_24.TestCapabilityAttacks24.test_atk_24_dynamic_attribute_injection_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.008s
+
+OK
+
+====================================================================
+[06_test_ast_scanner_regression] $ python3 -m unittest -v tests/test_ast_scanner_regression.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:14.030892+00:00
+# end_utc: 2026-12-10T13:13:14.130313+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_d01_catches_r316_bypass_and_state_set_hooks (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d01_catches_r316_bypass_and_state_set_hooks) ... ok
+test_d02_catches_r317_override_and_cs_hooks (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d02_catches_r317_override_and_cs_hooks) ... ok
+test_d03_catches_r318_clock_override_and_time_provider_hooks (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d03_catches_r318_clock_override_and_time_provider_hooks) ... ok
+test_d04_catches_unconstrained_kwargs_dynamic_setattr_and_alias_callable (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d04_catches_unconstrained_kwargs_dynamic_setattr_and_alias_callable) ... ok
+test_d05_legitimate_business_callable_not_flagged_high_or_medium (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d05_legitimate_business_callable_not_flagged_high_or_medium) ... ok
+test_d06_live_r318_diagnostics_zero_high_medium_direct_writes (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d06_live_r318_diagnostics_zero_high_medium_direct_writes) ... ok
+test_d07_structural_audit_passes_on_r318 (tests.test_ast_scanner_regression.TestAstScannerRegressionR318.test_d07_structural_audit_passes_on_r318) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.036s
+
+OK
+
+====================================================================
+[07_test_cross_component_regression] $ python3 -m unittest -v tests/test_cross_component_regression.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:14.130373+00:00
+# end_utc: 2026-12-10T13:13:14.217246+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_e01_state_machine_illegal_transition_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e01_state_machine_illegal_transition_refused) ... ok
+test_e02_state_machine_corrupted_fail_closed (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e02_state_machine_corrupted_fail_closed) ... ok
+test_e03_e04_e05_e06_e07_token_and_capability_lifecycle_invariants (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e03_e04_e05_e06_e07_token_and_capability_lifecycle_invariants) ... ok
+test_e08_mid_cleanup_exception_recovery (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e08_mid_cleanup_exception_recovery) ... ok
+test_e09_e10_concurrent_revocation_and_unregistration (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e09_e10_concurrent_revocation_and_unregistration) ... ok
+test_e11_worker_not_exited_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e11_worker_not_exited_refused) ... ok
+test_e12_stream_sync_failure_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e12_stream_sync_failure_refused) ... ok
+test_e13_graph_capture_unknown_refused (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e13_graph_capture_unknown_refused) ... ok
+test_e14_admission_gates_closed_during_boundary (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e14_admission_gates_closed_during_boundary) ... ok
+test_e15_e16_lock_acquisition_and_release_order_violations (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e15_e16_lock_acquisition_and_release_order_violations) ... ok
+test_e17_e18_guarded_worker_and_clear_end_to_end_cpu (tests.test_cross_component_regression.TestCrossComponentRegressionR318.test_e17_e18_guarded_worker_and_clear_end_to_end_cpu) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.008s
+
+OK
+
+====================================================================
+[08_unittest_discover_all] $ python3 -m unittest discover -s tests -p test_*.py -v
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:14.217301+00:00
+# end_utc: 2026-12-10T13:13:14.544602+00:00
+# exit_code: 0
+--- STDOUT ---
+
+--- STDERR ---
+test_d01_catches_r316_bypass_and_state_set_hooks (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d01_catches_r316_bypass_and_state_set_hooks) ... ok
+test_d02_catches_r317_override_and_cs_hooks (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d02_catches_r317_override_and_cs_hooks) ... ok
+test_d03_catches_r318_clock_override_and_time_provider_hooks (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d03_catches_r318_clock_override_and_time_provider_hooks) ... ok
+test_d04_catches_unconstrained_kwargs_dynamic_setattr_and_alias_callable (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d04_catches_unconstrained_kwargs_dynamic_setattr_and_alias_callable) ... ok
+test_d05_legitimate_business_callable_not_flagged_high_or_medium (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d05_legitimate_business_callable_not_flagged_high_or_medium) ... ok
+test_d06_live_r318_diagnostics_zero_high_medium_direct_writes (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d06_live_r318_diagnostics_zero_high_medium_direct_writes) ... ok
+test_d07_structural_audit_passes_on_r318 (test_ast_scanner_regression.TestAstScannerRegressionR318.test_d07_structural_audit_passes_on_r318) ... ok
+test_atk_01_use_capability_outside_critical_section (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_01_use_capability_outside_critical_section) ... ok
+test_atk_02_use_capability_outside_cs_while_holding_coord_lock (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_02_use_capability_outside_cs_while_holding_coord_lock) ... ok
+test_atk_03_forged_capability_object (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_03_forged_capability_object) ... ok
+test_atk_04_wrong_nonce (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_04_wrong_nonce) ... ok
+test_atk_05_wrong_epoch (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_05_wrong_epoch) ... ok
+test_atk_06_wrong_token_id (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_06_wrong_token_id) ... ok
+test_atk_07_wrong_coordinator_id (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_07_wrong_coordinator_id) ... ok
+test_atk_08_cross_thread_replay (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_08_cross_thread_replay) ... ok
+test_atk_09_replay_after_critical_section_exit (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_09_replay_after_critical_section_exit) ... ok
+test_atk_10_replay_after_revocation (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_10_replay_after_revocation) ... ok
+test_atk_11_replay_after_ttl_expiry (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_11_replay_after_ttl_expiry) ... ok
+test_atk_12_old_capability_used_in_new_transaction (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_12_old_capability_used_in_new_transaction) ... ok
+test_atk_13_concurrent_double_unregister (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_13_concurrent_double_unregister) ... ok
+test_atk_14_direct_call_internal_atomic_unregister (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_14_direct_call_internal_atomic_unregister) ... ok
+test_atk_15_forge_atomic_unregister_active (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_15_forge_atomic_unregister_active) ... ok
+test_atk_16_forge_in_critical_section (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_16_forge_in_critical_section) ... ok
+test_atk_17_replace_coordinator_on_stream_registry (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_17_replace_coordinator_on_stream_registry) ... ok
+test_atk_18_replace_stream_registry_on_boundary_manager (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_18_replace_stream_registry_on_boundary_manager) ... ok
+test_atk_19_modify_protected_object_attributes (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_19_modify_protected_object_attributes) ... ok
+test_atk_20_delete_protected_object_attributes (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_20_delete_protected_object_attributes) ... ok
+test_atk_21_subclass_override_bypass (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_21_subclass_override_bypass) ... ok
+test_atk_22_object_alias_and_duck_typing_bypass (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_22_object_alias_and_duck_typing_bypass) ... ok
+test_atk_23_lock_holder_state_forgery (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_23_lock_holder_state_forgery) ... ok
+test_atk_24_dynamic_attribute_injection_bypass (test_capability_attacks_24.TestCapabilityAttacks24.test_atk_24_dynamic_attribute_injection_bypass) ... ok
+test_b1_01_revocation_first_linearization_blocks_unregister_and_preserves_stream (test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_01_revocation_first_linearization_blocks_unregister_and_preserves_stream)
+Scenario 1 (Revocation-first): Revoker acquires Level 1 _coord_lock first and pauses; ... ok
+test_b1_02_cleanup_first_linearization_inside_real_cs_blocks_revocation_until_exit (test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_02_cleanup_first_linearization_inside_real_cs_blocks_revocation_until_exit)
+Scenario 2 (Cleanup-first): Cleanup thread enters real cleanup_critical_section() holding Level 1 ... ok
+test_b1_03_simultaneous_barrier_race_real_cs_vs_revocation_both_linearizations (test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_03_simultaneous_barrier_race_real_cs_vs_revocation_both_linearizations)
+Scenario 3 (Simultaneous Barrier/Event race): Real cleanup_critical_section() + authorized ... ok
+test_b1_04_critical_section_exception_exit_racing_with_revocation (test_capability_toctou.TestCapabilityRevocationLinearization.test_b1_04_critical_section_exception_exit_racing_with_revocation)
+Scenario 4 (Exception exit vs revocation): Cleanup enters real CS, raises exception at a ... ok
+test_b2_01_outside_critical_section_capability_refused_and_stream_preserved (test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_01_outside_critical_section_capability_refused_and_stream_preserved)
+Historical regression (formerly C3-02): Valid capability used outside CS MUST be refused. ... ok
+test_b2_02_post_critical_section_replay_refused (test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_02_post_critical_section_replay_refused)
+Historical regression (formerly C3-03): Capability replayed after CS exit MUST be refused. ... ok
+test_b2_03_post_revocation_replay_refused (test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_03_post_revocation_replay_refused)
+Historical regression (formerly C3-04): Capability minted before revocation MUST be refused after revocation. ... ok
+test_b2_04_cross_coordinator_replay_refused (test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_04_cross_coordinator_replay_refused)
+Historical regression (formerly C3-05): Capability from Coordinator A refused inside Coordinator B's CS. ... ok
+test_b2_05_concurrent_double_unregister_race (test_capability_toctou.TestCapabilityRevocationLinearization.test_b2_05_concurrent_double_unregister_race)
+Historical regression (formerly C3-06): Owner inside CS unregisters s_dup while 4 threads race with same cap. ... ok
+test_ttl_01_expired_1s_before_cs_entry_refused (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_01_expired_1s_before_cs_entry_refused)
+A3-1: Token expired 1.0s before entering critical section MUST be refused fail-closed. ... ok
+test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_02_exact_boundary_now_equals_expires_at_refused_fail_closed)
+A3-2: Exact boundary (now == expires_at_monotonic) MUST be refused fail-closed. ... ok
+test_ttl_03_valid_before_cs_entry_allowed (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_03_valid_before_cs_entry_allowed)
+A3-3: Strictly before expiry (now < expires_at_monotonic) MUST allow CS entry and authorized unregister. ... ok
+test_ttl_04_expired_after_entering_cs_refuses_stream_unregister_option2 (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_04_expired_after_entering_cs_refuses_stream_unregister_option2)
+A3-4: Under Option 2, TTL expiring AFTER entering CS MUST refuse new authorized stream unregisters. ... ok
+test_ttl_05_ttl_expiry_vs_stream_unregister_deterministic_both_orders (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_05_ttl_expiry_vs_stream_unregister_deterministic_both_orders)
+A3-5: Deterministic Barrier/Event control of both orders between TTL expiry and stream unregister. ... ok
+test_ttl_06_ttl_expiry_vs_revocation_deterministic_linearization (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_06_ttl_expiry_vs_revocation_deterministic_linearization)
+A3-6: TTL expiry racing with revoke_active_boundary linearizes cleanly under Level 1 _coord_lock. ... ok
+test_ttl_07_expired_token_reentering_cs_refused (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_07_expired_token_reentering_cs_refused)
+A3-7: An expired token rejected once MUST also be refused on any subsequent CS entry attempt. ... ok
+test_ttl_08_expired_capability_replayed_in_another_transaction_refused (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_08_expired_capability_replayed_in_another_transaction_refused)
+A3-8: Capability from an expired/completed transaction MUST be refused inside a brand-new active CS. ... ok
+test_ttl_09_issue_capability_refused_when_token_expired (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_09_issue_capability_refused_when_token_expired)
+Minting a capability after token TTL expiry MUST be refused fail-closed. ... ok
+test_ttl_10_no_clock_override_or_time_provider_in_production_signatures (test_capability_ttl_semantics.TestCapabilityTtlSemantics.test_ttl_10_no_clock_override_or_time_provider_in_production_signatures)
+Verify zero clock_override / time_provider_for_test parameters exist in production APIs. ... ok
+test_a1_ttl_expires_during_device_sync_refuses_clear_fn (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a1_ttl_expires_during_device_sync_refuses_clear_fn)
+A1: Token valid on CS entry, expires during synchronize_device() -> clear_fn MUST NOT run. ... ok
+test_a2_ttl_expires_during_managed_stream_sync_refuses_clear_fn (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a2_ttl_expires_during_managed_stream_sync_refuses_clear_fn)
+A2: Token expires during ManagedStreamRegistry.synchronize_managed_streams() -> clear_fn MUST NOT run. ... ok
+test_a3_ttl_expires_during_allocator_stats_refuses_clear_fn (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a3_ttl_expires_during_allocator_stats_refuses_clear_fn)
+A3: Token expires during get_allocator_stats() right before get_clear_api() -> clear_fn MUST NOT run. ... ok
+test_a4_ttl_expires_during_get_clear_api_refuses_clear_fn (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a4_ttl_expires_during_get_clear_api_refuses_clear_fn)
+A4: Token expires during the final get_clear_api() call inside CS -> clear_fn MUST NOT run. ... ok
+test_a5_exact_boundary_now_equals_expires_at_refuses_clear_fn (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a5_exact_boundary_now_equals_expires_at_refuses_clear_fn)
+A5: Exact boundary (now == expires_at_monotonic) at final gate -> MUST fail-closed. ... ok
+test_a6_strictly_before_expiry_invokes_clear_fn_once (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a6_strictly_before_expiry_invokes_clear_fn_once)
+A6: Strictly before expiry (now < expires_at_monotonic) at final gate -> executes clear_fn exactly once. ... ok
+test_a7_reentry_with_expired_token_after_refusal_still_refused (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a7_reentry_with_expired_token_after_refusal_still_refused)
+A7: After expiry refusal at final gate, reusing old token MUST still be refused. ... ok
+test_a8_exception_near_final_gate_recovers_cleanly (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a8_exception_near_final_gate_recovers_cleanly)
+A8: Controlled exception raised at final gate -> clear_fn NOT called, full clean state recovery. ... ok
+test_a9_final_gate_to_clear_fn_linearization_and_post_start_no_abort (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_a9_final_gate_to_clear_fn_linearization_and_post_start_no_abort)
+A9: Proves zero blocking ops/locks between final gate pass and clear_fn() start, ... ok
+test_c1_final_clear_gate_real_lock_count_and_l1_to_l2_order (test_clear_api_ttl_guard.TestClearApiTtlGuardR3110.test_c1_final_clear_gate_real_lock_count_and_l1_to_l2_order)
+C1 (Task C): Forensic runtime verification of `verify_final_clear_authorization_unlocked()` lock behavior. ... ok
+test_e01_state_machine_illegal_transition_refused (test_cross_component_regression.TestCrossComponentRegressionR318.test_e01_state_machine_illegal_transition_refused) ... ok
+test_e02_state_machine_corrupted_fail_closed (test_cross_component_regression.TestCrossComponentRegressionR318.test_e02_state_machine_corrupted_fail_closed) ... ok
+test_e03_e04_e05_e06_e07_token_and_capability_lifecycle_invariants (test_cross_component_regression.TestCrossComponentRegressionR318.test_e03_e04_e05_e06_e07_token_and_capability_lifecycle_invariants) ... ok
+test_e08_mid_cleanup_exception_recovery (test_cross_component_regression.TestCrossComponentRegressionR318.test_e08_mid_cleanup_exception_recovery) ... ok
+test_e09_e10_concurrent_revocation_and_unregistration (test_cross_component_regression.TestCrossComponentRegressionR318.test_e09_e10_concurrent_revocation_and_unregistration) ... ok
+test_e11_worker_not_exited_refused (test_cross_component_regression.TestCrossComponentRegressionR318.test_e11_worker_not_exited_refused) ... ok
+test_e12_stream_sync_failure_refused (test_cross_component_regression.TestCrossComponentRegressionR318.test_e12_stream_sync_failure_refused) ... ok
+test_e13_graph_capture_unknown_refused (test_cross_component_regression.TestCrossComponentRegressionR318.test_e13_graph_capture_unknown_refused) ... ok
+test_e14_admission_gates_closed_during_boundary (test_cross_component_regression.TestCrossComponentRegressionR318.test_e14_admission_gates_closed_during_boundary) ... ok
+test_e15_e16_lock_acquisition_and_release_order_violations (test_cross_component_regression.TestCrossComponentRegressionR318.test_e15_e16_lock_acquisition_and_release_order_violations) ... ok
+test_e17_e18_guarded_worker_and_clear_end_to_end_cpu (test_cross_component_regression.TestCrossComponentRegressionR318.test_e17_e18_guarded_worker_and_clear_end_to_end_cpu) ... ok
+test_b1_level2_lock_wait_does_not_expire_allows_unregister (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b1_level2_lock_wait_does_not_expire_allows_unregister)
+B1: REAL L2 lock contention finishes while TTL is still valid (now < expires_at) -> MUST succeed. ... ok
+test_b2_exact_boundary_upon_acquiring_level2_lock_refuses_unregister (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b2_exact_boundary_upon_acquiring_level2_lock_refuses_unregister)
+B2: REAL L2 lock contention where clock reaches exact boundary (now == expires_at) -> MUST refuse. ... ok
+test_b3_already_expired_upon_acquiring_level2_lock_refuses_unregister (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b3_already_expired_upon_acquiring_level2_lock_refuses_unregister)
+B3: REAL L2 lock contention where clock is far past expiry -> MUST refuse. ... ok
+test_b4_uncontended_normal_unregister_deletes_once_and_bumps_version_once (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b4_uncontended_normal_unregister_deletes_once_and_bumps_version_once)
+B4: Uncontended legitimate unregister deletes once, bumps version once; second call returns False. ... ok
+test_b5_two_threads_racing_same_capability_single_authorized_outcome (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b5_two_threads_racing_same_capability_single_authorized_outcome)
+B5: Owner inside CS and contender thread racing with identical capability -> single delete, zero split-brain. ... ok
+test_b6_proxy_preserves_ordered_rlock_order_violation_check (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_b6_proxy_preserves_ordered_rlock_order_violation_check)
+B6: Verify test-only underlying lock proxy NEVER bypasses OrderedRLock L2->L1 lock-order enforcement. ... ok
+test_ttl_expiry_while_waiting_for_level2_stream_lock_refuses_unregister (test_stream_lock_ttl_race.TestStreamLockTtlRaceR3110.test_ttl_expiry_while_waiting_for_level2_stream_lock_refuses_unregister)
+Primary Task B test: REAL underlying L2 lock contention + TTL expiry during wait -> MUST refuse. ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 0.230s
+
+OK
+
+====================================================================
+[09_ast_scanner_cli] $ python3 diagnostics/production_test_interface_inventory.py diagnostics
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:14.544724+00:00
+# end_utc: 2026-12-10T13:13:14.597814+00:00
+# exit_code: 0
+--- STDOUT ---
+{
+  "scanned_directory": "diagnostics",
+  "scanned_files": [
+    "__init__.py",
+    "cleanup_state_machine.py",
+    "stream_registry.py",
+    "worker_registry.py",
+    "workspace_clear_adapter.py",
+    "workspace_clear_authorization.py"
+  ],
+  "high_risk_count": 0,
+  "medium_risk_count": 0,
+  "allowlisted_count": 8,
+  "direct_state_writes_count": 0,
+  "high_risk_findings": [],
+  "medium_risk_findings": [],
+  "allowlisted_findings": [
+    {
+      "file": "cleanup_state_machine.py",
+      "line": 257,
+      "symbol": "CleanupStateMachine.__init__",
+      "matched_pattern": "param_name:test_hook_or_callback",
+      "param_name": "standalone_test_mode",
+      "accepts_external_callable": false,
+      "invokes_external_callable": false,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_ISOLATED_TEST_MODE",
+      "reason": "Explicitly rejected by WorkspaceClearBoundaryManager._require_initialized() and __init__(); preserved for R3.1.4/R3.1.5 regression compatibility"
+    },
+    {
+      "file": "cleanup_state_machine.py",
+      "line": 329,
+      "symbol": "CleanupStateMachine.is_standalone_test_mode",
+      "matched_pattern": "func_name:test_hook_or_callback",
+      "param_name": null,
+      "accepts_external_callable": false,
+      "invokes_external_callable": false,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_API",
+      "reason": "Defense-in-depth read-only guard; cannot mutate state or enable test mode"
+    },
+    {
+      "file": "stream_registry.py",
+      "line": 33,
+      "symbol": "evaluate_single_graph_capture_probe",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "probe_fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Pure read-only safety probe; fails closed to UNKNOWN on exception"
+    },
+    {
+      "file": "stream_registry.py",
+      "line": 154,
+      "symbol": "ManagedStreamRegistry._run_coordinated",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "file": "worker_registry.py",
+      "line": 122,
+      "symbol": "ManagedWorkerRegistry._run_coordinated",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "file": "worker_registry.py",
+      "line": 127,
+      "symbol": "ManagedWorkerRegistry.start_managed_worker",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "target",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Core API for launching managed worker threads; does not bypass admission or mutate internal state directly"
+    },
+    {
+      "file": "workspace_clear_authorization.py",
+      "line": 125,
+      "symbol": "TransactionCoordinator._run_coordinated",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal coordinator mutations"
+    },
+    {
+      "file": "workspace_clear_authorization.py",
+      "line": 369,
+      "symbol": "WorkspaceClearBoundaryManager.run_coordinated_mutation",
+      "matched_pattern": "structural:external_callable_invoked",
+      "param_name": "fn",
+      "accepts_external_callable": true,
+      "invokes_external_callable": true,
+      "affects_state_auth_or_lifecycle": true,
+      "risk_level": "ALLOWLISTED",
+      "verdict": "ALLOWLISTED_BUSINESS_CALLABLE",
+      "reason": "Executes registry mutation closure under Level 1 _coord_lock while preserving AdmissionGate checks"
+    }
+  ],
+  "direct_state_writes": [],
+  "audited_allowlist_registry": [
+    {
+      "symbol": "CleanupStateMachine.__init__",
+      "param": "allow_standalone_for_test",
+      "owner": "cleanup_state_machine",
+      "scope": "R3.1.4/R3.1.5 standalone unit-test isolation mode",
+      "reason": "Explicitly rejected by WorkspaceClearBoundaryManager (production path enforces owner_lock binding and is_standalone_test_mode=False)"
+    },
+    {
+      "symbol": "CleanupStateMachine.__init__",
+      "param": "standalone_test_mode",
+      "owner": "cleanup_state_machine",
+      "scope": "R3.1.4/R3.1.5 standalone unit-test isolation mode (rejected by production BoundaryManager)",
+      "reason": "Explicitly rejected by WorkspaceClearBoundaryManager._require_initialized() and __init__(); preserved for R3.1.4/R3.1.5 regression compatibility"
+    },
+    {
+      "symbol": "CleanupStateMachine.is_standalone_test_mode",
+      "param": null,
+      "owner": "cleanup_state_machine",
+      "scope": "Read-only boolean property queried by BoundaryManager to reject non-production state machines",
+      "reason": "Defense-in-depth read-only guard; cannot mutate state or enable test mode"
+    },
+    {
+      "symbol": "ManagedStreamRegistry._run_coordinated",
+      "param": "fn",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "symbol": "ManagedStreamRegistry._run_coordinated",
+      "param": "op",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Internal closure wrapper enforcing Level 1 -> Level 2 lock order"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.inspect_all_streams_graph_capture",
+      "param": "current_stream_capture_probe",
+      "owner": "stream_registry",
+      "scope": "Read-only current-stream CUDA graph capture probe",
+      "reason": "Read-only safety check with fail-closed behavior"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.register_stream",
+      "param": "is_capturing_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream graph-capture probe delegate",
+      "reason": "Read-only probe invoked during safety inspection; fail-closed on exception"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.register_stream",
+      "param": "synchronize_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream synchronize delegate",
+      "reason": "Required stream synchronization operation before workspace clear"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.replace_stream",
+      "param": null,
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream replacement lifecycle method",
+      "reason": "Gated by AdmissionGate; raises StreamAdmissionError when cleanup boundary is active"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.replace_stream",
+      "param": "is_capturing_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream graph-capture probe delegate",
+      "reason": "Read-only probe delegate on legitimate stream replacement (gated by AdmissionGate)"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.replace_stream",
+      "param": "synchronize_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream synchronize delegate",
+      "reason": "Stream synchronize delegate on legitimate stream replacement (gated by AdmissionGate)"
+    },
+    {
+      "symbol": "ManagedStreamRegistry.update_stream_capture_probe",
+      "param": "is_capturing_fn",
+      "owner": "stream_registry",
+      "scope": "Legitimate CUDA stream capture probe update (gated by AdmissionGate)",
+      "reason": "Allows updating capture probe only when AdmissionGate is open"
+    },
+    {
+      "symbol": "ManagedWorkerRegistry._run_coordinated",
+      "param": "fn",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal registry mutations"
+    },
+    {
+      "symbol": "ManagedWorkerRegistry._run_coordinated",
+      "param": "op",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Internal closure wrapper enforcing Level 1 -> Level 2 lock order"
+    },
+    {
+      "symbol": "ManagedWorkerRegistry.start_managed_worker",
+      "param": "target",
+      "owner": "worker_registry",
+      "scope": "Legitimate business worker thread target function",
+      "reason": "Core API for launching managed worker threads; does not bypass admission or mutate internal state directly"
+    },
+    {
+      "symbol": "TransactionCoordinator._run_coordinated",
+      "param": "fn",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Enforces Level 1 -> Level 2 lock acquisition order for internal coordinator mutations"
+    },
+    {
+      "symbol": "TransactionCoordinator._run_coordinated",
+      "param": "op",
+      "owner": "coordinator_lock_protocol",
+      "scope": "Private internal lock-ordering helper",
+      "reason": "Internal closure wrapper enforcing Level 1 -> Level 2 lock order"
+    },
+    {
+      "symbol": "WorkspaceClearBoundaryManager.cleanup_critical_section",
+      "param": "current_stream_capture_probe",
+      "owner": "boundary_manager",
+      "scope": "Read-only current-stream CUDA graph capture probe",
+      "reason": "Read-only safety check during critical section entry"
+    },
+    {
+      "symbol": "WorkspaceClearBoundaryManager.run_coordinated_mutation",
+      "param": "fn",
+      "owner": "boundary_manager",
+      "scope": "Internal coordinator lock-order wrapper",
+      "reason": "Executes registry mutation closure under Level 1 _coord_lock while preserving AdmissionGate checks"
+    },
+    {
+      "symbol": "evaluate_single_graph_capture_probe",
+      "param": "probe_fn",
+      "owner": "stream_registry",
+      "scope": "Read-only CUDA stream graph-capture probe evaluation helper",
+      "reason": "Pure read-only safety probe; fails closed to UNKNOWN on exception"
+    },
+    {
+      "symbol": "run_guarded_worker_and_clear_v3",
+      "param": "worker_target",
+      "owner": "workspace_clear_adapter",
+      "scope": "Legitimate business worker thread target forwarded to start_managed_worker",
+      "reason": "Standard guarded worker execution entrypoint; subject to worker AdmissionGate"
+    }
+  ]
+}
+--- STDERR ---
+
+
+====================================================================
+[10_structural_audit_cli] $ python3 diagnostics/additional_audit_scripts.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:14.597854+00:00
+# end_utc: 2026-12-10T13:13:14.657289+00:00
+# exit_code: 0
+--- STDOUT ---
+{
+  "all_classes_sealed": true,
+  "post_l2_lock_reverify_verified": true,
+  "final_clear_gate_verified": true,
+  "final_clear_gate_lock_audit": {
+    "order_verified": true,
+    "get_clear_api_lines": [
+      115
+    ],
+    "final_gate_lines": [
+      122
+    ],
+    "clear_fn_lines": [
+      137
+    ],
+    "level1_lock_verified_held": true,
+    "level1_lock_check_lines": [
+      14
+    ],
+    "legal_level2_lock_reads": [
+      {
+        "expr": "self.state_machine.is_corrupted",
+        "lock": "CleanupStateMachine._lock",
+        "level": 2,
+        "order": "L1->L2",
+        "lineno": 43
+      },
+      {
+        "expr": "self.state_machine.state",
+        "lock": "CleanupStateMachine._lock",
+        "level": 2,
+        "order": "L1->L2",
+        "lineno": 43
+      },
+      {
+        "expr": "self.state_machine.state",
+        "lock": "CleanupStateMachine._lock",
+        "level": 2,
+        "order": "L1->L2",
+        "lineno": 44
+      }
+    ],
+    "valid_path_level2_lock_count": 2,
+    "all_level2_reads_strictly_before_final_ttl": true,
+    "final_ttl_check_lines": [
+      47
+    ],
+    "reverse_lock_acquisitions": [],
+    "extra_lock_acquisitions": [],
+    "io_calls": [],
+    "external_callbacks": [],
+    "post_gate_success_path_calls": [],
+    "post_gate_to_clear_fn_blocking_ops": [],
+    "docstring_false_zero_lock_claim_present": false,
+    "verified": true
+  },
+  "sealing_results": {
+    "ManagedWorkerRegistry": true,
+    "ManagedStreamRegistry": true,
+    "InternalCleanupCapability": true,
+    "TransactionCoordinator": true,
+    "WorkspaceClearBoundaryManager": true,
+    "CleanupStateMachine": true
+  },
+  "signature_violations": [],
+  "atomic_capability_delegation_verified": true,
+  "passed": true
+}
+--- STDERR ---
+
+
+====================================================================
+[11_concurrency_stress_r3110] $ python3 tests/run_concurrency_stress_r3110.py
+# cwd: temp_review_phase2/phase255_r3_1_10
+# start_utc: 2026-12-10T13:13:14.657324+00:00
+# end_utc: 2026-12-10T13:13:14.831180+00:00
+# exit_code: 0
+--- STDOUT ---
+{
+  "seed": 20261208,
+  "threads_before": 1,
+  "suites": {
+    "suite_1_real_cs_vs_revocation_barrier": {
+      "passed": true,
+      "trials": 30,
+      "cleanup_wins": 0,
+      "revoke_wins": 30
+    },
+    "suite_2_ttl_expiry_vs_unregister_concurrent": {
+      "passed": true,
+      "trials": 25,
+      "deleted_before_expiry": 25,
+      "refused_at_or_after_expiry": 0
+    },
+    "suite_3_concurrent_double_unregister": {
+      "passed": true,
+      "trials": 20
+    },
+    "suite_4_admission_flood_during_clear": {
+      "passed": true,
+      "trials": 15,
+      "blocked_total": 45
+    },
+    "suite_5_multi_acquire_contention": {
+      "passed": true,
+      "trials": 15
+    },
+    "suite_6_exception_exit_vs_revocation": {
+      "passed": true,
+      "trials": 20
+    },
+    "suite_7_cross_tx_replay_stress": {
+      "passed": true,
+      "trials": 20,
+      "distinct_tx_caps": 20
+    },
+    "suite_8_full_adapter_clear_cycles": {
+      "passed": true,
+      "trials": 20,
+      "cleared": 20
+    },
+    "suite_9_clear_api_ttl_final_gate_stress": {
+      "passed": true,
+      "trials": 20,
+      "expired_refused": 10,
+      "valid_allowed": 10
+    },
+    "suite_10_level2_stream_lock_wait_ttl_expiry_stress": {
+      "passed": true,
+      "trials": 20,
+      "expired_refused": 10,
+      "valid_deleted": 10,
+      "true_contention_confirmed": 20
+    }
+  },
+  "threads_after": 1,
+  "orphan_threads": 0,
+  "elapsed_seconds": 0.0921,
+  "all_passed": true
+}
+--- STDERR ---

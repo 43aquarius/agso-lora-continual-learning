@@ -1,0 +1,88 @@
+{
+  "phase": "phase255_r3_1_11",
+  "timestamp_utc": "2026-12-10T13:15:46.435441+00:00",
+  "r310_preserved_tests": 78,
+  "r3111_new_tests": 24,
+  "r3111_total_tests": 102,
+  "all_passed": true,
+  "runs": [
+    {
+      "command": "python3 -m unittest -v tests/test_ast_control_flow_security.py",
+      "log_file": "logs/AST_CONTROL_FLOW_TESTS.log",
+      "start_utc": "2026-12-10T13:15:45.428678+00:00",
+      "end_utc": "2026-12-10T13:15:45.547401+00:00",
+      "duration_sec": 0.1187,
+      "exit_code": 0,
+      "tests_run": 24,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": "python3 -m unittest -v tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_mutation_testing_against_real_production_adapter",
+      "log_file": "logs/AST_MUTATION_TESTS.log",
+      "start_utc": "2026-12-10T13:15:45.547831+00:00",
+      "end_utc": "2026-12-10T13:15:45.646817+00:00",
+      "duration_sec": 0.099,
+      "exit_code": 0,
+      "tests_run": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_*.py -v",
+      "log_file": "logs/FULL_UNITTEST_DISCOVER.log",
+      "start_utc": "2026-12-10T13:15:45.647019+00:00",
+      "end_utc": "2026-12-10T13:15:46.026493+00:00",
+      "duration_sec": 0.3795,
+      "exit_code": 0,
+      "tests_run": 102,
+      "passed": 102,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": "python3 diagnostics/production_test_interface_inventory.py diagnostics",
+      "log_file": "logs/AST_SCANNER.log",
+      "start_utc": "2026-12-10T13:15:46.026864+00:00",
+      "end_utc": "2026-12-10T13:15:46.081366+00:00",
+      "duration_sec": 0.0545,
+      "exit_code": 0,
+      "tests_run": null,
+      "passed": null,
+      "failed": null,
+      "errors": null,
+      "skipped": null
+    },
+    {
+      "command": "python3 diagnostics/additional_audit_scripts.py",
+      "log_file": "logs/STRUCTURAL_AUDIT.log",
+      "start_utc": "2026-12-10T13:15:46.081598+00:00",
+      "end_utc": "2026-12-10T13:15:46.147234+00:00",
+      "duration_sec": 0.0656,
+      "exit_code": 0,
+      "tests_run": null,
+      "passed": null,
+      "failed": null,
+      "errors": null,
+      "skipped": null
+    },
+    {
+      "command": "python3 tests/run_concurrency_stress_r3111.py",
+      "log_file": "logs/CONCURRENCY_STRESS.log",
+      "start_utc": "2026-12-10T13:15:46.147450+00:00",
+      "end_utc": "2026-12-10T13:15:46.327408+00:00",
+      "duration_sec": 0.1799,
+      "exit_code": 0,
+      "tests_run": null,
+      "passed": null,
+      "failed": null,
+      "errors": null,
+      "skipped": null
+    }
+  ]
+}

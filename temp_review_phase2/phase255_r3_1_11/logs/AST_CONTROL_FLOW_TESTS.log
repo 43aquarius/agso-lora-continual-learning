@@ -1,0 +1,57 @@
+$ python3 -m unittest -v tests/test_ast_control_flow_security.py
+# cwd: temp_review_phase2/phase255_r3_1_11
+# start_utc: 2026-12-10T13:15:45.428678+00:00
+# end_utc: 2026-12-10T13:15:45.547401+00:00
+# exit_code: 0
+=== STDOUT ===
+
+=== STDERR ===
+test_mutation_testing_against_real_production_adapter (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_mutation_testing_against_real_production_adapter) ... ok
+test_t01 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t01)
+T01: Plain if calling time.sleep() ... ok
+test_t02 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t02)
+T02: Nested if calling thread.join() ... ok
+test_t03 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t03)
+T03: if/else with dangerous ops on both sides ... ok
+test_t04 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t04)
+T04: elif branch calling file I/O ... ok
+test_t05 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t05)
+T05: Nested condition calling external callback ... ok
+test_t06 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t06)
+T06: try block calling blocking function ... ok
+test_t07 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t07)
+T07: finally block acquiring lock ... ok
+test_t08 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t08)
+T08: with statement acquiring extra lock ... ok
+test_t09 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t09)
+T09: for loop calling external execution function ... ok
+test_t10 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t10)
+T10: while loop calling wait operation ... ok
+test_t11 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t11)
+T11: Indirect dynamic variable call ... ok
+test_t12 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t12)
+T12: getattr dynamic method invocation ... ok
+test_t13 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t13)
+T13: Ternary conditional expression (IfExp) calling dangerous function ... ok
+test_t14 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t14)
+T14: Boolean short-circuit expression (BoolOp) calling dangerous function ... ok
+test_t15 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t15)
+T15: Helper function with hidden blocking operation rejected fail-closed ... ok
+test_t16 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t16)
+T16: Valid authorization failure branch returning cleanly ... ok
+test_t17 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t17)
+T17: Authorization failure branch with fall-through path to clear_fn ... ok
+test_t18 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t18)
+T18: Clean success path with zero blocking ops invoking clear_fn immediately ... ok
+test_t19 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t19)
+T19: Lock acquisition inside gate AFTER final time.monotonic() ... ok
+test_t20 (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t20)
+T20: External callback inside gate AFTER final time.monotonic() ... ok
+test_t21_unsupported_async_and_yield_fail_closed (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t21_unsupported_async_and_yield_fail_closed) ... ok
+test_t22_local_alias_to_sleep_caught (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t22_local_alias_to_sleep_caught) ... ok
+test_t23_refusal_branch_hidden_sleep_caught (tests.test_ast_control_flow_security.TestAstControlFlowSecurityR3111.test_t23_refusal_branch_hidden_sleep_caught) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.040s
+
+OK
