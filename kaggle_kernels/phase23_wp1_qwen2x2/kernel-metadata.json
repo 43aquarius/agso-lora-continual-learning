@@ -1,0 +1,15 @@
+{
+  "id": "merivirrat/agso-lora-phase-2-3-wp1-qwen-2x2",
+  "title": "AGSO-LoRA Phase 2.3 WP1 Qwen 2x2",
+  "code_file": "run_wp1_qwen2x2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
