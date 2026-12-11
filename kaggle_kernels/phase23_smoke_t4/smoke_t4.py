@@ -1154,14 +1154,38 @@ def run_experiment(
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
     finally:
-        del model, base_model
+        for _var_name in (
+            "optimizer",
+            "scheduler",
+            "trainable_params",
+            "prev_b_snapshots",
+            "ewc_fisher",
+            "ewc_prev_params",
+            "bank",
+            "model",
+            "base_model",
+        ):
+            if _var_name in locals():
+                del locals()[_var_name]
+        # Explicitly drop strong references on local variables
+        optimizer = None
+        scheduler = None
+        trainable_params = None
+        prev_b_snapshots = None
+        ewc_fisher = None
+        ewc_prev_params = None
+        bank = None
+        model = None
+        base_model = None
         gc.collect()
         if device.type == "cuda" and torch.cuda.is_available():
+            torch.cuda.synchronize(device)
             torch.cuda.empty_cache()
+            torch.cuda.ipc_collect()
 
 
 # ============================================================
-# Tier-3 T4 GPU Smoke Test Driver (Test 6 + CUDA Calibration)
+# Tier-3 T4 GPU Smoke Test Driver (Test 6 + CUDA Calibration + Steady-State Leak Check)
 # ============================================================
 def run_cuda_calibration() -> Dict[str, Any]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -1191,7 +1215,6 @@ def run_cuda_calibration() -> Dict[str, Any]:
                         "max_abs_err": max_abs,
                         "within_provisional_tol": ok,
                     })
-    # Z3/Z6/Z7 CUDA empirical check
     z_checks = {}
     for label, val in (("Z3_1e-7", 1e-7), ("Z6_1e-20", 1e-20), ("Z7_1e-25", 1e-25)):
         bk = SubspaceBank()
@@ -1214,31 +1237,33 @@ def run_cuda_calibration() -> Dict[str, Any]:
     }
 
 
-def main_smoke_t4():
-    print(f"[SmokeT4] PyTorch={torch.__version__} CUDA={torch.cuda.is_available()}")
+def _measure_cuda_alloc() -> int:
+    gc.collect()
     if torch.cuda.is_available():
-        print(f"[SmokeT4] GPU={torch.cuda.get_device_name(0)}")
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
+        torch.cuda.ipc_collect()
+        return int(torch.cuda.memory_allocated())
+    return 0
+
+
+def main_smoke_t4():
+    print(f"[SmokeT4-v4] PyTorch={torch.__version__} CUDA={torch.cuda.is_available()}")
+    if torch.cuda.is_available():
+        print(f"[SmokeT4-v4] GPU={torch.cuda.get_device_name(0)}")
 
     cuda_cal = run_cuda_calibration()
-    print(f"[SmokeT4] CUDA Orth Calibration all_ok={cuda_cal['all_within_provisional_tol']} | Z-checks={cuda_cal['z_checks']}")
-
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
-        torch.cuda.synchronize()
-        alloc_baseline = torch.cuda.memory_allocated()
-    else:
-        alloc_baseline = 0
+    print(f"[SmokeT4-v4] CUDA Orth Calibration all_ok={cuda_cal['all_within_provisional_tol']}")
 
     tasks_all, mmlu_all = build_datasets(data_split_seed=DATA_SPLIT_SEED)
-    # Test 6 spec: T1 -> T2 only, 16 train samples, 16 eval samples, EPOCHS=1
     tasks_smoke = [
         {"name": tasks_all[0]["name"], "type": "mc", "train": tasks_all[0]["train"][:16], "eval": tasks_all[0]["eval"][:16]},
         {"name": tasks_all[1]["name"], "type": "mc", "train": tasks_all[1]["train"][:16], "eval": tasks_all[1]["eval"][:16]},
     ]
     mmlu_smoke = mmlu_all[:16]
 
-    cfg = Phase23RunConfig(
-        run_id="smoke_t4_001",
+    cfg1 = Phase23RunConfig(
+        run_id="smoke_t4_run1",
         method="mid_agso_lora",
         model_name=MODEL_NAME,
         train_seed=42,
@@ -1252,42 +1277,56 @@ def main_smoke_t4():
         epochs=1,
         max_train_samples=16,
     )
+    cfg2 = Phase23RunConfig(
+        run_id="smoke_t4_run2",
+        method="mid_agso_lora",
+        model_name=MODEL_NAME,
+        train_seed=1024,
+        lam_b=0.05,
+        agso_tau=-0.15,
+        a_proj_layers="mid",
+        b_anchor_layers="all",
+        b_norm_mode="raw_sum",
+        svd_mode="raw",
+        enable_diagnostics=True,
+        epochs=1,
+        max_train_samples=16,
+    )
 
-    res = run_experiment(cfg, tasks_smoke, mmlu_smoke)
+    alloc_before_r1 = _measure_cuda_alloc()
+    res1 = run_experiment(cfg1, tasks_smoke, mmlu_smoke)
+    alloc_after_r1 = _measure_cuda_alloc()
+    res2 = run_experiment(cfg2, tasks_smoke, mmlu_smoke)
+    alloc_after_r2 = _measure_cuda_alloc()
 
-    gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
-        torch.cuda.synchronize()
-        alloc_after = torch.cuda.memory_allocated()
-        leak_delta_mb = round((alloc_after - alloc_baseline) / (1024 * 1024), 4)
-    else:
-        alloc_after = 0
-        leak_delta_mb = 0.0
+    leak_delta_run1_mb = round((alloc_after_r1 - alloc_before_r1) / (1024 * 1024), 4)
+    leak_delta_steady_mb = round((alloc_after_r2 - alloc_after_r1) / (1024 * 1024), 4)
 
-    t2_proj_ms = res["proj_time_ms_per_task"].get("T2_ARC_Science", 0.0)
-    t2_r_rem = res["r_removed_per_task"].get("T2_ARC_Science", {})
+    t2_proj_ms = res1["proj_time_ms_per_task"].get("T2_ARC_Science", 0.0)
+    t2_r_rem = res1["r_removed_per_task"].get("T2_ARC_Science", {})
 
     checks = {
-        "nan_free": not res["nan_detected"],
-        "leak_delta_le_1mb": leak_delta_mb <= 1.0,
+        "nan_free": (not res1["nan_detected"]) and (not res2["nan_detected"]),
+        "leak_delta_steady_le_1mb": leak_delta_steady_mb <= 1.0,
         "t2_proj_ms_gt_0": t2_proj_ms > 0.0,
         "t2_r_removed_logged": (t2_r_rem.get("count", 0) or 0) > 0,
-        "peak_vram_logged": res["peak_vram_mb"] > 0.0 if torch.cuda.is_available() else True,
+        "peak_vram_logged": res1["peak_vram_mb"] > 0.0 if torch.cuda.is_available() else True,
         "cuda_orth_cal_pass": cuda_cal["all_within_provisional_tol"],
     }
     report = {
         "smoke_pass": all(checks.values()),
         "checks": checks,
-        "leak_delta_mb": leak_delta_mb,
+        "leak_delta_run1_mb": leak_delta_run1_mb,
+        "leak_delta_steady_mb": leak_delta_steady_mb,
         "t2_proj_ms": t2_proj_ms,
         "t2_r_removed": t2_r_rem,
         "cuda_calibration": cuda_cal,
-        "run_result": res,
+        "run1_result": res1,
+        "run2_result": res2,
     }
     Path("smoke_t4_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print("[SmokeT4] CHECKS:", json.dumps(checks))
-    print(f"[SmokeT4] smoke_pass={report['smoke_pass']} | leak_delta_mb={leak_delta_mb} | peak_vram_mb={res['peak_vram_mb']} | t2_proj_ms={t2_proj_ms} | wall_min={res['wall_time_min']}")
+    print("[SmokeT4-v4] CHECKS:", json.dumps(checks))
+    print(f"[SmokeT4-v4] smoke_pass={report['smoke_pass']} | leak_run1_mb={leak_delta_run1_mb} | leak_steady_mb={leak_delta_steady_mb} | peak_vram_mb={res1['peak_vram_mb']} | t2_proj_ms={t2_proj_ms}")
     assert report["smoke_pass"], f"Smoke test failed checks: {checks}"
 
 

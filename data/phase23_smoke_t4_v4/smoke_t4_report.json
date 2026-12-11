@@ -1,0 +1,3651 @@
+{
+  "smoke_pass": true,
+  "checks": {
+    "nan_free": true,
+    "leak_delta_steady_le_1mb": true,
+    "t2_proj_ms_gt_0": true,
+    "t2_r_removed_logged": true,
+    "peak_vram_logged": true,
+    "cuda_orth_cal_pass": true
+  },
+  "leak_delta_run1_mb": 9.125,
+  "leak_delta_steady_mb": 0.0,
+  "t2_proj_ms": 37.3909,
+  "t2_r_removed": {
+    "count": 1,
+    "mean": 0.0,
+    "P50": 0.0,
+    "P90": 0.0,
+    "P99": 0.0,
+    "max": 0.0
+  },
+  "cuda_calibration": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "all_within_provisional_tol": true,
+    "orth_grid": [
+      {
+        "d_in": 64,
+        "k_cols": 1,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 0.0,
+        "max_abs_err": 0.0,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 1,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 0.0,
+        "max_abs_err": 0.0,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 4,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 5.359425301393123e-16,
+        "max_abs_err": 3.3306690738754696e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 4,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 1.79883940631953e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 20,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 1.7156868317664273e-15,
+        "max_abs_err": 6.661338147750939e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 20,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 2.4294223521792446e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 64,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 7.861569527845318e-15,
+        "max_abs_err": 8.881784197001252e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 64,
+        "k_cols": 64,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 6.917089194757864e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 1,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 4.440892098500626e-16,
+        "max_abs_err": 4.440892098500626e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 1,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 5.960464477539063e-08,
+        "max_abs_err": 5.960464477539063e-08,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 4,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 7.037906182368491e-16,
+        "max_abs_err": 6.661338147750939e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 4,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 1.3377029972616583e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 20,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 1.2624522264600498e-15,
+        "max_abs_err": 6.661338147750939e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 20,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 3.1977222647583403e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 64,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 2.5526628902011507e-15,
+        "max_abs_err": 6.661338147750939e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 1536,
+        "k_cols": 64,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 4.959090915690467e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 1,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 2.220446049250313e-16,
+        "max_abs_err": 2.220446049250313e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 1,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 0.0,
+        "max_abs_err": 0.0,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 4,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 1.0709162438808572e-15,
+        "max_abs_err": 8.881784197001252e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 4,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 2.0652291254918964e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 20,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 1.8117562400824584e-15,
+        "max_abs_err": 8.881784197001252e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 20,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 4.0975248793984065e-07,
+        "max_abs_err": 2.384185791015625e-07,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 64,
+        "dtype": "float64",
+        "device": "cuda",
+        "frob_err": 3.0225813776933053e-15,
+        "max_abs_err": 6.661338147750939e-16,
+        "within_provisional_tol": true
+      },
+      {
+        "d_in": 8960,
+        "k_cols": 64,
+        "dtype": "float32",
+        "device": "cuda",
+        "frob_err": 5.441168013931019e-07,
+        "max_abs_err": 1.1920928955078125e-07,
+        "within_provisional_tol": true
+      }
+    ],
+    "z_checks": {
+      "Z3_1e-7": {
+        "status": "updated",
+        "has_basis": true,
+        "warnings": {
+          "non_finite_subspace_input": 0,
+          "true_underflow_warning": 0,
+          "subnormal_energy_skipped": 0,
+          "exact_zero_skipped": 0
+        }
+      },
+      "Z6_1e-20": {
+        "status": "subnormal_energy_skipped",
+        "has_basis": false,
+        "warnings": {
+          "non_finite_subspace_input": 0,
+          "true_underflow_warning": 0,
+          "subnormal_energy_skipped": 1,
+          "exact_zero_skipped": 0
+        }
+      },
+      "Z7_1e-25": {
+        "status": "true_underflow_warning",
+        "has_basis": false,
+        "warnings": {
+          "non_finite_subspace_input": 0,
+          "true_underflow_warning": 1,
+          "subnormal_energy_skipped": 0,
+          "exact_zero_skipped": 0
+        }
+      }
+    }
+  },
+  "run1_result": {
+    "run_id": "smoke_t4_run1",
+    "config_hash": "2e881f10bce19e27",
+    "seed_implementation": "Data_Split_Seed=42; Train_Seed=42; seeded=[python,numpy,torch_cpu,torch_cuda]; epoch_shuffle=Random(seed+100*t+ep); cudnn_deterministic=True; cudnn_benchmark=False; full_gpu_determinism=NOT_GUARANTEED",
+    "config": {
+      "run_id": "smoke_t4_run1",
+      "method": "mid_agso_lora",
+      "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_seed": 42,
+      "data_split_seed": 42,
+      "lam_b": 0.05,
+      "agso_tau": -0.15,
+      "selective_mode": "agso",
+      "a_proj_layers": "mid",
+      "b_anchor_layers": "all",
+      "b_norm_mode": "raw_sum",
+      "svd_mode": "raw",
+      "energy_threshold": 0.95,
+      "max_basis_dim": 64,
+      "enable_diagnostics": true,
+      "self_anchor_max_cot_tokens": 160,
+      "ewc_lambda": 0.4,
+      "epochs": 1,
+      "max_train_samples": 16
+    },
+    "wall_time_min": 0.65,
+    "peak_vram_mb": 5618.13,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      37.5,
+      75.0
+    ],
+    "acc_matrix": [
+      [
+        37.5,
+        75.0
+      ],
+      [
+        37.5,
+        75.0
+      ]
+    ],
+    "free_matrix": [
+      [
+        37.5,
+        75.0
+      ],
+      [
+        37.5,
+        75.0
+      ]
+    ],
+    "held_out_init": 37.5,
+    "held_out_final": 37.5,
+    "metrics": {
+      "OP": 56.25,
+      "BWT": 0.0,
+      "FWT": 0.0,
+      "HeldOut_Retention": 100.0,
+      "CCS": 78.125
+    },
+    "metrics_free": {
+      "OP": 56.25,
+      "BWT": 0.0,
+      "FWT": 0.0,
+      "HeldOut_Retention": 100.0,
+      "CCS": 78.125
+    },
+    "spurious_gap_final": 0.0,
+    "avg_agso_conflict_gate_ratio": 0.0,
+    "subspace_warnings": {
+      "non_finite_subspace_input": 0,
+      "true_underflow_warning": 0,
+      "subnormal_energy_skipped": 0,
+      "exact_zero_skipped": 0
+    },
+    "r_removed_per_task": {
+      "T1_Finance": {
+        "count": 0,
+        "mean": null,
+        "P50": null,
+        "P90": null,
+        "P99": null,
+        "max": null
+      },
+      "T2_ARC_Science": {
+        "count": 1,
+        "mean": 0.0,
+        "P50": 0.0,
+        "P90": 0.0,
+        "P99": 0.0,
+        "max": 0.0
+      }
+    },
+    "proj_time_ms_per_task": {
+      "T1_Finance": 0.0,
+      "T2_ARC_Science": 37.3909
+    },
+    "gsm8k_eval_diags": {},
+    "self_anchor_logs": {},
+    "subspace_update_diags": {
+      "T1_Finance": [
+        {
+          "module": "base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6384104490280151,
+            0.6180781722068787,
+            0.6043885946273804,
+            0.6028110384941101,
+            0.6014224886894226
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.62422114610672,
+            0.6186347603797913,
+            0.6128461360931396,
+            0.6022716760635376,
+            0.6008718609809875
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6338062882423401,
+            0.6217096447944641,
+            0.608895480632782,
+            0.6038261651992798,
+            0.5954554677009583
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6000360250473022,
+            0.5941466689109802,
+            0.5929355621337891,
+            0.5892404317855835,
+            0.584748387336731
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6212847828865051,
+            0.6153797507286072,
+            0.6106454730033875,
+            0.6077075004577637,
+            0.5960435271263123
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6316202282905579,
+            0.6241952776908875,
+            0.6114978194236755,
+            0.6005194783210754,
+            0.598441481590271
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6208159327507019,
+            0.6173000931739807,
+            0.6085661053657532,
+            0.6019278168678284,
+            0.5965467095375061
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5928903818130493,
+            0.5905971527099609,
+            0.5892463326454163,
+            0.5860209465026855,
+            0.5841307044029236
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6309528946876526,
+            0.6203964948654175,
+            0.6079967021942139,
+            0.6047379970550537,
+            0.5994210839271545
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6381974816322327,
+            0.6254205107688904,
+            0.6068755388259888,
+            0.6029434204101562,
+            0.5940601825714111
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6276215314865112,
+            0.6176086068153381,
+            0.6061509847640991,
+            0.5987710952758789,
+            0.5957402586936951
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5996878147125244,
+            0.5931606888771057,
+            0.5905856490135193,
+            0.5891017317771912,
+            0.5859910845756531
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6277945041656494,
+            0.6194859147071838,
+            0.6151232123374939,
+            0.6019712090492249,
+            0.6006364226341248
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6285545229911804,
+            0.6238780617713928,
+            0.6135908365249634,
+            0.6033372282981873,
+            0.6003381609916687
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6256217956542969,
+            0.6213446855545044,
+            0.6087470650672913,
+            0.6025401949882507,
+            0.5930501818656921
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5957840085029602,
+            0.5922982692718506,
+            0.5902471542358398,
+            0.5877160429954529,
+            0.586066722869873
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6198159456253052,
+            0.6164343357086182,
+            0.6143087148666382,
+            0.6020269989967346,
+            0.5968555212020874
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6259006857872009,
+            0.6136683821678162,
+            0.6058387160301208,
+            0.6037202477455139,
+            0.5903980731964111
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6187389492988586,
+            0.6121050119400024,
+            0.6114369630813599,
+            0.6087948679924011,
+            0.6019425988197327
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5963183641433716,
+            0.5906722545623779,
+            0.5899149179458618,
+            0.5873413681983948,
+            0.5849782824516296
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6245617866516113,
+            0.6170073747634888,
+            0.6064384579658508,
+            0.6010393500328064,
+            0.593580424785614
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6357048749923706,
+            0.6119549870491028,
+            0.6052522659301758,
+            0.6028321385383606,
+            0.5992406010627747
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6381005048751831,
+            0.6200379133224487,
+            0.6068147420883179,
+            0.5998396873474121,
+            0.597655713558197
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.59685218334198,
+            0.5949265360832214,
+            0.588873028755188,
+            0.5877962708473206,
+            0.5874950289726257
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6203728914260864,
+            0.6144033074378967,
+            0.6110168695449829,
+            0.5995765924453735,
+            0.5948203206062317
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6351563334465027,
+            0.6241940855979919,
+            0.610873281955719,
+            0.6055879592895508,
+            0.6005469560623169
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6295648813247681,
+            0.615686297416687,
+            0.6081829071044922,
+            0.6029335856437683,
+            0.5952817797660828
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5969606637954712,
+            0.5939135551452637,
+            0.5903942584991455,
+            0.5892239809036255,
+            0.5855152606964111
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6318025588989258,
+            0.6144459843635559,
+            0.6092798709869385,
+            0.6025155186653137,
+            0.5953806638717651
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6367892026901245,
+            0.6333414912223816,
+            0.6157870888710022,
+            0.6134154796600342,
+            0.5972923636436462
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6321223378181458,
+            0.6280050873756409,
+            0.6095716953277588,
+            0.6019667983055115,
+            0.5975816249847412
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.597169041633606,
+            0.5951741337776184,
+            0.5927019119262695,
+            0.5867603421211243,
+            0.585879385471344
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6156983971595764,
+            0.6131972074508667,
+            0.6074469685554504,
+            0.5978575348854065,
+            0.5945002436637878
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6311212778091431,
+            0.6173794269561768,
+            0.6085531711578369,
+            0.6045095324516296,
+            0.597619354724884
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6188309192657471,
+            0.60996413230896,
+            0.6045102477073669,
+            0.6002699136734009,
+            0.5979748964309692
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.595824122428894,
+            0.5945191383361816,
+            0.5897684097290039,
+            0.5874283909797668,
+            0.5853850245475769
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6249313950538635,
+            0.6184678077697754,
+            0.6087343096733093,
+            0.5980690121650696,
+            0.5918464064598083
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6285541653633118,
+            0.6186800003051758,
+            0.6051537394523621,
+            0.6034480333328247,
+            0.59334796667099
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6194944977760315,
+            0.6165905594825745,
+            0.6070550680160522,
+            0.605301022529602,
+            0.5955697894096375
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5977267622947693,
+            0.5951512455940247,
+            0.5900282263755798,
+            0.5888940691947937,
+            0.5853881239891052
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6213719844818115,
+            0.6173250675201416,
+            0.6058905124664307,
+            0.5950410962104797,
+            0.5933240056037903
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6214272379875183,
+            0.6151061654090881,
+            0.6098064184188843,
+            0.6027276515960693,
+            0.597467303276062
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6300980448722839,
+            0.6180315613746643,
+            0.6070586442947388,
+            0.5989230275154114,
+            0.59649658203125
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5994753837585449,
+            0.5984805822372437,
+            0.5934268832206726,
+            0.5902082920074463,
+            0.5864130258560181
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.636513352394104,
+            0.6209195852279663,
+            0.6125811338424683,
+            0.6079504489898682,
+            0.597327470779419
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6412328481674194,
+            0.6114473342895508,
+            0.6035594344139099,
+            0.5970669388771057,
+            0.5960801243782043
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6455658078193665,
+            0.6094681620597839,
+            0.6064757108688354,
+            0.5977601408958435,
+            0.5928109884262085
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5995608568191528,
+            0.5978904962539673,
+            0.591156542301178,
+            0.5897265076637268,
+            0.5866943001747131
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6268262267112732,
+            0.6213017702102661,
+            0.6139447093009949,
+            0.6051361560821533,
+            0.5990681648254395
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.623910129070282,
+            0.6214690208435059,
+            0.6010347008705139,
+            0.5993330478668213,
+            0.5963426828384399
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6225335597991943,
+            0.6154669523239136,
+            0.6110466122627258,
+            0.6053448915481567,
+            0.5977661609649658
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6002677083015442,
+            0.5960376858711243,
+            0.5910682678222656,
+            0.5862998366355896,
+            0.5838374495506287
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6392818689346313,
+            0.6250863671302795,
+            0.6066858768463135,
+            0.6004431843757629,
+            0.5977331399917603
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6232842206954956,
+            0.6150959730148315,
+            0.6098746657371521,
+            0.6041330695152283,
+            0.6013785004615784
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6351962685585022,
+            0.6216974854469299,
+            0.6105164289474487,
+            0.6058370471000671,
+            0.6035760641098022
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5974892973899841,
+            0.5933419466018677,
+            0.5915184020996094,
+            0.5893900394439697,
+            0.5867511630058289
+          ],
+          "boundary_gap": null
+        }
+      ],
+      "T2_ARC_Science": [
+        {
+          "module": "base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1864107847213745,
+            1.175597071647644,
+            1.1684517860412598,
+            1.167637825012207,
+            1.1669220924377441
+          ],
+          "boundary_gap": 1.1331247091293335
+        },
+        {
+          "module": "base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.178835153579712,
+            1.17588210105896,
+            1.1728497743606567,
+            1.1673624515533447,
+            1.1666367053985596
+          ],
+          "boundary_gap": 1.1312899589538574
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.183936357498169,
+            1.1775078773498535,
+            1.170790672302246,
+            1.1681658029556274,
+            1.1638585329055786
+          ],
+          "boundary_gap": 1.1287468671798706
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1662070751190186,
+            1.163191795349121,
+            1.1625736951828003,
+            1.1606857776641846,
+            1.1584197282791138
+          ],
+          "boundary_gap": 1.144320011138916
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1772838830947876,
+            1.174176812171936,
+            1.1717044115066528,
+            1.1701743602752686,
+            1.1641615629196167
+          ],
+          "boundary_gap": 1.1298797130584717
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1827701330184937,
+            1.1788229942321777,
+            1.1721487045288086,
+            1.1664592027664185,
+            1.1653883457183838
+          ],
+          "boundary_gap": 1.13272225856781
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.177033543586731,
+            1.1751911640167236,
+            1.170621633529663,
+            1.1671831607818604,
+            1.1644206047058105
+          ],
+          "boundary_gap": 1.1316449642181396
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1625477075576782,
+            1.1613818407058716,
+            1.1606934070587158,
+            1.1590602397918701,
+            1.1581069231033325
+          ],
+          "boundary_gap": 1.1430639028549194
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1824166774749756,
+            1.1768138408660889,
+            1.1703248023986816,
+            1.1686347723007202,
+            1.1658935546875
+          ],
+          "boundary_gap": 1.1312631368637085
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1862928867340088,
+            1.1794679164886475,
+            1.169744610786438,
+            1.1677067279815674,
+            1.1631461381912231
+          ],
+          "boundary_gap": 1.1284894943237305
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1806398630142212,
+            1.1753506660461426,
+            1.1693694591522217,
+            1.16555655002594,
+            1.1640056371688843
+          ],
+          "boundary_gap": 1.1332052946090698
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1660302877426147,
+            1.1626896858215332,
+            1.1613776683807373,
+            1.160624384880066,
+            1.1590461730957031
+          ],
+          "boundary_gap": 1.1449885368347168
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1807283163070679,
+            1.1763360500335693,
+            1.1740425825119019,
+            1.1672075986862183,
+            1.1665191650390625
+          ],
+          "boundary_gap": 1.1275689601898193
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1811379194259644,
+            1.1786566972732544,
+            1.1732406616210938,
+            1.1679102182388306,
+            1.166363000869751
+          ],
+          "boundary_gap": 1.1302287578582764
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.179577112197876,
+            1.17731773853302,
+            1.170714020729065,
+            1.1674994230270386,
+            1.1626266241073608
+          ],
+          "boundary_gap": 1.1303033828735352
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.164024829864502,
+            1.1622459888458252,
+            1.1612063646316528,
+            1.1599215269088745,
+            1.159084439277649
+          ],
+          "boundary_gap": 1.145668864250183
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1765085458755493,
+            1.1747324466705322,
+            1.173614740371704,
+            1.167235255241394,
+            1.1645761728286743
+          ],
+          "boundary_gap": 1.1296141147613525
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1797213554382324,
+            1.1732807159423828,
+            1.1692066192626953,
+            1.1681090593338013,
+            1.1612788438796997
+          ],
+          "boundary_gap": 1.1322836875915527
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.175941824913025,
+            1.1724649667739868,
+            1.1721131801605225,
+            1.1707384586334229,
+            1.1671943664550781
+          ],
+          "boundary_gap": 1.1322486400604248
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1642996072769165,
+            1.1614196300506592,
+            1.1610361337661743,
+            1.159730076789856,
+            1.1585321426391602
+          ],
+          "boundary_gap": 1.1437232494354248
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1790111064910889,
+            1.1750285625457764,
+            1.1695151329040527,
+            1.1667276620864868,
+            1.1628990173339844
+          ],
+          "boundary_gap": 1.1321314573287964
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1849544048309326,
+            1.1723849773406982,
+            1.1689046621322632,
+            1.1676515340805054,
+            1.1657979488372803
+          ],
+          "boundary_gap": 1.1268712282180786
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1862423419952393,
+            1.1766263246536255,
+            1.1697124242782593,
+            1.1661081314086914,
+            1.1649914979934692
+          ],
+          "boundary_gap": 1.1270958185195923
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1645774841308594,
+            1.1635860204696655,
+            1.1605052947998047,
+            1.1599595546722412,
+            1.159807562828064
+          ],
+          "boundary_gap": 1.1446608304977417
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1768009662628174,
+            1.1736677885055542,
+            1.1718969345092773,
+            1.1659703254699707,
+            1.163534164428711
+          ],
+          "boundary_gap": 1.1308647394180298
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1846606731414795,
+            1.178821325302124,
+            1.171819806098938,
+            1.1690762042999268,
+            1.1664718389511108
+          ],
+          "boundary_gap": 1.1290394067764282
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1816720962524414,
+            1.1743372678756714,
+            1.1704198122024536,
+            1.1677021980285645,
+            1.1637697219848633
+          ],
+          "boundary_gap": 1.1323972940444946
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1646267175674438,
+            1.1630686521530151,
+            1.1612796783447266,
+            1.160685658454895,
+            1.1588058471679688
+          ],
+          "boundary_gap": 1.1444733142852783
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1828676462173462,
+            1.1736873388290405,
+            1.170987844467163,
+            1.1674902439117432,
+            1.1638212203979492
+          ],
+          "boundary_gap": 1.1299513578414917
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.18553626537323,
+            1.1836919784545898,
+            1.174390435218811,
+            1.1731470823287964,
+            1.1647981405258179
+          ],
+          "boundary_gap": 1.1278008222579956
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1830384731292725,
+            1.180842638015747,
+            1.1711431741714478,
+            1.1672041416168213,
+            1.1649460792541504
+          ],
+          "boundary_gap": 1.1291683912277222
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1647363901138306,
+            1.1637165546417236,
+            1.1624528169631958,
+            1.1594364643096924,
+            1.1589857339859009
+          ],
+          "boundary_gap": 1.1456429958343506
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1743435859680176,
+            1.1730340719223022,
+            1.1700439453125,
+            1.1650909185409546,
+            1.1633707284927368
+          ],
+          "boundary_gap": 1.133000135421753
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1825028657913208,
+            1.1752240657806396,
+            1.1706129312515259,
+            1.1685190200805664,
+            1.1649668216705322
+          ],
+          "boundary_gap": 1.1253308057785034
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1759907007217407,
+            1.1713491678237915,
+            1.168518304824829,
+            1.166327714920044,
+            1.165148377418518
+          ],
+          "boundary_gap": 1.132644772529602
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.164043664932251,
+            1.1633758544921875,
+            1.1609591245651245,
+            1.1597734689712524,
+            1.1587406396865845
+          ],
+          "boundary_gap": 1.1446805000305176
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1792101860046387,
+            1.175795078277588,
+            1.170706868171692,
+            1.1651980876922607,
+            1.1620172262191772
+          ],
+          "boundary_gap": 1.1318016052246094
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.181136965751648,
+            1.1759111881256104,
+            1.1688493490219116,
+            1.1679660081863403,
+            1.1627806425094604
+          ],
+          "boundary_gap": 1.132581353187561
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1763380765914917,
+            1.174814224243164,
+            1.169837236404419,
+            1.1689282655715942,
+            1.1639182567596436
+          ],
+          "boundary_gap": 1.131823182106018
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1650199890136719,
+            1.1637014150619507,
+            1.161090612411499,
+            1.1605174541473389,
+            1.158740758895874
+          ],
+          "boundary_gap": 1.1422185897827148
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1773267984390259,
+            1.1751971244812012,
+            1.1692335605621338,
+            1.1636499166488647,
+            1.1627706289291382
+          ],
+          "boundary_gap": 1.129392147064209
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1773555278778076,
+            1.1740328073501587,
+            1.1712696552276611,
+            1.1675972938537598,
+            1.164889931678772
+          ],
+          "boundary_gap": 1.1294585466384888
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1819559335708618,
+            1.1755698919296265,
+            1.1698379516601562,
+            1.1656359434127808,
+            1.1643911600112915
+          ],
+          "boundary_gap": 1.1277439594268799
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1659233570098877,
+            1.1654083728790283,
+            1.16282320022583,
+            1.1611816883087158,
+            1.1592563390731812
+          ],
+          "boundary_gap": 1.1453944444656372
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1853934526443481,
+            1.177093267440796,
+            1.1727129220962524,
+            1.1702991724014282,
+            1.1648187637329102
+          ],
+          "boundary_gap": 1.131129264831543
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1879315376281738,
+            1.1721206903457642,
+            1.1680257320404053,
+            1.164680004119873,
+            1.1641795635223389
+          ],
+          "boundary_gap": 1.1278624534606934
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1902756690979004,
+            1.1710901260375977,
+            1.1695364713668823,
+            1.1650394201278687,
+            1.1625041961669922
+          ],
+          "boundary_gap": 1.1316198110580444
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1659640073776245,
+            1.1651049852371216,
+            1.161666750907898,
+            1.1609387397766113,
+            1.1593983173370361
+          ],
+          "boundary_gap": 1.1457055807113647
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1802181005477905,
+            1.1772964000701904,
+            1.173424243927002,
+            1.1688443422317505,
+            1.165711760520935
+          ],
+          "boundary_gap": 1.1281282901763916
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1786681413650513,
+            1.1773825883865356,
+            1.1667176485061646,
+            1.165846586227417,
+            1.164313554763794
+          ],
+          "boundary_gap": 1.1336979866027832
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1779403686523438,
+            1.174222469329834,
+            1.1719173192977905,
+            1.1689468622207642,
+            1.1650406122207642
+          ],
+          "boundary_gap": 1.1290452480316162
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1663267612457275,
+            1.164156436920166,
+            1.1616191864013672,
+            1.1591999530792236,
+            1.1579594612121582
+          ],
+          "boundary_gap": 1.1435775756835938
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.186877727508545,
+            1.179290771484375,
+            1.1696443557739258,
+            1.166420578956604,
+            1.1650291681289673
+          ],
+          "boundary_gap": 1.1311265230178833
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.178340196609497,
+            1.1740280389785767,
+            1.1713050603866577,
+            1.168323040008545,
+            1.166900873184204
+          ],
+          "boundary_gap": 1.1296640634536743
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1846846342086792,
+            1.1774998903274536,
+            1.1716355085372925,
+            1.1692039966583252,
+            1.168034553527832
+          ],
+          "boundary_gap": 1.1298373937606812
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.164899230003357,
+            1.162779450416565,
+            1.161851406097412,
+            1.160767674446106,
+            1.159428596496582
+          ],
+          "boundary_gap": 1.142805814743042
+        }
+      ]
+    },
+    "task_losses": {
+      "T1_Finance": [
+        14.6999,
+        13.8698
+      ],
+      "T2_ARC_Science": [
+        12.4648,
+        12.15
+      ]
+    },
+    "timestamp": "2026-12-11T02:55:26Z"
+  },
+  "run2_result": {
+    "run_id": "smoke_t4_run2",
+    "config_hash": "b6a7512880b158d4",
+    "seed_implementation": "Data_Split_Seed=42; Train_Seed=1024; seeded=[python,numpy,torch_cpu,torch_cuda]; epoch_shuffle=Random(seed+100*t+ep); cudnn_deterministic=True; cudnn_benchmark=False; full_gpu_determinism=NOT_GUARANTEED",
+    "config": {
+      "run_id": "smoke_t4_run2",
+      "method": "mid_agso_lora",
+      "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_seed": 1024,
+      "data_split_seed": 42,
+      "lam_b": 0.05,
+      "agso_tau": -0.15,
+      "selective_mode": "agso",
+      "a_proj_layers": "mid",
+      "b_anchor_layers": "all",
+      "b_norm_mode": "raw_sum",
+      "svd_mode": "raw",
+      "energy_threshold": 0.95,
+      "max_basis_dim": 64,
+      "enable_diagnostics": true,
+      "self_anchor_max_cot_tokens": 160,
+      "ewc_lambda": 0.4,
+      "epochs": 1,
+      "max_train_samples": 16
+    },
+    "wall_time_min": 0.24,
+    "peak_vram_mb": 5648.65,
+    "nan_detected": false,
+    "zero_shot_acc": [
+      37.5,
+      75.0
+    ],
+    "acc_matrix": [
+      [
+        37.5,
+        75.0
+      ],
+      [
+        37.5,
+        75.0
+      ]
+    ],
+    "free_matrix": [
+      [
+        37.5,
+        75.0
+      ],
+      [
+        37.5,
+        75.0
+      ]
+    ],
+    "held_out_init": 37.5,
+    "held_out_final": 37.5,
+    "metrics": {
+      "OP": 56.25,
+      "BWT": 0.0,
+      "FWT": 0.0,
+      "HeldOut_Retention": 100.0,
+      "CCS": 78.125
+    },
+    "metrics_free": {
+      "OP": 56.25,
+      "BWT": 0.0,
+      "FWT": 0.0,
+      "HeldOut_Retention": 100.0,
+      "CCS": 78.125
+    },
+    "spurious_gap_final": 0.0,
+    "avg_agso_conflict_gate_ratio": 0.0,
+    "subspace_warnings": {
+      "non_finite_subspace_input": 0,
+      "true_underflow_warning": 0,
+      "subnormal_energy_skipped": 0,
+      "exact_zero_skipped": 0
+    },
+    "r_removed_per_task": {
+      "T1_Finance": {
+        "count": 0,
+        "mean": null,
+        "P50": null,
+        "P90": null,
+        "P99": null,
+        "max": null
+      },
+      "T2_ARC_Science": {
+        "count": 1,
+        "mean": 0.0,
+        "P50": 0.0,
+        "P90": 0.0,
+        "P99": 0.0,
+        "max": 0.0
+      }
+    },
+    "proj_time_ms_per_task": {
+      "T1_Finance": 0.0,
+      "T2_ARC_Science": 34.4396
+    },
+    "gsm8k_eval_diags": {},
+    "self_anchor_logs": {},
+    "subspace_update_diags": {
+      "T1_Finance": [
+        {
+          "module": "base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6325461864471436,
+            0.6237432360649109,
+            0.6132985949516296,
+            0.6110479235649109,
+            0.6002405881881714
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6328070759773254,
+            0.6218700408935547,
+            0.6108626127243042,
+            0.6047728657722473,
+            0.5953530669212341
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6209402084350586,
+            0.6114512085914612,
+            0.604834794998169,
+            0.5992449522018433,
+            0.5933217406272888
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5972287058830261,
+            0.595264732837677,
+            0.5896878242492676,
+            0.5875835418701172,
+            0.5847256779670715
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6281014680862427,
+            0.6143441796302795,
+            0.609036386013031,
+            0.6018968820571899,
+            0.5995871424674988
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6230658292770386,
+            0.6156101822853088,
+            0.6089341044425964,
+            0.6061245799064636,
+            0.5976133942604065
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6352145671844482,
+            0.6182868480682373,
+            0.6131293177604675,
+            0.6073503494262695,
+            0.5955514907836914
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5996241569519043,
+            0.5948439836502075,
+            0.5929042100906372,
+            0.5869617462158203,
+            0.5846471786499023
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6175452470779419,
+            0.6127555966377258,
+            0.6078948974609375,
+            0.5964377522468567,
+            0.5909672975540161
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6253438591957092,
+            0.6200073957443237,
+            0.6120440363883972,
+            0.600595235824585,
+            0.5989564657211304
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6299836039543152,
+            0.623933732509613,
+            0.6046434640884399,
+            0.6023378968238831,
+            0.5994946956634521
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.595320463180542,
+            0.5938274264335632,
+            0.5915027856826782,
+            0.5909671783447266,
+            0.5856669545173645
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6313729882240295,
+            0.6182029843330383,
+            0.6135632991790771,
+            0.6051694750785828,
+            0.5955944657325745
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6353985667228699,
+            0.6229087710380554,
+            0.6149417161941528,
+            0.6090793609619141,
+            0.5982614159584045
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6236586570739746,
+            0.6171360015869141,
+            0.6099998354911804,
+            0.6070701479911804,
+            0.6014766693115234
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5964717864990234,
+            0.5944075584411621,
+            0.5921689867973328,
+            0.5891901850700378,
+            0.5859158039093018
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6326935291290283,
+            0.6191079020500183,
+            0.6086807250976562,
+            0.6042816042900085,
+            0.5918846130371094
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6261287331581116,
+            0.6137454509735107,
+            0.6067982316017151,
+            0.6009867787361145,
+            0.5951938629150391
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6247729063034058,
+            0.6157435178756714,
+            0.6103112697601318,
+            0.6059527397155762,
+            0.598556399345398
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6025816202163696,
+            0.5964301824569702,
+            0.5924351811408997,
+            0.5881053805351257,
+            0.5853691697120667
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6329764127731323,
+            0.6175485849380493,
+            0.6041611433029175,
+            0.5989232659339905,
+            0.594714879989624
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6279789209365845,
+            0.6243158578872681,
+            0.6130880117416382,
+            0.6086229681968689,
+            0.60015469789505
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6278824210166931,
+            0.6201539039611816,
+            0.6108146905899048,
+            0.603750467300415,
+            0.5981347560882568
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5996442437171936,
+            0.595705509185791,
+            0.5933380722999573,
+            0.5890312790870667,
+            0.5875130295753479
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.632815420627594,
+            0.6246848702430725,
+            0.6122458577156067,
+            0.6063252687454224,
+            0.6050528883934021
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6249210834503174,
+            0.6093626022338867,
+            0.6069135069847107,
+            0.6008298397064209,
+            0.5969642996788025
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6348855495452881,
+            0.6313899159431458,
+            0.6093806028366089,
+            0.5957223773002625,
+            0.592135488986969
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.603763997554779,
+            0.6017350554466248,
+            0.5944320559501648,
+            0.592110276222229,
+            0.5855831503868103
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6296839714050293,
+            0.6248525977134705,
+            0.6164886355400085,
+            0.6002415418624878,
+            0.5921580791473389
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6301392912864685,
+            0.6155042052268982,
+            0.6102778315544128,
+            0.6044679284095764,
+            0.5905507206916809
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6280071139335632,
+            0.6212026476860046,
+            0.6100914478302002,
+            0.6035498380661011,
+            0.5993551015853882
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5996847152709961,
+            0.5945315361022949,
+            0.5937495231628418,
+            0.5893017053604126,
+            0.5861016511917114
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6107066869735718,
+            0.6057024598121643,
+            0.6024978756904602,
+            0.5995524525642395,
+            0.5974491238594055
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6183350682258606,
+            0.6110802888870239,
+            0.6070480942726135,
+            0.601292610168457,
+            0.5976075530052185
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6298043727874756,
+            0.6201503872871399,
+            0.6157010793685913,
+            0.6045555472373962,
+            0.6003114581108093
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5968100428581238,
+            0.5948222875595093,
+            0.5936905741691589,
+            0.5873098373413086,
+            0.5828822255134583
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6320326328277588,
+            0.6167831420898438,
+            0.6086834669113159,
+            0.6018744707107544,
+            0.598349392414093
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6351189017295837,
+            0.6154803037643433,
+            0.6088750958442688,
+            0.6003617644309998,
+            0.597095787525177
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6345905661582947,
+            0.6237908601760864,
+            0.6067702174186707,
+            0.6027937531471252,
+            0.5899971723556519
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5966580510139465,
+            0.5948069095611572,
+            0.5932249426841736,
+            0.588858425617218,
+            0.5877216458320618
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6286160349845886,
+            0.6136397123336792,
+            0.6069806218147278,
+            0.6054205298423767,
+            0.5988883376121521
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6261199712753296,
+            0.6142431497573853,
+            0.6109328866004944,
+            0.6030146479606628,
+            0.5981600880622864
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6274873614311218,
+            0.6164646744728088,
+            0.6083295345306396,
+            0.6065927743911743,
+            0.6038564443588257
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5985108613967896,
+            0.592844545841217,
+            0.5881630778312683,
+            0.5875698924064636,
+            0.5855060815811157
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6197414398193359,
+            0.6074374914169312,
+            0.6055311560630798,
+            0.5976657867431641,
+            0.596135139465332
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6352138519287109,
+            0.6256695985794067,
+            0.616780161857605,
+            0.6047659516334534,
+            0.601675271987915
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6259317994117737,
+            0.613086462020874,
+            0.6073641180992126,
+            0.6008932590484619,
+            0.5932351350784302
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5969048142433167,
+            0.5946493744850159,
+            0.5931482911109924,
+            0.5884816646575928,
+            0.5856296420097351
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6299938559532166,
+            0.6201089024543762,
+            0.605178713798523,
+            0.5990046858787537,
+            0.5920436978340149
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6224226951599121,
+            0.6176692843437195,
+            0.6097286939620972,
+            0.6006243228912354,
+            0.5989410281181335
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6163138747215271,
+            0.6119116544723511,
+            0.6026085019111633,
+            0.5961002707481384,
+            0.5947577357292175
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.5977017879486084,
+            0.5957880616188049,
+            0.5885913968086243,
+            0.5872156023979187,
+            0.5863983035087585
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6265355348587036,
+            0.6111338138580322,
+            0.6066715121269226,
+            0.6045615673065186,
+            0.5961371660232544
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6229967474937439,
+            0.6131811141967773,
+            0.6115564107894897,
+            0.6041857600212097,
+            0.5991211533546448
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.6149886250495911,
+            0.6133983731269836,
+            0.610065758228302,
+            0.6063486933708191,
+            0.6000035405158997
+          ],
+          "boundary_gap": null
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            0.598519504070282,
+            0.5929082036018372,
+            0.5908989310264587,
+            0.5864366888999939,
+            0.5854952335357666
+          ],
+          "boundary_gap": null
+        }
+      ],
+      "T2_ARC_Science": [
+        {
+          "module": "base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1832666397094727,
+            1.1785826683044434,
+            1.1730875968933105,
+            1.1719125509262085,
+            1.1663146018981934
+          ],
+          "boundary_gap": 1.1264009475708008
+        },
+        {
+          "module": "base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1834027767181396,
+            1.177586317062378,
+            1.171813726425171,
+            1.1686546802520752,
+            1.1638109683990479
+          ],
+          "boundary_gap": 1.1341549158096313
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1771039962768555,
+            1.1721240282058716,
+            1.1686837673187256,
+            1.165802001953125,
+            1.1627713441848755
+          ],
+          "boundary_gap": 1.1312447786331177
+        },
+        {
+          "module": "base_model.model.model.layers.8.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1647694110870361,
+            1.1637637615203857,
+            1.1609188318252563,
+            1.1598520278930664,
+            1.1584059000015259
+          ],
+          "boundary_gap": 1.1458251476287842
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1808955669403076,
+            1.1736334562301636,
+            1.17086660861969,
+            1.1671687364578247,
+            1.1659786701202393
+          ],
+          "boundary_gap": 1.1333236694335938
+        },
+        {
+          "module": "base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1782230138778687,
+            1.1742991209030151,
+            1.1708141565322876,
+            1.1693533658981323,
+            1.164961576461792
+          ],
+          "boundary_gap": 1.1334421634674072
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1846944093704224,
+            1.1757019758224487,
+            1.1730008125305176,
+            1.1699892282485962,
+            1.1639095544815063
+          ],
+          "boundary_gap": 1.1271260976791382
+        },
+        {
+          "module": "base_model.model.model.layers.9.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1659984588623047,
+            1.1635481119155884,
+            1.1625556945800781,
+            1.1595357656478882,
+            1.1583714485168457
+          ],
+          "boundary_gap": 1.1435906887054443
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1753140687942505,
+            1.1728036403656006,
+            1.170270323753357,
+            1.1643621921539307,
+            1.1615679264068604
+          ],
+          "boundary_gap": 1.1284734010696411
+        },
+        {
+          "module": "base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1794235706329346,
+            1.1766103506088257,
+            1.1724340915679932,
+            1.1665000915527344,
+            1.165653109550476
+          ],
+          "boundary_gap": 1.128886342048645
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1818971633911133,
+            1.1786870956420898,
+            1.1685868501663208,
+            1.1673978567123413,
+            1.165930151939392
+          ],
+          "boundary_gap": 1.129684329032898
+        },
+        {
+          "module": "base_model.model.model.layers.10.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.163790225982666,
+            1.1630240678787231,
+            1.161841869354248,
+            1.16157066822052,
+            1.1588796377182007
+          ],
+          "boundary_gap": 1.1442395448684692
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1826390027999878,
+            1.1756595373153687,
+            1.1732265949249268,
+            1.168857216835022,
+            1.1639333963394165
+          ],
+          "boundary_gap": 1.1308250427246094
+        },
+        {
+          "module": "base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1847927570343018,
+            1.1781374216079712,
+            1.1739437580108643,
+            1.1708871126174927,
+            1.1652933359146118
+          ],
+          "boundary_gap": 1.1323176622390747
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1785391569137573,
+            1.1751019954681396,
+            1.1713708639144897,
+            1.169844150543213,
+            1.1669518947601318
+          ],
+          "boundary_gap": 1.1342769861221313
+        },
+        {
+          "module": "base_model.model.model.layers.11.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1643773317337036,
+            1.163325548171997,
+            1.1621798276901245,
+            1.1606734991073608,
+            1.159008264541626
+          ],
+          "boundary_gap": 1.1432733535766602
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1833446025848389,
+            1.1761354207992554,
+            1.17068350315094,
+            1.1683967113494873,
+            1.1620396375656128
+          ],
+          "boundary_gap": 1.1332783699035645
+        },
+        {
+          "module": "base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1798462867736816,
+            1.1733216047286987,
+            1.1697014570236206,
+            1.1666988134384155,
+            1.1637271642684937
+          ],
+          "boundary_gap": 1.1273577213287354
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1791284084320068,
+            1.1743704080581665,
+            1.1715295314788818,
+            1.1692641973495483,
+            1.165449857711792
+          ],
+          "boundary_gap": 1.1277519464492798
+        },
+        {
+          "module": "base_model.model.model.layers.12.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.167519450187683,
+            1.1643587350845337,
+            1.1623204946517944,
+            1.1601122617721558,
+            1.158730149269104
+          ],
+          "boundary_gap": 1.1426513195037842
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1834971904754639,
+            1.1753169298171997,
+            1.1683332920074463,
+            1.1656391620635986,
+            1.163478970527649
+          ],
+          "boundary_gap": 1.1312288045883179
+        },
+        {
+          "module": "base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1808297634124756,
+            1.1788841485977173,
+            1.172980546951294,
+            1.170647144317627,
+            1.166269302368164
+          ],
+          "boundary_gap": 1.1299153566360474
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1807739734649658,
+            1.1766833066940308,
+            1.1717900037765503,
+            1.1681272983551025,
+            1.1652307510375977
+          ],
+          "boundary_gap": 1.1306138038635254
+        },
+        {
+          "module": "base_model.model.model.layers.13.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1660079956054688,
+            1.1639881134033203,
+            1.162778377532959,
+            1.160585880279541,
+            1.1598173379898071
+          ],
+          "boundary_gap": 1.1440253257751465
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.183407187461853,
+            1.1790797710418701,
+            1.1725382804870605,
+            1.1694586277008057,
+            1.168797492980957
+          ],
+          "boundary_gap": 1.1299707889556885
+        },
+        {
+          "module": "base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1792017221450806,
+            1.1710383892059326,
+            1.1697638034820557,
+            1.1666157245635986,
+            1.164629340171814
+          ],
+          "boundary_gap": 1.134640097618103
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1845158338546753,
+            1.182645559310913,
+            1.171050786972046,
+            1.1639958620071411,
+            1.1621620655059814
+          ],
+          "boundary_gap": 1.1322863101959229
+        },
+        {
+          "module": "base_model.model.model.layers.14.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1681318283081055,
+            1.167084813117981,
+            1.1633344888687134,
+            1.162149429321289,
+            1.1588431596755981
+          ],
+          "boundary_gap": 1.1399420499801636
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1817399263381958,
+            1.1791667938232422,
+            1.1747581958770752,
+            1.1663159132003784,
+            1.162174105644226
+          ],
+          "boundary_gap": 1.1323379278182983
+        },
+        {
+          "module": "base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.181981086730957,
+            1.174243450164795,
+            1.1715091466903687,
+            1.1684942245483398,
+            1.1613571643829346
+          ],
+          "boundary_gap": 1.1299718618392944
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1808468103408813,
+            1.1772419214248657,
+            1.1714160442352295,
+            1.1680232286453247,
+            1.1658573150634766
+          ],
+          "boundary_gap": 1.1288273334503174
+        },
+        {
+          "module": "base_model.model.model.layers.15.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1660288572311401,
+            1.1633834838867188,
+            1.1629846096038818,
+            1.1607227325439453,
+            1.1590993404388428
+          ],
+          "boundary_gap": 1.1439437866210938
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1717350482940674,
+            1.1691354513168335,
+            1.1674787998199463,
+            1.1659621000289917,
+            1.164879560470581
+          ],
+          "boundary_gap": 1.1305338144302368
+        },
+        {
+          "module": "base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.17572820186615,
+            1.1719294786453247,
+            1.1698294878005981,
+            1.1668579578399658,
+            1.1649608612060547
+          ],
+          "boundary_gap": 1.1318254470825195
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1818037033081055,
+            1.176688551902771,
+            1.1743460893630981,
+            1.1685394048690796,
+            1.1663504838943481
+          ],
+          "boundary_gap": 1.1316052675247192
+        },
+        {
+          "module": "base_model.model.model.layers.16.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1645516157150269,
+            1.1635336875915527,
+            1.1629551649093628,
+            1.159712314605713,
+            1.1574777364730835
+          ],
+          "boundary_gap": 1.1446908712387085
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1829880475997925,
+            1.1749143600463867,
+            1.170681118965149,
+            1.1671568155288696,
+            1.165343165397644
+          ],
+          "boundary_gap": 1.1313282251358032
+        },
+        {
+          "module": "base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1846390962600708,
+            1.1742335557937622,
+            1.1707830429077148,
+            1.1663780212402344,
+            1.1647001504898071
+          ],
+          "boundary_gap": 1.1329818964004517
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.184356927871704,
+            1.178608775138855,
+            1.169689655303955,
+            1.167628526687622,
+            1.1610792875289917
+          ],
+          "boundary_gap": 1.1291652917861938
+        },
+        {
+          "module": "base_model.model.model.layers.17.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1644765138626099,
+            1.1635267734527588,
+            1.1627168655395508,
+            1.1604971885681152,
+            1.1599235534667969
+          ],
+          "boundary_gap": 1.1428366899490356
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1811695098876953,
+            1.1732674837112427,
+            1.1697977781295776,
+            1.1689927577972412,
+            1.1656150817871094
+          ],
+          "boundary_gap": 1.128827452659607
+        },
+        {
+          "module": "base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1798415184020996,
+            1.1735830307006836,
+            1.1718512773513794,
+            1.1677422523498535,
+            1.1652408838272095
+          ],
+          "boundary_gap": 1.128499984741211
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1805647611618042,
+            1.174747347831726,
+            1.1704972982406616,
+            1.1695984601974487,
+            1.1681818962097168
+          ],
+          "boundary_gap": 1.1329559087753296
+        },
+        {
+          "module": "base_model.model.model.layers.18.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1654245853424072,
+            1.1625229120254517,
+            1.1601485013961792,
+            1.159846305847168,
+            1.1588029861450195
+          ],
+          "boundary_gap": 1.1439605951309204
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1764695644378662,
+            1.1700305938720703,
+            1.1690479516983032,
+            1.164994716644287,
+            1.1642076969146729
+          ],
+          "boundary_gap": 1.1299455165863037
+        },
+        {
+          "module": "base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1846895217895508,
+            1.179603934288025,
+            1.1749117374420166,
+            1.1686466932296753,
+            1.1670516729354858
+          ],
+          "boundary_gap": 1.1278204917907715
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1797399520874023,
+            1.172977089881897,
+            1.169996976852417,
+            1.166649580001831,
+            1.1627204418182373
+          ],
+          "boundary_gap": 1.1282434463500977
+        },
+        {
+          "module": "base_model.model.model.layers.19.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1645960807800293,
+            1.1634480953216553,
+            1.1626776456832886,
+            1.1603068113327026,
+            1.158862829208374
+          ],
+          "boundary_gap": 1.1433591842651367
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1819027662277222,
+            1.1766654253005981,
+            1.1688653230667114,
+            1.1656821966171265,
+            1.162116289138794
+          ],
+          "boundary_gap": 1.1299911737442017
+        },
+        {
+          "module": "base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.177883267402649,
+            1.1753770112991333,
+            1.1712279319763184,
+            1.1665115356445312,
+            1.165645956993103
+          ],
+          "boundary_gap": 1.1277718544006348
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1746665239334106,
+            1.1723628044128418,
+            1.1675339937210083,
+            1.1641874313354492,
+            1.163498044013977
+          ],
+          "boundary_gap": 1.1279034614562988
+        },
+        {
+          "module": "base_model.model.model.layers.20.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1650084257125854,
+            1.164027214050293,
+            1.160361886024475,
+            1.1596651077270508,
+            1.159251093864441
+          ],
+          "boundary_gap": 1.1455912590026855
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1800613403320312,
+            1.171958327293396,
+            1.1696372032165527,
+            1.168546199798584,
+            1.1642091274261475
+          ],
+          "boundary_gap": 1.1316965818405151
+        },
+        {
+          "module": "base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.178186297416687,
+            1.173026204109192,
+            1.172180414199829,
+            1.1683496236801147,
+            1.1657404899597168
+          ],
+          "boundary_gap": 1.128961443901062
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.up_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1739717721939087,
+            1.1731406450271606,
+            1.1714004278182983,
+            1.169471263885498,
+            1.1661936044692993
+          ],
+          "boundary_gap": 1.128164291381836
+        },
+        {
+          "module": "base_model.model.model.layers.21.mlp.down_proj.lora_A.default.weight",
+          "svd_mode": "raw",
+          "status": "updated",
+          "k_retained": 16,
+          "singular_values_top5": [
+            1.1654287576675415,
+            1.16255521774292,
+            1.1615325212478638,
+            1.1592696905136108,
+            1.1587910652160645
+          ],
+          "boundary_gap": 1.1424154043197632
+        }
+      ]
+    },
+    "task_losses": {
+      "T1_Finance": [
+        14.8018,
+        14.6276
+      ],
+      "T2_ARC_Science": [
+        13.8159,
+        12.4049
+      ]
+    },
+    "timestamp": "2026-12-11T02:55:41Z"
+  }
+}

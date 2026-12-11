@@ -1154,11 +1154,34 @@ def run_experiment(
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
     finally:
-        del model, base_model
+        for _var_name in (
+            "optimizer",
+            "scheduler",
+            "trainable_params",
+            "prev_b_snapshots",
+            "ewc_fisher",
+            "ewc_prev_params",
+            "bank",
+            "model",
+            "base_model",
+        ):
+            if _var_name in locals():
+                del locals()[_var_name]
+        # Explicitly drop strong references on local variables
+        optimizer = None
+        scheduler = None
+        trainable_params = None
+        prev_b_snapshots = None
+        ewc_fisher = None
+        ewc_prev_params = None
+        bank = None
+        model = None
+        base_model = None
         gc.collect()
         if device.type == "cuda" and torch.cuda.is_available():
+            torch.cuda.synchronize(device)
             torch.cuda.empty_cache()
-
+            torch.cuda.ipc_collect()
 
 def main_wp2():
     print(f"[WP2] PyTorch={torch.__version__} CUDA={torch.cuda.is_available()}")
