@@ -1,0 +1,13 @@
+bibkey,audit_status,doi_or_id,usage_in_paper
+mccloskey1989catastrophic,VERIFIED,10.1016/S0079-7421(08)60536-8,Cited Sec 1
+french1999catastrophic,VERIFIED,10.1016/S1364-6613(99)01294-2,Cited Sec 1
+kirkpatrick2017ewc,VERIFIED_ADDED,10.1073/pnas.1611835114,"Cited Sec 2, 8"
+lopezpaz2017gem,VERIFIED_ADDED,10.48550/arXiv.1706.08840,Cited Sec 2
+li2018l2sp,VERIFIED_ADDED,10.48550/arXiv.1802.01483,"Cited Sec 2, 8"
+hu2022lora,VERIFIED,arXiv:2106.09685,Cited Sec 1
+wang2023trace,VERIFIED,arXiv:2310.06762,"Cited Sec 1, 2"
+wang2023olora,VERIFIED_DOI_FIXED,10.18653/v1/2023.findings-emnlp.715,"Cited Sec 1, 2, 8"
+liang2024inflora,VERIFIED,arXiv:2404.00228,"Cited Sec 1, 2"
+iclr2025spurious,VERIFIED_AUTHORS_DOI_FIXED,10.48550/arXiv.2501.13453,Cited Sec 2
+lu2025clora,VERIFIED_AUTHORS_DOI_FIXED,10.18653/v1/2025.acl-long.940,Cited Sec 2
+sasft2026 / arxiv2603evolving / arxiv2610orthogonality / arxiv2610identifiable,REMOVED,N/A,Omitted authorless incomplete preprints

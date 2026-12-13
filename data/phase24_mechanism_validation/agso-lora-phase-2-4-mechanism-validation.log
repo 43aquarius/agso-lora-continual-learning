@@ -1,0 +1,59 @@
+[{"stream_name":"stdout","time":7.89818332,"data":"[Phase24MechVal] PyTorch=2.11.0+cu130 CUDA=True\n"}
+,{"stream_name":"stdout","time":7.930502333,"data":"[Phase24MechVal] GPU=Tesla T4\n"}
+,{"stream_name":"stderr","time":31.076813418,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":31.503424106,"data":"\rGenerating train split:   0%|          | 0/9543 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9543/9543 [00:00\u003c00:00, 168025.00 examples/s]\n"}
+,{"stream_name":"stderr","time":31.511844721,"data":"\rGenerating validation split:   0%|          | 0/2388 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 2388/2388 [00:00\u003c00:00, 299898.14 examples/s]\n"}
+,{"stream_name":"stderr","time":33.083546318,"data":"\rGenerating train split:   0%|          | 0/1119 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 1119/1119 [00:00\u003c00:00, 23720.83 examples/s]\n"}
+,{"stream_name":"stderr","time":33.088832841,"data":"\rGenerating test split:   0%|          | 0/1172 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1172/1172 [00:00\u003c00:00, 243027.85 examples/s]\n"}
+,{"stream_name":"stderr","time":33.091936861,"data":"\rGenerating validation split:   0%|          | 0/299 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 299/299 [00:00\u003c00:00, 111952.95 examples/s]\n"}
+,{"stream_name":"stderr","time":34.1215239,"data":"\rGenerating train split:   0%|          | 0/7473 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 7473/7473 [00:00\u003c00:00, 476186.65 examples/s]\n"}
+,{"stream_name":"stderr","time":34.126161156,"data":"\rGenerating test split:   0%|          | 0/1319 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1319/1319 [00:00\u003c00:00, 322019.03 examples/s]\n"}
+,{"stream_name":"stderr","time":35.579368158,"data":"\rGenerating train split:   0%|          | 0/9427 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9427/9427 [00:00\u003c00:00, 355052.43 examples/s]\n"}
+,{"stream_name":"stderr","time":35.589234902,"data":"\rGenerating validation split:   0%|          | 0/3270 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 3270/3270 [00:00\u003c00:00, 349009.47 examples/s]\n"}
+,{"stream_name":"stderr","time":37.112291395,"data":"\rGenerating train split:   0%|          | 0/9741 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9741/9741 [00:00\u003c00:00, 638456.01 examples/s]\n"}
+,{"stream_name":"stderr","time":37.117136256,"data":"\rGenerating validation split:   0%|          | 0/1221 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 1221/1221 [00:00\u003c00:00, 282707.43 examples/s]\n"}
+,{"stream_name":"stderr","time":37.121382372,"data":"\rGenerating test split:   0%|          | 0/1140 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1140/1140 [00:00\u003c00:00, 295976.88 examples/s]\n"}
+,{"stream_name":"stderr","time":39.32154458,"data":"\rGenerating train split:   0%|          | 0/120000 [00:00\u003c?, ? examples/s]\rGenerating train split:  62%|██████▏   | 73949/120000 [00:00\u003c00:00, 461428.10 examples/s]\rGenerating train split: 100%|██████████| 120000/120000 [00:00\u003c00:00, 502891.03 examples/s]\n"}
+,{"stream_name":"stderr","time":39.330380131,"data":"\rGenerating test split:   0%|          | 0/7600 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 7600/7600 [00:00\u003c00:00, 917025.13 examples/s]\n"}
+,{"stream_name":"stderr","time":45.410106298,"data":"\rGenerating test split:   0%|          | 0/14042 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 14042/14042 [00:00\u003c00:00, 582124.21 examples/s]\n"}
+,{"stream_name":"stderr","time":45.415071115,"data":"\rGenerating validation split:   0%|          | 0/1531 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 1531/1531 [00:00\u003c00:00, 346844.52 examples/s]\n"}
+,{"stream_name":"stderr","time":45.418018417,"data":"\rGenerating dev split:   0%|          | 0/285 [00:00\u003c?, ? examples/s]\rGenerating dev split: 100%|██████████| 285/285 [00:00\u003c00:00, 113899.63 examples/s]\n"}
+,{"stream_name":"stderr","time":45.744285065,"data":"\rGenerating auxiliary_train split:   0%|          | 0/99842 [00:00\u003c?, ? examples/s]\rGenerating auxiliary_train split:  23%|██▎       | 23000/99842 [00:00\u003c00:00, 223994.35 examples/s]\rGenerating auxiliary_train split:  53%|█████▎    | 53000/99842 [00:00\u003c00:00, 265559.19 examples/s]\rGenerating auxiliary_train split:  89%|████████▉ | 89000/99842 [00:00\u003c00:00, 303135.53 examples/s]\rGenerating auxiliary_train split: 100%|██████████| 99842/99842 [00:00\u003c00:00, 306506.59 examples/s]\n"}
+,{"stream_name":"stdout","time":45.841280895,"data":"\n"}
+,{"stream_name":"stdout","time":45.841313115,"data":"[Phase24MechVal] (1/3) Starting p24_aonly_tau0_normcols_s42 (elapsed=0.64m, cum_gpu=0.00m)...\n"}
+,{"stream_name":"stderr","time":46.662428903,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":68.623674482,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c04:34,  1.23it/s]\rLoading weights:  58%|█████▊    | 195/338 [00:00\u003c00:00, 284.59it/s]\rLoading weights:  88%|████████▊ | 296/338 [00:01\u003c00:00, 284.03it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 240.33it/s]\n"}
+,{"stream_name":"stdout","time":365.362033055,"data":"[p24_aonly_tau0_normcols_s42] After T1_Finance: [92.5, 70.0, 13.75, 67.5, 60.83, 72.5]\n"}
+,{"stream_name":"stdout","time":616.339805823,"data":"[p24_aonly_tau0_normcols_s42] After T2_ARC_Science: [80.0, 71.67, 15.0, 74.17, 64.17, 88.33]\n"}
+,{"stream_name":"stdout","time":1092.902892663,"data":"[p24_aonly_tau0_normcols_s42] After T3_GSM8K_Math: [89.17, 70.83, 50.0, 70.83, 67.5, 89.17]\n"}
+,{"stream_name":"stdout","time":1398.911775038,"data":"[p24_aonly_tau0_normcols_s42] After T4_BoolQ: [69.17, 73.33, 23.75, 76.67, 65.83, 85.83]\n"}
+,{"stream_name":"stdout","time":1606.939179371,"data":"[p24_aonly_tau0_normcols_s42] After T5_CommonsenseQA: [73.33, 71.67, 16.25, 76.67, 70.83, 82.5]\n"}
+,{"stream_name":"stdout","time":1823.324925418,"data":"[p24_aonly_tau0_normcols_s42] After T6_AGNews: [64.17, 67.5, 1.25, 77.5, 68.33, 88.33]\n"}
+,{"stream_name":"stdout","time":1834.87322146,"data":"[Phase24MechVal] (1/3) Saved p24_aonly_tau0_normcols_s42 | status=COMPLETE | cum_gpu=29.81m | metrics={'OP': 61.18, 'BWT': -16.584, 'FWT': -4.168, 'HeldOut_Retention': 92.5532, 'CCS': 75.0392}\n"}
+,{"stream_name":"stdout","time":1834.873262861,"data":"\n"}
+,{"stream_name":"stdout","time":1834.873266989,"data":"[Phase24MechVal] (2/3) Starting p24_bonly_lam001_s42 (elapsed=30.45m, cum_gpu=29.81m)...\n"}
+,{"stream_name":"stderr","time":1836.591530942,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c03:16,  1.72it/s]\rLoading weights:  58%|█████▊    | 195/338 [00:00\u003c00:00, 364.74it/s]\rLoading weights:  85%|████████▍ | 286/338 [00:00\u003c00:00, 368.62it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 301.71it/s]\n"}
+,{"stream_name":"stdout","time":2139.741576903,"data":"[p24_bonly_lam001_s42] After T1_Finance: [89.17, 72.5, 21.25, 68.33, 59.17, 75.83]\n"}
+,{"stream_name":"stdout","time":2393.165012498,"data":"[p24_bonly_lam001_s42] After T2_ARC_Science: [85.0, 72.5, 20.0, 72.5, 66.67, 81.67]\n"}
+,{"stream_name":"stdout","time":2872.37161616,"data":"[p24_bonly_lam001_s42] After T3_GSM8K_Math: [87.5, 73.33, 41.25, 72.5, 66.67, 85.0]\n"}
+,{"stream_name":"stdout","time":3181.062796014,"data":"[p24_bonly_lam001_s42] After T4_BoolQ: [79.17, 74.17, 35.0, 74.17, 68.33, 85.0]\n"}
+,{"stream_name":"stdout","time":3395.632203683,"data":"[p24_bonly_lam001_s42] After T5_CommonsenseQA: [83.33, 72.5, 32.5, 77.5, 67.5, 84.17]\n"}
+,{"stream_name":"stdout","time":3645.313396687,"data":"[p24_bonly_lam001_s42] After T6_AGNews: [85.0, 68.33, 25.0, 74.17, 67.5, 88.33]\n"}
+,{"stream_name":"stdout","time":3656.880246625,"data":"[Phase24MechVal] (2/3) Saved p24_bonly_lam001_s42 | status=COMPLETE | cum_gpu=60.17m | metrics={'OP': 68.055, 'BWT': -4.918, 'FWT': -1.5, 'HeldOut_Retention': 93.617, 'CCS': 81.129}\n"}
+,{"stream_name":"stdout","time":3656.880281814,"data":"\n"}
+,{"stream_name":"stdout","time":3656.880291998,"data":"[Phase24MechVal] (3/3) Starting p24_bonly_lam0005_s42 (elapsed=60.82m, cum_gpu=60.17m)...\n"}
+,{"stream_name":"stderr","time":3658.730889641,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c04:05,  1.37it/s]\rLoading weights:  58%|█████▊    | 196/338 [00:00\u003c00:00, 320.31it/s]\rLoading weights:  91%|█████████▏| 309/338 [00:01\u003c00:00, 321.49it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 271.22it/s]\n"}
+,{"stream_name":"stdout","time":3961.432177169,"data":"[p24_bonly_lam0005_s42] After T1_Finance: [94.17, 74.17, 18.75, 70.83, 62.5, 75.0]\n"}
+,{"stream_name":"stdout","time":4214.980018835,"data":"[p24_bonly_lam0005_s42] After T2_ARC_Science: [90.0, 72.5, 32.5, 71.67, 65.83, 83.33]\n"}
+,{"stream_name":"stdout","time":4694.693524192,"data":"[p24_bonly_lam0005_s42] After T3_GSM8K_Math: [91.67, 73.33, 43.75, 70.83, 70.83, 85.0]\n"}
+,{"stream_name":"stdout","time":5003.369214838,"data":"[p24_bonly_lam0005_s42] After T4_BoolQ: [77.5, 75.0, 38.75, 79.17, 67.5, 84.17]\n"}
+,{"stream_name":"stdout","time":5217.509179153,"data":"[p24_bonly_lam0005_s42] After T5_CommonsenseQA: [85.0, 73.33, 40.0, 83.33, 65.83, 86.67]\n"}
+,{"stream_name":"stdout","time":5466.50553628,"data":"[p24_bonly_lam0005_s42] After T6_AGNews: [86.67, 72.5, 31.25, 80.0, 67.5, 88.33]\n"}
+,{"stream_name":"stdout","time":5478.020664211,"data":"[Phase24MechVal] (3/3) Saved p24_bonly_lam0005_s42 | status=COMPLETE | cum_gpu=90.51m | metrics={'OP': 71.0417, 'BWT': -3.5, 'FWT': 1.334, 'HeldOut_Retention': 96.8085, 'CCS': 83.8634}\n"}
+,{"stream_name":"stderr","time":5483.405614884,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5483.405643119,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5483.605610247,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5483.605645931,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5484.342426509,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5485.562770432,"data":"[NbConvertApp] Writing 696521 bytes to __results__.html\n"}
+]

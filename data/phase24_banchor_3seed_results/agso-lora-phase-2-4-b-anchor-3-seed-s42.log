@@ -1,0 +1,59 @@
+[{"stream_name":"stdout","time":9.409560764,"data":"[Phase24BAnchor3Seed s42] PyTorch=2.11.0+cu130 CUDA=True\n"}
+,{"stream_name":"stdout","time":9.445180699,"data":"[Phase24BAnchor3Seed s42] GPU=Tesla T4\n"}
+,{"stream_name":"stderr","time":35.930230555,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":37.008336932,"data":"\rGenerating train split:   0%|          | 0/9543 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9543/9543 [00:00\u003c00:00, 150654.70 examples/s]\n"}
+,{"stream_name":"stderr","time":37.016986892,"data":"\rGenerating validation split:   0%|          | 0/2388 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 2388/2388 [00:00\u003c00:00, 286769.49 examples/s]\n"}
+,{"stream_name":"stderr","time":39.481193611,"data":"\rGenerating train split:   0%|          | 0/1119 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 1119/1119 [00:00\u003c00:00, 20838.56 examples/s]\n"}
+,{"stream_name":"stderr","time":39.486487946,"data":"\rGenerating test split:   0%|          | 0/1172 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1172/1172 [00:00\u003c00:00, 241144.19 examples/s]\n"}
+,{"stream_name":"stderr","time":39.489713133,"data":"\rGenerating validation split:   0%|          | 0/299 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 299/299 [00:00\u003c00:00, 108957.16 examples/s]\n"}
+,{"stream_name":"stderr","time":41.148043073,"data":"\rGenerating train split:   0%|          | 0/7473 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 7473/7473 [00:00\u003c00:00, 462056.04 examples/s]\n"}
+,{"stream_name":"stderr","time":41.153239412,"data":"\rGenerating test split:   0%|          | 0/1319 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1319/1319 [00:00\u003c00:00, 281197.87 examples/s]\n"}
+,{"stream_name":"stderr","time":43.084662631,"data":"\rGenerating train split:   0%|          | 0/9427 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9427/9427 [00:00\u003c00:00, 341805.37 examples/s]\n"}
+,{"stream_name":"stderr","time":43.094614205,"data":"\rGenerating validation split:   0%|          | 0/3270 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 3270/3270 [00:00\u003c00:00, 346759.39 examples/s]\n"}
+,{"stream_name":"stderr","time":45.35319318,"data":"\rGenerating train split:   0%|          | 0/9741 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 9741/9741 [00:00\u003c00:00, 611993.94 examples/s]\n"}
+,{"stream_name":"stderr","time":45.358522147,"data":"\rGenerating validation split:   0%|          | 0/1221 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 1221/1221 [00:00\u003c00:00, 256691.15 examples/s]\n"}
+,{"stream_name":"stderr","time":45.36336546,"data":"\rGenerating test split:   0%|          | 0/1140 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1140/1140 [00:00\u003c00:00, 261113.29 examples/s]\n"}
+,{"stream_name":"stderr","time":48.235768105,"data":"\rGenerating train split:   0%|          | 0/120000 [00:00\u003c?, ? examples/s]\rGenerating train split:  62%|██████▏   | 73949/120000 [00:00\u003c00:00, 457452.35 examples/s]\rGenerating train split: 100%|██████████| 120000/120000 [00:00\u003c00:00, 491878.34 examples/s]\n"}
+,{"stream_name":"stderr","time":48.244716297,"data":"\rGenerating test split:   0%|          | 0/7600 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 7600/7600 [00:00\u003c00:00, 897986.09 examples/s]\n"}
+,{"stream_name":"stderr","time":55.646766395,"data":"\rGenerating test split:   0%|          | 0/14042 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 14042/14042 [00:00\u003c00:00, 609063.26 examples/s]\n"}
+,{"stream_name":"stderr","time":55.6521441,"data":"\rGenerating validation split:   0%|          | 0/1531 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 1531/1531 [00:00\u003c00:00, 312541.59 examples/s]\n"}
+,{"stream_name":"stderr","time":55.654975323,"data":"\rGenerating dev split:   0%|          | 0/285 [00:00\u003c?, ? examples/s]\rGenerating dev split: 100%|██████████| 285/285 [00:00\u003c00:00, 117794.31 examples/s]\n"}
+,{"stream_name":"stderr","time":55.998168925,"data":"\rGenerating auxiliary_train split:   0%|          | 0/99842 [00:00\u003c?, ? examples/s]\rGenerating auxiliary_train split:  22%|██▏       | 22000/99842 [00:00\u003c00:00, 213942.01 examples/s]\rGenerating auxiliary_train split:  49%|████▉     | 49000/99842 [00:00\u003c00:00, 239658.40 examples/s]\rGenerating auxiliary_train split:  81%|████████  | 81000/99842 [00:00\u003c00:00, 274639.26 examples/s]\rGenerating auxiliary_train split: 100%|██████████| 99842/99842 [00:00\u003c00:00, 291320.11 examples/s]\n"}
+,{"stream_name":"stdout","time":56.098594467,"data":"\n"}
+,{"stream_name":"stdout","time":56.098629196,"data":"[Phase24BAnchor3Seed s42] (1/3) Starting p24_3seed_seq_s42 (elapsed=0.78m)...\n"}
+,{"stream_name":"stderr","time":57.70133791,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":79.260475157,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c03:32,  1.59it/s]\rLoading weights:  43%|████▎     | 147/338 [00:00\u003c00:00, 266.13it/s]\rLoading weights:  67%|██████▋   | 226/338 [00:01\u003c00:00, 272.91it/s]\rLoading weights:  83%|████████▎ | 282/338 [00:01\u003c00:00, 265.39it/s]\rLoading weights:  96%|█████████▋| 326/338 [00:01\u003c00:00, 282.48it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 241.46it/s]\n"}
+,{"stream_name":"stdout","time":379.40269113,"data":"[p24_3seed_seq_s42] After T1_Finance: [94.17, 74.17, 28.75, 71.67, 65.0, 77.5]\n"}
+,{"stream_name":"stdout","time":611.541845512,"data":"[p24_3seed_seq_s42] After T2_ARC_Science: [90.0, 73.33, 32.5, 71.67, 65.0, 80.83]\n"}
+,{"stream_name":"stdout","time":1048.338828414,"data":"[p24_3seed_seq_s42] After T3_GSM8K_Math: [91.67, 74.17, 43.75, 70.83, 70.83, 82.5]\n"}
+,{"stream_name":"stdout","time":1329.884443393,"data":"[p24_3seed_seq_s42] After T4_BoolQ: [70.0, 78.33, 23.75, 75.0, 65.0, 81.67]\n"}
+,{"stream_name":"stdout","time":1527.411432322,"data":"[p24_3seed_seq_s42] After T5_CommonsenseQA: [75.0, 74.17, 25.0, 76.67, 67.5, 84.17]\n"}
+,{"stream_name":"stdout","time":1759.65276162,"data":"[p24_3seed_seq_s42] After T6_AGNews: [63.33, 65.83, 27.5, 80.0, 70.83, 85.83]\n"}
+,{"stream_name":"stdout","time":1771.937899759,"data":"[Phase24BAnchor3Seed s42] (1/3) Saved p24_3seed_seq_s42 | status=COMPLETE | cum_gpu=28.59m | metrics={'OP': 65.5533, 'BWT': -9.252, 'FWT': 0.334, 'HeldOut_Retention': 84.0426, 'CCS': 76.139}\n"}
+,{"stream_name":"stdout","time":1771.937958256,"data":"\n"}
+,{"stream_name":"stdout","time":1771.937966077,"data":"[Phase24BAnchor3Seed s42] (2/3) Starting p24_3seed_bonly_lam005_s42 (elapsed=29.38m)...\n"}
+,{"stream_name":"stderr","time":1774.005310692,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c03:15,  1.73it/s]\rLoading weights:  58%|█████▊    | 195/338 [00:00\u003c00:00, 375.78it/s]\rLoading weights:  88%|████████▊ | 297/338 [00:01\u003c00:00, 325.50it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 288.37it/s]\n"}
+,{"stream_name":"stdout","time":2078.977025741,"data":"[p24_3seed_bonly_lam005_s42] After T1_Finance: [93.33, 72.5, 17.5, 71.67, 60.83, 74.17]\n"}
+,{"stream_name":"stdout","time":2328.408458614,"data":"[p24_3seed_bonly_lam005_s42] After T2_ARC_Science: [90.83, 75.0, 5.0, 74.17, 71.67, 82.5]\n"}
+,{"stream_name":"stdout","time":2778.720209626,"data":"[p24_3seed_bonly_lam005_s42] After T3_GSM8K_Math: [91.67, 76.67, 42.5, 73.33, 70.0, 84.17]\n"}
+,{"stream_name":"stdout","time":3073.175352844,"data":"[p24_3seed_bonly_lam005_s42] After T4_BoolQ: [78.33, 76.67, 48.75, 81.67, 66.67, 82.5]\n"}
+,{"stream_name":"stdout","time":3283.838173686,"data":"[p24_3seed_bonly_lam005_s42] After T5_CommonsenseQA: [83.33, 75.0, 38.75, 80.0, 66.67, 85.83]\n"}
+,{"stream_name":"stdout","time":3524.531725983,"data":"[p24_3seed_bonly_lam005_s42] After T6_AGNews: [82.5, 70.83, 33.75, 81.67, 73.33, 87.5]\n"}
+,{"stream_name":"stdout","time":3536.084652141,"data":"[Phase24BAnchor3Seed s42] (2/3) Saved p24_3seed_bonly_lam005_s42 | status=COMPLETE | cum_gpu=57.98m | metrics={'OP': 71.5967, 'BWT': -3.418, 'FWT': -4.334, 'HeldOut_Retention': 100.0, 'CCS': 85.1147}\n"}
+,{"stream_name":"stdout","time":3536.084692081,"data":"\n"}
+,{"stream_name":"stdout","time":3536.084696294,"data":"[Phase24BAnchor3Seed s42] (3/3) Starting p24_3seed_bonly_lam0005_s42 (elapsed=58.78m)...\n"}
+,{"stream_name":"stderr","time":3538.160876044,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:00\u003c03:39,  1.53it/s]\rLoading weights:  61%|██████    | 207/338 [00:00\u003c00:00, 367.43it/s]\rLoading weights:  95%|█████████▌| 322/338 [00:01\u003c00:00, 327.80it/s]\rLoading weights: 100%|██████████| 338/338 [00:01\u003c00:00, 284.49it/s]\n"}
+,{"stream_name":"stdout","time":3828.545562207,"data":"[p24_3seed_bonly_lam0005_s42] After T1_Finance: [92.5, 72.5, 6.25, 73.33, 61.67, 75.83]\n"}
+,{"stream_name":"stdout","time":4090.432886128,"data":"[p24_3seed_bonly_lam0005_s42] After T2_ARC_Science: [90.0, 75.83, 10.0, 76.67, 68.33, 83.33]\n"}
+,{"stream_name":"stdout","time":4548.015675218,"data":"[p24_3seed_bonly_lam0005_s42] After T3_GSM8K_Math: [88.33, 76.67, 41.25, 74.17, 67.5, 86.67]\n"}
+,{"stream_name":"stdout","time":4847.433242504,"data":"[p24_3seed_bonly_lam0005_s42] After T4_BoolQ: [75.83, 76.67, 17.5, 82.5, 65.0, 83.33]\n"}
+,{"stream_name":"stdout","time":5066.943022972,"data":"[p24_3seed_bonly_lam0005_s42] After T5_CommonsenseQA: [80.83, 77.5, 23.75, 80.83, 66.67, 85.83]\n"}
+,{"stream_name":"stdout","time":5308.978629097,"data":"[p24_3seed_bonly_lam0005_s42] After T6_AGNews: [72.5, 77.5, 10.0, 82.5, 67.5, 89.17]\n"}
+,{"stream_name":"stdout","time":5321.129199823,"data":"[Phase24BAnchor3Seed s42] (3/3) Saved p24_3seed_bonly_lam0005_s42 | status=COMPLETE | cum_gpu=87.72m | metrics={'OP': 66.5283, 'BWT': -9.75, 'FWT': -3.5, 'HeldOut_Retention': 96.8085, 'CCS': 80.3567}\n"}
+,{"stream_name":"stderr","time":5327.490891831,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5327.490924564,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5327.749276799,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5327.749303194,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5328.593455529,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5330.023373119,"data":"[NbConvertApp] Writing 694638 bytes to __results__.html\n"}
+]

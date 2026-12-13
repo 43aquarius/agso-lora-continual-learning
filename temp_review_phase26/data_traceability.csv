@@ -1,0 +1,10 @@
+manuscript_target,metrics_covered,source_file,notes
+Table 1 (Main 3-Seed),OP / BWT / FWT / MMLU / Ret / CCS / GSM8K Final,data/phase24_banchor_3seed_results/summary_3seed.csv,3-seed 9-run mean ± sample SD
+Table 2 (Paired Diffs),dOP / dBWT / dCCS / dGSM8K (per-seed & mean±SD),data/phase24_banchor_3seed_results/paired_diffs.csv,"Within-seed paired differences (s=42,1024,2026)"
+Table 3 (Ablations s=42),"seq_lora, B-anchor (0.05/0.01/0.005), mid_agso, a_proj (raw/norm_cols)",data/phase24_ablation_screen/metrics_summary.csv; data/phase24_mechanism_validation/svd_mode_comparison.csv; data/phase24_mechanism_validation/anchor_strength_comparison.csv,Single-seed (s=42) screening & mechanism runs
+Table 4 (Grad Diagnostics),"Loss%, Mean Ratio, Step P50, Angle, Mid Drift^2",data/phase24_banchor_3seed_results/gradient_diagnostics_3seed.csv,"3-seed mean across T2, T3, T5"
+Section 6(a) (4-Task Ceiling),4-task OP spread (74.10%-74.58%),data/phase23_results/wp1/results_phase23_wp1.json,3-seed 4-task mild benchmark
+Section 7 (A-Proj Root Cause),"novel_ret (0.96-3.14%), R_removed (<0.5%)",data/phase24_mechanism_validation/svd_mode_comparison.csv,Diagnostic logging on s=42
+Figure 1,3-Seed Main & Paired Gains,data/phase24_banchor_3seed_results/per_seed_metrics.csv; paired_diffs.csv,Generated via generate_figures.py
+Figure 2,Per-Task Forgetting & GSM8K Fail Collapse,data/phase24_banchor_3seed_results/per_seed_metrics.csv,Generated via generate_figures.py
+Figure 3,Negative A-Proj Ablations & Mid Drift^2,data/phase24_ablation_screen/metrics_summary.csv; mechanism_validation/*.csv; gradient_diagnostics_3seed.csv,Generated via generate_figures.py
