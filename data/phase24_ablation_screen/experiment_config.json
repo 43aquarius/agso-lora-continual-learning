@@ -1,0 +1,87 @@
+{
+  "benchmark": "phase24_6task_stress",
+  "baseline_reused": {
+    "run_id": "p24_stress_pilot_seq_s42",
+    "source_file": "data/phase24_stress_pilot/results_phase24_stress_pilot.json",
+    "method": "seq_lora",
+    "train_seed": 42
+  },
+  "shared_frozen_settings": {
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "data_split_seed": 42,
+    "train_seed": 42,
+    "task_sequence": [
+      "T1_Finance",
+      "T2_ARC_Science",
+      "T3_GSM8K_Math",
+      "T4_BoolQ",
+      "T5_CommonsenseQA",
+      "T6_AGNews"
+    ],
+    "held_out": "MMLU-mini (160 samples)",
+    "train_samples_per_task": 800,
+    "epochs": 3,
+    "lr": 0.0005,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "max_len": 384,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "v_proj", "up_proj", "down_proj"]
+  },
+  "candidate_groups": [
+    {
+      "group": "A",
+      "run_id": "p24_bonly_s42",
+      "method": "b_anchor_only",
+      "a_proj_layers": "none",
+      "agso_tau": 0.0,
+      "b_anchor_layers": "all",
+      "lam_b": 0.05,
+      "b_norm_mode": "raw_sum",
+      "svd_mode": "raw"
+    },
+    {
+      "group": "B",
+      "run_id": "p24_aonly_tau0_s42",
+      "method": "a_proj_only",
+      "a_proj_layers": "mid",
+      "agso_tau": 0.0,
+      "b_anchor_layers": "none",
+      "lam_b": 0.0,
+      "b_norm_mode": "raw_sum",
+      "svd_mode": "raw"
+    },
+    {
+      "group": "C",
+      "run_id": "p24_aonly_strict_s42",
+      "method": "a_proj_only",
+      "a_proj_layers": "mid",
+      "agso_tau": "+inf",
+      "b_anchor_layers": "none",
+      "lam_b": 0.0,
+      "b_norm_mode": "raw_sum",
+      "svd_mode": "raw",
+      "semantic_note": "In project_grad_agso, update_cos < +inf is always True (100% strict orthogonal projection)."
+    },
+    {
+      "group": "D",
+      "run_id": "p24_agso_tau0_s42",
+      "method": "mid_agso_lora",
+      "a_proj_layers": "mid",
+      "agso_tau": 0.0,
+      "b_anchor_layers": "all",
+      "lam_b": 0.05,
+      "b_norm_mode": "raw_sum",
+      "svd_mode": "raw"
+    }
+  ],
+  "estimated_gpu_budget": {
+    "runs_to_execute": 4,
+    "per_run_minutes_est": 30.0,
+    "total_minutes_est": 120.0,
+    "total_gpu_hours_est": 2.0,
+    "peak_vram_mb_est": 11236
+  }
+}

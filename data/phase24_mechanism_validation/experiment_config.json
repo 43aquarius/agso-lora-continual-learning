@@ -1,0 +1,128 @@
+{
+  "phase": "phase24_mechanism_validation",
+  "benchmark": "phase24_6task_stress",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "data_split_seed": 42,
+  "train_seed": 42,
+  "task_order": [
+    "T1_Finance",
+    "T2_ARC_Science",
+    "T3_GSM8K_Math",
+    "T4_BoolQ",
+    "T5_CommonsenseQA",
+    "T6_AGNews"
+  ],
+  "held_out_eval": "MMLU-mini (160)",
+  "locked_hyperparams": {
+    "train_samples_per_task": 800,
+    "epochs": 3,
+    "lr": 0.0005,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "max_len": 384,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "v_proj", "up_proj", "down_proj"],
+    "energy_threshold": 0.95,
+    "max_basis_dim": 64
+  },
+  "budget_policy": {
+    "max_new_runs": 3,
+    "hard_cap_gpu_hours": 1.5,
+    "hard_cap_gpu_minutes": 90.0,
+    "estimated_min_per_run": 29.5,
+    "estimated_total_new_gpu_minutes": 88.5,
+    "priority_order": [
+      "p24_aonly_tau0_normcols_s42",
+      "p24_bonly_lam001_s42",
+      "p24_bonly_lam0005_s42"
+    ],
+    "start_next_run_min_remaining_minutes": 26.0
+  },
+  "reused_baselines": [
+    {
+      "role": "reference_no_intervention",
+      "run_id": "p24_stress_pilot_seq_s42",
+      "source_file": "data/phase24_stress_pilot/results_phase24_stress_pilot.json",
+      "method": "seq_lora",
+      "config_hash": "251efdc003bf29a5"
+    },
+    {
+      "role": "exp_a_baseline_raw",
+      "run_id": "p24_aonly_tau0_s42",
+      "source_file": "data/phase24_ablation_screen/results_phase24_ablation_screen.json",
+      "method": "a_proj_only",
+      "svd_mode": "raw",
+      "agso_tau": 0.0,
+      "a_proj_layers": "mid",
+      "lam_b": 0.0,
+      "config_hash": "f7da6c32d374904e"
+    },
+    {
+      "role": "exp_b_baseline_lam005",
+      "run_id": "p24_bonly_s42",
+      "source_file": "data/phase24_ablation_screen/results_phase24_ablation_screen.json",
+      "method": "b_anchor_only",
+      "lam_b": 0.05,
+      "b_anchor_layers": "all",
+      "b_norm_mode": "raw_sum",
+      "a_proj_layers": "none",
+      "config_hash": "959cc7f6305dc014"
+    }
+  ],
+  "new_gpu_runs": [
+    {
+      "priority": 1,
+      "experiment": "Exp_A_SVD_Mode",
+      "run_id": "p24_aonly_tau0_normcols_s42",
+      "method": "a_proj_only",
+      "train_seed": 42,
+      "data_split_seed": 42,
+      "svd_mode": "norm_cols",
+      "agso_tau": 0.0,
+      "a_proj_layers": "mid",
+      "lam_b": 0.0,
+      "b_anchor_layers": "none",
+      "b_norm_mode": "raw_sum",
+      "epochs": 3,
+      "max_train_samples": 800,
+      "lr": 0.0005
+    },
+    {
+      "priority": 2,
+      "experiment": "Exp_B_BAnchor_Strength",
+      "run_id": "p24_bonly_lam001_s42",
+      "method": "b_anchor_only",
+      "train_seed": 42,
+      "data_split_seed": 42,
+      "svd_mode": "raw",
+      "agso_tau": 0.0,
+      "a_proj_layers": "none",
+      "lam_b": 0.01,
+      "b_anchor_layers": "all",
+      "b_norm_mode": "raw_sum",
+      "epochs": 3,
+      "max_train_samples": 800,
+      "lr": 0.0005
+    },
+    {
+      "priority": 3,
+      "experiment": "Exp_B_BAnchor_Strength",
+      "run_id": "p24_bonly_lam0005_s42",
+      "method": "b_anchor_only",
+      "train_seed": 42,
+      "data_split_seed": 42,
+      "svd_mode": "raw",
+      "agso_tau": 0.0,
+      "a_proj_layers": "none",
+      "lam_b": 0.005,
+      "b_anchor_layers": "all",
+      "b_norm_mode": "raw_sum",
+      "epochs": 3,
+      "max_train_samples": 800,
+      "lr": 0.0005
+    }
+  ],
+  "kaggle_kernel": "merivirrat/agso-lora-phase-2-4-mechanism-validation"
+}

@@ -1,0 +1,114 @@
+{
+  "protocol_id": "phase24_banchor_3seed_frozen_v1",
+  "status": "FROZEN_PENDING_USER_APPROVAL",
+  "auto_launch": false,
+  "benchmark": "phase24_6task_stress",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "data_split_seed": 42,
+  "train_seeds": [42, 1024, 2026],
+  "task_order": [
+    "T1_Finance",
+    "T2_ARC_Science",
+    "T3_GSM8K_Math",
+    "T4_BoolQ",
+    "T5_CommonsenseQA",
+    "T6_AGNews"
+  ],
+  "held_out_eval": {
+    "dataset": "MMLU-mini",
+    "n_samples": 160,
+    "metrics": [
+      "held_out_init_raw_acc_pct",
+      "held_out_final_raw_acc_pct",
+      "held_out_retention_pct = 100 * min(1.0, held_out_final / held_out_init)"
+    ]
+  },
+  "locked_training_and_eval": {
+    "train_samples_per_task": 800,
+    "eval_samples_mc": 120,
+    "eval_samples_gsm8k": 80,
+    "epochs": 3,
+    "optimizer_steps_per_task": 150,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "optimizer": "AdamW(lr=5e-4, weight_decay=0.01)",
+    "scheduler": "cosine_with_warmup(warmup=10%)",
+    "grad_clip_norm": 1.0,
+    "max_len": 384,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "v_proj", "up_proj", "down_proj"],
+    "a_proj_layers": "none",
+    "b_norm_mode": "raw_sum"
+  },
+  "groups": [
+    {
+      "group_id": "A_seq_lora",
+      "method": "seq_lora",
+      "b_anchor_layers": "none",
+      "lam_b": 0.0,
+      "reusable_seed42": "data/phase24_stress_pilot/results_phase24_stress_pilot.json::p24_stress_pilot_seq_s42"
+    },
+    {
+      "group_id": "B_b_anchor_005",
+      "method": "b_anchor_only",
+      "b_anchor_layers": "all",
+      "lam_b": 0.05,
+      "reusable_seed42": "data/phase24_ablation_screen/results_phase24_ablation_screen.json::p24_bonly_s42"
+    },
+    {
+      "group_id": "C_b_anchor_0005",
+      "method": "b_anchor_only",
+      "b_anchor_layers": "all",
+      "lam_b": 0.005,
+      "reusable_seed42": "data/phase24_mechanism_validation/results_phase24_mechanism_validation.json::p24_bonly_lam0005_s42"
+    }
+  ],
+  "prohibited_additions": [
+    "a_proj_only",
+    "svd_mode=norm_cols",
+    "mid_agso_lora",
+    "any_new_regularization_or_architecture"
+  ],
+  "required_per_seed_metrics": [
+    "OP",
+    "BWT",
+    "FWT",
+    "CCS",
+    "held_out_init_raw",
+    "held_out_final_raw",
+    "HeldOut_Retention",
+    "per_task_learn_acc (T1..T6)",
+    "per_task_final_acc (T1..T6)",
+    "per_task_forgetting_pp (T1..T6)",
+    "gsm8k_strict_hash_failure_rate",
+    "gsm8k_total_extraction_failure_rate",
+    "b_anchor_grad_ratio_of_means_and_step_p50_and_step_mean"
+  ],
+  "required_3seed_aggregation": [
+    "mean_across_3_seeds",
+    "sample_std_across_3_seeds",
+    "paired_diff_per_seed_vs_seq_lora",
+    "paired_diff_per_seed_005_vs_0005",
+    "task_level_tradeoff_check (Finance vs GSM8K vs MMLU)",
+    "explicit_caveat_n3_limited_replication_not_universal_significance"
+  ],
+  "gpu_budget_estimate": {
+    "measured_min_per_run_t4": 30.0,
+    "option_1_reuse_seed42": {
+      "new_runs": 6,
+      "reused_runs": 3,
+      "estimated_gpu_minutes": 180.0,
+      "estimated_gpu_hours": 3.0,
+      "recommended_kaggle_split": "2 jobs x 3 runs (~1.5 GPU h each: Job 1 seed=1024, Job 2 seed=2026)"
+    },
+    "option_2_full_fresh_9runs": {
+      "new_runs": 9,
+      "reused_runs": 0,
+      "estimated_gpu_minutes": 270.0,
+      "estimated_gpu_hours": 4.5,
+      "recommended_kaggle_split": "3 jobs x 3 runs (~1.5 GPU h each: one job per seed)"
+    }
+  }
+}

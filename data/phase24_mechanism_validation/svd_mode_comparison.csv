@@ -1,0 +1,4 @@
+run_id,role,svd_mode,agso_tau,a_proj_layers,OP,BWT,FWT,HeldOut_Retention,HeldOut_Final,CCS,T1_Fin_Learn,T1_Fin_Final,T1_Fin_Forget,T3_GSM8K_Learn,T3_GSM8K_Final,T3_GSM8K_Forget,Global_Trigger_Ratio,Global_R_Removed,Mean_Novel_Direction_Retention,Wall_Time_Min,Peak_VRAM_MB,Status
+p24_aonly_tau0_s42,exp_a_baseline_raw,raw,0.0,mid,65.9033,-8.25,-5.916,100.0,60.62,81.3017,91.67,68.33,-23.34,45.0,28.75,-16.25,0.500126,0.004625,0.172805,29.25,11216.03,COMPLETE
+p24_aonly_tau0_normcols_s42,exp_a_norm_cols,norm_cols,0.0,mid,61.18,-16.584,-4.168,92.5532,54.38,75.0392,92.5,64.17,-28.33,50.0,1.25,-48.75,0.499872,0.004713,0.178303,29.81,11217.01,COMPLETE
+p24_stress_pilot_seq_s42,reference_seq_lora,raw,-0.15,none,69.72,-5.752,-1.0,93.617,55.0,81.7947,92.5,83.33,-9.17,48.75,32.5,-16.25,,,,29.35,11215.27,COMPLETE

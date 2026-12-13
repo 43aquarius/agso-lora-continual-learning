@@ -1,0 +1,15 @@
+{
+  "id": "merivirrat/agso-lora-phase-2-4-b-anchor-3-seed-s42",
+  "title": "AGSO-LoRA Phase 2.4 B-Anchor 3-Seed s42",
+  "code_file": "run_banchor_s42.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

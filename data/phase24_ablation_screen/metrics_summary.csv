@@ -1,0 +1,6 @@
+run_id,method,agso_tau,lam_b,OP,BWT,FWT,HeldOut_Init,HeldOut_Final,HeldOut_Retention,CCS,GSM8K_Forgetting,Finance_Forgetting,Global_R_removed,Global_Trigger_Ratio,Mean_Novel_Retention,Wall_Time_Min,Peak_VRAM_MB
+p24_stress_pilot_seq_s42,seq_lora,-0.15,0.0,69.72,-5.752,-1.0,58.75,55.0,93.617,81.7947,-16.25,-9.17,N/A,N/A,N/A,29.35,11215.27
+p24_bonly_s42,b_anchor_only,0.0,0.05,70.9033,-3.666,-2.416,58.75,60.0,100.0,84.7185,-20.0,-0.83,N/A,N/A,N/A,29.74,11236.4
+p24_aonly_tau0_s42,a_proj_only,0.0,0.0,65.9033,-8.25,-5.916,58.75,60.62,100.0,81.3017,-16.25,-23.34,0.004625,0.500126,0.172805,29.25,11216.03
+p24_aonly_strict_s42,a_proj_only,+inf,0.0,70.14,-2.83,-1.834,58.75,53.75,91.4894,81.9508,-15.0,0.0,0.009354,1.0,0.171921,29.27,11216.03
+p24_agso_tau0_s42,mid_agso_lora,0.0,0.05,71.39,-2.666,-4.998,58.75,55.62,94.6809,83.5661,-2.5,-9.17,0.004747,0.499969,0.173937,30.12,11238.08

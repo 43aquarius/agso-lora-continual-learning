@@ -1,0 +1,65 @@
+{
+  "benchmark": "phase24_6task_stress",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "data_split_seed": 42,
+  "train_seed": 42,
+  "kaggle_kernels": {
+    "baseline_seq_lora": "merivirrat/agso-lora-phase-2-4-stress-pilot",
+    "ablation_screen_4groups": "merivirrat/agso-lora-phase-2-4-ablation-screen"
+  },
+  "runs": [
+    {
+      "run_id": "p24_stress_pilot_seq_s42",
+      "method": "seq_lora",
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.35,
+      "peak_vram_mb": 11215.27,
+      "config_hash": "251efdc003bf29a5",
+      "timestamp": "2026-12-12T13:12:08Z"
+    },
+    {
+      "run_id": "p24_bonly_s42",
+      "method": "b_anchor_only",
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.74,
+      "peak_vram_mb": 11236.4,
+      "config_hash": "959cc7f6305dc014",
+      "timestamp": "2026-12-12T21:10:13Z"
+    },
+    {
+      "run_id": "p24_aonly_tau0_s42",
+      "method": "a_proj_only",
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.25,
+      "peak_vram_mb": 11216.03,
+      "config_hash": "f7da6c32d374904e",
+      "timestamp": "2026-12-12T21:39:29Z"
+    },
+    {
+      "run_id": "p24_aonly_strict_s42",
+      "method": "a_proj_only",
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.27,
+      "peak_vram_mb": 11216.03,
+      "config_hash": "f8aca6f1d26641b3",
+      "timestamp": "2026-12-12T22:08:45Z"
+    },
+    {
+      "run_id": "p24_agso_tau0_s42",
+      "method": "mid_agso_lora",
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 30.12,
+      "peak_vram_mb": 11238.08,
+      "config_hash": "78ef6e6c2ec0f18c",
+      "timestamp": "2026-12-12T22:38:53Z"
+    }
+  ],
+  "total_screen_gpu_min": 118.38,
+  "total_screen_gpu_hours": 1.973,
+  "failed_runs": []
+}

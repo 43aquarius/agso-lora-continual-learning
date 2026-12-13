@@ -1,0 +1,146 @@
+{
+  "protocol_id": "phase24_banchor_3seed_frozen_v1",
+  "benchmark": "phase24_6task_stress",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "data_split_seed": 42,
+  "train_seeds": [
+    42,
+    1024,
+    2026
+  ],
+  "execution_option": "Option_2_Full_Fresh_9_Runs",
+  "kaggle_kernels": {
+    "seed_42": "merivirrat/agso-lora-phase-2-4-b-anchor-3-seed-s42",
+    "seed_1024": "merivirrat/agso-lora-phase-2-4-b-anchor-3-seed-s1024",
+    "seed_2026": "merivirrat/agso-lora-phase-2-4-b-anchor-3-seed-s2026"
+  },
+  "gpu_budget_accounting": {
+    "total_runs_completed": 9,
+    "total_runs_planned": 9,
+    "seed_42_gpu_min": 87.72,
+    "seed_1024_gpu_min": 88.13,
+    "seed_2026_gpu_min": 89.85,
+    "total_gpu_min": 265.7,
+    "total_gpu_hours": 4.4283
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "group_id": "A_seq_lora",
+      "run_id": "p24_3seed_seq_s42",
+      "method": "seq_lora",
+      "lam_b": 0.0,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 28.59,
+      "peak_vram_mb": 11215.4,
+      "config_hash": "9976eb6f7e37e316",
+      "timestamp": "2026-12-13T05:37:09Z"
+    },
+    {
+      "seed": 42,
+      "group_id": "B_b_anchor_005",
+      "run_id": "p24_3seed_bonly_lam005_s42",
+      "method": "b_anchor_only",
+      "lam_b": 0.05,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.39,
+      "peak_vram_mb": 11235.97,
+      "config_hash": "c25acc786e74166c",
+      "timestamp": "2026-12-13T06:06:33Z"
+    },
+    {
+      "seed": 42,
+      "group_id": "C_b_anchor_0005",
+      "run_id": "p24_3seed_bonly_lam0005_s42",
+      "method": "b_anchor_only",
+      "lam_b": 0.005,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.74,
+      "peak_vram_mb": 11235.97,
+      "config_hash": "970c127624f49a35",
+      "timestamp": "2026-12-13T06:36:18Z"
+    },
+    {
+      "seed": 1024,
+      "group_id": "A_seq_lora",
+      "run_id": "p24_3seed_seq_s1024",
+      "method": "seq_lora",
+      "lam_b": 0.0,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 28.65,
+      "peak_vram_mb": 11216.08,
+      "config_hash": "ebddc1a3caac2da8",
+      "timestamp": "2026-12-13T08:13:21Z"
+    },
+    {
+      "seed": 1024,
+      "group_id": "B_b_anchor_005",
+      "run_id": "p24_3seed_bonly_lam005_s1024",
+      "method": "b_anchor_only",
+      "lam_b": 0.05,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.84,
+      "peak_vram_mb": 11236.82,
+      "config_hash": "2844b8c89b0f0294",
+      "timestamp": "2026-12-13T08:43:12Z"
+    },
+    {
+      "seed": 1024,
+      "group_id": "C_b_anchor_0005",
+      "run_id": "p24_3seed_bonly_lam0005_s1024",
+      "method": "b_anchor_only",
+      "lam_b": 0.005,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.64,
+      "peak_vram_mb": 11236.82,
+      "config_hash": "d49edae7e568c0e2",
+      "timestamp": "2026-12-13T09:12:51Z"
+    },
+    {
+      "seed": 2026,
+      "group_id": "A_seq_lora",
+      "run_id": "p24_3seed_seq_s2026",
+      "method": "seq_lora",
+      "lam_b": 0.0,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 29.52,
+      "peak_vram_mb": 11213.64,
+      "config_hash": "bfea6c88834a9664",
+      "timestamp": "2026-12-13T12:24:46Z"
+    },
+    {
+      "seed": 2026,
+      "group_id": "B_b_anchor_005",
+      "run_id": "p24_3seed_bonly_lam005_s2026",
+      "method": "b_anchor_only",
+      "lam_b": 0.05,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 30.15,
+      "peak_vram_mb": 11236.24,
+      "config_hash": "878050dae9b193ac",
+      "timestamp": "2026-12-13T12:54:55Z"
+    },
+    {
+      "seed": 2026,
+      "group_id": "C_b_anchor_0005",
+      "run_id": "p24_3seed_bonly_lam0005_s2026",
+      "method": "b_anchor_only",
+      "lam_b": 0.005,
+      "status": "COMPLETE",
+      "nan_detected": false,
+      "wall_time_min": 30.18,
+      "peak_vram_mb": 11237.61,
+      "config_hash": "58917f88210bdd15",
+      "timestamp": "2026-12-13T13:25:07Z"
+    }
+  ],
+  "failed_runs": []
+}
