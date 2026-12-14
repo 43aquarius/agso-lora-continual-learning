@@ -1,0 +1,7 @@
+claim,supporting_evidence,evidence_level,revision_action
+B-anchor (λB=0.05) improves OP & BWT over seq_lora,3-seed matched batches (OP 72.48±0.76 vs 66.53±1.57; BWT -2.11±1.26 vs -8.56±2.69; 3/3 paired positive),3-Seed Replication (n=3),Downgraded from 'confirmatory' to 'finite replication / directional evidence'
+B-anchor (λB=0.05) reduces GSM8K extraction failure,3-seed GSM8K T6: strict fail 71.2% -> 22.9%; total extraction fail 30.0% -> 0.0% (3/3 seeds),3-Seed Replication (n=3),Revised title & text: distinguishes strict-format reduction vs total extraction 0.0%
+B-anchor (λB=0.05) > λB=0.005 on GSM8K,3-seed paired diff +22.92±2.60 pp; mid-layer ΔB drift^2 0.24-0.99 vs 3.84-12.38,3-Seed Replication (n=3),Retained with exact step-wise P50 vs scalar loss separation
+A-projection ablations fail on 6-task stream,"s=42 ablations: raw OP 65.90, norm_cols OP 61.18 (GSM8K 1.25%)",Single-Seed (s=42),Explicitly labeled single-seed (s=42) exploratory evidence
+Cumulative A_t causes A-projection saturation,"s=42 telemetry: novel_ret 1%-3%, k_t≈15.5, R_removed<0.5%; no ΔA_t control run",Single-Seed Telemetry (no ΔA_t control),Downgraded from 'Root Cause' to 'Evidence-Based Diagnosis / hypothesis for future work'
+B-anchor comparison vs EWC / L2-SP / O-LoRA,Conceptual discussion only; not run on 6-task protocol,Conceptual / Literature Only,Explicitly disclaimed in Related Work & Limitations

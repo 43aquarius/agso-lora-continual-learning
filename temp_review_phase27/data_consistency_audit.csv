@@ -1,0 +1,12 @@
+metric,verified_value,source_path,paper_location,status
+OP (seq / 0.005 / 0.05),66.53±1.57 / 68.56±1.90 / 72.48±0.76,data/phase24_banchor_3seed_results/summary_3seed.csv,"Abstract, Table 1",PASS
+BWT (seq / 0.005 / 0.05),-8.56±2.69 / -6.36±3.37 / -2.11±1.26,data/phase24_banchor_3seed_results/summary_3seed.csv,"Abstract, Table 1",PASS
+CCS (seq / 0.005 / 0.05),77.72±2.68 / 82.69±2.13 / 85.28±0.92,data/phase24_banchor_3seed_results/summary_3seed.csv,"Table 1, Fig 1",PASS
+MMLU Raw & Ret (0.05 vs seq),59.58±3.45% (98.23%) vs 51.25±2.73% (87.23%),data/phase24_banchor_3seed_results/summary_3seed.csv,"Abstract, Table 1",PASS
+GSM8K Final (seq / 0.005 / 0.05),17.50±9.01 / 15.83±6.29 / 38.75±4.51,data/phase24_banchor_3seed_results/summary_3seed.csv,"Abstract, Table 1",PASS
+GSM8K Strict Fail T6 (seq / 0.005 / 0.05),71.2% / 27.1% / 22.9%,data/phase24_banchor_3seed_results/summary_3seed.csv,"Abstract, Sec 1, Sec 5, Fig 2",PASS
+GSM8K Total Extraction Fail T6,30.0% / 14.6% / 0.0%,data/phase24_banchor_3seed_results/summary_3seed.csv,"Abstract, Sec 1, Sec 5, Fig 2",PASS
+Paired Diffs (0.05 - seq),"dOP +5.95±1.32, dBWT +6.45±3.21, dCCS +7.56±3.43, dGSM8K +21.25±13.05",data/phase24_banchor_3seed_results/paired_diffs.csv,"Abstract, Table 2, Sec 5",PASS
+Paired Diffs (0.05 - 0.005),"dOP +3.91±1.22, dBWT +4.25±2.85, dCCS +2.59±2.46, dGSM8K +22.92±2.60",data/phase24_banchor_3seed_results/paired_diffs.csv,"Sec 1, Table 2, Sec 5",PASS
+Grad Ratio P50 & Mid Drift^2,P50 0.092-0.149; Mid Drift^2 0.24-0.99 vs 3.84-12.38; Angle 89.9-91.9 deg,data/phase24_banchor_3seed_results/gradient_diagnostics_3seed.csv,"Abstract, Sec 7, Table 4, Fig 3",PASS
+Single-Seed A-Proj Ablations (s=42),"raw OP 65.90, norm_cols OP 61.18 (GSM8K 1.25%, 86.25% fail), novel_ret 0.96-3.14%",data/phase24_ablation_screen/metrics_summary.csv; mechanism_validation/svd_mode_comparison.csv,"Sec 6(b), Table 3, Sec 7, Fig 3",PASS
