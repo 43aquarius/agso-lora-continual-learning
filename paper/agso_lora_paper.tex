@@ -13,7 +13,7 @@
 \usepackage{caption}
 \usepackage{hyperref}
 
-\setstretch{1.12}
+\setstretch{1.09}
 
 \definecolor{primary}{RGB}{24,62,158}
 \definecolor{slate}{RGB}{71,85,105}
@@ -40,7 +40,7 @@
   Dalian University of Technology\\
   Email: \href{mailto:aquars43@foxmail.com}{\texttt{aquars43@foxmail.com}}
 }
-\date{December 13, 2026}
+\date{December 14, 2026}
 
 \begin{document}
 \maketitle
@@ -56,13 +56,13 @@
 
 Large Language Models (LLMs) are increasingly deployed as core reasoning and text-processing components inside knowledge-intensive and information-processing workflows, where models must adapt sequentially to new domains---such as financial sentiment analysis, question answering, reading comprehension, and multi-step numerical reasoning---without discarding previously acquired knowledge. In privacy-constrained or resource-bounded deployments, retaining raw historical training data for replay is often infeasible \cite{mccloskey1989catastrophic,french1999catastrophic,wang2023trace}. Under a fixed single-adapter Low-Rank Adaptation (LoRA; $\Delta W = BA$) budget \cite{hu2022lora}, all sequential tasks must coexist within one shared parameter pair $\{A^{(l)}, B^{(l)}\}$ rather than allocating and freezing separate branches per task \cite{wang2023olora,liang2024inflora}, exposing a sharp stability--plasticity trade-off that directly threatens both parametric knowledge retention and downstream structured output reliability.
 
-A central methodological finding of our empirical investigation is that \textbf{mild continual benchmarks mask severe failure modes}. On an earlier 4-task stream (\texttt{Finance} $\to$ \texttt{ARC} $\to$ \texttt{GSM8K} $\to$ \texttt{AGNews}), sequential LoRA and competing subspace/anchoring variants all converged within $<0.5$ percentage points of Overall Performance ($74.10\%$--$74.58\%$), creating a ceiling effect that obscured mechanistic differences. When we escalated to a 6-task heterogeneous stress benchmark inserting \texttt{BoolQ} and \texttt{CommonsenseQA} between \texttt{GSM8K} and \texttt{AGNews}, sequential LoRA suffered severe degradation in multi-step mathematical reasoning (\texttt{GSM8K} forgetting of $-25.83 \pm 9.38$ pp), driven heavily by \emph{output alignment and format degradation}: strict \texttt{\#\#\#\# <answer>} format failure surged from $20.8\%$ after $T_3$ to $71.2\%$ after $T_6$, and total answer-extraction failure (no parseable final number even under fallback regex) rose from $0.0\%$ to $30.0\%$. In automated information pipelines that parse LLM responses, such extraction collapse renders otherwise fluent outputs unusable.
+A central methodological observation motivating our protocol is that \textbf{mild continual benchmarks can mask severe failure modes}. In preliminary exploratory runs on a shorter 4-task stream (\texttt{Finance} $\to$ \texttt{ARC} $\to$ \texttt{GSM8K} $\to$ \texttt{AGNews}) without intermediate reading-comprehension tasks, sequential LoRA and competing subspace/anchoring variants exhibited a ceiling effect with negligible forgetting and minimal separation across methods. When we escalated to a 6-task heterogeneous stress benchmark inserting \texttt{BoolQ} and \texttt{CommonsenseQA} between \texttt{GSM8K} and \texttt{AGNews}, sequential LoRA suffered severe degradation in multi-step mathematical reasoning (\texttt{GSM8K} forgetting of $-25.83 \pm 9.38$ pp), driven heavily by \emph{output alignment and format degradation}: strict \texttt{\#\#\#\# <answer>} format failure surged from $20.8\%$ after $T_3$ to $71.2\%$ after $T_6$, and total answer-extraction failure (no parseable final number even under fallback regex) rose from $0.0\%$ to $30.0\%$. In automated information pipelines that parse LLM responses, such extraction collapse renders otherwise fluent outputs unusable.
 
 To study this degradation under fixed parameter and zero-replay constraints, we evaluate prior-task snapshot anchoring on the LoRA output factor $B$ (\texttt{B-anchor}) and contrast it against $A$-subspace gradient projection ablations. Our contributions are strictly empirical and bounded:
 \begin{enumerate}
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
   \item \textbf{Output-Factor Snapshot Anchoring}: We formulate and evaluate anchoring $B^{(l)}$ toward the prior-task snapshot $B_{t-1}^{(l)}$ while leaving $A^{(l)}$ unconstrained under a fixed single-LoRA, zero-replay budget, requiring zero historical data storage and zero inference overhead.
-  \item \textbf{Three-Seed Replication on a 6-Task Stress Stream}: Across three matched execution batches (9 runs total, $n=3$ seeds), \texttt{B-anchor} ($\lambda_B=0.05$) consistently outperforms \texttt{seq\_lora} ($\Delta\text{OP} = +5.95 \pm 1.32$ pp, $\Delta\text{CCS} = +7.56 \pm 3.43$) and $\lambda_B=0.005$ ($\Delta\text{OP} = +3.91 \pm 1.22$ pp, $\Delta\text{GSM8K} = +22.92 \pm 2.60$ pp), preserving $98.23 \pm 3.07\%$ held-out \texttt{MMLU-mini} knowledge retention, reducing strict-format failure to $22.9\%$, and yielding $0.0\%$ observed total answer-extraction failure across the three matched seeds.
+  \item \textbf{Three-Seed Replication on a 6-Task Stress Stream}: Across three matched execution batches (9 runs total, $n=3$ seeds), \texttt{B-anchor} ($\lambda_B=0.05$) outperforms \texttt{seq\_lora} on all three matched replication batches ($\Delta\text{OP} = +5.95 \pm 1.32$ pp, $\Delta\text{CCS} = +7.56 \pm 3.43$) and $\lambda_B=0.005$ ($\Delta\text{OP} = +3.91 \pm 1.22$ pp, $\Delta\text{GSM8K} = +22.92 \pm 2.60$ pp), preserving $98.23 \pm 3.07\%$ held-out \texttt{MMLU-mini} knowledge retention, reducing strict-format failure to $22.9\%$, and yielding $0.0\%$ observed total answer-extraction failure across the three matched seeds.
   \item \textbf{Dual-Metric Gradient, Drift, and Negative-Ablation Diagnostics}: We separate scalar loss ratios from step-wise gradient norm ratios ($\|\nabla \mathcal{L}_{\text{anc}}\| / \|\nabla \mathcal{L}_{\text{CE}}\|$) and mid-layer $\Delta B$ squared drift ($12\times$--$24\times$ suppression), and report single-seed ($s=42$) negative $A$-projection ablations alongside telemetry consistent with cumulative-$A_t$ collinearity.
 \end{enumerate}
 
@@ -232,7 +232,7 @@ We report strictly the 9 runs from the three matched execution batches (\texttt{
   \label{fig:main_3seed}
 \end{figure}
 
-As shown in Figure~\ref{fig:main_3seed} and Table~\ref{tab:paired_diffs}, \texttt{B-anchor} ($\lambda_B=0.05$) outperforms \texttt{seq\_lora} on \textbf{3/3 seeds} for OP ($+5.95 \pm 1.32$ pp), BWT ($+6.45 \pm 3.21$ pp), CCS ($+7.56 \pm 3.43$), and final \texttt{GSM8K} accuracy ($+21.25 \pm 13.05$ pp), while reducing run-to-run OP variance by more than half ($0.76$ vs.\ $1.57$ SD). Crucially, comparing $\lambda_B=0.05$ against $\lambda_B=0.005$ reveals a sharp threshold effect: although $\lambda_B=0.005$ preserves general \texttt{MMLU-mini} ($98.94\%$ retention), it fails to protect \texttt{GSM8K} ($15.83\%$ final, $-27.08$ pp forgetting), whereas $\lambda_B=0.05$ outperforms $\lambda_B=0.005$ by $+22.92 \pm 2.60$ pp on final \texttt{GSM8K}.
+As shown in Figure~\ref{fig:main_3seed} and Table~\ref{tab:paired_diffs}, \texttt{B-anchor} ($\lambda_B=0.05$) outperforms \texttt{seq\_lora} on \textbf{3/3 seeds} for OP ($+5.95 \pm 1.32$ pp), BWT ($+6.45 \pm 3.21$ pp), CCS ($+7.56 \pm 3.43$), and final \texttt{GSM8K} accuracy ($+21.25 \pm 13.05$ pp), while reducing run-to-run OP variance by more than half ($0.76$ vs.\ $1.57$ SD). Comparing $\lambda_B=0.05$ against $\lambda_B=0.005$ indicates strong sensitivity to anchor strength across the three matched batches: although $\lambda_B=0.005$ preserves general \texttt{MMLU-mini} ($98.94\%$ retention), it fails to protect \texttt{GSM8K} ($15.83\%$ final, $-27.08$ pp forgetting), whereas $\lambda_B=0.05$ outperforms $\lambda_B=0.005$ by $+22.92 \pm 2.60$ pp on final \texttt{GSM8K} (see Section~6(b) for cross-batch pilot variance on \texttt{seed=42}).
 
 \begin{figure}[t]
   \centering
@@ -246,8 +246,8 @@ Figure~\ref{fig:task_gsm8k} decomposes the 6-task stream. Across classification 
 
 \section{Ablation Studies}
 
-\textbf{(a) Why the 4-Task Mild Benchmark Was Insufficient.}
-In our earlier 3-seed evaluation on the 4-task benchmark (\texttt{Finance} $\to$ \texttt{ARC} $\to$ \texttt{GSM8K} $\to$ \texttt{AGNews}), \texttt{seq\_lora} ($74.34\%$ mean OP), \texttt{b\_anchor\_only} ($74.34\%$), \texttt{a\_proj\_only} ($74.58\%$), and \texttt{mid\_agso\_lora} ($74.10\%$) all clustered within $0.48$ pp of each other with negligible forgetting. Without intermediate reading-comprehension tasks ($T_4$ \texttt{BoolQ}, $T_5$ \texttt{CSQA}) pushing the shared adapter away from CoT generation, severe format degradation did not trigger consistently, motivating our 6-task stress protocol.
+\textbf{(a) Motivation for Escalating Beyond a 4-Task Stream.}
+In preliminary exploratory runs on a shorter 4-task stream (\texttt{Finance} $\to$ \texttt{ARC} $\to$ \texttt{GSM8K} $\to$ \texttt{AGNews}), sequential LoRA, output-factor anchoring, and $A$-projection variants clustered tightly with negligible forgetting. Without intermediate reading-comprehension tasks ($T_4$ \texttt{BoolQ}, $T_5$ \texttt{CSQA}) pushing the shared adapter away from CoT generation, severe format degradation did not trigger reliably, motivating our 6-task stress protocol. Because raw JSON logs from that preliminary 4-task screen are not archived in this release branch, we report it solely as qualitative design motivation and ground all quantitative claims exclusively in the archived 6-task experiments.
 
 \textbf{(b) Single-Seed ($s=42$) Negative $A$-Projection and $\lambda_B$ Ablations.}
 Table~\ref{tab:ablations} reports single-seed ($s=42$) ablations from our exploratory screening and mechanism validation suites (distinct from the 3-seed replication in Section~5). None of the $A$-projection configurations reliably matched \texttt{B-anchor} ($\lambda_B=0.05$):
@@ -280,6 +280,9 @@ Table~\ref{tab:ablations} reports single-seed ($s=42$) ablations from our explor
 \bottomrule
 \end{tabular}
 \end{table}
+
+\textbf{(c) Cross-Batch Variance Between Exploratory Pilot and Replication on \texttt{seed=42}.}
+Comparing Table~\ref{tab:ablations} (exploratory pilot runs on \texttt{seed=42}) against Tables~\ref{tab:main_3seed}--\ref{tab:paired_diffs} (matched 3-seed replication on \texttt{seed=42}) exposes substantial cross-batch trajectory variance under standard non-deterministic CUDA execution. For the identical nominal \texttt{seed=42} configuration, \texttt{seq\_lora} achieved $69.72\%$ OP in the pilot versus $65.55\%$ in the replication batch (a $4.17$ pp shift, comparable in magnitude to the $+5.95$ pp mean gain reported in Table~\ref{tab:paired_diffs}); the paired gain of \texttt{B-anchor} ($\lambda_B=0.05$) over \texttt{seq\_lora} shifted from $+1.18$ pp (pilot) to $+6.04$ pp (replication); and final \texttt{GSM8K} accuracy inverted between $\lambda_B=0.05$ and $\lambda_B=0.005$ ($23.75\%$ vs.\ $31.25\%$ in the pilot, compared with $33.75\%$ vs.\ $10.00\%$ in the matched replication). This single-seed run-to-run variance reinforces why individual pilot runs should not be over-interpreted and why our three matched replication batches are framed as directional evidence rather than definitive statistical proof.
 
 \section{Mechanism Analysis}
 
@@ -330,7 +333,7 @@ We identify five concrete boundaries of this study:
   \item \textbf{Missing 6-Task Head-to-Head Baselines}: While we situate \texttt{B-anchor} relative to EWC \cite{kirkpatrick2017ewc}, L2-SP \cite{li2018l2sp}, and multi-branch O-LoRA \cite{wang2023olora}, we did not run those baselines under the identical 6-task 3-seed protocol.
   \item \textbf{Exploratory Screening Bias on \texttt{seed=42}}: Random \texttt{seed=42} participated in prior exploratory screening of candidate methods. Although all three \texttt{seed=42} conditions were retrained from scratch in the 3-seed study, candidate selection is not strictly independent of \texttt{seed=42}, distinguishing this replication design from a fully independent pre-registered confirmatory trial (with \texttt{seed=1024} and \texttt{seed=2026} providing independent-seed replication).
   \item \textbf{Finite Replication ($n=3$) and Single-Seed Ablations}: Three seeds provide consistent directional evidence (3/3 positive for OP, BWT, CCS, and GSM8K), but are insufficient for strong parametric significance claims; all $A$-projection ablations are single-seed ($s=42$) only.
-  \item \textbf{Non-Deterministic CUDA Trajectory Sensitivity}: Standard GPU execution across separate Kaggle execution batches without deterministic operator flags introduces trajectory variance.
+  \item \textbf{Non-Deterministic CUDA Trajectory Sensitivity}: Standard GPU execution across separate Kaggle batches without deterministic operator flags introduces substantial trajectory variance, as quantified on \texttt{seed=42} in Section~6(c) ($4.17$ pp OP shift in \texttt{seq\_lora} and \texttt{GSM8K} ordering inversion between pilot and replication).
 \end{enumerate}
 
 \section{Conclusion}
@@ -342,7 +345,7 @@ Under a fixed single-LoRA continual learning budget on a heterogeneous 6-task st
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
   \item \textbf{Funding}: This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
   \item \textbf{Competing Interests}: The author declares no competing financial or non-financial interests.
-  \item \textbf{Data and Code Availability}: Experimental configs, raw evaluation JSON/CSV outputs, and execution logs are archived in the repository branch \texttt{exp/phase-2-3-freeze} at \url{https://github.com/43aquarius/agso-lora-continual-learning}.
+  \item \textbf{Data and Code Availability}: Experimental configs, raw evaluation JSON/CSV outputs, and execution logs for all archived 6-task replication, ablation, and mechanism-validation runs are archived in our public repository (\url{https://github.com/43aquarius/agso-lora-continual-learning}, branch \texttt{exp/phase-2-3-freeze}, tag \texttt{v1.0-kais-submission}).
   \item \textbf{AI Assistance Disclosure}: During the preparation of this work, the author used generative AI tools for auxiliary research guidance, language polishing, and code suggestions. The author reviewed, verified, and edited all experimental results, code, and manuscript content, and takes full responsibility for the final publication.
 \end{itemize}
 

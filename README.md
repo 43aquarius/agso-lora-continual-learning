@@ -1,41 +1,57 @@
-# AGSO-LoRA: Resolving the Orthogonality Dilemma in Single-Adapter Continual Learning of LLMs
+# Output-Factor Anchoring (`B-anchor`) for Single-Adapter Continual Learning of LLMs
 
-Open-source research repository and **Agent-Native Research Artifact (ARA Seal Level 2 — Strong Accept, 4.92 / 5.00)** built following [Orchestra-Research/AI-Research-SKILLs](https://github.com/orchestra-research/AI-research-SKILLs).
+Research artifact and reproducibility archive for the manuscript:
 
-## Key Findings (18 Pre-Registered Kaggle Tesla T4 GPU Runs, 199.9 GPU-Minutes)
+> **Output-Factor Anchoring for Reducing Answer-Extraction Failure in Single-Adapter Continual Learning of Large Language Models**  
+> Chang Tan (Dalian University of Technology)  
+> Branch: `exp/phase-2-3-freeze` | Release Tag: `v1.0-kais-submission`
 
-- **Global Pareto Optimality (`run_011`: `mid_agso_lora`, $\tau=-0.15, \lambda_B=0.05$)**: On `Qwen/Qwen2.5-1.5B-Instruct` across a 4-task continual sequence (`T1_Finance -> T2_ARC_Science -> T3_GSM8K_Math -> T4_AGNews`) + held-out `MMLU-mini`:
-  - **Overall Performance (`OP`)**: **`74.38%`** (`+3.75` pts over `seq_lora`, `+13.33` pts over penalty `o_lora`).
-  - **Near-Zero Forgetting (`BWT`)**: **`-0.42%`** (**92.1% forgetting reduction** vs `seq_lora`'s `-5.28%`).
-  - **Positive Backward Transfer on GSM8K**: **`52.50%`** (`+3.75` pts gain after `T4_AGNews`).
-  - **Held-Out General Capability Retention**: **`100.00%`** on `MMLU-mini` (`CCS = 87.10`).
-- **Pure-$B$ Isolation (`run_013` vs `run_011`)**: Pure $B$-anchoring (`run_013`) reaches `CCS = 86.38` (`OP = 73.75%`, `BWT = -0.83%`); adding the `0.02%` mid-layer $>6\sigma$ outlier $A$-projection (`run_011`) adds `+0.63%` `OP`, halves `BWT` to `-0.42%`, and reaches `100.00%` MMLU retention (`CCS = 87.10`).
-- **3-Seed Statistical Consistency (`seeds = 42, 1024, 2026`)**: `mid_agso_lora` ($\tau=-0.15$) outperforms paired `seq_lora` in **3/3 seeds** on `OP` (`72.61% ± 2.22%` vs `70.83% ± 1.54%`) and `T1` retention (`76.39% ± 6.88%` vs `73.05% ± 7.08%`).
-- **Cross-Architecture Generalization (`HuggingFaceTB/SmolLM2-1.7B-Instruct`, `LlamaForCausalLM`, `run_017` vs `run_018`)**: Improves `OP` (`64.38% -> 65.62%`), flips `BWT` from `-3.47%` to net positive **`+2.36%`**, boosts `T1` retention by **`+12.50` pts** (`66.67% -> 79.17%`), and lifts `CCS` from `81.49` to **`83.28`**.
-- **Causal Proof of Length Truncation Collapse (`run_007` vs `run_012`)**: Short 24-token self-generated anchors collapse `GSM8K` to `30.00%`; extending math anchors to 160-token full multi-line CoT causally recovers `GSM8K` to **`47.50%`** (`+17.50` pts recovery, `0.00%` post-T4 forgetting).
+## Overview
 
-## Repository Structure
+Under a fixed single-adapter Low-Rank Adaptation ($\Delta W = BA$) budget without historical data replay, sequential fine-tuning of `Qwen/Qwen2.5-1.5B-Instruct` across a heterogeneous 6-task stress stream (`Finance -> ARC-Challenge -> GSM8K -> BoolQ -> CommonsenseQA -> AGNews`) and a held-out `MMLU-mini` probe exposes severe post-$T_3$ degradation on `GSM8K`, driven heavily by output-format and answer-extraction failure.
+
+This branch archives the frozen 6-task three-seed replication study (9 matched runs across `seed in {42, 1024, 2026}`), single-seed (`s=42`) exploratory ablation screens (including negative $A$-projection ablations), mechanism diagnostics, and the compiled manuscript (`paper/agso_lora_paper.pdf`).
+
+## Main Archived Results (Three Matched Execution Batches, $n=3$ Seeds)
+
+| Method | OP (%) | BWT (%) | MMLU-mini Ret (%) | CCS | GSM8K Final (%) | Strict-Format Fail (%) | Total Extraction Fail (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `seq_lora` ($\lambda_B=0$) | `66.53 ± 1.57` | `-8.56 ± 2.69` | `87.23 ± 4.64` | `77.72 ± 2.68` | `17.50 ± 9.01` | `71.2` | `30.0 ± 27.5` |
+| `B-anchor` ($\lambda_B=0.005$) | `68.56 ± 1.90` | `-6.36 ± 3.37` | `98.94 ± 1.84` | `82.69 ± 2.13` | `15.83 ± 6.29` | `27.1` | `14.6 ± 12.1` |
+| `B-anchor` ($\lambda_B=0.05$) | **`72.48 ± 0.76`** | **`-2.11 ± 1.26`** | `98.23 ± 3.07` | **`85.28 ± 0.92`** | **`38.75 ± 4.51`** | **`22.9`** | **`0.0` (observed, 3/3 runs)** |
+
+- **Negative $A$-Projection Ablations (`s=42`)**: Input-subspace gradient projection (`a_proj_only`) degraded performance relative to `B-anchor` alongside telemetry consistent with cumulative-$A_t$ subspace saturation.
+- **Explicit Scope Boundaries**: All claims are bounded to one model (`Qwen/Qwen2.5-1.5B-Instruct`), one fixed 6-task order, $n=3$ seeds (with `seed=42` having participated in prior exploratory screening before retraining), unrun external baselines (EWC, L2-SP, O-LoRA are discussed conceptually only), and non-deterministic CUDA cross-batch variance (quantified in Section 6(c) of the paper).
+
+## Repository Layout (Archived 6-Task Artifacts)
 
 ```text
-agso-lora-continual-learning/
-├── research-state.yaml       # Central state & complete 18-run trajectory
-├── findings.md               # Paper-backbone narrative & mechanistic synthesis
-├── research-log.md           # Append-only chronological decision log
-├── ara/                      # Agent-Native Research Artifact (ARA Seal Level 2: 4.92/5.00)
-│   ├── level2_report.json    # Epistemic rigor review scorecard
-│   ├── logic/                # claims.md, problem.md, concepts.md, experiments.md, solution/
-│   └── trace/                # exploration_tree.yaml
-├── experiments/              # Pre-registered protocols (protocol.md), results & analyses
-├── kaggle_kernels/           # Self-contained Kaggle GPU scripts (Inner Loops 1-4)
-├── src/                      # Reusable metrics, AGSO subspace projection, and analysis tools
-├── data/                     # Raw JSON/CSV trajectories for all 18 runs
-├── to_human/                 # HTML progress reports & 12-slide Spotlight PPTX deck
-└── paper/                    # Camera-ready LaTeX paper (agso_lora_paper.tex & .pdf)
+.
+├── paper/
+│   ├── agso_lora_paper.tex              # Single-column KAIS manuscript source
+│   ├── agso_lora_paper.pdf              # Compiled manuscript PDF
+│   └── figures/                         # Programmatic matplotlib figures (PDF & PNG)
+├── data/
+│   ├── phase24_banchor_3seed_freeze/    # Frozen 3-seed protocol specification
+│   ├── phase24_banchor_3seed_results/   # Raw per-seed JSON/CSV, paired diffs, gradient diagnostics
+│   ├── phase24_ablation_screen/         # Single-seed (s=42) negative A-projection & pilot ablations
+│   └── phase24_mechanism_validation/    # Anchor-strength & SVD-mode diagnostic logs
+├── temp_review_phase27/
+│   ├── SHA256SUMS.txt                   # Full integrity checksums for manuscript & audit files
+│   └── final_submission_readiness.md    # Pre-submission verification record
+└── kaggle_kernels/                      # Kaggle execution scripts
 ```
 
-## Quick Reproduction (Single 16GB GPU / Kaggle T4)
+## Integrity Verification
+
+Verify the manuscript, figures, and audit artifacts with:
 
 ```bash
-pip install -r requirements.txt
-python kaggle_kernels/loop4_ablation_cross_arch/train_loop4.py
+cd temp_review_phase27 && sha256sum -c SHA256SUMS.txt
 ```
+
+## License & Declarations
+
+- **Funding**: No specific grant funding.
+- **Competing Interests**: None declared.
+- **AI Assistance Disclosure**: Generative AI tools were used for auxiliary research guidance, language polishing, and code suggestions; all experimental results, code, and manuscript text were verified by the author.
