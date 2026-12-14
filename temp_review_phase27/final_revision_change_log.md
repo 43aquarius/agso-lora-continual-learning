@@ -1,11 +1,8 @@
-# Final Revision Change Log (Phase 2.7)
+# Final Revision Change Log (Phase 2.7 + Final Close-out)
 
-- **Updated Files**: `paper/agso_lora_paper.tex` (`6c24140284286e9491673224366d489d9baf6f0f159c4bb6a5d517309fe44fca`), `paper/agso_lora_paper.pdf` (`7e570a2ced6ba1c1c1a6792771f533b8a82119195903d3053fa45cb91a7508c2`), `paper/figures/fig2_task_forgetting_gsm8k.pdf` (`5c94b36b75e46d73e899314f57041d347e6cff417a4b2f5de5d438541e29fed6`)
-- **Key Edits**:
-  1. Revised title & `pdftitle` to *Output-Factor Anchoring for Reducing Answer-Extraction Failure in Single-Adapter Continual Learning of Large Language Models*.
-  2. Replaced `same-container` and `confirmatory` wording with *three-seed replication study with three matched execution batches (nine runs in total)*.
-  3. Disclosed `seed=42` exploratory screening participation in Abstract and Limitations item 3.
-  4. Separated `strict-format failure` (`71.2%` -> `22.9%`) from `total answer-extraction failure` (`30.0%` -> `0.0%`) across Abstract, Sec 1, Sec 5, Sec 9, and Fig 2(b).
-  5. Downgraded `Root Cause of A-Projection Failure` to *Evidence-Based Diagnosis of A-Projection Limitations ($s=42$ Single-Seed)*, explicitly noting absence of a cumulative-$A_t$ vs. incremental-$\Delta A_t$ SVD control.
-  6. Repositioned `B-anchor` as an asymmetric L2-SP specialization on LoRA-$B$ and disclaimed unrun EWC/L2-SP/O-LoRA comparisons.
-  7. Added explicit author/affiliation placeholders, Keywords, and Declarations section.
+- **Updated Files**: `paper/agso_lora_paper.tex` (`25750a3beba1636ad8e8ccef23c4494dc7a534b4e15119dd88d8b51734268fd5`), `paper/agso_lora_paper.pdf` (`cac12396f03bd5854c6617a08c3d68bc83b9bbdf577223eef16aeb87ce46d276`), `temp_review_phase27/target_journal_requirements.md`, `temp_review_phase27/scientific_claim_revision.md`, `temp_review_phase27/final_revision_change_log.md`, `temp_review_phase27/final_submission_readiness.md`, `temp_review_phase27/SHA256SUMS.txt`.
+- **Close-out Surgical Edits**:
+  1. Corrected `B-anchor` vs. classic `L2-SP` ($W_0$ reference) and `EWC` (Fisher-weighted) conceptual distinction in Abstract, Sec 1, Sec 2, and Sec 9.
+  2. Tightened Sec 7 mechanism sentence to report measured `lora_B` drift reduction alongside improved parseable `GSM8K` retention without claiming full $\Delta W = BA$ output-geometry proof or sole causality.
+  3. Added all 6 Hugging Face dataset IDs/configs/splits, explicit `MMLU-mini` construction (`cais/mmlu`, `all/test`, `data_split_seed=42`, 160 samples), shared split clarification, and unpinned dataset `revision` disclosure in Sec 4.
+  4. Corrected `target_journal_requirements.md` to separate KAIS initial submission (`article` allowed) vs. post-acceptance formatting (`sn-jnl.cls` / accepted-paper refs) with verified 2026-12-13 URLs and scope-fit risk note.
